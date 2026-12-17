@@ -1,0 +1,132 @@
+using System.Security.Cryptography;
+
+namespace ItemForge;
+
+/// <summary>
+/// The client's tables with the changes of edited items. It reads them in its first half second, before any client mod
+/// runs, so the changed ones must be on disk before it starts, which is after the server. The client takes a table from
+/// Client/Mods/.merged-cache, where the mod installer puts the ones that mods add rows to, before any mod's own files:
+/// <list type="bullet">
+/// <item>a table there is changed in place, its original kept in data/mods/itemforge/client/;</item>
+/// <item>one that another mod brings is changed from that mod's copy, and put there so both mods' changes show;</item>
+/// <item>any other is written to this mod's files, made from the game's own, which the client half leaves in
+/// data/mods/itemforge/client/stock/ when it runs.</item>
+/// </list>
+/// </summary>
+public sealed class ClientTexts(string clientFolder, string keptFolder, Action<string> log)
+{
+    static readonly string[] Tables = [TextTable.Words.Name, TextTable.Flavour.Name, .. DatTable.Gems.Select(t => t.Name)];
+
+    string Merged(string table) => Path.Combine(clientFolder, "Mods", ".merged-cache", "Data", table + ".datc64");
+    string Own(string table) => Path.Combine(clientFolder, "Mods", "itemforge", "files", "Data", table + ".datc64");
+    string Kept(string table) => Path.Combine(keptFolder, table + ".datc64");
+    /// <summary>The hashes of every table this mod put in the original's place: anything else there is a new original.</summary>
+    string Ours(string table) => Kept(table) + ".ours";
+    /// <summary>There when the merged table is this mod's alone, so no original goes back.</summary>
+    string Made(string table) => Kept(table) + ".made";
+    string Stock(string table) => Path.Combine(keptFolder, "stock", table + ".datc64");
+
+    /// <summary>Another mod's copy of the table: the one the client would take, which is the last by name.</summary>
+    string? Other(string table)
+    {
+        var mods = new DirectoryInfo(Path.Combine(clientFolder, "Mods"));
+        return !mods.Exists ? null : mods.EnumerateDirectories().Where(m => !m.Name.StartsWith('.') && !m.Name.Equals("itemforge", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase).SelectMany(m => new[] { "files", "client" }.Select(f => Path.Combine(m.FullName, f, "Data", table + ".datc64")))
+            .LastOrDefault(File.Exists);
+    }
+
+    /// <summary>A description file of the game, or null when the client half hasn't kept it yet.</summary>
+    public string? Text(string name) => Path.Combine(keptFolder, "stock", name + ".txt") is var path && File.Exists(path) ? File.ReadAllText(path) : null;
+
+    /// <summary>Changes when a table is written by anyone, as by the installer.</summary>
+    public string Stamp() => string.Join(' ', Tables.SelectMany(t => new[] { Merged(t), Other(t), Stock(t) }).Select(Time));
+
+    /// <summary>Changes with these description files of the game.</summary>
+    public string TextStamp(IEnumerable<string> files) => string.Join(' ', files.Select(f => Time(Path.Combine(keptFolder, "stock", f + ".txt"))));
+
+    static long Time(string? path) => path is not null && new FileInfo(path) is { Exists: true } file ? file.LastWriteTimeUtc.Ticks : 0;
+
+    /// <summary>Gives the client these changes and no others; it shows them from its next start.</summary>
+    /// <param name="changes">What to do with a table's bytes, by its name.</param>
+    public void Write(IReadOnlyDictionary<string, Func<byte[], byte[]>> changes)
+    {
+        foreach (string table in Tables)
+            try { Write(table, changes.GetValueOrDefault(table)); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or OverflowException)
+            {
+                log($"the client keeps its own {table}: {e.Message}");
+            }
+    }
+
+    /// <summary>Changed names or flavour texts for <see cref="Write(IReadOnlyDictionary{string, Func{byte[], byte[]}})"/>.</summary>
+    public Func<byte[], byte[]> Texts(TextTable table, IReadOnlyDictionary<uint, string> texts) => original =>
+    {
+        if (table.Replace(original, texts) is not var (changed, count)) throw new InvalidDataException("it is not laid out as expected");
+        if (count < texts.Count) log($"the client's {table.Name} lacks {texts.Count - count} of the {texts.Count} changed texts");
+        return changed;
+    };
+
+    void Write(string table, Func<byte[], byte[]>? change)
+    {
+        byte[]? now = File.Exists(Merged(table)) ? File.ReadAllBytes(Merged(table)) : null;
+        bool ours = now is not null && File.Exists(Ours(table)) && File.ReadAllLines(Ours(table)).Contains(Hash(now)), made = ours && File.Exists(Made(table));
+        if (now is not null && !made)
+        {
+            Remove(Own(table));
+            Remove(Made(table));
+            byte[] original = ours && File.Exists(Kept(table)) ? File.ReadAllBytes(Kept(table)) : now;
+            if (change is null)
+            {
+                if (ours) Put(Merged(table), original);
+                Remove(Ours(table));
+                Remove(Kept(table));
+                return;
+            }
+            byte[] changed = change(original);
+            // What undoes it comes first.
+            Put(Kept(table), original);
+            if (!ours) Remove(Ours(table));
+            PutOurs(changed);
+            return;
+        }
+
+        string? other = change is null ? null : Other(table);
+        if (other is not null)
+        {
+            byte[] changed = change!(File.ReadAllBytes(other));
+            Put(Made(table), []);
+            PutOurs(changed);
+            Remove(Own(table));
+            return;
+        }
+        if (made) Remove(Merged(table));
+        Remove(Made(table));
+        Remove(Ours(table));
+        Remove(Kept(table));
+        if (change is null) Remove(Own(table));
+        else if (!File.Exists(Stock(table))) log($"the changes to {table} show from the second start of the game on");
+        else if (Directory.Exists(Path.Combine(clientFolder, "Mods", "itemforge"))) Put(Own(table), change(File.ReadAllBytes(Stock(table))));
+
+        void PutOurs(byte[] bytes)
+        {
+            Directory.CreateDirectory(keptFolder);
+            if (!File.Exists(Ours(table)) || !File.ReadAllLines(Ours(table)).Contains(Hash(bytes))) File.AppendAllLines(Ours(table), [Hash(bytes)]);
+            Put(Merged(table), bytes);
+        }
+    }
+
+    static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+
+    static void Remove(string path)
+    {
+        if (File.Exists(path)) File.Delete(path);
+    }
+
+    static void Put(string path, byte[] bytes)
+    {
+        if (File.Exists(path) && File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes)) return;
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllBytes(path + ".tmp", bytes);
+        File.Move(path + ".tmp", path, overwrite: true);
+    }
+}

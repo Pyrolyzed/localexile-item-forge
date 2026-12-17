@@ -1,0 +1,65 @@
+<Project>
+  <!-- LECE client half of itemforge: builds itemforge.Client.dll. Resolves LocalExile.Client.Sdk (1.6.0+) from, in order:
+         1. NativeModsRoot (a LocalExile-ClientExtender checkout)
+         2. ClientSdkFeed (a folder holding the LocalExile.Client.Sdk .nupkg; LocalExile-Mods' build-release.ps1)
+         3. a LocalExile install's Client/nativemods-host/LocalExile.Client.Sdk.dll: -p:LocalExileRoot=<path>, or the
+            LocalExile folder beside "My Mods", or the LocalExile-Mods layout's
+       With none present, restore and build do nothing, so building every project of a source install never fails.
+       Output: -p:ModClientOutput=<folder>, else bin/. build.ps1 stages the dll beside mod.json. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ItemForge.Client</RootNamespace>
+    <AssemblyName>itemforge.Client</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <NativeModsRoot Condition="'$(NativeModsRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\NativeMods\src\LocalExile.Client.Sdk\LocalExile.Client.Sdk.csproj')">$(MSBuildThisFileDirectory)..\..\..\..\NativeMods\</NativeModsRoot>
+    <NativeModsDir Condition="'$(NativeModsRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NativeModsRoot)'))</NativeModsDir>
+    <_SdkProjectPath Condition="'$(NativeModsDir)' != ''">$(NativeModsDir)src\LocalExile.Client.Sdk\LocalExile.Client.Sdk.csproj</_SdkProjectPath>
+
+    <!-- My Mods/<repo>/mods/itemforge/Client beside a LocalExile folder, or LocalExile-Mods/mods/itemforge/Client beside LocalExile/. -->
+    <_LocalExileGuess Condition="'$(LocalExileRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile-Dev\Client\nativemods-host\LocalExile.Client.Sdk.dll')">$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile-Dev\</_LocalExileGuess>
+    <_LocalExileGuess Condition="'$(LocalExileRoot)' == '' and '$(_LocalExileGuess)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\Client\nativemods-host\LocalExile.Client.Sdk.dll')">$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\</_LocalExileGuess>
+    <_LocalExileDir Condition="'$(LocalExileRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LocalExileRoot)'))</_LocalExileDir>
+    <_LocalExileDir Condition="'$(LocalExileRoot)' == ''">$(_LocalExileGuess)</_LocalExileDir>
+    <_LocalHostSdkPath Condition="'$(_LocalExileDir)' != ''">$(_LocalExileDir)Client\nativemods-host\LocalExile.Client.Sdk.dll</_LocalHostSdkPath>
+
+    <_ClientSdk Condition="'$(_SdkProjectPath)' != '' and Exists('$(_SdkProjectPath)')">project</_ClientSdk>
+    <_ClientSdk Condition="'$(_ClientSdk)' == '' and '$(ClientSdkFeed)' != ''">package</_ClientSdk>
+    <_ClientSdk Condition="'$(_ClientSdk)' == '' and '$(_LocalHostSdkPath)' != '' and Exists('$(_LocalHostSdkPath)')">hostdll</_ClientSdk>
+
+    <EnableDefaultItems Condition="'$(_ClientSdk)' == ''">false</EnableDefaultItems>
+    <RestoreAdditionalProjectSources Condition="'$(_ClientSdk)' == 'package'">$(RestoreAdditionalProjectSources);$(ClientSdkFeed)</RestoreAdditionalProjectSources>
+
+    <OutputPath Condition="'$(ModClientOutput)' != ''">$(ModClientOutput)</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_ClientSdk)' != ''">
+    <!-- Shared rules in the mod root, compiled by the server half too. -->
+    <Compile Include="..\*.cs" Link="Shared\%(Filename)%(Extension)" />
+
+    <!-- Compiled against LocalExile.Client.Sdk only, never copied: the client host gives every mod its own. -->
+    <ProjectReference Include="$(_SdkProjectPath)" Condition="'$(_ClientSdk)' == 'project'" Private="false" />
+    <PackageReference Include="LocalExile.Client.Sdk" Version="1.6.0" Condition="'$(_ClientSdk)' == 'package'" ExcludeAssets="runtime" />
+    <Reference Include="LocalExile.Client.Sdk" Condition="'$(_ClientSdk)' == 'hostdll'">
+      <HintPath>$(_LocalHostSdkPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <None Include="..\mod.json" Link="mod.json" Condition="Exists('..\mod.json')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\icon.png" Link="icon.png" Condition="Exists('..\icon.png')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- Without the client SDK the build has no steps. -->
+  <PropertyGroup Condition="'$(_ClientSdk)' == ''">
+    <BuildDependsOn />
+  </PropertyGroup>
+</Project>

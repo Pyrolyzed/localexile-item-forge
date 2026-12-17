@@ -1,0 +1,31 @@
+{
+  "id": "itemforge",
+  "name": "Item Forge",
+  "description": "Edit the game's unique items, gems and passives (skill tree, ascendancies, cluster jewels, Atlas tree) in TOML files: modifiers, roll ranges, numbers at every gem level, names, requirements and more.",
+  "author": "Pyrolyzed",
+  "version": "1.2.1",
+  "compatibleClientVersions": ["0.8.0-beta", "0.8.0-main.202612131827"],
+  "kind": "feature",
+  "depends": ["Game"],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "itemforge.Client.dll",
+    "overlays": [],
+    "replaces": [],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "depends": [],
+    "loadAfter": ["raiderascendancy"],
+    "loadBefore": ["pyrostweaks", "passivemultiplier"]
+  }
+}
