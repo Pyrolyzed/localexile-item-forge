@@ -128,7 +128,7 @@ public sealed class Passives
     static string? Why(ClientRow row)
     {
         string name = row.Text("Name") ?? "";
-        return !row.IsNull("MasteryGroup") ? "is a mastery, whose choices can't be changed yet"
+        return !row.IsNull("MasteryGroup") ? "is a mastery: change what its choices do with [masteries.<id>], as ../reference/masteries has them"
             : !row.IsNull("BrequelSubTree") ? "is on the Genesis Tree, which can't be changed yet"
             : row.Bool("IsJewelSocket") ? "is a jewel socket"
             : row.Bool("IsProxyPassive") || row.Bool("IsJustIcon") ? "is only a picture on the tree"

@@ -45,7 +45,7 @@ public sealed class ItemForgeClientMod : IClientMod
     static readonly string[] Tables =
     [
         "Words", "FlavourText", "GrantedEffectsPerLevel", "GrantedEffectStatSetsPerLevel", "GrantedEffectStatSets", "GrantedEffects",
-        "GrantedEffectQualityStats", "ActiveSkills", "GemEffects", "BaseItemTypes",
+        "GrantedEffectQualityStats", "ActiveSkills", "GemEffects", "BaseItemTypes", "PassiveSkillMasteryEffects",
     ];
 
     static readonly string[] Descriptions =

@@ -1,6 +1,6 @@
 namespace ItemForge;
 
-/// <summary>edits/example.toml.txt: every setting of a unique, a gem and a passive. A line that starts with a single # is an example that works
+/// <summary>edits/example.toml.txt: every setting of a unique, a gem, a passive, a mastery choice and [player]. A line that starts with a single # is an example that works
 /// once the # is gone; ## starts an explanation.</summary>
 public static class ExampleFile
 {
@@ -11,8 +11,8 @@ public static class ExampleFile
         ## Put your changes in your own file in this folder with a name that ends in .toml (any name, any number of files).
         ##
         ## - Every unique with its current values is in ../reference/uniques, one file for each kind of item, and every gem
-        ##   in ../reference/gems, every passive in ../reference/passives. Copy the [header] and only the lines to change: a
-        ##   line left out stays as the game has it.
+        ##   in ../reference/gems, every passive in ../reference/passives, every mastery choice in ../reference/masteries.
+        ##   Copy the [header] and only the lines to change: a line left out stays as the game has it.
         ## - A saved file applies within a few seconds. title, flavor_text and what the tooltip of a gem or passive says show
         ##   after the game is restarted.
         ## - Items you already have keep their modifiers and rolls; new ones get the change. title, flavor_text and
@@ -227,6 +227,27 @@ public static class ExampleFile
         #[passives.affliction_axe_and_sword_damage]
         #effects = ["20% increased Damage with Axes", "20% increased Damage with Swords"]
 
+        ## ==== MASTERIES ===========================================================================================
+
+        ## What a choice of a mastery does, by the game's id, as ../reference/masteries has it. effects and stats work as for
+        ## passives; a choice holds 3 numbers. Which choices a mastery offers stays.
+        #[masteries.Life3]
+        #effects = ["+50 to maximum Life"]
+
+        ## ==== BASE STATS OF THE CHARACTERS ==========================================================================
+
+        ## Stats every character has of its own, as it has its class's 38 life and its attributes: no buff, item or
+        ## passive. They count with everything else and the character sheet shows the totals. ../reference/player lists the
+        ## classes and ascendancies.
+        #[player]
+        #effects = ["+50 to maximum Life", "+10% to all Elemental Resistances"]
+        #stats = { base_maximum_mana = 20 }
+        ## More for one class or one ascendancy, on top of [player].
+        #[player.marauder]
+        #effects = ["+20 to Strength"]
+        #[player.necromancer]
+        #effects = ["+1 to maximum number of Raised Zombies"]
+
         ## ==== REQUIREMENTS ==========================================================================================
 
         ## level_requirement sets the level. Strength, Dexterity and Intelligence have no setting, because the game takes
@@ -242,7 +263,7 @@ public static class ExampleFile
 
         ## - The tags split and synthesised, and synthesised marks on modifiers.
         ## - A gem's tags, attribute requirements, art, visual effects and behaviour, and new gems.
-        ## - Where a passive is on the tree and what it connects to, new passives, masteries and the Genesis Tree. A skill or
+        ## - Where a passive is on the tree and what it connects to, new passives, which choices a mastery offers and the Genesis Tree. A skill or
         ##   buff that a passive gives besides its effects stays.
         ## - str_requirement, dex_requirement and int_requirement (see REQUIREMENTS).
         ## - Chosen socket colours, other than all white.

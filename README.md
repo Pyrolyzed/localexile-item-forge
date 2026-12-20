@@ -1,7 +1,7 @@
 # Item Forge
 
-A [LocalExile](https://github.com/LocalExile/LocalExile) mod for changing the game's uniques, gems and passives in
-plain text files. Buff them, nerf them, rename them or give them modifiers from other items. No coding needed.
+A [LocalExile](https://github.com/LocalExile/LocalExile) mod for changing the game's uniques, gems, passives and your
+characters' own base stats in plain text files. Buff them, nerf them, rename them or give them modifiers from other items. No coding needed.
 
 ```toml
 [uniques.kaoms_heart]
@@ -15,6 +15,9 @@ effects = [
     "Your hits can't be Evaded",
     "10% increased Attack Speed",
 ]
+
+[player]
+effects = ["+50 to maximum Life"]
 ```
 
 | | What you can change |
@@ -22,6 +25,8 @@ effects = [
 | Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
 | Gems | Costs, damage, effects and other numbers at every level, quality, name, description |
 | Passives | Small passives, notables and keystones of the skill tree, ascendancies, cluster jewels and Atlas tree |
+| Masteries | What each choice of a mastery does |
+| Base stats | Stats every character has of its own, for all classes or for one class or ascendancy |
 
 ## Install
 
@@ -72,7 +77,8 @@ Run it again after every LocalExile update. Add `-Restore` to remove the patch. 
 
 ## Make your first change
 
-1. Open `data\mods\itemforge\reference`. It lists every unique, gem and passive with its current values.
+1. Open `data\mods\itemforge\reference`. It lists every unique, gem, passive and mastery choice with its current values,
+   and the classes' base stats.
 2. Find the one to change and copy its `[header]` and the lines you want to edit.
 3. Paste them into a new file in `data\mods\itemforge\edits`, such as `my-changes.toml`. The name must end in `.toml`.
 4. Edit the lines and save. The server uses them within a few seconds.
@@ -88,8 +94,10 @@ DirectX 12 or Vulkan; the server log always has it.
 
 - Items you already have keep their modifiers and rolls.
 - New modifiers, gems and passives can't be made, and a gem or passive only does what the game already has rules for.
-- Masteries, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
-- Changed names and flavour texts of uniques and gems only show in English.
+- Which choices a mastery offers, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
+- Changed names and flavour texts of uniques and gems, and changed mastery tooltips, only show in English.
+- `[player]` stats count like the class's own life and attributes, not as a buff. The character sheet shows the totals.
+- A mod that multiplies masteries (Pyro's Tweaks) multiplies edited choices too, in game and in their tooltips.
 - Holding Alt can show a different range than the one you set. Items and Divine Orbs use yours.
 
 ## Build

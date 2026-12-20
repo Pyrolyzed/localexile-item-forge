@@ -29,6 +29,9 @@ public sealed class ItemForgeMod : IMod, IDisposable
     bool _writeGems;
     readonly ServerPassives _serverPassives = new();
     Passives? _passives;
+    Masteries? _masteries;
+    BaseStats? _baseStats;
+    ServerBaseStats? _serverBaseStats;
     string _passiveTexts = "", _passivesApplied = "";
     bool _writePassives;
     /// <summary>The uniques whose reference files are still to be written: it takes seconds, so not while the server starts.</summary>
@@ -60,6 +63,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _flavourBefore = Item.FlavourTextHashOf;
         _flavourOurs = FlavourOf;
         Item.FlavourTextHashOf = _flavourOurs;
+        _serverBaseStats = new(mod.Manifest.Id);
         Check();
         _timer = new(_ => Check(), null, 2000, 2000);
     }
@@ -72,7 +76,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
         {
             Clear();
             _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
-            if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<int, Dictionary<string, object>>());
+            if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
+            _serverBaseStats?.Dispose();
             TellClient([]);
             if (_gemsApplied.Length > 0) _serverGems.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
         }
@@ -109,7 +114,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
         {
             if (_stopped) return;
             string edits = string.Join('\n', EditFiles().Select(f => $"{f.FullName} {f.LastWriteTimeUtc.Ticks} {f.Length}"));
-            string files = edits + _client.Stamp() + _client.TextStamp([.. Gems.TextFiles, .. Passives.TextFiles]);
+            // A mod that multiplies the masteries changes their tooltips.
+            string files = edits + _client.Stamp() + _client.TextStamp([.. Gems.TextFiles, .. Passives.TextFiles]) + PassiveTree.MasteryStatsHookRevision;
             long uniques = UniquesRevision, mods = ModCatalog.OverlayRevision;
             bool game = uniques != _uniquesSeen || mods != _modsSeen;
             if (!game && files == _filesSeen)
@@ -130,6 +136,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
                 {
                     _writePassives = false;
                     WriteReference("passives", _passives!.Write(), _passives.Keys.Count);
+                    WriteReference("masteries", _masteries!.Write(), _masteries.Keys.Count, "mastery choices");
+                    WriteReference("player", _baseStats!.Write(), 1, "base stats");
                 }
                 return;
             }
@@ -137,7 +145,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
             finally
             {
                 // Our own overlays and tables moved these too.
-                (_filesSeen, _uniquesSeen, _modsSeen) = (edits + _client.Stamp() + _client.TextStamp([.. Gems.TextFiles, .. Passives.TextFiles]), UniquesRevision, mods);
+                (_filesSeen, _uniquesSeen, _modsSeen) = (edits + _client.Stamp() + _client.TextStamp([.. Gems.TextFiles, .. Passives.TextFiles])
+                    + PassiveTree.MasteryStatsHookRevision, UniquesRevision, mods);
             }
         }
         catch (Exception e) { _mod.Log($"Item Forge: {e}"); }
@@ -163,6 +172,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
         {
             _passiveTexts = words;
             _passives = Passives.TextFiles.Any(f => _client.Text(f) is null) ? null : new(_client.Text);
+            _masteries = _passives is null ? null : new(_client.Text);
+            _baseStats = _passives is null ? null : new(_client.Text);
             _writePassives = _passives is not null;
         }
         if (_client.TextStamp(Gems.TextFiles) is var texts && texts != _gemTexts)
@@ -172,7 +183,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _writeGems = _gems is not null;
         }
 
-        var (ready, gems, passives, mistakes) = ReadEdits(uniques, _gems, _passives, Edits, EditFiles());
+        var (ready, gems, passives, mistakes) = ReadEdits(uniques, _gems, _passives, Edits, EditFiles(), _masteries, _baseStats, out var grants);
         var levels = new Dictionary<(uint, uint), int>();
         var flavour = new SortedDictionary<uint, string>();
         var titles = new SortedDictionary<uint, string>();
@@ -202,6 +213,12 @@ public sealed class ItemForgeMod : IMod, IDisposable
         var tables = Tables(gems);
         foreach (var table in DatTable.Gems)
             if (tables.TryGetValue(table.Name, out var rows)) changes[table.Name] = original => table.Replace(original, rows);
+        var passiveTables = Tables(passives);
+        if (passiveTables.TryGetValue(DatTable.Masteries.Name, out var choices))
+        {
+            var shown = _masteries!.Shown(choices);
+            changes[DatTable.Masteries.Name] = original => DatTable.Masteries.Replace(original, shown);
+        }
         _client.Write(changes);
         // Building the catalogs takes a second, so only when a gem changed.
         string now = tables.Count == 0 ? "" : JsonSerializer.Serialize(tables);
@@ -210,15 +227,18 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _serverGems.Apply(tables);
             _gemsApplied = now;
         }
-        var nodes = Tables(passives).GetValueOrDefault(DatTable.Passives.Name) ?? [];
+        var nodes = passiveTables.GetValueOrDefault(DatTable.Passives.Name) ?? [];
         TellClient(nodes);
-        now = nodes.Count == 0 ? "" : JsonSerializer.Serialize(nodes);
+        now = passiveTables.Count == 0 ? "" : JsonSerializer.Serialize(passiveTables);
         if (now != _passivesApplied)
         {
-            _serverPassives.Apply(nodes);
+            _serverPassives.Apply(passiveTables);
             _passivesApplied = now;
         }
-        _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count} gem(s) and {passives.Count} passive(s) changed, {mistakes.Count} mistake(s)");
+        _serverBaseStats?.Apply(grants);
+        int choiceCount = passives.Count(p => p.Changes.Keys.Any(k => k.Table == DatTable.Masteries.Name));
+        _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count} gem(s), {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s) "
+            + $"and {grants.Count} part(s) of [player] changed, {mistakes.Count} mistake(s)");
         foreach (string mistake in mistakes) _mod.Log($"Item Forge: {mistake}");
     }
 
@@ -238,10 +258,13 @@ public sealed class ItemForgeMod : IMod, IDisposable
             .ToDictionary(r => r.Key, r => r.SelectMany(c => c.Value).DistinctBy(c => c.Key).ToDictionary(c => c.Key, c => c.Value)));
 
     /// <summary>Every edited unique, gem and passive without a mistake, and every mistake as "file, line n: what".</summary>
-    /// <param name="gems">null before the client half has kept the game's description files, as <paramref name="passives"/>.</param>
+    /// <param name="gems">null before the client half has kept the game's description files, as <paramref name="passives"/>,
+    /// <paramref name="masteries"/> and <paramref name="baseStats"/>.</param>
+    /// <param name="grants">The base stats of [player].</param>
     public static (List<ForgedUnique> Ready, List<ForgedRows> Gems, List<ForgedRows> Passives, List<string> Mistakes) ReadEdits(Uniques uniques, Gems? gems,
-        Passives? passives, string folder, IEnumerable<FileInfo> files)
+        Passives? passives, string folder, IEnumerable<FileInfo> files, Masteries? masteries, BaseStats? baseStats, out List<BaseStats.Grant> grants)
     {
+        grants = [];
         var ready = new List<ForgedUnique>();
         var readyGems = new List<ForgedRows>();
         var readyPassives = new List<ForgedRows>();
@@ -258,19 +281,36 @@ public sealed class ItemForgeMod : IMod, IDisposable
                 foreach (var (section, value) in TomlReader.Parse(File.ReadAllText(file.FullName)).Items)
                 {
                     string kind = section.ToLowerInvariant();
-                    if (kind is not ("uniques" or "gems" or "passives") || value.Value is not TomlTable table)
+                    if (kind is not ("uniques" or "gems" or "passives" or "masteries" or "player") || value.Value is not TomlTable table)
                     {
-                        errors.Add(new($"\"{section}\" is not known here: a unique starts with [uniques.its_name], a gem with [gems.its_name], a passive with [passives.its_name]", value.Line));
+                        errors.Add(new($"\"{section}\" is not known here: a unique starts with [uniques.its_name], a gem with [gems.its_name], a passive with [passives.its_name], "
+                            + "a mastery's choice with [masteries.its_id], the characters' own stats with [player]", value.Line));
                         continue;
                     }
-                    if ((kind == "gems" && gems is null) || (kind == "passives" && passives is null))
+                    if ((kind == "gems" && gems is null) || (kind == "passives" && passives is null) || (kind == "masteries" && masteries is null) || (kind == "player" && baseStats is null))
                     {
                         errors.Add(new($"{kind} can be changed once the game has started with this version of Item Forge; it counts from the next start on", value.Line));
+                        continue;
+                    }
+                    if (kind == "player")
+                    {
+                        // Each part once, as an item: [player] or [player.marauder] in two files is a mistake in the second.
+                        var parts = baseStats!.Read(table, value.Line, errors);
+                        foreach (var part in parts)
+                            if (!from.TryAdd(part.Key, name)) errors.Add(new($"[{part.Key}] is also in {from[part.Key]}, which is used", value.Line));
+                            else grants.Add(part);
                         continue;
                     }
                     foreach (var (key, entry) in table.Items)
                     {
                         string full = kind == "uniques" ? key : $"{kind}.{key}";
+                        if (kind == "masteries")
+                        {
+                            if (entry.Value is not TomlTable choice) errors.Add(new($"a mastery's choice is written [masteries.{key}]", entry.Line));
+                            else if (!from.TryAdd(full, name)) errors.Add(new($"{key} is also changed in {from[full]}, which is used", entry.Line));
+                            else if (masteries!.Read(key, choice, entry.Line, errors) is { } changed) readyPassives.Add(changed);
+                            continue;
+                        }
                         if (entry.Value is not TomlTable fields) errors.Add(new($"a {kind[..^1]} is written [{section}.{key}]", entry.Line));
                         else if (!from.TryAdd(full, name)) errors.Add(new($"{key} is also changed in {from[full]}, which is used", entry.Line));
                         else if (kind != "uniques")
@@ -305,13 +345,13 @@ public sealed class ItemForgeMod : IMod, IDisposable
         return (ready, readyGems, readyPassives, mistakes);
     }
 
-    void WriteReference(string kind, Dictionary<string, string> files, int count)
+    void WriteReference(string kind, Dictionary<string, string> files, int count, string? what = null)
     {
         string folder = Path.Combine(_folder, "reference", kind);
         Directory.CreateDirectory(folder);
         foreach (var (name, text) in files) WriteIfChanged(Path.Combine(folder, name), text);
         foreach (string old in Directory.EnumerateFiles(folder, "*.toml").Where(f => !files.ContainsKey(Path.GetFileName(f)))) File.Delete(old);
-        _mod.Log($"Item Forge: {count} {kind} written to {folder}");
+        _mod.Log($"Item Forge: {count} {what ?? kind} written to {folder}");
     }
 
     static void WriteIfChanged(string path, string text)

@@ -42,6 +42,10 @@ public sealed record DatTable(string Name, int RowLength, IReadOnlyDictionary<st
         ("Stat3ValueHardmode", 253, Kind.Whole), ("Stat4ValueHardmode", 257, Kind.Whole), ("Stat5ValueHardmode", 261, Kind.Whole),
         ("StatsHardmode", 265, Kind.Rows), ("SkillPointsGrantedHardmode", 281, Kind.Whole));
 
+    /// <summary>The columns Item Forge changes for the masteries' choices; the client reads the table as it starts.</summary>
+    public static readonly DatTable Masteries = Of("PassiveSkillMasteryEffects", 70, ("Stats", 10, Kind.Rows),
+        ("Stat1Value", 26, Kind.Whole), ("Stat2Value", 30, Kind.Whole), ("Stat3Value", 34, Kind.Whole));
+
     /// <summary>Every row of the table by the text in one of its columns; the first of two with the same.</summary>
     public Dictionary<string, int> RowsBy(string column, byte[] table)
     {
