@@ -764,7 +764,7 @@ public sealed class Uniques
     static int Whole(TomlValue v, string name, int min, int max) => v.Value is long n && n >= min && n <= max ? (int)n
         : throw new ForgeError($"{name} is a whole number from {min} to {max}", v.Line);
 
-    static IEnumerable<(string Name, int Line)> Words(TomlValue v, string name) => v.Value switch
+    internal static IEnumerable<(string Name, int Line)> Words(TomlValue v, string name) => v.Value switch
     {
         string s when s.Equals("none", StringComparison.OrdinalIgnoreCase) => [],
         string s => [(s, v.Line)],

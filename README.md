@@ -23,7 +23,7 @@ effects = ["+50 to maximum Life"]
 | | What you can change |
 |---|---|
 | Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
-| Gems | Costs, damage, effects and other numbers at every level, quality, name, description |
+| Gems | Costs, damage, effects and other numbers at every level, quality, name, description, tags, skill types (which supports fit) |
 | Passives | Small passives, notables and keystones of the skill tree, ascendancies, cluster jewels and Atlas tree |
 | Masteries | What each choice of a mastery does |
 | Base stats | Stats every character has of its own, for all classes or for one class or ascendancy |
@@ -94,8 +94,14 @@ DirectX 12 or Vulkan; the server log always has it.
 
 - Items you already have keep their modifiers and rolls.
 - New modifiers, gems and passives can't be made, and a gem or passive only does what the game already has rules for.
+- A gem's `tags` decide which gem level bonuses count for it, `skill_types` which supports fit. They don't change the
+  skill's own numbers or give it new behaviour. Restart the game after changing them.
+- `skill_types` can't add or remove Projectile or Pact, nor a few others on some bow and wand skills. Types such as Channel or
+  Trapped can stop a skill from working: the server log warns you, and LocalExile needs a restart after you undo one.
+  Monsters and mercenaries that use the same skill change too.
+- Drops, shops, vendor recipes, divination cards and crafting still go by the game's own gem tags.
 - Which choices a mastery offers, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
-- Changed names and flavour texts of uniques and gems, and changed mastery tooltips, only show in English.
+- Changed names and flavour texts of uniques and gems, gem tags and skill types, and changed mastery tooltips, only show in English.
 - `[player]` stats count like the class's own life and attributes, not as a buff. The character sheet shows the totals.
 - A mod that multiplies masteries (Pyro's Tweaks) multiplies edited choices too, in game and in their tooltips.
 - Holding Alt can show a different range than the one you set. Items and Divine Orbs use yours.

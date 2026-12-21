@@ -14,12 +14,14 @@ public sealed class ServerGems
     readonly Swap<GemSupports> _supports = new(() => Game.Supports, s => Game.Supports = s);
     readonly Swap<GolemCatalog> _golems = new(() => Game.GolemData, g => Game.GolemData = g);
     ClientTable[]? _tables;
+    string _owner = "";
 
     /// <param name="changes">By table and row, the new value of each changed column; empty for the game's own.</param>
-    public void Apply(IReadOnlyDictionary<string, Dictionary<int, Dictionary<string, object>>> changes)
+    /// <param name="owner">The mod's id.</param>
+    public void Apply(IReadOnlyDictionary<string, Dictionary<int, Dictionary<string, object>>> changes, string owner)
     {
-        var edited = DatTable.Gems.Where(t => t.ForServer && changes.ContainsKey(t.Name))
-            .ToDictionary(t => t.Name, t => Changed(ClientTables.Table(t.Name), changes[t.Name]));
+        var edited = DatTable.Gems.Where(t => changes.ContainsKey(t.Name)).Select(t => (t.Name, Rows: t.ForServer(changes[t.Name])))
+            .Where(t => t.Rows.Count > 0).ToDictionary(t => t.Name, t => Changed(ClientTables.Table(t.Name), t.Rows));
         _tables = edited.Count == 0 ? null : [.. ClientTables.Names.Select(n => edited.GetValueOrDefault(n) ?? ClientTables.Table(n))];
         using var _ = _tables is null ? null : ClientTables.Use(_tables);
         _skills.To(_tables is null ? null : () => new());
@@ -28,6 +30,8 @@ public sealed class ServerGems
         _golems.To(_tables is null ? null : () => new());
         // What worn items grant holds the catalog it was made with.
         if (Game.Supports is not null) Game.LoadWornGrantedSkillsData();
+        _owner = owner;
+        WorkOutAgain();
     }
 
     /// <summary>Gives the Ruthless data the changes too once the game has loaded it.</summary>
@@ -36,7 +40,12 @@ public sealed class ServerGems
         if (_tables is null || !_ruthless.New) return;
         using var _ = ClientTables.Use(_tables);
         _ruthless.To(() => new("data", hardMode: true));
+        WorkOutAgain();
     }
+
+    /// <summary>The server keeps each player's worked out skills until something they come from changes, and doesn't count the
+    /// catalogs. A hook that comes and goes does count.</summary>
+    void WorkOutAgain() => GameHooks.SkillTypes.Add(_owner, (_, _) => null).Dispose();
 
     public static ClientTable Changed(ClientTable table, IReadOnlyDictionary<int, Dictionary<string, object>> changes)
     {

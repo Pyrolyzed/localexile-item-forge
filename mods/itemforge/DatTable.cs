@@ -29,8 +29,8 @@ public sealed record DatTable(string Name, int RowLength, IReadOnlyDictionary<st
         Of("GrantedEffectStatSets", 68, ("ImplicitStats", 8, Kind.Rows), ("ConstantStats", 24, Kind.Rows), ("ConstantStatsValues", 40, Kind.Wholes)),
         Of("GrantedEffects", 235, ("CastTime", 95, Kind.Whole)),
         Of("GrantedEffectQualityStats", 80, ("StatsKeys", 16, Kind.Rows), ("StatsValuesPermille", 32, Kind.Wholes)),
-        Of("ActiveSkills", 257, ("DisplayedName", 8, Kind.Text), ("Description", 16, Kind.Text)),
-        Of("GemEffects", 132, ("Name", 8, Kind.Text), ("SupportText", 80, Kind.Text)),
+        Of("ActiveSkills", 257, ("DisplayedName", 8, Kind.Text), ("Description", 16, Kind.Text), ("ActiveSkillTypes", 64, Kind.Rows)),
+        Of("GemEffects", 132, ("Name", 8, Kind.Text), ("SupportText", 80, Kind.Text), ("GemTags", 96, Kind.Rows)),
         Of("BaseItemTypes", 374, ("Name", 32, Kind.Text)),
     ];
 
@@ -69,8 +69,10 @@ public sealed record DatTable(string Name, int RowLength, IReadOnlyDictionary<st
             : throw new InvalidDataException("it is not laid out as expected");
     }
 
-    /// <summary>Whether the server reads the table's changed columns; the others only hold words the client shows.</summary>
-    public bool ForServer => Columns.Values.All(c => c.Kind != Kind.Text);
+    /// <summary>The changes the server reads: words are only shown by the client. A row with none left is not in it.</summary>
+    public Dictionary<int, Dictionary<string, object>> ForServer(IReadOnlyDictionary<int, Dictionary<string, object>> changes) =>
+        changes.Select(r => (r.Key, Cells: r.Value.Where(c => Columns[c.Key].Kind != Kind.Text).ToDictionary(c => c.Key, c => c.Value, StringComparer.Ordinal)))
+            .Where(r => r.Cells.Count > 0).ToDictionary(r => r.Key, r => r.Cells);
 
     /// <param name="changes">By row and column: long, double, string, long[] or double[].</param>
     public byte[] Replace(byte[] table, IReadOnlyDictionary<int, Dictionary<string, object>> changes)

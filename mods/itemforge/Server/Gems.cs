@@ -5,7 +5,11 @@ namespace ItemForge;
 
 /// <summary>What an edited gem changes in the game's tables: by table, row and column, the new value (long, double, string,
 /// long[] or double[]).</summary>
-public sealed record ForgedRows(string Key, SortedDictionary<(string Table, int Row), Dictionary<string, object>> Changes);
+public sealed record ForgedRows(string Key, SortedDictionary<(string Table, int Row), Dictionary<string, object>> Changes)
+{
+    /// <summary>What may not work as hoped, for the log; the change counts all the same.</summary>
+    public List<string> Warnings { get; } = [];
+}
 
 /// <summary>
 /// Writes skill and support gems as TOML and turns edited TOML back into the rows of the game's tables. Every number comes
@@ -15,7 +19,7 @@ public sealed record ForgedRows(string Key, SortedDictionary<(string Table, int 
 public sealed class Gems
 {
     const string Levels = "GrantedEffectsPerLevel", Sets = "GrantedEffectStatSets", SetLevels = "GrantedEffectStatSetsPerLevel",
-        Effects = "GrantedEffects", Quality = "GrantedEffectQualityStats";
+        Effects = "GrantedEffects", Quality = "GrantedEffectQualityStats", Skills = "ActiveSkills", Variants = "GemEffects";
 
     /// <summary>One number per level: (the table's value * Times + Plus) is what a file shows.</summary>
     sealed record NumberField(string Name, string Table, string Column, decimal Times = 1, decimal Plus = 0, decimal Max = 100_000_000);
@@ -36,7 +40,28 @@ public sealed class Gems
     ];
 
     public static readonly string[] Fields =
-        ["name", "description", "cost", .. NumberFields.Select(n => n.Name), "effects", "quality_effects", "stats", "quality_stats"];
+        ["name", "description", "cost", .. NumberFields.Select(n => n.Name), "tags", "skill_types", "effects", "quality_effects", "stats", "quality_stats"];
+
+    /// <summary>Types that only tell which supports and bonuses fit. The server or the client goes by the others, or may, to play a
+    /// skill: on or off, they can stop it, or a monster's version of it, from working.</summary>
+    static readonly HashSet<string> FitOnly = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Fire", "Cold", "Lightning", "Physical", "Chaos", "RandomElement", "ElementalStatus", "Damage", "CausesBurning", "DegenOnlySpellDamage", "NonHitChill", "ChillingArea", "AppliesMaim",
+        "Duration", "Cooldown", "ProjectileSpeed", "ProjectileNumber", "ProjectilesNumberModifiersNotApplied", "SingleMainProjectile", "NoVolley", "ProjectileCannotReturn",
+        "Cascadable", "Trappable", "Totemable", "Mineable", "Multicastable", "Multistrikeable", "NonRepeatable", "Triggerable", "DisallowTriggerSupports", "NeverExertable", "CanRapidFire",
+        "MirageArcherCanUse", "CanHaveBlessing", "PreventHexTransfer", "SupportedByBane", "SupportedByAutoExertion", "SupportedByCrabTotem", "SupportedBySpellTotem", "Steel", "Arcane",
+        "ThresholdJewelArea", "ThresholdJewelProjectile", "ThresholdJewelDuration", "ThresholdJewelRangedAttack", "ThresholdJewelSpellDamage", "ThresholdJewelChaining",
+    };
+
+    /// <summary>The server runs a skill with one of these in a way of its own, which needs what only those skills have.</summary>
+    static readonly string[] Whole = ["Projectile", "Pact"];
+
+    /// <summary>Whether a skill without a projectile of its own fires the weapon's with these types, besides Projectile. The server
+    /// works that out once and keeps it until it restarts, so a skill that no longer does stops, also after the change is undone.</summary>
+    static bool FiresWeapon(IEnumerable<string> types) => types.Contains("Attack") && !types.Intersect(["Area", "Channel", "Rain", "Melee", "Vaal"]).Any();
+
+    /// <summary>The words of the game's rules for supports, which are no types of a skill.</summary>
+    static readonly string[] Operators = ["OR", "AND", "NOT"];
 
     /// <summary>What 20% quality gives is shown: the table has thousandths for each 1%.</summary>
     const decimal QualityUnit = 0.02m;
@@ -47,11 +72,20 @@ public sealed class Gems
         public (string Table, int Row, string Column, string Text)? Description { get; init; }
         public List<(string Table, int Row, string Column)> NameAt { get; init; } = [];
         public int? QualityRow { get; init; }
+        /// <summary>The rows with the gem's tags, its own first; a Vaal gem's other versions have their own. None for a second skill.</summary>
+        public int[] TagRows { get; init; } = [];
+        /// <summary>Whether it, or the version of it a monster or mercenary has, has no projectile of its own and can fire the weapon's.</summary>
+        public bool WeaponShot { get; init; }
+        /// <summary>The ActiveSkills row with the skill's types; a support has none.</summary>
+        public int? SkillRow { get; init; }
     }
 
     readonly Dictionary<string, Gem> _gems = new(StringComparer.OrdinalIgnoreCase);
     readonly ClientTable _levels = ClientTables.Table(Levels), _setLevels = ClientTables.Table(SetLevels), _sets = ClientTables.Table(Sets),
         _effects = ClientTables.Table(Effects), _quality = ClientTables.Table(Quality);
+    readonly ClientTable _skills = ClientTables.Table(Skills), _variants = ClientTables.Table(Variants);
+    /// <summary>What a tag is called in the files, by its row: the word on the gem, or the game's id for one that isn't shown.</summary>
+    readonly string[] _tags, _tagIds, _types;
     readonly string[] _statIds;
     readonly Dictionary<string, int> _statRows = new(StringComparer.Ordinal);
     readonly (string Key, string Format, decimal Divisor)[] _costs;
@@ -85,10 +119,18 @@ public sealed class Gems
         var quality = new Dictionary<int, int>();
         foreach (var r in _quality) quality.TryAdd(r.Int("GrantedEffectsKey"), r.Index);
         var bases = ClientTables.Table("BaseItemTypes");
-        var variants = ClientTables.Table("GemEffects");
-        var skills = ClientTables.Table("ActiveSkills");
-        var tagNames = ClientTables.Table("GemTags").Select(r => ModText.Plain(r.TextOrNull("Tag") ?? "")).ToArray();
-        int attack = ClientTables.Table("ActiveSkillType").First("Id", "Attack")?.Index ?? -1;
+        var variants = _variants;
+        var skills = _skills;
+        _tagIds = [.. ClientTables.Table("GemTags").Select(r => r.TextOrNull("Id") ?? "")];
+        _tags = [.. ClientTables.Table("GemTags").Select(r => ModText.Plain(r.TextOrNull("Tag") ?? "") is { Length: > 0 } shown ? shown : r.TextOrNull("Id") ?? "")];
+        _types = [.. ClientTables.Table("ActiveSkillType").Select(r => r.TextOrNull("Id") ?? "")];
+        int attack = Array.IndexOf(_types, "Attack"), projectile = Array.IndexOf(_types, "Projectile");
+        var versions = variants.Where(v => !v.IsNull("GrantedEffect") && !Royale(v)).GroupBy(v => v.Int("GrantedEffect"))
+            .ToDictionary(g => g.Key, g => g.Select(v => v.Index).ToArray());
+        uint[] fires = [.. new[] { "skill_can_fire_arrows", "skill_can_fire_wand_projectiles" }.Where(_statRows.ContainsKey).Select(s => (uint)_statRows[s] + 1)];
+        var weaponShots = _effects.Where(e => e.IntOrNull("ActiveSkill") is { } s && skills[s].Ints("ActiveSkillTypes").Contains(projectile)
+            && Program.Skills.ProjectileFor(e.Index) is null && Program.Skills.EffectStats(e.Index, 1).Any(v => v.Item2 != 0 && fires.Contains(v.Item1)))
+            .Select(e => e.Int("ActiveSkill")).ToHashSet();
         var tops = ClientTables.Table("ItemExperiencePerLevel").GroupBy(r => r.Int("ItemExperienceType")).ToDictionary(g => g.Key, g => g.Count());
         var wordings = Wordings(read("skillpopup_stat_filters") ?? "");
         var taken = new HashSet<int>();
@@ -104,7 +146,7 @@ public sealed class Gems
             {
                 var variant = variants[list[i]];
                 // The gems of the Royale mode, which no one can get.
-                if ((variant.Text("Id") ?? "").EndsWith("Royale", StringComparison.Ordinal)) continue;
+                if (Royale(variant)) continue;
                 string name = i == 0 || variant.Text("Name") is not { Length: > 0 } own ? baseName : own;
                 if (!Named(name) || variant.IntOrNull("GrantedEffect") is not { } effect) continue;
                 if (variant.IntOrNull("GrantedEffect2") is { } second) seconds.Add((second, name, gem));
@@ -131,25 +173,32 @@ public sealed class Gems
             if (variant is not null && skill is { } named && named.Text("DisplayedName") == name) names.Add(("ActiveSkills", named.Index, "DisplayedName"));
             string attributes = string.Join(", ", new[] { ("Strength", "StrengthRequirementPercent"), ("Dexterity", "DexterityRequirementPercent"),
                 ("Intelligence", "IntelligenceRequirementPercent") }.Where(a => gem.Int(a.Item2) > 0).Select(a => $"{a.Item1} {gem.Int(a.Item2)}%"));
-            string tags = variant is null ? "" : string.Join(", ", variant.Value.Ints("GemTags").Select(t => tagNames[t]).Where(t => t.Length > 0));
             int top = gaps ? 0 : Math.Min(gem.IntOrNull("ItemExperienceType") is { } type && tops.TryGetValue(type, out int count) ? count : levels.Length,
                 Math.Min(levels.Length, setLevels.Length));
             string colour = gem.Int("GemColour") switch { 1 => "strength", 2 => "dexterity", 3 => "intelligence", _ => "other" };
             var info = new StringBuilder();
             if (variant is null) info.Append($"# What {name} does besides its own entry.\n");
-            if (tags.Length > 0) info.Append($"# Tags: {tags}\n");
             if (attributes.Length > 0) info.Append($"# Attributes: {attributes}\n");
             info.Append(gaps ? $"# The game only has numbers for the levels {string.Join(", ", setLevels.Select(r => _setLevels[r].Int("GemLevel")))}; lists have one for each.\n"
                 : $"# Levels: {top}" + (setLevels.Length > top ? $", {setLevels.Length} with modifiers that raise them" : "") + "\n");
+            if (variant is { } own && versions[effect].Where(r => r != own.Index).SelectMany(r => variants[r].Ints("GemTags")).Except(own.Ints("GemTags")).Distinct().ToArray() is { Length: > 0 } others)
+                info.Append($"# Some of its transfigured versions also have the tags {string.Join(", ", others.Select(t => $"\"{_tags[t]}\""))}, which stay unless removed.\n");
+            if (skill is { } minions && minions.Ints("MinionActiveSkillTypes").Length > 0)
+                info.Append("# Supports for what its minions do fit by the minions' own types, which can't be changed.\n");
+            if (variant?.IntOrNull("GrantedEffectHardmode") is { } hard && _effects[hard].IntOrNull("ActiveSkill") != skill?.Index)
+                info.Append("# Ruthless has a skill of its own for this gem, which skill_types doesn't change.\n");
             if (row.Ints("StatSet2").Length > 0) info.Append("# Other parts of this skill keep the game's values.\n");
             _gems[unused] = new(unused, name, (support ? "supports_" : gem.Bool("IsVaalVariant") ? "vaal_" : "skills_") + colour, effect, set, support,
                 skill is { } a && a.Ints("ActiveSkillTypes").Contains(attack), top, levels, setLevels,
                 support ? "gem_stat_descriptions" : wordings.GetValueOrDefault(skill?.Text("Id") ?? "", "skill_stat_descriptions"), info.ToString())
             {
                 Description = description, NameAt = names, QualityRow = quality.TryGetValue(effect, out int q) ? q : null,
+                TagRows = variant is { } tagged ? [tagged.Index, .. versions[effect].Where(r => r != tagged.Index)] : [], SkillRow = skill?.Index,
+                WeaponShot = skill is { } shot && weaponShots.Contains(shot.Index),
             };
         }
 
+        static bool Royale(ClientRow variant) => (variant.Text("Id") ?? "").EndsWith("Royale", StringComparison.Ordinal);
         static bool Named(string name) => !name.StartsWith('[') && name.Any(char.IsLetter);
         static Dictionary<int, int[]> Rows(ClientTable table, string key, string level) => table.Where(r => !r.IsNull(key)).GroupBy(r => r.Int(key))
             .ToDictionary(g => g.Key, g => g.OrderBy(r => r.Int(level)).Select(r => r.Index).ToArray());
@@ -296,9 +345,14 @@ public sealed class Gems
             if (Untold(field, gem, raw)) continue;
             text.Append($"{field.Name} = {Value([.. raw.Select(v => v * field.Times + field.Plus)], raw, v => (v - field.Plus) / field.Times)}\n");
         }
+        if (gem.TagRows.Length > 0) Names("tags", _variants[gem.TagRows[0]].Ints("GemTags"), _tags);
+        if (gem.SkillRow is { } skill) Names("skill_types", _skills[skill].Ints("ActiveSkillTypes"), _types);
         Lines("effects", "stats", StatsOf(gem), gem.Top, 1);
         Lines("quality_effects", "quality_stats", QualityOf(gem), 1, QualityUnit);
         return text.ToString();
+
+        void Names(string field, IEnumerable<int> rows, string[] names) =>
+            text.Append($"{field} = [{string.Join(", ", rows.Distinct().Select(r => TomlReader.Quote(names[r])))}]\n");
 
         string Value(decimal[] shown, decimal[] raw, Func<decimal, decimal> back) => Shortest(shown, raw, back) is { } few
             ? few.From == few.To ? Steps.Show(few.From) : $"\"({Steps.Show(few.From)}-{Steps.Show(few.To)})\"" : Steps.List(shown);
@@ -396,6 +450,39 @@ public sealed class Gems
             }
         });
 
+        Field("tags", v =>
+        {
+            if (gem.TagRows.Length == 0) throw new ForgeError("this part of a gem has no tags of its own: they are on the gem's entry", v.Line);
+            int[] had = [.. _variants[gem.TagRows[0]].Ints("GemTags").Distinct()];
+            var (wanted, add, remove) = Named(v, "tags", "tag", had, [.. gem.TagRows.SelectMany(r => _variants[r].Ints("GemTags"))], _tags, _tagIds);
+            foreach (int at in gem.TagRows)
+            {
+                // Another version of a Vaal gem keeps the tags only it has.
+                int[] old = [.. _variants[at].Ints("GemTags").Distinct()];
+                int[] now = old.SequenceEqual(had) ? wanted : [.. old.Except(remove).Union(add)];
+                if (!now.SequenceEqual(old)) Put(Variants, at, "GemTags", now.Select(t => (long)t).ToArray());
+            }
+        });
+        Field("skill_types", v =>
+        {
+            if (gem.SkillRow is not { } at)
+                throw new ForgeError(gem.Support ? "a support has no skill_types: which skills it supports goes by theirs" : "this gem has no skill_types to change", v.Line);
+            int[] had = [.. _skills[at].Ints("ActiveSkillTypes").Distinct()];
+            var (wanted, add, remove) = Named(v, "skill_types", "skill type", had, had, _types, _types);
+            if (wanted.ToHashSet().SetEquals(had)) return;
+            string[] changed = [.. add.Except(had).Concat(remove).Select(t => _types[t])];
+            if (changed.FirstOrDefault(Whole.Contains) is { } whole)
+                throw new ForgeError($"skill_types can't {(remove.Any(t => _types[t] == whole) ? "leave out" : "add")} \"{whole}\": the skill would stop working", v.Line);
+            if (gem.WeaponShot && FiresWeapon(had.Select(t => _types[t])) is var fires && fires != FiresWeapon(wanted.Select(t => _types[t])))
+                throw new ForgeError($"skill_types {(fires ? "would stop" : "would make")} this skill, or a monster's or mercenary's version of it, {(fires ? "firing" : "fire")} the weapon's own projectiles"
+                    + ": those need Attack, without Area, Channel, Rain, Melee and Vaal", v.Line);
+            Put(Skills, at, "ActiveSkillTypes", wanted.Select(t => (long)t).ToArray());
+            string[] risky = [.. add.Except(had).Select(t => "+" + _types[t]).Concat(remove.Select(t => "-" + _types[t])).Where(t => !FitOnly.Contains(t[1..]))];
+            if (risky.Length > 0)
+                made.Warnings.Add($"{gem.Key}: skill_types {string.Join(", ", risky)}: these can go with how a skill works, which stays, so it, or a monster's or mercenary's version of it, may not work properly. "
+                    + "Restart LocalExile after undoing it");
+        });
+
         decimal[]? requirement = null;
         foreach (var field in NumberFields)
             Field(field.Name, v =>
@@ -444,6 +531,33 @@ public sealed class Gems
 
         Dictionary<string, decimal[]> Words(string shownAs, string restAs, List<(string Stat, decimal[] Values)> stock, int levels, int top, decimal unit) =>
             StatReader.Read(Wording(gem.Wording), stock, levels, top, unit, _statRows, shownAs, restAs, Field, errors);
+    }
+
+    /// <summary>The rows a list of names stands for, or what { add = [ ], remove = [ ] } leaves of the ones there are, and
+    /// which come and go for that.</summary>
+    /// <param name="removable">What can be removed: also what only another version of the gem has.</param>
+    static (int[] Wanted, int[] Add, int[] Remove) Named(TomlValue v, string field, string what, int[] had, int[] removable, string[] names, string[] ids)
+    {
+        if (v.Value is not TomlTable change)
+        {
+            int[] all = Rows(v, field);
+            return (all, [.. all.Except(had)], [.. had.Except(all)]);
+        }
+        foreach (var (name, value) in change.Items)
+            if (name.ToLowerInvariant() is not ("add" or "remove")) throw new ForgeError($"{field} takes add and remove, not \"{name}\"", value.Line);
+        int[] add = change.Items.TryGetValue("add", out var more) ? Rows(more, "add") : [], remove = change.Items.TryGetValue("remove", out var less) ? Rows(less, "remove") : [];
+        if (add.Intersect(remove).ToArray() is [var both, ..]) throw new ForgeError($"{field} both adds and removes \"{names[both]}\"", v.Line);
+        if (remove.Except(removable).ToArray() is [var none, ..]) throw new ForgeError($"this gem doesn't have the {what} \"{names[none]}\" to remove", less!.Line);
+        return ([.. had.Except(remove).Union(add)], add, remove);
+
+        int[] Rows(TomlValue list, string name) => [.. Uniques.Words(list, name).Select(word =>
+        {
+            string text = word.Name.Trim();
+            int row = Array.FindIndex(names, n => n.Equals(text, StringComparison.OrdinalIgnoreCase));
+            if (row < 0) row = Array.FindIndex(ids, n => n.Equals(text, StringComparison.OrdinalIgnoreCase));
+            return row >= 0 && text.Length > 0 && !(ReferenceEquals(names, ids) && Operators.Contains(names[row])) ? row
+                : throw new ForgeError($"there is no {what} \"{word.Name}\"{Uniques.Near(text, names.Except(Operators))}", word.Line);
+        }).Distinct()];
     }
 
     internal static decimal ToTable(decimal value, bool exact, int level, string name, int line)
@@ -560,7 +674,6 @@ public sealed class Gems
 
     static string Unknown(string name) => name.ToLowerInvariant() switch
     {
-        "tags" => "can't change: the server's rules for gems read them from many places",
         "str_requirement" or "dex_requirement" or "int_requirement" => "can't change: the game takes attributes from level_requirement and the gem's own share of each",
         "item_art" => "can't change for gems yet",
         _ => "is not something a gem has" + Uniques.Near(name, Fields),

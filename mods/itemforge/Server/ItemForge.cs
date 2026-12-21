@@ -79,7 +79,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
             _serverBaseStats?.Dispose();
             TellClient([]);
-            if (_gemsApplied.Length > 0) _serverGems.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
+            if (_gemsApplied.Length > 0) _serverGems.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>(), _mod.Manifest.Id);
         }
         _levels = [];
         if (ReferenceEquals(Item.LevelRequirementOf, _levelOurs)) Item.LevelRequirementOf = _levelBefore;
@@ -224,7 +224,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         string now = tables.Count == 0 ? "" : JsonSerializer.Serialize(tables);
         if (now != _gemsApplied)
         {
-            _serverGems.Apply(tables);
+            _serverGems.Apply(tables, _mod.Manifest.Id);
             _gemsApplied = now;
         }
         var nodes = passiveTables.GetValueOrDefault(DatTable.Passives.Name) ?? [];
@@ -240,6 +240,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count} gem(s), {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s) "
             + $"and {grants.Count} part(s) of [player] changed, {mistakes.Count} mistake(s)");
         foreach (string mistake in mistakes) _mod.Log($"Item Forge: {mistake}");
+        foreach (string warning in gems.SelectMany(g => g.Warnings)) _mod.Log($"Item Forge: warning: {warning}");
     }
 
     /// <summary>Leaves the changed passives for the client half: by the passive's id, the new value of each changed column.</summary>

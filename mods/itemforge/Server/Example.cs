@@ -175,6 +175,25 @@ public static class ExampleFile
         #crit_chance = "(6-9)"
         ## % of added damage it uses, and for attacks attack_damage and attack_speed: % of the weapon's.
         #added_effectiveness = "(300-490)"
+        ## tags: what the gem says it is, which decides the bonuses that count for it, as "+1 to Level of all Fire Skill
+        ## Gems". A list replaces them all; add and remove change only those. The ones in small letters aren't shown on the
+        ## gem. Bonuses for Strength, Dexterity or Intelligence gems go by the gem's colour, which can't be changed; the
+        ## tags "strength", "dexterity" and "intelligence" only add those to "Socketed Strength Gems" and the like. The
+        ## transfigured versions of a Vaal gem change with it and keep the tags only they have, unless remove names them.
+        ## The tag Exceptional counts for the gem's level; drops, shops and crafting go by the game's own. Brandsurge's
+        ## explosion on a brand deals the elements the brand's tags name.
+        #tags = { add = ["Cold"], remove = ["Fire"] }
+        ## skill_types: what the game takes the skill for, first of all which supports fit. For attacks also whether
+        ## "increased Area Damage" and the like count; spells go by their stats for that, as "is_area_damage". Written as
+        ## tags are; the reference files show the names. They say what a skill is and don't give it anything new: Cold
+        ## doesn't change its damage (effects does). Area also decides how far a melee attack reaches. Types that go with
+        ## how a skill works (Channel, Trapped, SummonsTotem, Vaal...) can stop it, or a monster's or mercenary's version of
+        ## it, from working: the server log warns of all that might, and LocalExile needs a restart after undoing one.
+        ## Projectile and Pact can't be added or removed. Skills that fire the weapon's own projectiles, as Frenzy and many
+        ## bow skills do, need Attack and none of Area, Channel, Rain, Melee and Vaal: a change that turns that on or off is
+        ## a mistake. Monsters and mercenaries with the same skill, and a few gems that share it, change too. Supports have
+        ## no skill_types. Restart the game after a change to tags or skill_types.
+        #skill_types = { add = ["Cold"], remove = ["Fire"] }
         ## effects: the list replaces all of the gem's lines, so repeat the ones to keep. A line is any the game has for
         ## skills; whether the skill uses it is up to the game.
         #effects = [
@@ -262,7 +281,7 @@ public static class ExampleFile
         ## ==== NOT POSSIBLE ==========================================================================================
 
         ## - The tags split and synthesised, and synthesised marks on modifiers.
-        ## - A gem's tags, attribute requirements, art, visual effects and behaviour, and new gems.
+        ## - A gem's attribute requirements, art, visual effects and behaviour, and new gems.
         ## - Where a passive is on the tree and what it connects to, new passives, which choices a mastery offers and the Genesis Tree. A skill or
         ##   buff that a passive gives besides its effects stays.
         ## - str_requirement, dex_requirement and int_requirement (see REQUIREMENTS).
