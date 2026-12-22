@@ -131,7 +131,7 @@ public sealed class Bases
     public Dictionary<string, string> Write()
     {
         var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var group in _bases.Values.GroupBy(b => Uniques.Snake(Spaced.Replace(b.Class, " $0"))))
+        foreach (var group in _bases.Values.GroupBy(b => KeyOfClass(b.Class)))
         {
             var text = new StringBuilder("# Written by Item Forge: changes here are lost. To change a base item, copy its [header] and the lines to change\n"
                 + "# into a .toml file in the edits folder. Lines left out stay as the game has them. [10, 20] is what a number rolls between.\n");
@@ -142,6 +142,9 @@ public sealed class Bases
     }
 
     static readonly Regex Spaced = new("(?<=[a-z])[A-Z]", RegexOptions.Compiled);
+
+    /// <summary>What a type of items is called in the files: AbyssJewel is abyss_jewel.</summary>
+    internal static string KeyOfClass(string itemClass) => Uniques.Snake(Spaced.Replace(itemClass, " $0"));
 
     string Write(Base made)
     {

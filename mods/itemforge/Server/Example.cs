@@ -316,6 +316,19 @@ public static class ExampleFile
         #[bases.leather_belt]
         #implicits = ["+(50-80) to maximum Life"]
 
+        ## ==== HOW MANY MODIFIERS A TYPE OF ITEMS CAN HAVE ===========================================================
+
+        ## The most prefixes and suffixes (0-10) of a rare item, by type as in ../reference/item_types. Where the two together
+        ## are more than the game's, new and rerolled items get that many more: abyss jewels with 4 and 4 have 7 or 8.
+        ## Where they are fewer, items only never go over them. Magic items keep one of each, also when made rare.
+        ## Items you have keep what they have. The README has what doesn't go by these.
+        #[item_types.abyss_jewel]
+        #max_prefixes = 4
+        #max_suffixes = 4
+        #[item_types.wand]
+        #max_prefixes = 2
+        #max_suffixes = 2
+
         ## ==== MODIFIERS OF ITEMS AND MAPS ===========================================================================
 
         ## Every prefix, suffix, implicit, enchantment and unique modifier, by the game's id: ../reference/modifiers has a

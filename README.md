@@ -23,6 +23,10 @@ weights = { body_armour = 500, ring = 100 }
 [bases.ruby_flask]
 effects = ["+50% to Fire Resistance", "+7% to maximum Fire Resistance"]
 
+[item_types.abyss_jewel]
+max_prefixes = 4
+max_suffixes = 4
+
 [attributes.strength]
 life = "1 per 1"
 ```
@@ -31,6 +35,7 @@ life = "1 per 1"
 |---|---|
 | Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
 | Base items | Defences, damage, critical chance, attack speed, block, implicits, requirements, and all of flasks and tinctures |
+| Item types | The most prefixes and suffixes (0-10) a rare item can have, for each type: wands, rings, abyss jewels, maps... |
 | Item modifiers | Rolls, weights, level and affix name of every prefix, suffix, implicit, enchantment and unique modifier, for all kinds of items |
 | Map modifiers | The same for maps, Heist contracts, logbooks and other things that change an area |
 | Scarabs | Effects, how many a map takes, the map level they need, how often monsters drop them |
@@ -114,6 +119,18 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 - Items you already have take the new defences, damage, block and flask numbers of their base; their implicits keep what they rolled.
 - A modifier's change counts for everything that has it. To change it on one unique only, write it in `[uniques]`. An
   implicit given other numbers in `[bases]` changes on every base that shares it, and the server log says which.
+- `[item_types]` limits count for rare drops, currency and crafting. If both together are higher than the game's, new and rerolled
+  items get that many more modifiers. If they are lower, items just never go over them. A base that allows more or fewer by
+  itself, such as Simplex Amulets, does so from your limit. Cluster jewels go with jewels.
+- Some things don't go by those limits:
+  - Magic items can have one prefix and one suffix, and keep them when made rare.
+  - What an essence, Awakener's Orb or veiled item guarantees comes even past the limit.
+  - Genesis Tree items get no extra modifiers, and Eldritch Chaos Orbs, the Recombinator and Rog's rerolls of one side give at
+    most three of a kind. Exalted Orbs can add the rest.
+  - Items with a number of their own keep it, such as eight-modifier corrupted maps. Maps that always have six fill
+    your limits instead.
+  - Merrick's Ducat takes abyss jewels with four modifiers or fewer and adds one, up to three of a kind, whatever your limits.
+- With both limits at 0, a rare has no prefixes or suffixes, and currency such as an Orb of Alchemy is still used up.
 - `weights` are for drops, currency and unveiling. The crafting bench and essences have none, but take new numbers.
 - A modifier's `level` also sets the character level its items need (4/5 of it), for items you have too.
 - What a league adds to an area by itself keeps the game's numbers and weights, even where the game then shows yours: Delirium,

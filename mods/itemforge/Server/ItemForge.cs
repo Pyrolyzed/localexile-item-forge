@@ -34,6 +34,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
     string _passiveTexts = "", _passivesApplied = "";
     ServerItems _serverItems = null!;
     ServerAttributes? _serverAttributes;
+    ServerItemTypes? _serverItemTypes;
+    ItemTypes? _itemTypes;
     Modifiers? _modifiers;
     Bases? _bases;
     Scarabs? _scarabs;
@@ -72,6 +74,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _serverBaseStats = new(mod.Manifest.Id);
         _serverAttributes = new(mod.Manifest.Id);
         _serverItems = new(mod.Manifest.Id);
+        _serverItemTypes = new(mod.Manifest.Id);
         Check();
         _timer = new(_ => Check(), null, 2000, 2000);
     }
@@ -85,6 +88,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             Clear();
             _serverItems.Dispose();
             _serverAttributes?.Dispose();
+            _serverItemTypes?.Dispose();
             _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
             if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
             _serverBaseStats?.Dispose();
@@ -135,6 +139,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
                 _serverGems.Look();
                 _serverPassives.Look();
                 _serverItems.Look();
+                // Its modifier counts as a change of the game's: not one to read everything again for.
+                if (_serverItemTypes?.Look() == true) _modsSeen = ModCatalog.OverlayRevision;
                 if (_toWrite.Count > 0)
                 {
                     var (kind, write) = _toWrite.First();
@@ -190,6 +196,11 @@ public sealed class ItemForgeMod : IMod, IDisposable
         if (gameChanged) uniques.Remember();
         if (gameChanged) _toWrite["uniques"] = () => WriteReference("uniques", uniques.Write(), uniques.Stock.Count);
         _flavours = uniques.FlavourByArt;
+        if (_itemTypes is null)
+        {
+            var types = _itemTypes = new(items, Program.Rolls);
+            _toWrite["item types"] = () => WriteReference("item_types", types.Write(), types.Keys.Count, "types of items");
+        }
 
         if (_client.TextStamp(Passives.TextFiles) is var words && words != _passiveTexts)
         {
@@ -224,7 +235,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _toWrite["scarabs"] = () => WriteReference("scarabs", scarabs.Write(), scarabs.Keys.Count, "scarabs and fragments");
         }
 
-        var (ready, edited, grants, attributes, mistakes) = ReadEdits(new(uniques, _gems, _passives, _masteries, _baseStats, _attributes, _modifiers, _bases, _scarabs), Edits, EditFiles());
+        var (ready, edited, grants, attributes, itemTypes, mistakes) = ReadEdits(new(uniques, _gems, _passives, _masteries, _baseStats, _attributes, _modifiers, _bases, _scarabs, _itemTypes), Edits, EditFiles());
         List<ForgedRows> Of(params string[] kinds) => [.. edited.Where(e => kinds.Contains(e.Kind)).Select(e => e.Rows)];
         List<ForgedRows> gems = Of("gems"), passives = Of("passives", "masteries"), things = Of("modifiers", "map_modifiers", "bases", "scarabs");
         // Some uniques have ranges of their own for a modifier.
@@ -276,6 +287,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _client.Write(changes);
         _serverItems.Apply(thingTables);
         _serverAttributes?.Apply(attributes);
+        _serverItemTypes?.Apply(itemTypes);
         // Building the catalogs takes a second, so only when a gem or weapon changed.
         if (thingTables.TryGetValue(DatTable.WeaponTypes.Name, out var weapons)) tables[DatTable.WeaponTypes.Name] = weapons;
         string now = tables.Count == 0 ? "" : JsonSerializer.Serialize(tables);
@@ -295,7 +307,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _serverBaseStats?.Apply(grants);
         int choiceCount = passives.Count(p => p.Changes.Keys.Any(k => k.Table == DatTable.Masteries.Name));
         _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count} gem(s), {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s)"
-            + $", {Of("modifiers", "map_modifiers").Count} modifier(s), {Of("bases").Count} base item(s), {Of("scarabs").Count} scarab(s), {attributes.Count} attribute(s) "
+            + $", {Of("modifiers", "map_modifiers").Count} modifier(s), {Of("bases").Count} base item(s), {Of("scarabs").Count} scarab(s), {attributes.Count} attribute(s), {itemTypes.Count} type(s) of items "
             + $"and {grants.Count} part(s) of [player] changed, {mistakes.Count} mistake(s)");
         foreach (string mistake in mistakes) _mod.Log($"Item Forge: {mistake}");
         foreach (string warning in edited.SelectMany(e => e.Rows.Warnings)) _mod.Log($"Item Forge: warning: {warning}");
@@ -346,19 +358,21 @@ public sealed class ItemForgeMod : IMod, IDisposable
     /// <param name="Gems">null before the client half has kept the game's description files, as <paramref name="Passives"/>,
     /// <paramref name="Masteries"/>, <paramref name="BaseStats"/> and <paramref name="Attributes"/>.</param>
     public sealed record Readers(Uniques Uniques, Gems? Gems, Passives? Passives, Masteries? Masteries, BaseStats? BaseStats, Attributes? Attributes,
-        Modifiers? Modifiers, Bases? Bases, Scarabs? Scarabs);
+        Modifiers? Modifiers, Bases? Bases, Scarabs? Scarabs, ItemTypes ItemTypes);
 
     /// <summary>Everything edited without a mistake, and every mistake as "file, line n: what".</summary>
     /// <param name="Rows">What changes in the game's tables, by the section it was read from.</param>
     /// <param name="Grants">The base stats of [player].</param>
-    public sealed record AllEdits(List<ForgedUnique> Uniques, List<(string Kind, ForgedRows Rows)> Rows, List<BaseStats.Grant> Grants, List<Attributes.Changed> Attributes, List<string> Mistakes);
+    /// <param name="ItemTypes">How many affixes the changed types of items can have.</param>
+    public sealed record AllEdits(List<ForgedUnique> Uniques, List<(string Kind, ForgedRows Rows)> Rows, List<BaseStats.Grant> Grants, List<Attributes.Changed> Attributes,
+        List<ItemTypes.Limits> ItemTypes, List<string> Mistakes);
 
     delegate ForgedRows? ReadRows(string key, TomlTable fields, int line, List<ForgeError> errors);
 
     static readonly Dictionary<string, string> Sections = new(StringComparer.OrdinalIgnoreCase)
     {
         ["uniques"] = "a unique", ["gems"] = "a gem", ["passives"] = "a passive", ["masteries"] = "a mastery's choice", ["modifiers"] = "an item's modifier",
-        ["map_modifiers"] = "a map's modifier", ["bases"] = "a base item", ["scarabs"] = "a scarab", ["attributes"] = "an attribute", ["player"] = "the characters' own stats",
+        ["map_modifiers"] = "a map's modifier", ["bases"] = "a base item", ["item_types"] = "a type of items", ["scarabs"] = "a scarab", ["attributes"] = "an attribute", ["player"] = "the characters' own stats",
     };
 
     static ReadRows Safe(ReadRows read) => (key, fields, line, errors) => Guard(() => read(key, fields, line, errors), line, errors);
@@ -374,7 +388,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
 
     public static AllEdits ReadEdits(Readers readers, string folder, IEnumerable<FileInfo> files)
     {
-        var edits = new AllEdits([], [], [], [], []);
+        var edits = new AllEdits([], [], [], [], [], []);
         var cells = new Dictionary<(string, int, string), (string Of, string Value)>();
         var from = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var titles = new Dictionary<uint, string>();
@@ -404,7 +418,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
                         continue;
                     }
                     var read = Reader(kind);
-                    if (kind == "player" ? readers.BaseStats is null : kind == "attributes" ? readers.Attributes is null : kind != "uniques" && read is null)
+                    if (kind == "player" ? readers.BaseStats is null : kind == "attributes" ? readers.Attributes is null : kind is not ("uniques" or "item_types") && read is null)
                     {
                         errors.Add(new($"{kind} can be changed once the game has started with this version of Item Forge; it counts from the next start on", value.Line));
                         continue;
@@ -425,6 +439,10 @@ public sealed class ItemForgeMod : IMod, IDisposable
                         else if (kind == "attributes")
                         {
                             if (Guard(() => readers.Attributes!.Read(key, fields, entry.Line, errors), entry.Line, errors) is { } attribute) edits.Attributes.Add(attribute);
+                        }
+                        else if (kind == "item_types")
+                        {
+                            if (Guard(() => readers.ItemTypes.Read(key, fields, entry.Line, errors), entry.Line, errors) is { } limits) edits.ItemTypes.Add(limits);
                         }
                         else if (read is not null)
                         {
