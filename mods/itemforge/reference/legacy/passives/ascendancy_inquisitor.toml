@@ -1,0 +1,141 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.augury_of_penitence]
+# Augury of Penitence of the Inquisitor. In 2.6.
+effects = [
+	"Nearby Enemies Take 16% increased Elemental Damage",
+	# Not in the game now: "Nearby Enemies deal 8% less Elemental Damage"
+]
+
+[passives.AscendancyInquisitor6]
+# Elemental Damage, Critical Strike Multiplier of the Inquisitor. From 2.6 to 3.12.
+effects = [
+	"10% increased Elemental Damage",
+	"+15% to Critical Strike Multiplier",
+]
+
+[passives.AscendancyInquisitor5]
+# Elemental Damage, Critical Strike Multiplier of the Inquisitor. From 2.6 to 3.12.
+effects = [
+	"10% increased Elemental Damage",
+	"+15% to Critical Strike Multiplier",
+]
+
+[passives.AscendancyInquisitor3]
+# Elemental Damage, Life Regeneration of the Inquisitor. From 2.6 to 3.7.
+effects = [
+	# Not in the game now: "0.5% of Life Regenerated per second"
+	"10% increased Elemental Damage",
+]
+
+[passives.AscendancyInquisitor2]
+# Elemental Damage, Life Regeneration of the Inquisitor. From 2.6 to 3.7.
+effects = [
+	# Not in the game now: "0.5% of Life Regenerated per second"
+	"10% increased Elemental Damage",
+]
+
+[passives.instruments_of_virtue]
+# Instruments of Virtue of the Inquisitor. From 2.6 to 3.12.
+effects = [
+	"30% increased Spell Damage if you've Cast a Spell Recently",
+	"50% increased Attack Damage if you've Cast a Spell Recently",
+	"20% increased Attack Speed if you've Attacked Recently",
+	"30% increased Cast Speed if you've Attacked Recently",
+]
+
+[passives.instruments_of_zeal]
+# Instruments of Zeal of the Inquisitor. From 3.13 to 3.28.
+effects = [
+	# Not in the game now: "Gain Fanaticism for 4 seconds on reaching Maximum Fanatic Charges"
+	"Gain 1 Fanatic Charge every second if you've Attacked in the past second",
+	"Lose all Fanatic Charges on reaching Maximum Fanatic Charges",
+	"+4 to Maximum Fanatic Charges",
+]
+
+[passives.pious_path]
+# Pious Path of the Inquisitor. In 2.6.
+effects = [
+	# Not in the game now: "Cannot be affected by Elemental Status Ailments while on Consecrated Ground"
+	# Not in the game now: "4% of maximum Mana and Energy Shield Regenerated per second while on Consecrated Ground"
+	"25% increased Attack and Cast Speed while on Consecrated Ground",
+]
+
+[passives.pious_path]
+# Pious Path of the Inquisitor. From 3.6 to 3.7.
+effects = [
+	"20% increased Attack and Cast Speed while on Consecrated Ground",
+	"Consecrated Ground you create grants Immunity to Elemental Ailments\nto you and Allies",
+	# Not in the game now: "200 Energy Shield Regenerated per Second while on Consecrated Ground"
+	"Effects of Consecrated Ground you create Linger for 4 seconds",
+]
+
+[passives.pious_path]
+# Pious Path of the Inquisitor. From 3.8 to 3.12.
+effects = [
+	"20% increased Attack and Cast Speed while on Consecrated Ground",
+	"Consecrated Ground you create grants Immunity to Elemental Ailments\nto you and Allies",
+	"Regenerate 200 Energy Shield per Second while on Consecrated Ground",
+	"Effects of Consecrated Ground you create Linger for 4 seconds",
+]
+
+[passives.pious_path]
+# Pious Path of the Inquisitor. From 3.13 to 3.14.
+effects = [
+	"Consecrated Ground you create causes Life Regeneration to\nalso Recover Energy Shield for you and Allies",
+	"Consecrated Ground you create grants Immunity to Elemental Ailments\nto you and Allies",
+	"Effects of Consecrated Ground you create Linger for 4 seconds",
+]
+
+[passives.pious_path]
+# Pious Path of the Inquisitor. From 3.16 to 3.19.
+effects = [
+	"Consecrated Ground you create causes Life Regeneration to\nalso Recover Energy Shield for you and Allies",
+	"50% increased Effect of Consecrated Ground you create",
+	"Effects of Consecrated Ground you create Linger for 4 seconds",
+]
+
+# In 2.6: Righteous Providence of the Inquisitor. These can't be written as an edit.
+#   100% increased Critical Strike Chance against Enemies that are affected
+#   by no Elemental Status Ailments
+#   +45% to Critical Strike Multiplier against Enemies that are affected
+#   by Elemental Status Ailments
+
+[passives.righteous_providence]
+# Righteous Providence of the Inquisitor. From 3.6 to 3.9.
+effects = [
+	"100% increased Critical Strike Chance against Enemies that are affected\nby no Elemental Ailments",
+	"+45% to Critical Strike Multiplier against Enemies that are affected\nby Elemental Ailments",
+	# Not in the game now: "20% increased Effect of non-Damaging Ailments on Enemies"
+]
+
+[passives.righteous_providence]
+# Righteous Providence of the Inquisitor. From 3.10 to 3.12.
+effects = [
+	"100% increased Critical Strike Chance against Enemies that are affected\nby no Elemental Ailments",
+	"+45% to Critical Strike Multiplier against Enemies that are affected\nby Elemental Ailments",
+	"20% increased Effect of Non-Damaging Ailments",
+]
+
+# In 2.6: Sanctify of the Inquisitor. The game no longer has it: put its effects on another passive.
+#   25% chance to create Consecrated Ground when Hit, lasting 8 seconds
+#   Consecrated Ground you create grants 40% increased Damage to you and Allies
+#   25% chance to create Consecrated Ground on Kill, lasting 8 seconds
+
+[passives.AscendancyInquisitor11]
+# Sanctuary of the Inquisitor. From 3.6 to 3.7.
+effects = [
+	"Consecrated Ground you create applies 10% increased Damage taken to Enemies",
+	"You have Consecrated Ground around you while stationary",
+	# Not in the game now: "15 Mana Regenerated per Second while on Consecrated Ground"
+]
+
+[passives.AscendancyInquisitor11]
+# Sanctuary of the Inquisitor. From 3.8 to 3.12.
+effects = [
+	"Consecrated Ground you create applies 10% increased Damage taken to Enemies",
+	"You have Consecrated Ground around you while stationary",
+	"Regenerate 15 Mana per Second while on Consecrated Ground",
+]

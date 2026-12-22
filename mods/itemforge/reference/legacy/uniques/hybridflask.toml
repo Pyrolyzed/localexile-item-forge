@@ -1,0 +1,48 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.divination_distillate]
+# Before 1.1.0.
+mods = [
+	"+6% to all maximum Elemental Resistances during Effect",
+	"(20-25)% increased Quantity of Items found during Effect",
+	"(40-60)% increased Rarity of Items found during Effect",
+	"25% increased Light Radius during Effect",
+]
+
+[uniques.divination_distillate]
+# Before 2.2.0.
+mods = [
+	"+6% to all maximum Elemental Resistances during Effect",
+	"(12-18)% increased Quantity of Items found during Effect",
+	"(40-60)% increased Rarity of Items found during Effect",
+	"25% increased Light Radius during Effect",
+]
+
+[uniques.divination_distillate]
+# Before 3.5.0.
+mods = [
+	"+4% to all maximum Elemental Resistances during Effect",
+	"(12-18)% increased Quantity of Items found during Effect",
+	"(40-60)% increased Rarity of Items found during Effect",
+	"25% increased Light Radius during Effect",
+]
+
+[uniques.divination_distillate]
+# Before 3.15.0.
+mods = [
+	"(12-18)% increased Quantity of Items found during Effect",
+	"(40-60)% increased Rarity of Items found during Effect",
+	"25% increased Light Radius during Effect",
+	"+50% to Elemental Resistances during Effect",
+]
+
+[uniques.divination_distillate]
+# Before 3.25.0.
+mods = [
+	"(8-12)% increased Quantity of Items found during Effect",
+	"(20-30)% increased Rarity of Items found during Effect",
+	"25% increased Light Radius during Effect",
+	"+50% to Elemental Resistances during Effect",
+]

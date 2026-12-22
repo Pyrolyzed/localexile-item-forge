@@ -1,0 +1,807 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.arborix]
+# Before 3.5.0.
+mods = [
+	"Adds (60-70) to (180-210) Physical Damage",
+	"(80-100)% increased Evasion Rating",
+	"Bow Attacks fire 2 additional Arrows",
+	"Every 16 seconds you gain Iron Reflexes for 8 seconds",
+	"30% more Damage with Arrow Hits at Close Range while you have Iron Reflexes",
+	"30% increased Attack, Cast and Movement Speed while you do not have Iron Reflexes",
+	"You have Far Shot while you do not have Iron Reflexes",
+]
+
+[uniques.arborix]
+# Before 3.9.0.
+mods = [
+	"Adds (95-115) to (240-265) Physical Damage",
+	"(80-100)% increased Evasion Rating",
+	"Bow Attacks fire 2 additional Arrows",
+	"Every 16 seconds you gain Iron Reflexes for 8 seconds",
+	"30% more Damage with Arrow Hits at Close Range while you have Iron Reflexes",
+	"30% increased Attack, Cast and Movement Speed while you do not have Iron Reflexes",
+	"You have Far Shot while you do not have Iron Reflexes",
+]
+
+[uniques.arborix]
+# Before 3.11.0.
+mods = [
+	"Adds (95-115) to (240-265) Physical Damage",
+	"(80-100)% increased Evasion Rating",
+	"Bow Attacks fire 2 additional Arrows",
+	"Every 16 seconds you gain Iron Reflexes for 8 seconds",
+	"30% more Damage with Arrow Hits at Close Range while you have Iron Reflexes",
+	"30% increased Attack, Cast and Movement Speed while you do not have Iron Reflexes",
+	"You have Far Shot while you do not have Iron Reflexes",
+]
+
+[uniques.arborix]
+# Before 3.17.0.
+mods = [
+	"Grants Level 30 Dash Skill",
+	"Adds (95-115) to (240-265) Physical Damage",
+	"Bow Attacks fire 2 additional Arrows if you haven't Cast Dash recently",
+	"(20-30)% increased Attack Speed if you haven't Cast Dash recently",
+	"(100-160)% increased Evasion Rating if you've Cast Dash recently",
+	"(20-30)% increased Movement Speed if you've Cast Dash recently",
+	"Travel Skills other than Dash are Disabled",
+	"Iron Reflexes",
+]
+
+[uniques.chin_sol]
+# Before 1.0.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(75-100)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"5% increased Attack Speed",
+	"100% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.chin_sol]
+# Before 1.2.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(75-100)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"5% increased Attack Speed",
+	"100% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.chin_sol]
+# Before 2.0.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(150-180)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"(10-14)% increased Attack Speed",
+	"100% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.chin_sol]
+# Before 3.5.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(150-180)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"(10-14)% increased Attack Speed",
+	"100% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.chin_sol]
+# Before 3.9.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(200-260)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"(10-14)% increased Attack Speed",
+	"50% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.chin_sol]
+# Before 3.17.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"(200-260)% increased Physical Damage",
+	"Adds 25 to 50 Fire Damage",
+	"(10-14)% increased Attack Speed",
+	"50% more Damage with Arrow Hits at Close Range",
+	"Bow Knockback at Close Range",
+]
+
+[uniques.the_crimson_storm]
+# Before 3.17.0.
+mods = [
+	"(140-170)% increased Physical Damage",
+	"(25-35)% increased Critical Strike Chance",
+	"50% chance to inflict Bleeding on Critical Strike with Attacks",
+	"Enemies you inflict Bleeding on grant (60-100)% increased Flask Charges",
+	"Adds (100-120) to (150-165) Physical Damage against Bleeding Enemies",
+	"50% chance to Maim Enemies on Critical Strike with Attacks",
+]
+
+[uniques.darkscorn]
+# Before 1.2.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+]
+
+[uniques.darkscorn]
+# Before 2.0.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (6-10) to (10-14) Physical Damage",
+	"10% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+]
+
+[uniques.darkscorn]
+# Before 2.6.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-15) to (15-20) Physical Damage",
+	"10% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+]
+
+[uniques.darkscorn]
+# Before 3.7.0.
+mods = [
+	"(130-150)% increased Physical Damage",
+	"Adds (10-15) to (15-20) Physical Damage",
+	"10% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+]
+
+[uniques.darkscorn]
+# Before 3.9.0.
+mods = [
+	"(130-150)% increased Physical Damage",
+	"Adds (15-20) to (25-30) Physical Damage",
+	"20% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+	"20% chance for Poisons inflicted with this Weapon to deal 300% more Damage",
+]
+
+[uniques.darkscorn]
+# Before 3.17.0.
+mods = [
+	"(130-150)% increased Physical Damage",
+	"Adds (15-20) to (25-30) Physical Damage",
+	"20% increased Attack Speed",
+	"(15-30)% increased Global Accuracy Rating",
+	"25% of Physical Damage Converted to Chaos Damage",
+	"25% of Physical Damage from Hits taken as Chaos Damage",
+	"20% chance for Poisons inflicted with this Weapon to deal 300% more Damage",
+]
+
+[uniques.deaths_harp]
+# Before 1.2.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_harp]
+# Before 2.2.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_harp]
+# Before 3.0.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+150% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_harp]
+# Before 3.10.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_harp]
+# Before 3.17.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+50% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_harp]
+# Before 3.19.0.
+mods = [
+	"(90-105)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+50% to Global Critical Strike Multiplier",
+	"Bow Attacks fire an additional Arrow",
+]
+
+[uniques.deaths_opus]
+# Before 1.2.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-20) to (30-35) Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire 2 additional Arrows",
+]
+
+[uniques.deaths_opus]
+# Before 2.2.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-20) to (30-35) Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire 2 additional Arrows",
+]
+
+[uniques.deaths_opus]
+# Before 3.0.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-20) to (30-35) Physical Damage",
+	"10% increased Attack Speed",
+	"+150% to Global Critical Strike Multiplier",
+	"Bow Attacks fire 2 additional Arrows",
+]
+
+[uniques.deaths_opus]
+# Before 3.10.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-20) to (30-35) Physical Damage",
+	"10% increased Attack Speed",
+	"+100% to Global Critical Strike Multiplier",
+	"Bow Attacks fire 2 additional Arrows",
+]
+
+[uniques.deaths_opus]
+# Before 3.17.0.
+mods = [
+	"(100-125)% increased Physical Damage",
+	"Adds (10-20) to (30-35) Physical Damage",
+	"10% increased Attack Speed",
+	"+50% to Global Critical Strike Multiplier",
+	"Bow Attacks fire 2 additional Arrows",
+]
+
+[uniques.doomfletch]
+# Before 2.0.0.
+mods = [
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of a random Element",
+]
+
+[uniques.doomfletch]
+# Before 2.6.0.
+mods = [
+	"Adds (8-12) to (16-20) Physical Damage",
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of a random Element",
+]
+
+[uniques.doomfletch]
+# Before 3.1.0.
+mods = [
+	"Adds (8-12) to (16-20) Physical Damage",
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of a random Element",
+]
+
+[uniques.doomfletch]
+# Before 3.19.0.
+mods = [
+	"Adds (12-16) to (20-24) Physical Damage",
+	"(10-14)% increased Attack Speed",
+	"60% increased Mana Regeneration Rate",
+	"Gain 100% of Weapon Physical Damage as Extra Damage of a random Element",
+]
+
+[uniques.doomfletchs_prism]
+# Before 2.0.0.
+mods = [
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of each Element",
+]
+
+[uniques.doomfletchs_prism]
+# Before 2.6.0.
+mods = [
+	"Adds (8-12) to (16-20) Physical Damage",
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of each Element",
+]
+
+[uniques.doomfletchs_prism]
+# Before 3.1.0.
+mods = [
+	"Adds (8-12) to (16-20) Physical Damage",
+	"(10-14)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"60% increased Mana Regeneration Rate",
+	"Gain 110% of Weapon Physical Damage as Extra Damage of each Element",
+]
+
+[uniques.hopeshredder]
+# Before 3.4.0.
+mods = [
+	"Adds (130-150) to (270-300) Cold Damage",
+	"+(400-500) to Accuracy Rating",
+	"4% increased Movement Speed per Frenzy Charge",
+	"2% chance to Avoid Damage of each Element from Hits per Frenzy Charge",
+	"12 to 14 Added Cold Damage per Frenzy Charge",
+	"0.5% of Attack Damage Leeched as Life per Frenzy Charge",
+	"400 Cold Damage taken per second per Frenzy Charge while moving",
+]
+
+[uniques.infractem]
+# Before 1.2.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"(90-100)% increased Physical Damage",
+	"10% increased Movement Speed",
+	"+(200-250) to Accuracy Rating",
+	"Cannot Leech",
+	"Arrows Pierce all Targets",
+]
+
+[uniques.infractem]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"(90-100)% increased Physical Damage",
+	"Adds (25-35) to (36-45) Physical Damage",
+	"10% increased Movement Speed",
+	"+(200-250) to Accuracy Rating",
+	"Cannot Leech",
+	"Arrows Pierce all Targets",
+]
+
+[uniques.infractem]
+# Before 3.7.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"(110-125)% increased Physical Damage",
+	"Adds (25-35) to (36-45) Physical Damage",
+	"10% increased Movement Speed",
+	"+(200-250) to Accuracy Rating",
+	"Cannot Leech Life",
+	"Arrows Pierce all Targets",
+]
+
+[uniques.infractem]
+# Before 3.17.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"(110-125)% increased Physical Damage",
+	"Adds (25-35) to (36-45) Physical Damage",
+	"10% increased Movement Speed",
+	"+(350-400) to Accuracy Rating",
+	"Cannot Leech Life",
+	"Arrows Pierce all Targets",
+]
+
+[uniques.replica_infractem]
+# Before 3.17.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"(110-125)% increased Physical Damage",
+	"Adds (25-35) to (36-45) Physical Damage",
+	"10% increased Movement Speed",
+	"+(350-400) to Accuracy Rating",
+	"Cannot Leech Mana",
+	"Projectiles from Attacks Fork",
+	"Projectiles from Attacks can Fork 1 additional time",
+]
+
+[uniques.lioneyes_glare]
+# Before 2.0.0.
+mods = [
+	"(150-175)% increased Physical Damage",
+	"Adds (6-12) to (20-32) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+]
+
+[uniques.lioneyes_glare]
+# Before 2.6.0.
+mods = [
+	"(150-175)% increased Physical Damage",
+	"Adds (6-12) to (20-32) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+]
+
+[uniques.lioneyes_glare]
+# Before 3.0.0.
+mods = [
+	"(150-175)% increased Physical Damage",
+	"Adds (6-12) to (20-32) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+]
+
+[uniques.lioneyes_glare]
+# Before 3.17.0.
+mods = [
+	"(150-175)% increased Physical Damage",
+	"Adds (6-12) to (20-32) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+	"Far Shot",
+]
+
+[uniques.lioneyes_glare]
+# Before 3.20.0.
+mods = [
+	"(90-105)% increased Physical Damage",
+	"Adds (6-12) to (20-32) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+	"Far Shot",
+]
+
+[uniques.lioneyes_glare]
+# Before 3.28.0.
+mods = [
+	"(180-200)% increased Physical Damage",
+	"Adds (7-14) to (24-34) Physical Damage",
+	"(10-20)% increased Attack Speed",
+	"+(80-100) to maximum Mana",
+	"Hits can't be Evaded",
+	"Far Shot",
+]
+
+[uniques.nulls_inclination]
+# Before 3.14.0.
+mods = [
+	"Trigger Socketed Minion Spells on Kill with this Weapon\nMinion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses",
+	"+212 Intelligence Requirement",
+	"Adds (50-80) to (130-180) Chaos Damage",
+	"(7-12)% increased Attack Speed",
+	"+(7-11)% to Chaos Resistance",
+	# Not in the game now: "Minions deal 1% increased Damage per 10 Dexterity"
+]
+
+[uniques.nulls_inclination]
+# Before 3.26.0.
+mods = [
+	"Trigger Socketed Minion Spells on Kill with this Weapon\nMinion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses",
+	"+212 Intelligence Requirement",
+	"Adds (50-80) to (130-180) Chaos Damage",
+	"(7-12)% increased Attack Speed",
+	"+(7-11)% to Chaos Resistance",
+	"Minions deal 1% increased Damage per 5 Dexterity",
+]
+
+[uniques.nuros_harp]
+# Before 2.5.0.
+mods = [
+	"No Physical Damage",
+	"Adds (120-140) to (180-210) Cold Damage",
+	"(10-15)% increased Attack Speed",
+	"(10-30)% increased Light Radius",
+	"15% chance to create Chilled Ground when you Freeze an Enemy",
+	"Create Consecrated Ground when you Shatter an Enemy",
+]
+
+[uniques.nuros_harp]
+# Before 3.26.0.
+mods = [
+	"No Physical Damage",
+	"Adds (120-140) to (180-210) Cold Damage",
+	"(10-15)% increased Attack Speed",
+	"(10-30)% increased Light Radius",
+	"15% chance to create Chilled Ground when you Freeze an Enemy",
+	"Create Consecrated Ground when you Shatter an Enemy",
+	"40% increased Effect of Chilled Ground",
+]
+
+[uniques.quill_rain]
+# Before 2.6.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"100% increased Attack Speed",
+	"(50-100)% increased Projectile Speed",
+	"+(25-50) to Accuracy Rating",
+	"50% less Damage",
+]
+
+[uniques.quill_rain]
+# Before 3.9.0.
+mods = [
+	"+(10-20) to Dexterity",
+	"100% increased Physical Damage",
+	"100% increased Attack Speed",
+	"Grants 2 Mana per Enemy Hit",
+	"(50-100)% increased Projectile Speed",
+	"+(25-50) to Accuracy Rating",
+	"40% less Damage",
+]
+
+[uniques.reach_of_the_council]
+# Before 2.4.0.
+mods = [
+	"(50-70)% increased Physical Damage",
+	"Adds (25-40) to (100-115) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"Bow Attacks fire 4 additional Arrows",
+	"20% reduced Projectile Speed",
+]
+
+[uniques.reach_of_the_council]
+# Before 2.6.0.
+mods = [
+	"(40-50)% increased Physical Damage",
+	"Adds (15-30) to (70-95) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"Bow Attacks fire 4 additional Arrows",
+	"20% reduced Projectile Speed",
+]
+
+[uniques.reach_of_the_council]
+# Before 3.5.0.
+mods = [
+	"(40-50)% increased Physical Damage",
+	"Adds (15-30) to (70-95) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"Bow Attacks fire 2 additional Arrows",
+	"20% reduced Projectile Speed",
+]
+
+[uniques.reach_of_the_council]
+# Before 3.11.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Greater Volley",
+	"(50-75)% increased Physical Damage",
+	"Adds (15-30) to (70-95) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"20% reduced Projectile Speed",
+]
+
+[uniques.reach_of_the_council]
+# Before 3.17.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Greater Volley",
+	"(50-75)% increased Physical Damage",
+	"Adds (15-30) to (70-95) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"20% reduced Projectile Speed",
+	"Arrows fired from the first firing points always Pierce",
+	"Arrows fired from the second firing points Fork",
+	"Arrows fired from the third firing points Return to you",
+	"Arrows fired from the fourth firing points Chain +2 times",
+]
+
+[uniques.roths_reach]
+# Before 3.9.0.
+mods = [
+	"(60-80)% increased Physical Damage",
+	"(4-8)% increased Attack Speed",
+	"Skills Chain +1 times",
+	"30% increased Projectile Speed",
+	"(20-40)% increased Elemental Damage with Attack Skills",
+]
+
+[uniques.roths_reach]
+# Before 3.19.0.
+mods = [
+	"(60-80)% increased Physical Damage",
+	"(4-8)% increased Attack Speed",
+	"Skills Chain +1 times",
+	"30% increased Projectile Speed",
+	"(20-40)% increased Elemental Damage with Attack Skills",
+]
+
+[uniques.silverbranch]
+# Before 2.0.0.
+mods = [
+	"+1 to Level of Socketed Bow Gems",
+	"(50-80)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"Gain 10 Mana per Enemy Killed",
+	"+30 to Accuracy Rating",
+]
+
+[uniques.slivertongue]
+# Before 3.5.0.
+mods = [
+	"Adds (60-75) to (170-220) Physical Damage",
+	"100% increased Critical Strike Chance with arrows that Fork",
+	"Arrows that Pierce have 50% chance to inflict Bleeding",
+	"Arrows Pierce all Targets after Chaining",
+]
+
+[uniques.slivertongue]
+# Before 3.17.0.
+mods = [
+	"Adds (110-125) to (245-265) Physical Damage",
+	"(150-200)% increased Critical Strike Chance with arrows that Fork",
+	"Arrows Pierce all Targets after Forking",
+	"Arrows that Pierce have +50% to Critical Strike Multiplier",
+]
+
+[uniques.storm_cloud]
+# Before 2.0.0.
+mods = [
+	"No Physical Damage",
+	"Adds 1 to 75 Lightning Damage",
+	"(36-50)% increased Attack Speed",
+]
+
+[uniques.voltaxic_rift]
+# Before 3.9.0.
+mods = [
+	"Adds 1 to (275-325) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"60% of Lightning Damage Converted to Chaos Damage",
+	"10% chance to Shock",
+	"Your Chaos Damage can Shock",
+]
+
+[uniques.voltaxic_rift]
+# Before 3.20.0.
+mods = [
+	"Adds 1 to (275-325) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"60% of Lightning Damage Converted to Chaos Damage",
+	"10% chance to Shock",
+	"Your Chaos Damage can Shock",
+	"Hits with this Weapon Shock Enemies as though dealing 300% more Damage",
+	"+40% to Maximum Effect of Shock",
+]
+
+[uniques.voltaxic_rift]
+# Before 3.28.0.
+mods = [
+	"Adds 1 to (600-750) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"100% of Lightning Damage Converted to Chaos Damage",
+	"Your Chaos Damage can Shock",
+	"Hits with this Weapon Shock Enemies as though dealing 300% more Damage",
+	"+40% to Maximum Effect of Shock",
+]
+
+[uniques.windripper]
+# Before 1.1.2.
+mods = [
+	"Adds 40 to 60 Cold Damage",
+	"Adds 1 to 100 Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"(80-100)% increased Critical Strike Chance",
+	"25% increased Quantity of Items Dropped by Slain Frozen Enemies",
+	"50% increased Rarity of Items Dropped by Slain Shocked Enemies",
+]
+
+[uniques.windripper]
+# Before 2.0.0.
+mods = [
+	"Adds (32-40) to (48-60) Cold Damage",
+	"Adds 1 to (80-100) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"(80-100)% increased Critical Strike Chance",
+	"25% increased Quantity of Items Dropped by Slain Frozen Enemies",
+	"50% increased Rarity of Items Dropped by Slain Shocked Enemies",
+]
+
+[uniques.windripper]
+# Before 2.6.0.
+mods = [
+	"Adds (32-40) to (48-60) Cold Damage",
+	"Adds 1 to (80-100) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"(60-80)% increased Critical Strike Chance",
+	"15% increased Quantity of Items Dropped by Slain Frozen Enemies",
+	"30% increased Rarity of Items Dropped by Slain Shocked Enemies",
+]
+
+[uniques.windripper]
+# Before 3.5.0.
+mods = [
+	"Adds (32-40) to (48-60) Cold Damage",
+	"Adds 1 to (80-100) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"(60-80)% increased Critical Strike Chance",
+	"15% increased Quantity of Items Dropped by Slain Frozen Enemies",
+	"30% increased Rarity of Items Dropped by Slain Shocked Enemies",
+]
+
+[uniques.windripper]
+# Before 3.25.0.
+mods = [
+	"Adds (48-60) to (72-90) Cold Damage",
+	"Adds 1 to (120-150) Lightning Damage",
+	"(10-15)% increased Attack Speed",
+	"(30-40)% increased Critical Strike Chance",
+	"15% increased Quantity of Items Dropped by Slain Frozen Enemies",
+	"30% increased Rarity of Items Dropped by Slain Shocked Enemies",
+]
+
+[uniques.xophs_inception]
+# Before 3.21.0.
+base = "Bone Bow"
+mods = [
+	"(70-90)% increased Physical Damage",
+	"Gain (20-30) Life per Ignited Enemy Killed",
+	"Gain 20% of Physical Damage as Extra Fire Damage",
+	"10% chance to Ignite",
+]
+
+[uniques.xophs_nurture]
+# Before 3.3.0.
+mods = [
+	"(250-300)% increased Physical Damage",
+	"50% of Physical Damage Converted to Fire Damage",
+	"10% chance to Ignite",
+	"Ignites you inflict spread to other Enemies within 1.2 metres",
+	"Recover (40-60) Life when you Ignite an Enemy",
+]
+
+[uniques.xophs_nurture]
+# Before 3.9.0.
+mods = [
+	"(250-300)% increased Physical Damage",
+	"50% of Physical Damage Converted to Fire Damage",
+	"10% chance to Ignite",
+	"Ignites you inflict spread to other Enemies within 1.5 metres",
+	"Recover (40-60) Life when you Ignite an Enemy",
+]
+
+[uniques.xophs_nurture]
+# Before 3.17.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Ignite Proliferation",
+	"(250-300)% increased Physical Damage",
+	"50% of Physical Damage Converted to Fire Damage",
+	"10% chance to Ignite",
+	"Recover (40-60) Life when you Ignite an Enemy",
+]

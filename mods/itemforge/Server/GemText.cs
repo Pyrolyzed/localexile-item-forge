@@ -185,7 +185,8 @@ public sealed partial class ModText
     /// <summary>The descriptions of one of the client's files: its own come before those of the file it includes.</summary>
     /// <param name="read">A file's text by its name without folder and ending, or null when there is none.</param>
     /// <param name="game">stat_descriptions, which the server has itself.</param>
-    public static ModText OfClient(string file, Func<string, string?> read, IEnumerable<string> game)
+    /// <param name="alsoGame">Whether they come last also when the file doesn't include them.</param>
+    public static ModText OfClient(string file, Func<string, string?> read, IEnumerable<string> game, bool alsoGame = false)
     {
         var lines = new List<string>();
         var known = new HashSet<string>(StringComparer.Ordinal);
@@ -195,7 +196,7 @@ public sealed partial class ModText
             string[] own = (read(name) ?? throw new InvalidDataException($"the client's {name} is missing")).Split('\n');
             Add(own, known, lines);
             name = own.FirstOrDefault(l => l.TrimStart('﻿').StartsWith("include ", StringComparison.Ordinal)) is { } include
-                ? Path.GetFileNameWithoutExtension(include.Split('"')[1]) : null;
+                ? Path.GetFileNameWithoutExtension(include.Split('"')[1]) : alsoGame ? "stat_descriptions" : null;
         }
         return new(StatDescriptions.Parse(lines));
     }

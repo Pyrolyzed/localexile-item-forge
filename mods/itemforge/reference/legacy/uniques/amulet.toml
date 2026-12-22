@@ -1,0 +1,701 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.the_anvil]
+# Before 1.3.0.
+mods = [
+	"10% Chance to Block Attack Damage",
+	"10% reduced Attack Speed",
+	"10% reduced Cast Speed",
+	"+(400-500) to Armour",
+	"(30-40) Life gained when you Block",
+	"(10-20) Mana gained when you Block",
+	"20% reduced Movement Speed",
+	"+3% to maximum Chance to Block Attack Damage",
+	"Reflects 200 to 250 Physical Damage to Attackers on Block",
+]
+
+[uniques.the_anvil]
+# Before 2.6.0.
+mods = [
+	"8% Chance to Block Attack Damage",
+	"10% reduced Attack Speed",
+	"10% reduced Cast Speed",
+	"+(400-500) to Armour",
+	"(34-48) Life gained when you Block",
+	"(18-24) Mana gained when you Block",
+	"10% reduced Movement Speed",
+	"+3% to maximum Chance to Block Attack Damage",
+	"Reflects 240 to 300 Physical Damage to Attackers on Block",
+]
+
+[uniques.the_anvil]
+# Before 3.19.0.
+mods = [
+	"8% Chance to Block Attack Damage",
+	"10% reduced Attack Speed",
+	"10% reduced Cast Speed",
+	"+(400-500) to Armour",
+	"(34-48) Life gained when you Block",
+	"(18-24) Mana gained when you Block",
+	"+3% to maximum Chance to Block Attack Damage",
+	"Reflects 240 to 300 Physical Damage to Attackers on Block",
+]
+
+[uniques.araku_tiki]
+# Before 3.19.0.
+mods = [
+	"+100 to Evasion Rating while on Low Life",
+	"+(30-50) to maximum Life",
+	"+(20-30)% to Fire Resistance",
+	"Regenerate 1% of Life per second while on Low Life",
+]
+
+[uniques.ashes_of_the_stars]
+# Before 3.23.0.
+mods = [
+	"(5-10)% increased Experience Gain of Gems",
+	"(10-20)% increased Reservation Efficiency of Skills",
+	"+1 to Level of all Skill Gems",
+	"+(20-30)% to Quality of all Skill Gems",
+]
+
+[uniques.atziris_foible]
+# Before 2.6.0.
+mods = [
+	"+50 to maximum Mana",
+	"(8-12)% increased maximum Mana",
+	"(40-60)% increased Mana Regeneration Rate",
+	"Items and Gems have 25% reduced Attribute Requirements",
+]
+
+[uniques.the_aylardex]
+# Before 2.5.0.
+mods = [
+	"+(30-50) to maximum Life",
+	"+(50-70) to maximum Mana",
+	"+1 to Maximum Power Charges",
+	"10% increased Mana Regeneration Rate per Power Charge",
+	"1% of Damage is taken from Mana before Life per Power Charge",
+	"40% reduced Critical Strike Chance per Power Charge",
+]
+
+[uniques.eternal_damnation]
+# Before 3.25.0.
+mods = [
+	"+(40-70) to maximum Mana",
+	"+(-13-13)% to Chaos Resistance",
+	"-5% to all maximum Resistances",
+	"Gain additional Elemental Damage Reduction equal to half your Chaos Resistance",
+]
+
+[uniques.biscos_collar]
+# Before 3.0.0.
+mods = [
+	"150% increased Rarity of Items Dropped by Slain Magic Enemies",
+	"100% increased Quantity of Items Dropped by Slain Normal Enemies",
+]
+
+[uniques.biscos_collar]
+# Before 3.2.0.
+mods = [
+	"(100-150)% increased Rarity of Items Dropped by Slain Magic Enemies",
+	"(50-100)% increased Quantity of Items Dropped by Slain Normal Enemies",
+]
+
+[uniques.blightwell]
+# Before 3.16.0.
+base = "Clutching Talisman"
+mods = [
+	"+(20-30) to maximum Energy Shield",
+	"+(15-30)% to Fire Resistance",
+	"+(15-30)% to Lightning Resistance",
+	"30% slower start of Energy Shield Recharge during any Flask Effect",
+	"400% increased Energy Shield Recharge Rate during any Flask Effect",
+]
+
+[uniques.blightwell]
+# Before 3.29.0.
+base = "Clutching Talisman"
+mods = [
+	"+(20-30) to maximum Energy Shield",
+	"+(15-30)% to Fire Resistance",
+	"+(15-30)% to Lightning Resistance",
+	"50% slower start of Energy Shield Recharge during any Flask Effect",
+	"(150-200)% increased Energy Shield Recharge Rate during any Flask Effect",
+]
+
+[uniques.bloodgrip]
+# Before 3.0.0.
+base = "Coral Amulet"
+mods = [
+	"Adds 10 to 20 Physical Damage to Attacks",
+	"+(60-70) to maximum Life",
+	"Regenerate (8-12) Life per second",
+	"100% increased Life Recovery from Flasks",
+	"Moving while Bleeding doesn't cause you to take extra Damage",
+]
+
+[uniques.bloodgrip]
+# Before 3.12.0.
+mods = [
+	"Adds 10 to 20 Physical Damage to Attacks",
+	"+(60-70) to maximum Life",
+	"Regenerate (8-12) Life per second",
+	"100% increased Life Recovery from Flasks",
+	"Moving while Bleeding doesn't cause you to take extra Damage",
+]
+
+[uniques.carnage_heart]
+# Before 2.6.0.
+mods = [
+	"+(20-40) to all Attributes",
+	"25% reduced maximum Energy Shield",
+	"25% reduced maximum Life",
+	"+(10-20)% to all Elemental Resistances",
+	"(1.2-2)% of Physical Attack Damage Leeched as Life",
+	"Extra gore",
+]
+
+[uniques.defiance_of_destiny]
+# Before 3.25.0.
+mods = [
+	"+(60-80) to maximum Life",
+	"+(10-40)% to Fire Resistance",
+	"+(10-40)% to Cold Resistance",
+	"+(10-40)% to Lightning Resistance",
+	"Gain (25-35)% of Missing Unreserved Life before being Hit by an Enemy",
+]
+
+[uniques.the_untouched_soul]
+# Before 3.29.0.
+mods = [
+	"+40 to maximum Life for each Empty Red Socket on any Equipped Item",
+	"+225 to Accuracy Rating for each Empty Green Socket on any Equipped Item",
+	"+40 to maximum Mana for each Empty Blue Socket on any Equipped Item",
+	"+18% to all Elemental Resistances for each Empty White Socket on any Equipped Item",
+]
+
+[uniques.extractor_mentis]
+# Before 3.5.0.
+mods = [
+	"+(30-50) to Strength",
+	"Recover 1% of Life on Kill",
+	"5% chance to grant Onslaught to nearby Enemies on Kill",
+	"5% chance to grant Chaotic Might to nearby Enemies on Kill",
+	"5% chance to gain Onslaught for 10 seconds on Kill",
+	"5% chance to gain Chaotic Might for 10 seconds on Kill",
+]
+
+[uniques.eyes_of_the_greatwolf]
+# Item Quantity (before 3.25.0).
+mods = [
+	"(50-100)% increased Enchantment Modifier magnitudes",
+	"Implicit Modifier magnitudes are doubled",
+]
+
+[uniques.the_felbog_fang]
+# Before 3.20.0.
+mods = [
+	"+(30-50) to Intelligence",
+	"(10-15)% increased Cast Speed",
+	"(10-15)% increased Area of Effect",
+	"Enemies Cursed by you are Hindered if 25% of Curse Duration expired",
+	"Your Curses have 25% increased Effect if 50% of Curse Duration expired",
+	"Enemies Cursed by you take 25% increased Damage if 75% of Curse Duration expired",
+]
+
+[uniques.gloomfang]
+# Before 3.11.0.
+mods = [
+	"0.5% of Chaos Damage Leeched as Life",
+	"Lose (10-15) Life per Enemy Hit with Spells",
+	"Lose (20-25) Life per Enemy Hit with Attacks",
+	"Skills Chain +1 times",
+	"Projectiles gain (15-20)% of Non-Chaos Damage as extra Chaos Damage per Chain",
+]
+
+[uniques.the_halcyon]
+# Before 3.21.0.
+mods = [
+	"(10-20)% increased Cold Damage",
+	"+(35-40)% to Cold Resistance",
+	"30% increased Freeze Duration on Enemies",
+	"10% chance to Freeze",
+	"60% increased Damage if you've Frozen an Enemy Recently",
+]
+
+[uniques.hinekoras_sight]
+# Before 3.16.0.
+mods = [
+	"+(6-10)% chance to Suppress Spell Damage",
+	"+(6-10)% chance to Suppress Spell Damage",
+	"+1000 to Accuracy Rating",
+	"Cannot be Blinded",
+]
+
+[uniques.hinekoras_sight]
+# Before 3.37.0.
+mods = [
+	"Prevent +3% of Suppressed Spell Damage",
+	"+(600-1000) to Accuracy Rating",
+	"+(600-1000) to Evasion Rating",
+	"Cannot be Blinded",
+]
+
+[uniques.hyrris_truth]
+# Before 3.16.0.
+mods = [
+	"Grants Level 22 Precision Skill",
+	"+(25-35) to Dexterity",
+	"Adds (12-15) to (24-28) Physical Damage to Attacks",
+	"Adds (11-15) to (23-28) Cold Damage to Attacks",
+	"+(23-28)% to Global Critical Strike Multiplier",
+	"(0.8-1)% of Physical Attack Damage Leeched as Life",
+	"Precision has 100% increased Mana Reservation Efficiency",
+]
+
+[uniques.hyrris_truth]
+# Before 3.19.0.
+mods = [
+	"Grants Level 22 Precision Skill",
+	"+(25-35) to Dexterity",
+	"Adds (12-15) to (24-28) Physical Damage to Attacks",
+	"Adds (11-15) to (23-28) Cold Damage to Attacks",
+	"+(23-28)% to Global Critical Strike Multiplier",
+	"(0.8-1)% of Physical Attack Damage Leeched as Life",
+	"Precision has 100% increased Mana Reservation Efficiency",
+]
+
+[uniques.replica_hyrris_truth]
+# Before 3.16.0.
+mods = [
+	"Grants Level 22 Hatred Skill",
+	"+(25-35) to Dexterity",
+	"Adds (12-15) to (24-28) Physical Damage to Attacks",
+	"Adds (11-15) to (23-28) Cold Damage to Attacks",
+	"+(23-28)% to Global Critical Strike Multiplier",
+	"Hatred has 100% increased Mana Reservation Efficiency",
+	"(0.8-1)% of Cold Damage Leeched as Life",
+]
+
+[uniques.replica_hyrris_truth]
+# Before 3.19.0.
+mods = [
+	"Grants Level 22 Hatred Skill",
+	"+(25-35) to Dexterity",
+	"Adds (12-15) to (24-28) Physical Damage to Attacks",
+	"Adds (11-15) to (23-28) Cold Damage to Attacks",
+	"+(23-28)% to Global Critical Strike Multiplier",
+	"Hatred has 100% increased Mana Reservation Efficiency",
+	"(0.8-1)% of Cold Damage Leeched as Life",
+]
+
+[uniques.the_ignomon]
+# Before 3.19.0.
+mods = [
+	"+10 to Dexterity",
+	"Adds 12 to 24 Fire Damage to Attacks",
+	"+(100-150) to Accuracy Rating",
+	"+(100-150) to Evasion Rating",
+	"+20% to Fire Resistance",
+]
+
+[uniques.karui_ward]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"+100 to Accuracy Rating",
+	"30% increased Projectile Speed",
+	"10% increased Movement Speed",
+]
+
+[uniques.karui_charge]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"(15-20)% increased Attack Speed",
+	"+100 to Accuracy Rating",
+	"30% increased Projectile Speed",
+	"10% increased Movement Speed",
+]
+
+[uniques.the_jinxed_juju]
+# Before 3.16.0.
+mods = [
+	"+(30-40) to Intelligence",
+	"+(23-31)% to Chaos Resistance",
+	"(10-15)% increased Effect of your Curses",
+	"(10-15)% increased effect of Non-Curse Auras from your Skills",
+	"10% of Damage from Hits is taken from your Raised Spectres' Life before you",
+]
+
+[uniques.the_jinxed_juju]
+# Before 3.20.0.
+mods = [
+	"+(30-40) to Intelligence",
+	"+(23-31)% to Chaos Resistance",
+	"(5-10)% increased Effect of your Curses",
+	"(5-10)% increased effect of Non-Curse Auras from your Skills",
+	"10% of Damage from Hits is taken from your Raised Spectres' Life before you",
+]
+
+[uniques.marylenes_fallacy]
+# Before 1.3.0.
+mods = [
+	"+(80-120) to Accuracy Rating",
+	"+(140-160)% to Global Critical Strike Multiplier",
+	"+(80-100) to Evasion Rating",
+	"(10-15)% increased Light Radius",
+	"60% less Critical Strike Chance",
+	"Critical Strikes have Culling Strike",
+]
+
+[uniques.marylenes_fallacy]
+# Before 2.0.0.
+mods = [
+	"+(80-120) to Accuracy Rating",
+	"+(140-160)% to Global Critical Strike Multiplier",
+	"+(80-100) to Evasion Rating",
+	"(10-15)% increased Light Radius",
+	"50% less Critical Strike Chance",
+	"Critical Strikes have Culling Strike",
+]
+
+[uniques.marylenes_fallacy]
+# Before 2.2.0.
+mods = [
+	"+(80-120) to Accuracy Rating",
+	"+(140-160)% to Global Critical Strike Multiplier",
+	"+(80-100) to Evasion Rating",
+	"(10-15)% increased Light Radius",
+	"40% less Critical Strike Chance",
+	"Critical Strikes have Culling Strike",
+]
+
+[uniques.natural_hierarchy]
+# Before 3.29.0.
+base = "Rotfeather Talisman"
+mods = [
+	"(10-15)% increased Global Physical Damage",
+	"(25-30)% increased Fire Damage",
+	"(20-25)% increased Cold Damage",
+	"(15-20)% increased Lightning Damage",
+	"(30-35)% increased Chaos Damage",
+]
+
+[uniques.the_primordial_chain]
+# Before 3.26.0.
+mods = [
+	"+3 to maximum number of Summoned Golems",
+	"You cannot have non-Golem Minions",
+	"25% reduced Golem Size",
+	"Golems Deal (45-35)% less Damage",
+	"Golems have (45-35)% less Life",
+	"Golems have (80-100)% increased Movement Speed",
+	"Primordial",
+]
+
+[uniques.rashkaldors_patience]
+# Before 3.19.0.
+mods = [
+	"+(40-80) to maximum Life",
+	"+(20-40) to maximum Mana",
+	"20% increased Duration of Elemental Ailments on Enemies",
+	"Items and Gems have 10% reduced Attribute Requirements",
+	"5% chance to Freeze, Shock and Ignite",
+	"Cannot gain Power Charges",
+]
+
+[uniques.retaliation_charm]
+# Before 3.19.0.
+mods = [
+	"(25-40)% increased Damage with Hits and Ailments against Blinded Enemies",
+	"(30-50)% increased Critical Strike Chance against Blinded Enemies",
+	"(40-50)% chance to Blind Enemies on Critical Strike",
+	"Blind does not affect your Light Radius",
+	"Blind you inflict is Reflected to you",
+]
+
+[uniques.rigwalds_curse]
+# Before 2.2.0.
+base = "Wereclaw Talisman"
+mods = [
+	"+7% to Unarmed Melee Attack Critical Strike Chance",
+	"Modifiers to Claw Damage also apply to Unarmed Attack Damage with Melee Skills",
+	"Modifiers to Claw Attack Speed also apply to Unarmed Attack Speed with Melee Skills",
+	"Modifiers to Claw Critical Strike Chance also apply to Unarmed Critical Strike Chance with Melee Skills",
+]
+
+[uniques.rigwalds_curse]
+# Before 3.29.0.
+base = "Wereclaw Talisman"
+mods = [
+	"+7% to Unarmed Melee Attack Critical Strike Chance",
+	"Modifiers to Claw Damage also apply to Unarmed Attack Damage with Melee Skills",
+	"Modifiers to Claw Attack Speed also apply to Unarmed Attack Speed with Melee Skills",
+	"Modifiers to Claw Critical Strike Chance also apply to Unarmed Critical Strike Chance with Melee Skills",
+]
+
+[uniques.sacrificial_heart]
+# Before 3.14.0.
+mods = [
+	"Adds (22-27) to (34-38) Fire Damage",
+	"Adds (20-23) to (31-35) Cold Damage",
+	"Adds (1-3) to (47-52) Lightning Damage",
+	"Gain a Power Charge when you use a Vaal Skill",
+	"Gain 10 Life per Enemy Hit if you have used a Vaal Skill Recently",
+	"10% increased Movement Speed if you have used a Vaal Skill Recently",
+]
+
+[uniques.zerphis_heart]
+# Before 3.10.0.
+mods = [
+	"Adds (48-53) to (58-60) Chaos Damage",
+	"Items and Gems have 50% increased Attribute Requirements",
+	"Chaos Damage can Ignite, Chill and Shock",
+	"Gain Soul Eater for 10 seconds when you use a Vaal Skill",
+]
+
+[uniques.shapers_seed]
+# Before 2.6.0.
+mods = [
+	"(30-50)% increased Mana Regeneration Rate",
+	"Regenerate 2% of Life per second",
+	"Nearby Allies gain 1% of Life Regenerated per second",
+	"Nearby Allies gain 40% increased Mana Regeneration Rate",
+]
+
+[uniques.shapers_seed]
+# Before 3.19.0.
+mods = [
+	"(30-50)% increased Mana Regeneration Rate",
+	"Regenerate 2% of Life per second",
+	"Nearby Allies gain 2% of Life Regenerated per second",
+	"Nearby Allies gain 40% increased Mana Regeneration Rate",
+]
+
+[uniques.sidhebreath]
+# Before 3.0.0.
+mods = [
+	"+25% to Cold Resistance",
+	"0.2% of Physical Attack Damage Leeched as Mana",
+	"Minions have (10-15)% increased maximum Life",
+	"Minions have (10-15)% increased Movement Speed",
+	"Minions deal (10-15)% increased Damage",
+]
+
+[uniques.sidhebreath]
+# Before 3.8.0.
+mods = [
+	"+25% to Cold Resistance",
+	"0.2% of Physical Attack Damage Leeched as Mana",
+	"Minions have (10-15)% increased maximum Life",
+	"Minions have (10-15)% increased Movement Speed",
+	"Minions deal (10-15)% increased Damage",
+	"(10-15)% reduced Mana Cost of Minion Skills",
+]
+
+[uniques.sidhebreath]
+# Before 3.19.0.
+mods = [
+	"+25% to Cold Resistance",
+	"Minions have (10-15)% increased maximum Life",
+	"Minions have (10-15)% increased Movement Speed",
+	"Minions deal (5-9) to (11-15) additional Cold Damage",
+	"(10-15)% reduced Mana Cost of Minion Skills",
+]
+
+[uniques.solstice_vigil]
+# Before 3.10.0.
+mods = [
+	"(20-25)% increased Damage",
+	"+(50-70) to maximum Life",
+	"Regenerate (2-3) Mana per second",
+	"Gain Shaper's Presence for 10 seconds when you kill a Rare or Unique Enemy",
+	"Temporal Chains has no Reservation if Cast as an Aura",
+]
+
+[uniques.star_of_wraeclast]
+# Before 2.6.0.
+mods = [
+	# Not in the game now: "Grants Level 20 Illusory Warp Skill"
+	"(30-50)% increased Cold Damage",
+	"+(10-15)% to all Elemental Resistances",
+	"30% increased Area of Effect of Hex Skills",
+	"You cannot be Cursed with Silence",
+]
+
+[uniques.star_of_wraeclast]
+# Before 3.8.0.
+mods = [
+	# Not in the game now: "Grants Level 20 Illusory Warp Skill"
+	"(30-50)% increased Cold Damage",
+	"+(10-15)% to all Elemental Resistances",
+	"60% increased Area of Effect of Hex Skills",
+	"You cannot be Cursed with Silence",
+]
+
+[uniques.stone_of_lazhwar]
+# Before 3.4.0.
+mods = [
+	"15% Chance to Block Spell Damage",
+	"(10-15)% increased Cast Speed",
+	"+(30-50) to maximum Mana",
+]
+
+[uniques.stone_of_lazhwar]
+# Before 3.19.0.
+mods = [
+	"(12-15)% Chance to Block Spell Damage",
+	"(10-15)% increased Cast Speed",
+	"+(30-50) to maximum Mana",
+]
+
+[uniques.tavukai]
+# Before 3.19.0.
+mods = [
+	"+(30-40) to Intelligence",
+	"Minions have +(-17-17)% to Chaos Resistance",
+	"Summon Raging Spirit has (20-30)% increased Duration",
+	"Summoned Raging Spirits deal (60-80)% increased Damage",
+	"Summoned Raging Spirits have (80-100)% increased maximum Life",
+	"Summoned Raging Spirits take 20% of their Maximum Life per second as Chaos Damage",
+]
+
+[uniques.tear_of_purity]
+# Before 3.16.0.
+mods = [
+	"Grants Level 10 Purity of Elements Skill",
+	"+(5-10) to all Attributes",
+	"+(20-40) to maximum Life",
+	"5% chance to Avoid Elemental Ailments",
+]
+
+[uniques.tear_of_purity]
+# Before 3.19.0.
+mods = [
+	"Grants Level 10 Purity of Elements Skill",
+	"+(5-10) to all Attributes",
+	"+(20-40) to maximum Life",
+	"+5% to all Elemental Resistances",
+]
+
+[uniques.ungils_harmony]
+# Before 3.11.0.
+mods = [
+	"100% increased Global Critical Strike Chance",
+	"+(30-50) to maximum Life",
+	"+(30-50) to maximum Mana",
+	"40% increased Stun and Block Recovery",
+	"Your Critical Strikes do not deal extra Damage",
+]
+
+[uniques.voice_of_the_storm]
+# Before 3.16.0.
+mods = [
+	# Not in the game now: "Trigger Level 12 Lightning Bolt when you deal a Critical Strike"
+	"+(10-15) to all Attributes",
+	"(10-20)% increased maximum Mana",
+	"Critical Strike Chance is increased by Overcapped Lightning Resistance",
+]
+
+[uniques.voice_of_the_storm]
+# Before 3.21.0.
+mods = [
+	# Not in the game now: "Trigger Level 12 Lightning Bolt when you deal a Critical Strike"
+	"+(10-15) to all Attributes",
+	"(10-20)% increased maximum Mana",
+	"Critical Strike Chance is increased by Overcapped Lightning Resistance",
+]
+
+[uniques.choir_of_the_storm]
+# Before 3.0.0.
+mods = [
+	"Trigger Level 20 Lightning Bolt when you deal a Critical Strike",
+	"50% increased Lightning Damage",
+	"(10-20)% increased maximum Mana",
+	"-30% to Lightning Resistance",
+	"Critical Strike Chance is increased by Overcapped Lightning Resistance",
+]
+
+[uniques.choir_of_the_storm]
+# Before 3.16.0.
+mods = [
+	"Trigger Level 20 Lightning Bolt when you deal a Critical Strike",
+	"50% increased Lightning Damage",
+	"(10-20)% increased maximum Mana",
+	"Critical Strike Chance is increased by Overcapped Lightning Resistance",
+]
+
+[uniques.choir_of_the_storm]
+# Before 3.21.0.
+mods = [
+	"Trigger Level 20 Lightning Bolt when you deal a Critical Strike",
+	"50% increased Lightning Damage",
+	"(10-20)% increased maximum Mana",
+	"-30% to Lightning Resistance",
+	"Critical Strike Chance is increased by Overcapped Lightning Resistance",
+]
+
+[uniques.warped_timepiece]
+# Before 3.11.0.
+mods = [
+	"(8-12)% increased Attack Speed",
+	"(8-12)% increased Cast Speed",
+	"12% increased Movement Speed",
+	"(8-12)% increased Skill Effect Duration",
+	"30% increased total Recovery per second from Life, Mana, or Energy Shield Leech",
+]
+
+[uniques.warped_timepiece]
+# Before 3.19.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"(10-15)% increased Movement Speed",
+	"(10-15)% increased Skill Effect Duration",
+	"30% increased total Recovery per second from Life, Mana, or Energy Shield Leech",
+]
+
+[uniques.winterheart]
+# Before 3.15.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"+(50-70) to maximum Life",
+	"+75% to Cold Resistance",
+	"Cannot be Chilled",
+	"Regenerate 20% of Life per second while Frozen",
+]
+
+[uniques.xophs_heart]
+# Before 3.21.0.
+mods = [
+	"+(20-30) to Strength",
+	"25% increased Fire Damage",
+	"+(25-35) to maximum Life",
+	"+(20-40)% to Fire Resistance",
+	"Cover Enemies in Ash when they Hit you",
+]
+
+[uniques.yoke_of_suffering]
+# Before 3.24.0.
+mods = [
+	"+(10-20)% to Fire Resistance",
+	"+(10-20)% to Cold Resistance",
+	"+(20-40)% to Lightning Resistance",
+	"30% reduced Duration of Ailments on Enemies",
+	"(5-10)% chance to Shock",
+	"Enemies take 5% increased Damage for each type of Ailment you have inflicted on them",
+	"Your Elemental Damage can Shock",
+]
+
+[uniques.whispers_of_infinity]
+# Before 3.27.0.
+mods = [
+	"(5-10) to (20-25) Added Attack Chaos Damage per 100 Maximum Mana",
+	"+(200-400) to maximum Energy Shield",
+	"(40-60)% reduced maximum Mana",
+	"Skills Cost Energy Shield instead of Mana or Life",
+]

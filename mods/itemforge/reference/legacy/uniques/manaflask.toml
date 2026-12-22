@@ -1,0 +1,32 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.doedres_elixir]
+# Before 2.0.0.
+mods = [
+	"(100-50)% increased Charges per use",
+	"Removes 20% of your maximum Energy Shield on use",
+	"You take 10% of your maximum Life as Chaos Damage on use",
+	"Gain 1 Endurance Charge on use",
+	"Gain 1 Frenzy Charge on use",
+	"Gain 1 Power Charge on use",
+]
+
+[uniques.doedres_elixir]
+# Before 3.15.0.
+mods = [
+	"(150-120)% increased Charges per use",
+	"Removes 20% of your maximum Energy Shield on use",
+	"You take 10% of your maximum Life as Chaos Damage on use",
+	"Gain 1 Endurance Charge on use",
+	"Gain 1 Frenzy Charge on use",
+	"Gain 1 Power Charge on use",
+]
+
+[uniques.zerphis_last_breath]
+# Before 3.2.0.
+mods = [
+	"50% increased Charges per use",
+	"Grants Last Breath when you Use a Skill during Effect, for 800% of Mana Cost",
+]

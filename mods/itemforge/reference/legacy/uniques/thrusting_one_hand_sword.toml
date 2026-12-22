@@ -1,0 +1,23 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.fidelitas_spike]
+# Before 2.2.0.
+mods = [
+	"No Physical Damage",
+	"Adds 1 to (40-50) Lightning Damage",
+	"(25-30)% increased Attack Speed",
+	"Grants 2 Life per Enemy Hit",
+	"5% chance to Shock",
+]
+
+[uniques.fidelitas_spike]
+# Before 2.6.0.
+mods = [
+	"No Physical Damage",
+	"Adds 1 to (40-50) Lightning Damage",
+	"(25-30)% increased Attack Speed",
+	"Grants 2 Life per Enemy Hit",
+	"5% chance to Shock",
+]

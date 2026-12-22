@@ -1,0 +1,290 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 2.6: Ambush of the Assassin. The game no longer has it: put its effects on another passive.
+#   +40% to Critical Strike Multiplier against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Full Life
+
+# From 3.6 to 3.7: Ambush and Assassinate of the Assassin. The game no longer has it: put its effects on another passive.
+#   30% increased Damage with Hits against Enemies that are on Low Life
+#   +40% to Critical Strike Multiplier against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Low Life
+#   Critical Strikes have Culling Strike
+
+# From 3.8 to 3.9: Ambush and Assassinate of the Assassin. The game no longer has it: put its effects on another passive.
+#   20% more Damage with Hits and Ailments against Enemies that are on Low Life
+#   +40% to Critical Strike Multiplier against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Low Life
+#   Critical Strikes have Culling Strike
+
+# From 3.10 to 3.13: Ambush and Assassinate of the Assassin. The game no longer has it: put its effects on another passive.
+#   25% more Damage with Hits and Ailments against Enemies that are on Low Life
+#   +40% to Critical Strike Multiplier against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Low Life
+#   Critical Strikes have Culling Strike
+
+# From 3.14 to 3.26: Ambush and Assassinate of the Assassin. The game no longer has it: put its effects on another passive.
+#   15% more Damage with Hits and Ailments against Enemies that are on Low Life
+#   +40% to Critical Strike Multiplier against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Full Life
+#   100% more Critical Strike Chance against Enemies that are on Low Life
+#   Critical Strikes have Culling Strike
+
+# In 2.6: Assassinate of the Assassin. The game no longer has it: put its effects on another passive.
+#   Hits deal 30% increased Damage against Enemies that are on Low Life
+#   100% more Critical Strike Chance against Enemies that are on Low Life
+#   Critical Strikes have Culling Strike
+
+[passives.AscendancyAssassin7]
+# Critical Strike Chance and Multiplier of the Assassin. From 2.6 to 3.11.
+effects = [
+	"+15% to Critical Strike Multiplier",
+	"15% increased Critical Strike Chance",
+]
+
+[passives.AscendancyAssassin5]
+# Critical Strike Chance and Multiplier of the Assassin. From 2.6 to 3.11.
+effects = [
+	"+15% to Critical Strike Multiplier",
+	"15% increased Critical Strike Chance",
+]
+
+# From 2.6 to 3.12: Critical Strike Chance, Damage Over Time of the Assassin. The game no longer has it: put its effects on another passive.
+#   15% increased Damage over Time
+#   15% increased Critical Strike Chance
+
+# From 3.13 to 3.26: Critical Strike Chance, Damage Over Time of the Assassin. The game no longer has it: put its effects on another passive.
+#   10% increased Damage over Time
+#   15% increased Critical Strike Chance
+
+# From 2.6 to 3.12: Critical Strike Chance, Damage Over Time of the Assassin. The game no longer has it: put its effects on another passive.
+#   15% increased Damage over Time
+#   15% increased Critical Strike Chance
+
+# From 3.13 to 3.26: Critical Strike Chance, Damage Over Time of the Assassin. The game no longer has it: put its effects on another passive.
+#   10% increased Damage over Time
+#   15% increased Critical Strike Chance
+
+# From 3.8 to 3.12: Critical Strike Chance, Movement Speed of the Assassin. The game no longer has it: put its effects on another passive.
+#   4% increased Movement Speed
+#   15% increased Critical Strike Chance
+
+[passives.AscendancyAssassin1]
+# Critical Strike Chance, Power Charge Duration of the Assassin. From 2.6 to 3.12.
+effects = [
+	"10% increased Power Charge Duration",
+	"15% increased Critical Strike Chance",
+]
+
+# From 2.6 to 3.12: Critical Strike Chance, Power Charge Duration of the Assassin. The game no longer has it: put its effects on another passive.
+#   10% increased Power Charge Duration
+#   15% increased Critical Strike Chance
+
+# From 3.13 to 3.26: Critical Strike Chance, Power Charge Duration of the Assassin. The game no longer has it: put its effects on another passive.
+#   15% increased Power Charge Duration
+#   15% increased Critical Strike Chance
+
+# In 2.6: Deadly Infusion of the Assassin. The game no longer has it: put its effects on another passive.
+#   +8% to Critical Strike Multiplier per Power Charge
+#   +0.5% Critical Strike Chance per Power Charge
+
+# From 3.6 to 3.7: Deadly Infusion of the Assassin. The game no longer has it: put its effects on another passive.
+#   +8% to Critical Strike Multiplier per Power Charge
+#   +2% Critical Strike Chance while at maximum Power Charges
+#   +1 to Maximum Power Charges
+
+# From 3.8 to 3.11: Deadly Infusion of the Assassin. The game no longer has it: put its effects on another passive.
+#   +8% to Critical Strike Multiplier per Power Charge
+#   +2% Critical Strike Chance while at maximum Power Charges
+#   10% increased Movement Speed while at maximum Power Charges
+
+# In 3.12: Deadly Infusion of the Assassin. The game no longer has it: put its effects on another passive.
+#   +5% to Critical Strike Multiplier per Power Charge
+#   +1.5% Critical Strike Chance while at maximum Power Charges
+#   10% increased Movement Speed while at maximum Power Charges
+
+# From 3.13 to 3.26: Deadly Infusion of the Assassin. The game no longer has it: put its effects on another passive.
+#   +5% to Critical Strike Multiplier per Power Charge
+#   +1.5% Critical Strike Chance while at maximum Power Charges
+
+[passives.deathmarked]
+# Deathmarked of the Assassin. From 3.27 to 3.28.
+effects = [
+	"Trigger Level 30 Assassin's Mark on Attack Critical Strike against\na Rare or Unique Enemy and you have no Mark",
+	"Mark Skills Cost no Mana",
+	"Marked Enemy cannot Evade Attacks",
+]
+
+[passives.mistwalker]
+# Mistwalker of the Assassin. From 3.8 to 3.9.
+effects = [
+	"50% chance to gain Elusive on Critical Strike",
+	"20% increased Attack and Cast Speed while Elusive",
+	"8% reduced Damage taken while Elusive",
+	"25% increased Elusive Effect",
+	"You take no Extra Damage from Critical Strikes while Elusive",
+]
+
+[passives.mistwalker]
+# Mistwalker of the Assassin. From 3.10 to 3.12.
+effects = [
+	"50% chance to gain Elusive on Critical Strike",
+	"15% increased Attack and Cast Speed while Elusive",
+	"8% reduced Damage taken while Elusive",
+	"25% increased Elusive Effect",
+	"You take no Extra Damage from Critical Strikes while Elusive",
+]
+
+[passives.mistwalker]
+# Mistwalker of the Assassin. From 3.13 to 3.26.
+effects = [
+	"Gain Elusive on Critical Strike",
+	"50% increased Elusive Effect",
+	"You take no Extra Damage from Critical Strikes while Elusive",
+]
+
+[passives.mystical_infusion]
+# Mystical Infusion of the Assassin. From 3.27 to 3.28.
+effects = [
+	"Base Spell Critical Strike Chance of Spells is equal to that of Main Hand Weapon",
+]
+
+# In 2.6: Noxious Strike of the Assassin. The game no longer has it: put its effects on another passive.
+#   Attacks have 30% chance to cause Bleeding
+#   40% chance to Poison on Hit against Bleeding Enemies
+#   50% chance for Attacks to Maim on Hit against Poisoned Enemies
+#   30% increased Skill Effect Duration if you've Killed a Maimed Enemy Recently
+
+# From 3.6 to 3.7: Noxious Strike of the Assassin. The game no longer has it: put its effects on another passive.
+#   40% chance to Poison on Hit
+#   50% chance for Attacks to Maim on Hit against Poisoned Enemies
+#   +0.1% to Critical Strike Chance per Poison affecting Enemy, up to +2.0%
+#   5% increased Poison Duration for each Poison you have inflicted Recently
+
+# From 3.8 to 3.12: Noxious Strike of the Assassin. The game no longer has it: put its effects on another passive.
+#   +25% to Damage over Time Multiplier for Poison
+#   40% chance to Poison on Hit
+#   50% increased Damage with Poison
+#   5% increased Poison Duration for each Poison you have inflicted Recently
+#   Recover 0.5% of Life per Poison affecting Enemies you Kill
+
+# From 3.13 to 3.14: Noxious Strike of the Assassin. The game no longer has it: put its effects on another passive.
+#   +30% to Damage over Time Multiplier for Poison
+#   40% chance to Poison on Hit
+#   5% increased Poison Duration for each Poison you have inflicted Recently
+#   Recover 0.5% of Life per Poison affecting Enemies you Kill
+
+# From 3.15 to 3.26: Noxious Strike of the Assassin. The game no longer has it: put its effects on another passive.
+#   40% chance to Poison on Hit
+#   5% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of 100%
+#   Recover 0.5% of Life per Poison affecting Enemies you Kill
+
+[passives.opportunistic]
+# Opportunistic of the Assassin. From 3.6 to 3.7.
+effects = [
+	"20% increased Movement Speed if you've Killed Recently",
+	"Damage from your Critical Strikes cannot be Reflected",
+	"100% increased Damage while there is only one nearby Enemy",
+	"You take no Extra Damage from Critical Strikes while there is only one nearby Enemy",
+]
+
+[passives.opportunistic]
+# Opportunistic of the Assassin. From 3.8 to 3.9.
+effects = [
+	"20% increased Movement Speed if you've Killed Recently",
+	"Damage from your Critical Strikes cannot be Reflected",
+	"20% more Damage while there is at most one Rare or Unique Enemy nearby",
+	# Not in the game now: "10% reduced Damage taken while there are at least two Rare or Unique Enemies nearby"
+]
+
+[passives.opportunistic]
+# Opportunistic of the Assassin. From 3.10 to 3.12.
+effects = [
+	"20% increased Movement Speed if you've Killed Recently",
+	"Damage from your Critical Strikes cannot be Reflected",
+	"25% more Damage while there is at most one Rare or Unique Enemy nearby",
+	# Not in the game now: "10% reduced Damage taken while there are at least two Rare or Unique Enemies nearby"
+]
+
+[passives.opportunistic]
+# Opportunistic of the Assassin. From 3.13 to 3.26.
+effects = [
+	"Damage from your Critical Strikes cannot be Reflected",
+	"25% more Damage while there is at most one Rare or Unique Enemy nearby",
+	# Not in the game now: "20% reduced Damage taken while there are at least two Rare or Unique Enemies nearby"
+]
+
+[passives.opportunistic]
+# Opportunistic of the Assassin. In 3.27.
+effects = [
+	"Damage from your Critical Strikes cannot be Reflected",
+	"25% more Damage while there is at most one Rare or Unique Enemy nearby",
+	"35% less Damage taken while there are at least two Rare or Unique Enemies nearby",
+]
+
+[passives.toxic_delivery]
+# Toxic Delivery of the Assassin. In 2.6.
+effects = [
+	"10% reduced Damage taken from Damage Over Time",
+	# Not in the game now: "20% of Physical Damage gained as Extra Chaos Damage against"
+	# Not in the game now: "Bleeding Enemies"
+	"Poison you inflict with Critical Strikes deals 100% more Damage",
+	"Bleeding you inflict on Maimed Enemies deals 100% more Damage",
+]
+
+[passives.toxic_delivery]
+# Toxic Delivery of the Assassin. From 3.6 to 3.7.
+effects = [
+	"10% reduced Damage taken from Damage Over Time",
+	"Poison you inflict with Critical Strikes deals 30% more Damage",
+	"Gain 20% of Physical Damage as Extra Chaos Damage against\nPoisoned Enemies",
+	# Not in the game now: "Recover 0.5% of your maximum Life per Poison affecting Enemies you Kill"
+]
+
+[passives.toxic_delivery]
+# Toxic Delivery of the Assassin. From 3.8 to 3.12.
+effects = [
+	"10% reduced Damage taken from Damage Over Time",
+	"Poison you inflict with Critical Strikes deals 50% more Damage",
+	"+0.4% to Critical Strike Chance per Poison affecting Enemy, up to +2.0%",
+	"Gain 20% of Physical Damage as Extra Chaos Damage against\nPoisoned Enemies",
+]
+
+[passives.toxic_delivery]
+# Toxic Delivery of the Assassin. From 3.13 to 3.14.
+effects = [
+	"Poison you inflict with Critical Strikes deals 50% more Damage",
+	"+0.5% to Critical Strike Chance per Poison affecting Enemy, up to +2.0%",
+]
+
+[passives.toxic_delivery]
+# Toxic Delivery of the Assassin. From 3.15 to 3.26.
+effects = [
+	"Poison you inflict with Critical Strikes deals 25% more Damage",
+	"+0.5% to Critical Strike Chance per Poison affecting Enemy, up to +2.0%",
+]
+
+[passives.unstable_infusion]
+# Unstable Infusion of the Assassin. In 2.6.
+effects = [
+	"10% chance to gain a Power Charge on non-Critical Strike",
+]
+
+[passives.unstable_infusion]
+# Unstable Infusion of the Assassin. From 3.6 to 3.7.
+effects = [
+	"10% chance to gain a Power Charge on Critical Strike",
+	"20% chance to gain a Power Charge on non-Critical Strike",
+]
+
+[passives.unstable_infusion]
+# Unstable Infusion of the Assassin. From 3.8 to 3.26.
+effects = [
+	"10% chance to gain a Power Charge on Critical Strike",
+	"20% chance to gain a Power Charge on Non-Critical Strike",
+	"+1 to Maximum Power Charges",
+]

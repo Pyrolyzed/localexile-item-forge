@@ -1,0 +1,10 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.the_vivid_cat]
+# The Vivid Cat of the Oshabi. In 3.27.
+effects = [
+	"Elusive has 50% chance to be removed from you at 100% effect",
+	"50% increased Stealth while Elusive",
+]

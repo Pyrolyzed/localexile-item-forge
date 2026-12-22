@@ -1,0 +1,1318 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.abyssus]
+# Before 2.2.0.
+mods = [
+	"+(20-25) to all Attributes",
+	"Adds 40 to 60 Physical Damage to Attacks",
+	"+(100-150)% to Melee Critical Strike Multiplier",
+	"(100-120)% increased Armour",
+	"(40-50)% increased Physical Damage taken",
+]
+
+[uniques.abyssus]
+# Before 3.0.0.
+mods = [
+	"+(20-25) to all Attributes",
+	"Adds 40 to 60 Physical Damage to Attacks",
+	"+(150-225)% to Melee Critical Strike Multiplier",
+	"(100-120)% increased Armour",
+	"(40-50)% increased Physical Damage taken",
+]
+
+[uniques.the_baron]
+# Before 3.10.0.
+mods = [
+	"+2 to Level of Socketed Minion Gems",
+	"+(20-40) to Strength",
+	"Minions have 20% increased maximum Life",
+	"Half of your Strength is added to your Minions",
+	"+1 to maximum number of Raised Zombies per 300 Strength",
+	"With at least 1000 Strength, 20% of Damage dealt by your Raised Zombies is Leeched to you as Life",
+]
+
+[uniques.ezomyte_peak]
+# Before 3.19.0.
+mods = [
+	"20% increased Global Physical Damage",
+	"+(15-25) to Armour",
+	"+(25-50) to maximum Life",
+	"Cannot Evade Enemy Attacks",
+]
+
+[uniques.the_formless_flame]
+# Before 3.16.0.
+base = "Siege Helmet"
+mods = [
+	"+(100-120) to Armour",
+	"+(40-50) to maximum Life",
+	"-20 Fire Damage taken from Hits",
+]
+
+[uniques.the_formless_flame]
+# Before 3.21.0.
+base = "Siege Helmet"
+mods = [
+	"+(100-120) to Armour",
+	"+(40-50) to maximum Life",
+	"-20 Fire Damage taken from Hits",
+]
+
+[uniques.the_formless_inferno]
+# Before 3.16.0.
+mods = [
+	"(80-120)% increased Armour",
+	"+(40-50) to maximum Life",
+	"-30% to Fire Resistance",
+	"8% of Physical Damage from Hits taken as Fire Damage",
+]
+
+[uniques.the_formless_inferno]
+# Before 3.21.0.
+mods = [
+	"(80-120)% increased Armour",
+	"+(40-50) to maximum Life",
+	"-30% to Fire Resistance",
+	"8% of Physical Damage from Hits taken as Fire Damage",
+]
+
+[uniques.hrimnors_resolve]
+# Before 2.0.0.
+mods = [
+	"(10-30)% increased Fire Damage",
+	"(40-60)% increased Armour",
+	"+30% to Cold Resistance",
+	"50% chance to Avoid being Chilled",
+	"50% chance to Avoid being Frozen",
+]
+
+[uniques.hrimnors_resolve]
+# Before 2.6.0.
+mods = [
+	"(30-40)% increased Fire Damage",
+	"(100-120)% increased Armour",
+	"10% increased Stun and Block Recovery",
+	"+30% to Cold Resistance",
+	"50% chance to Avoid being Chilled",
+	"50% chance to Avoid being Frozen",
+]
+
+[uniques.assailum]
+# Before 3.21.0.
+mods = [
+	"Grants Level 20 Snipe Skill",
+	"Socketed Non-Channelling Bow Skills are Triggered by Snipe\nSocketed Triggered Bow Skills gain a 0.05 second Cooldown",
+	"+(350-500) to Accuracy Rating",
+	"+(350-500) to Evasion Rating",
+	"+(14-20)% chance to Suppress Spell Damage while Channelling",
+]
+
+[uniques.fairgraves_tricorne]
+# Before 3.19.0.
+mods = [
+	"Adds 6 to 12 Cold Damage to Attacks",
+	"70% increased Evasion Rating",
+	"+(15-30) to maximum Mana",
+	"+(20-30)% to Lightning Resistance",
+	"Cannot be Shocked",
+	"15% increased Stun and Block Recovery",
+]
+
+[uniques.heatshiver]
+# Before 3.0.0.
+mods = [
+	"+1 to Level of Socketed Fire Gems",
+	"+1 to Level of Socketed Cold Gems",
+	"(80-100)% increased Evasion Rating",
+	"60% increased Mana Regeneration Rate",
+	"-(20-10)% to Fire Resistance",
+	"-(20-10)% to Cold Resistance",
+]
+
+[uniques.heatshiver]
+# Before 3.19.0.
+mods = [
+	"(80-100)% increased Evasion Rating",
+	"60% increased Mana Regeneration Rate",
+	"+(20-30)% to Fire Resistance",
+	"+(20-30)% to Cold Resistance",
+	"(20-30)% increased Cold Damage if you have used a Fire Skill Recently",
+	"(20-30)% increased Fire Damage if you have used a Cold Skill Recently",
+]
+
+[uniques.heatshiver]
+# Before 3.23.0.
+mods = [
+	"(80-100)% increased Evasion Rating",
+	"60% increased Mana Regeneration Rate",
+	"+(20-30)% to Fire Resistance",
+	"+(20-30)% to Cold Resistance",
+	"Gain 1% of Cold Damage as Extra Fire Damage per 1% Chill Effect on Enemy",
+	"Gain 100% of Cold Damage as Extra Fire Damage against Frozen Enemies",
+]
+
+[uniques.obscurantis]
+# Before 3.5.0.
+mods = [
+	"+(300-500) to Accuracy Rating",
+	"(100-120)% increased Evasion Rating",
+	"+(50-80) to maximum Life",
+	"1% increased Projectile Attack Damage per 200 Accuracy Rating",
+]
+
+[uniques.starkonjas_head]
+# Before 2.6.0.
+mods = [
+	"+(30-50) to Dexterity",
+	"50% reduced Damage when on Low Life",
+	"10% increased Attack Speed",
+	"25% increased Global Critical Strike Chance",
+	"+(80-100) to maximum Life",
+	"50% increased Global Evasion Rating when on Low Life",
+]
+
+[uniques.asenaths_mark]
+# Before 2.6.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"50% increased Energy Shield",
+	"30% increased Mana Regeneration Rate",
+	"5% increased Movement Speed",
+]
+
+[uniques.asenaths_mark]
+# Before 3.19.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"+(30-50) to maximum Energy Shield",
+	"(10-15)% increased Stun and Block Recovery",
+	"30% increased Mana Regeneration Rate",
+	"5% increased Movement Speed",
+]
+
+[uniques.asenaths_chant]
+# Before 3.9.0.
+mods = [
+	"25% chance to Trigger a Socketed Spell when you Attack with a Bow, with a 0.3 second Cooldown",
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"+(100-120) to maximum Energy Shield",
+	"30% increased Mana Regeneration Rate",
+	"5% increased Movement Speed",
+	"(30-40)% increased Stun and Block Recovery",
+]
+
+[uniques.crown_of_eyes]
+# Before 3.7.0.
+mods = [
+	"+(200-250) to Accuracy Rating",
+	"(120-150)% increased Energy Shield",
+	"-30% to Fire Resistance",
+	"(0.4-0.8)% of Attack Damage Leeched as Life",
+	"(0.2-0.4)% of Attack Damage Leeched as Mana",
+	"Attacks have 150% Arcane Might",
+]
+
+[uniques.crown_of_thorns]
+# Before 1.2.0.
+mods = [
+	"+(12-24) to maximum Energy Shield",
+	"Reflects 5 Physical Damage to Melee Attackers",
+	"+5 Physical Damage taken from Attack Hits",
+	"Pain Attunement",
+]
+
+[uniques.crown_of_thorns]
+# Before 3.19.0.
+mods = [
+	"+(60-80) to maximum Energy Shield",
+	"Reflects 5 Physical Damage to Melee Attackers",
+	"+5 Physical Damage taken from Attack Hits",
+	"Pain Attunement",
+]
+
+[uniques.martyrs_crown]
+# Before 3.0.0.
+mods = [
+	"+(260-300) to maximum Energy Shield",
+	"Reflects 5 Physical Damage to Melee Attackers",
+	"+5 Physical Damage taken from Attack Hits",
+	"Pain Attunement",
+]
+
+[uniques.the_devouring_diadem]
+# Strength and Quality before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(10-25) to Strength",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(7-18)% to Quality",
+]
+
+[uniques.the_devouring_diadem]
+# Dexterity and Quality before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(10-25) to Dexterity",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(7-18)% to Quality",
+]
+
+[uniques.the_devouring_diadem]
+# Intelligence and Quality before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(10-25) to Intelligence",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(7-18)% to Quality",
+]
+
+[uniques.the_devouring_diadem]
+# Fire and Chaos Resistances before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"+(8-15)% to Fire and Chaos Resistances",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Cold and Chaos Resistances before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(8-15)% to Cold and Chaos Resistances",
+]
+
+[uniques.the_devouring_diadem]
+# Lightning and Chaos Resistances before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(8-15)% to Lightning and Chaos Resistances",
+]
+
+[uniques.the_devouring_diadem]
+# Strength and Dexterity before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(6-17) to Strength and Dexterity",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Dexterity and Intelligence before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(6-17) to Dexterity and Intelligence",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Strength and Intelligence before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(6-17) to Strength and Intelligence",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Mine Laying Speed before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	# Not in the game now: "(7-12)% increased Mine Laying Speed"
+]
+
+[uniques.the_devouring_diadem]
+# Focus Spell Trigger before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	# Not in the game now: "Trigger Socketed Spells when you Focus"
+]
+
+[uniques.the_devouring_diadem]
+# Focus Ailment Duration before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"(81-140)% increased Duration of Ailments you inflict while Focused",
+]
+
+[uniques.the_devouring_diadem]
+# Avoid Elemental Damage before 3.16.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 40% reduced Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	# Not in the game now: "(6-9)% chance to Avoid Elemental Damage from Hits during Soul Gain Prevention"
+]
+
+[uniques.the_devouring_diadem]
+# Focus Ailment Duration before 3.19.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"(161-180)% increased Duration of Ailments you inflict while Focused",
+]
+
+[uniques.the_devouring_diadem]
+# Focus Ailment Duration before 3.22.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"(81-90)% increased Duration of Ailments you inflict while Focused",
+]
+
+[uniques.the_devouring_diadem]
+# Fire and Chaos Resistances before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"+(16-20)% to Fire and Chaos Resistances",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Cold and Chaos Resistances before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(16-20)% to Cold and Chaos Resistances",
+]
+
+[uniques.the_devouring_diadem]
+# Lightning and Chaos Resistances before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"+(16-20)% to Lightning and Chaos Resistances",
+]
+
+[uniques.the_devouring_diadem]
+# Strength and Dexterity before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(31-35) to Strength and Dexterity",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Dexterity and Intelligence before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(31-35) to Dexterity and Intelligence",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Strength and Intelligence before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"+(31-35) to Strength and Intelligence",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+]
+
+[uniques.the_devouring_diadem]
+# Mine Laying Speed before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	# Not in the game now: "(14-16)% increased Mine Laying Speed"
+]
+
+[uniques.the_devouring_diadem]
+# Focus Spell Trigger before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Focus has (5-8)% increased Cooldown Recovery Rate",
+	"Eldritch Battery",
+	# Not in the game now: "Trigger Socketed Spells when you Focus, with a 0.25 second Cooldown"
+]
+
+[uniques.the_devouring_diadem]
+# Focus Ailment Duration before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	"(36-40)% increased Duration of Ailments you inflict while Focused",
+]
+
+[uniques.the_devouring_diadem]
+# Avoid Elemental Damage before 3.26.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems have 25% increased Reservation Efficiency",
+	"Trigger Level 15 Feast of Flesh every 5 seconds",
+	"(180-220)% increased Energy Shield",
+	"10% chance for Energy Shield Recharge to start when you use a Skill",
+	"Eldritch Battery",
+	# Not in the game now: "(10-12)% chance to Avoid Elemental Damage from Hits during Soul Gain Prevention"
+]
+
+[uniques.doedres_scorn]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"+(20-30) to Intelligence",
+	"20% increased Elemental Damage",
+	"(10-20)% increased Damage with Hits and Ailments per Curse on Enemy",
+	"Curse Skills have (30-50)% increased Skill Effect Duration",
+]
+
+[uniques.doedres_scorn]
+# Before 3.19.0.
+mods = [
+	"+2 to Level of Socketed Curse Gems",
+	"+(20-30) to Intelligence",
+	"+(100-120) to maximum Energy Shield",
+	"20% increased Elemental Damage",
+	"(10-20)% increased Damage with Hits and Ailments per Curse on Enemy",
+	"Curse Skills have (30-50)% increased Skill Effect Duration",
+]
+
+[uniques.flamesight]
+# Before 3.19.0.
+mods = [
+	"(240-280)% increased Energy Shield",
+	"+(30-40)% to Fire Resistance",
+	"(30-40)% increased Elemental Damage",
+	"25% chance to Scorch Enemies",
+	"Cannot inflict Ignite",
+	"10% increased Elemental Damage per Sextant affecting the area",
+]
+
+[uniques.galesight]
+# Before 3.19.0.
+mods = [
+	"(240-280)% increased Energy Shield",
+	"+(30-40)% to Cold Resistance",
+	"(30-40)% increased Elemental Damage",
+	"25% chance to inflict Brittle",
+	"Cannot inflict Freeze or Chill",
+	"10% increased Elemental Damage per Sextant affecting the area",
+]
+
+[uniques.indigon]
+# Before 3.5.0.
+mods = [
+	"(150-180)% increased Energy Shield",
+	"(6-10)% increased maximum Mana",
+	"Recover (8-10)% of Life when you use a Mana Flask",
+	"Non-instant Mana Recovery from Flasks is also Recovered as Life",
+	"(50-60)% increased Cost of Skills for each 200 total Mana Spent Recently",
+	"(50-60)% increased Spell Damage for each 200 total Mana you have Spent Recently, up to 2000%",
+]
+
+[uniques.mark_of_the_red_covenant]
+# Before 3.11.0.
+mods = [
+	"+(30-50) to maximum Energy Shield",
+	"(10-15)% increased Stun and Block Recovery",
+	"Minions have (10-15)% increased Movement Speed",
+	"75% reduced Maximum number of Summoned Raging Spirits",
+	"Summoned Raging Spirits' Hits always Ignite",
+	"Summoned Raging Spirits refresh their Duration when they Kill an Ignited Enemy",
+]
+
+[uniques.mark_of_the_red_covenant]
+# Before 3.19.0.
+mods = [
+	"+(30-50) to maximum Energy Shield",
+	"(10-15)% increased Stun and Block Recovery",
+	"Minions have (25-45)% increased Movement Speed",
+	"Summoned Raging Spirits deal (130-150)% increased Damage",
+	"75% reduced Maximum number of Summoned Raging Spirits",
+	"Summoned Raging Spirits' Hits always Ignite",
+	"Summoned Raging Spirits' Melee Strikes deal Fire-only Splash\nDamage to Surrounding Targets",
+]
+
+[uniques.rime_gaze]
+# Before 2.0.0.
+mods = [
+	"Socketed Gems are Supported by Level 15 Concentrated Effect",
+	"10% increased Cold Damage",
+	"(100-120)% increased Energy Shield",
+	"50% reduced Energy Shield Recharge Rate",
+	"+(40-60) to maximum Mana",
+]
+
+[uniques.rime_gaze]
+# Before 2.6.0.
+mods = [
+	"Socketed Gems are Supported by Level 15 Concentrated Effect",
+	"30% increased Cold Damage",
+	"(100-120)% increased Energy Shield",
+	"50% reduced Energy Shield Recharge Rate",
+	"+(40-60) to maximum Mana",
+]
+
+[uniques.rime_gaze]
+# Before 3.5.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Concentrated Effect",
+	"30% increased Cold Damage",
+	"(180-200)% increased Energy Shield",
+	"50% reduced Energy Shield Recharge Rate",
+	"+(40-60) to maximum Mana",
+]
+
+[uniques.rime_gaze]
+# Before 3.16.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Concentrated Effect",
+	"+(16-22)% to Cold Damage over Time Multiplier",
+	"30% increased Cold Damage",
+	"(180-200)% increased Energy Shield",
+	"50% reduced Energy Shield Recharge Rate",
+	"+(40-60) to maximum Mana",
+]
+
+[uniques.rime_gaze]
+# Before 3.19.0.
+mods = [
+	"Socketed Gems are Supported by Level 20 Concentrated Effect",
+	"+(16-22)% to Cold Damage over Time Multiplier",
+	"30% increased Cold Damage",
+	"(140-160)% increased Energy Shield",
+	"50% reduced Energy Shield Recharge Rate",
+	"+(40-60) to maximum Mana",
+]
+
+[uniques.thundersight]
+# Before 3.19.0.
+mods = [
+	"(240-280)% increased Energy Shield",
+	"+(30-40)% to Lightning Resistance",
+	"(30-40)% increased Elemental Damage",
+	"25% chance to Sap Enemies",
+	"Cannot inflict Shock",
+	"10% increased Elemental Damage per Sextant affecting the area",
+]
+
+[uniques.wraithlord]
+# Before 3.19.0.
+mods = [
+	"+2 to Level of Socketed Minion Gems",
+	"(120-150)% increased Energy Shield",
+	"Minions Regenerate 1% of Life per second",
+	"+1000 to Spectre maximum Life",
+]
+
+[uniques.wraithlord]
+# Before 3.24.0.
+mods = [
+	"+2 to Level of Socketed Minion Gems",
+	"(120-150)% increased Energy Shield",
+	"+2 to maximum number of Spectres",
+	"You cannot have Non-Spectre Minions",
+]
+
+[uniques.ylfebans_trickery]
+# Before 2.6.0.
+mods = [
+	"Adds 1 to (60-80) Lightning Damage to Spells and Attacks",
+	"(130-170)% increased Energy Shield",
+	"+(25-35)% to Lightning Resistance",
+	"5% chance to create Shocked Ground when Hit",
+	"10% chance to Curse non-Cursed Enemies with a random Hex on Hit",
+]
+
+[uniques.ylfebans_trickery]
+# Before 3.20.0.
+mods = [
+	"Trigger Level 10 Shock Ground when Hit",
+	"Adds 1 to (60-80) Lightning Damage to Spells and Attacks",
+	"(130-170)% increased Energy Shield",
+	"+(25-35)% to Lightning Resistance",
+	"20% chance to Curse non-Cursed Enemies with a random Hex on Hit",
+]
+
+[uniques.the_bringer_of_rain]
+# Before 1.1.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Melee Physical Damage",
+	"Socketed Gems are Supported by Level 18 Faster Attacks",
+	"Socketed Gems are supported by Level 18 Blind",
+	"15% Chance to Block Attack Damage",
+	"Adds 20 to 30 Physical Damage to Attacks",
+	"(200-300)% increased Armour and Evasion",
+	"+(200-220) to maximum Life",
+	"10% chance to gain an Endurance Charge when you Block",
+	"Can't use Chest armour",
+	"Extra gore",
+]
+
+[uniques.the_bringer_of_rain]
+# Before 1.3.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Melee Physical Damage",
+	"Socketed Gems are Supported by Level 12 Faster Attacks",
+	"Socketed Gems are supported by Level 6 Blind",
+	"15% Chance to Block Attack Damage",
+	"Adds 20 to 30 Physical Damage to Attacks",
+	"(200-300)% increased Armour and Evasion",
+	"+(120-160) to maximum Life",
+	"10% chance to gain an Endurance Charge when you Block",
+	"Can't use Chest armour",
+	"Extra gore",
+]
+
+[uniques.the_bringer_of_rain]
+# Before 3.5.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Melee Physical Damage",
+	"Socketed Gems are Supported by Level 12 Faster Attacks",
+	"Socketed Gems are supported by Level 6 Blind",
+	"6% Chance to Block Attack Damage",
+	"Adds 20 to 30 Physical Damage to Attacks",
+	"(200-300)% increased Armour and Evasion",
+	"+(120-160) to maximum Life",
+	"20% chance to gain an Endurance Charge when you Block",
+	"Can't use Chest armour",
+	"Extra gore",
+]
+
+[uniques.the_bringer_of_rain]
+# Before 3.19.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Melee Physical Damage",
+	"Socketed Gems are Supported by Level 18 Faster Attacks",
+	"Socketed Gems are supported by Level 18 Blind",
+	"6% Chance to Block Attack Damage",
+	"Adds 20 to 30 Physical Damage to Attacks",
+	"(200-300)% increased Armour and Evasion",
+	"+(200-220) to maximum Life",
+	"20% chance to gain an Endurance Charge when you Block",
+	"Can't use Chest armour",
+	"Extra gore",
+]
+
+[uniques.deidbell]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"+(20-30) to Dexterity",
+	"20% increased Melee Damage",
+	"+(200-300) to Armour",
+	"Cannot Leech when on Low Life",
+]
+
+[uniques.deidbell]
+# Before 3.19.0.
+mods = [
+	"+(20-30) to Strength",
+	"+(20-30) to Dexterity",
+	"20% increased Melee Damage",
+	"Adds 10 to 20 Physical Damage to Attacks",
+	"+(200-300) to Armour",
+	"Cannot Leech when on Low Life",
+]
+
+[uniques.deidbellow]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"+(20-30) to Dexterity",
+	"20% increased Melee Damage",
+	"+(200-300) to Armour",
+	"Cannot Leech when on Low Life",
+	"If you've Warcried Recently, you and nearby allies have 20% increased Attack, Cast and Movement Speed",
+]
+
+[uniques.the_peregrine]
+# Before 2.6.0.
+mods = [
+	"+100 to Accuracy Rating",
+	"(40-60)% increased Armour and Evasion",
+	"(20-30)% increased Rarity of Items found",
+	"+30% to Lightning Resistance",
+	"0.2% of Physical Attack Damage Leeched as Mana",
+	"10% increased Movement Speed",
+]
+
+[uniques.the_peregrine]
+# Before 3.7.0.
+mods = [
+	"+300 to Accuracy Rating",
+	"(40-60)% increased Armour and Evasion",
+	"(20-30)% increased Rarity of Items found",
+	"+30% to Lightning Resistance",
+	"0.4% of Attack Damage Leeched as Mana",
+	"10% increased Movement Speed",
+]
+
+[uniques.skullhead]
+# Before 2.6.0.
+mods = [
+	"(60-80)% increased Armour and Evasion",
+	"+(50-70) to maximum Life",
+	"+(50-70) to maximum Mana",
+	"Minions have +10% Chance to Block Attack Damage",
+	"Minions have +(300-350) to Armour",
+	"Minions Regenerate 2% of Life per second",
+]
+
+[uniques.skullhead]
+# Before 3.19.0.
+mods = [
+	"(60-80)% increased Armour and Evasion",
+	"+(50-70) to maximum Life",
+	"+(50-70) to maximum Mana",
+	"+(10-20)% to all Elemental Resistances",
+	"Minions have +10% Chance to Block Attack Damage",
+	"Minions have +(300-350) to Armour",
+	"Minions Regenerate 2% of Life per second",
+]
+
+[uniques.the_brine_crown]
+# Before 3.5.0.
+mods = [
+	"(100-120)% increased Armour and Energy Shield",
+	"+(50-70) to maximum Life",
+	"+(30-50)% to Cold Resistance",
+	"Cannot be Frozen",
+	"+800 Armour while stationary",
+	"60% increased Mana Regeneration Rate while stationary",
+	"15% chance to create Chilled Ground when Hit with an Attack",
+]
+
+[uniques.the_brine_crown]
+# Before 3.19.0.
+mods = [
+	"(240-300)% increased Armour and Energy Shield",
+	"+(80-100) to maximum Life",
+	"+(30-50)% to Cold Resistance",
+	"Cannot be Frozen",
+	"5% reduced Cold Damage taken",
+	"+1500 Armour while stationary",
+	"60% increased Mana Regeneration Rate while stationary",
+	"15% chance to create Chilled Ground when Hit with an Attack",
+]
+
+[uniques.the_broken_crown]
+# Before 2.6.0.
+mods = [
+	"Socketed Gems are supported by Level 20 Cast on Death",
+	"+(10-15) to all Attributes",
+	"20% increased Damage when on Low Life",
+	"(60-100)% increased Armour and Energy Shield",
+	"+(20-30) to maximum Energy Shield",
+	"20% reduced Mana Regeneration Rate",
+	"+(43-61)% to Chaos Resistance",
+]
+
+[uniques.the_broken_crown]
+# Before 3.0.0.
+mods = [
+	"Socketed Gems are supported by Level 20 Cast on Death",
+	"+(10-15) to all Attributes",
+	"20% increased Damage when on Low Life",
+	"(60-100)% increased Armour and Energy Shield",
+	"+(70-90) to maximum Energy Shield",
+	"20% reduced Mana Regeneration Rate",
+	"+(43-61)% to Chaos Resistance",
+]
+
+[uniques.craiceanns_chitin]
+# Before 3.4.0.
+mods = [
+	"(140-180)% increased Armour and Energy Shield",
+	"(4-7)% increased maximum Life",
+	"+(7-9)% Chance to Block Spell Damage",
+	"Cannot lose Crab Barriers if you have lost Crab Barriers Recently",
+	"+3% Chance to Block Attack Damage while you have at least 5 Crab Barriers",
+	"+5% Chance to Block Attack Damage while you have at least 10 Crab Barriers",
+]
+
+[uniques.crown_of_the_tyrant]
+# Before 3.11.0.
+mods = [
+	"Has 1 Socket",
+	"+(50-100) to maximum Life",
+	# Not in the game now: "Nearby Enemies have -10% to all Resistances"
+	"You and Nearby Allies have 64 to 96 added Fire Damage per Red Socket",
+	"You and Nearby Allies have 56 to 88 added Cold Damage per Green Socket",
+	"You and Nearby Allies have 16 to 144 added Lightning Damage per Blue Socket",
+	"You and Nearby Allies have 47 to 61 added Chaos Damage per White Socket",
+]
+
+[uniques.geofris_crest]
+# Before 3.17.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"+(15-20)% to Fire Resistance",
+	"+(15-20)% to Cold Resistance",
+	"+(15-20)% to Lightning Resistance",
+	"+(20-30)% to Chaos Resistance",
+]
+
+[uniques.geofris_crest]
+# Before 3.19.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"(60-80)% increased Armour and Energy Shield",
+	"+(15-20)% to Fire Resistance",
+	"+(15-20)% to Cold Resistance",
+	"+(15-20)% to Lightning Resistance",
+	"+(20-30)% to Chaos Resistance",
+	"+1 to maximum number of Summoned Holy Relics",
+	"Summoned Holy Relics have (20-25)% reduced Cooldown Recovery Rate",
+]
+
+[uniques.honourhome]
+# Before 3.7.0.
+mods = [
+	"Adds 1 to 13 Lightning Damage to Spells and Attacks",
+	"(40-50)% increased Armour and Energy Shield",
+	"+(10-20)% to all Elemental Resistances",
+	"+20% to all Elemental Resistances while on Low Life",
+	"20% reduced Mana Cost of Skills when on Low Life",
+]
+
+[uniques.honourhome]
+# Before 3.19.0.
+mods = [
+	"+(1-2) to Level of Socketed Gems",
+	"Adds 1 to 13 Lightning Damage to Spells and Attacks",
+	"(100-150)% increased Armour and Energy Shield",
+	"(10-20)% increased Rarity of Items found",
+	"(10-20)% reduced Mana Cost of Skills",
+]
+
+[uniques.honourhome]
+# Before 3.29.0.
+mods = [
+	"+2 to Level of Socketed Gems",
+	"Adds 1 to 30 Lightning Damage to Spells and Attacks",
+	"(100-150)% increased Armour and Energy Shield",
+	"(10-20)% increased Rarity of Items found",
+	"(10-20)% reduced Mana Cost of Skills",
+]
+
+[uniques.kitavas_thirst]
+# Before 3.11.0.
+mods = [
+	"30% chance to Trigger Socketed Spells when you Spend at least 100 Mana on an\nUpfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown",
+	"15% reduced Cast Speed",
+	"(70-80)% increased Armour and Energy Shield",
+	"+(30-50) to maximum Mana",
+]
+
+[uniques.lightpoacher]
+# One Abyssal Socket (before 3.21.0).
+mods = [
+	"Has 1 Abyssal Socket",
+	"Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge",
+	"+(10-15)% to all Elemental Resistances",
+	"+1 to Maximum Spirit Charges per Abyss Jewel affecting you",
+	"(15-20)% chance to gain a Spirit Charge on Kill",
+	"Recover (4-5)% of Life when you lose a Spirit Charge",
+]
+
+[uniques.lightpoacher]
+# Two Abyssal Sockets (before 3.21.0).
+mods = [
+	"Has 2 Abyssal Sockets",
+	"Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge",
+	"+(10-15)% to all Elemental Resistances",
+	"+1 to Maximum Spirit Charges per Abyss Jewel affecting you",
+	"(15-20)% chance to gain a Spirit Charge on Kill",
+	"Recover (4-5)% of Life when you lose a Spirit Charge",
+]
+
+[uniques.malachais_vision]
+# Before 3.0.0.
+mods = [
+	"Adds (13-17) to (29-37) Chaos Damage",
+	"+(200-250) to maximum Energy Shield",
+	"+(32-40)% to Cold Resistance",
+	"+(15-20)% to Lightning Resistance",
+	"Regenerate 100 Energy Shield per second if all Equipped items are Corrupted",
+	"Regenerate 35 Mana per second if all Equipped Items are Corrupted",
+]
+
+[uniques.malachais_vision]
+# Before 3.11.0.
+mods = [
+	"Adds (13-17) to (29-37) Chaos Damage",
+	"+(150-200) to maximum Energy Shield",
+	"+(32-40)% to Cold Resistance",
+	"+(15-20)% to Lightning Resistance",
+	"Regenerate 100 Energy Shield per second if all Equipped items are Corrupted",
+	"Regenerate 35 Mana per second if all Equipped Items are Corrupted",
+]
+
+[uniques.malachais_vision]
+# Before 3.19.0.
+mods = [
+	"Adds (13-17) to (29-37) Chaos Damage",
+	"+(150-200) to maximum Energy Shield",
+	"+(32-40)% to Cold Resistance",
+	"+(15-20)% to Lightning Resistance",
+	"Regenerate 250 Energy Shield per second if all Equipped items are Corrupted",
+	"Regenerate 35 Mana per second if all Equipped Items are Corrupted",
+]
+
+[uniques.mask_of_the_spirit_drinker]
+# Before 3.14.0.
+base = "Crusader Helmet"
+mods = [
+	"(60-80)% increased Armour and Energy Shield",
+	"+(30-50) to maximum Life",
+	"Cannot gain Energy Shield",
+	"Regenerate 50 Life per second if you have at least 500 Maximum Energy Shield",
+	"Regenerate 100 Life per second if you have at least 1000 Maximum Energy Shield",
+	"Regenerate 150 Life per second if you have at least 1500 Maximum Energy Shield",
+	"Your Energy Shield starts at zero",
+]
+
+[uniques.mask_of_the_tribunal]
+# Before 3.16.0.
+mods = [
+	"+(25-30) to all Attributes",
+	"(150-200)% increased Armour and Energy Shield",
+	"Nearby Allies have (4-6)% increased Defences per 100 Strength you have",
+	"Nearby Allies have +(6-8)% to Critical Strike Multiplier per 100 Dexterity you have",
+	"Nearby Allies have (2-4)% increased Cast Speed per 100 Intelligence you have",
+	"2% increased Mana Reservation Efficiency of Skills per 250 total Attributes",
+]
+
+[uniques.mask_of_the_tribunal]
+# Before 3.29.0.
+mods = [
+	"+(25-30) to all Attributes",
+	"(150-200)% increased Armour and Energy Shield",
+	"Nearby Allies have 1% Chance to Block Attack Damage per 100 Strength you have",
+	"Nearby Allies have +(6-8)% to Critical Strike Multiplier per 100 Dexterity you have",
+	"Nearby Allies have (2-4)% increased Cast Speed per 100 Intelligence you have",
+	"2% increased Mana Reservation Efficiency of Skills per 250 total Attributes",
+]
+
+[uniques.maw_of_mischief]
+# Before 3.29.0.
+mods = [
+	"Grants Level 20 Death Wish Skill",
+	"+(45-65) to maximum Life",
+	"(20-30)% reduced Mana Cost of Minion Skills",
+	"Minions are Aggressive",
+]
+
+[uniques.mindspiral]
+# Before 3.0.0.
+mods = [
+	"(10-15)% increased Cold Damage",
+	"(10-15)% increased Lightning Damage",
+	"+(100-150) to maximum Mana",
+	"Enemies Cannot Leech Mana From you",
+	"(5-10)% of Damage taken Recouped as Mana",
+	"Cannot Leech Mana",
+]
+
+[uniques.mindspiral]
+# Before 3.19.0.
+mods = [
+	"(10-15)% increased Cold Damage",
+	"(10-15)% increased Lightning Damage",
+	"+(100-120) to maximum Mana",
+	"Gain (5-10)% of Maximum Mana as Extra Maximum Energy Shield",
+	"Enemies Cannot Leech Mana From you",
+	"(5-10)% of Damage taken Recouped as Mana",
+	"Cannot Leech Mana",
+]
+
+[uniques.ravenous_passion]
+# Before 3.25.0.
+mods = [
+	"+(30-50) to Strength",
+	"(80-120)% increased Armour and Energy Shield",
+	"Gain (10-15) Rage after Spending a total of 200 Mana",
+	"Rage grants Spell Damage instead of Attack Damage",
+]
+
+[uniques.volls_vision]
+# Before 3.19.0.
+mods = [
+	"+(260-300) to Armour",
+	"+(26-32)% to Fire Resistance",
+	"+(8-16)% to Chaos Resistance",
+	"20% increased Light Radius",
+	"(8-12)% increased Maximum Life if no Equipped Items are Corrupted",
+	"Regenerate 100 Life per second if no Equipped Items are Corrupted",
+]
+
+[uniques.crown_of_the_pale_king]
+# Before 2.6.0.
+mods = [
+	"(150-200)% increased Evasion and Energy Shield",
+	"(0.4-0.8)% of Physical Attack Damage Leeched as Life",
+	"Reflects 100 to 150 Physical Damage to Melee Attackers",
+	"30% of Damage you Reflect to Enemies when Hit is leeched as Life",
+]
+
+[uniques.crown_of_the_pale_king]
+# Before 3.19.0.
+mods = [
+	"(150-200)% increased Evasion and Energy Shield",
+	"+(60-80) to maximum Life",
+	"(0.4-0.8)% of Physical Attack Damage Leeched as Life",
+	"Reflects 100 to 150 Physical Damage to Melee Attackers",
+	"30% of Damage you Reflect to Enemies when Hit is leeched as Life",
+]
+
+[uniques.the_gull]
+# Before 2.6.0.
+mods = [
+	"(120-150)% increased Evasion and Energy Shield",
+	"+(30-40) to maximum Mana",
+	"Gain (15-20) Life per Enemy Killed",
+	"Gain (10-15) Energy Shield per Enemy Killed",
+	"75% increased Effect of Shrine Buffs on you",
+	"50% increased Duration of Shrine Effects on you",
+]
+
+[uniques.the_gull]
+# Before 3.0.0.
+mods = [
+	"Trigger Level 1 Create Lesser Shrine when you Kill an Enemy",
+	"(120-150)% increased Evasion and Energy Shield",
+	"+(40-65) to maximum Energy Shield",
+	"+(60-80) to maximum Life",
+	"+(30-40)% to Cold Resistance",
+	"75% increased Effect of Shrine Buffs on you",
+	"50% increased Duration of Shrine Effects on you",
+]
+
+[uniques.the_gull]
+# Before 3.29.0.
+mods = [
+	"Trigger Level 1 Create Lesser Shrine when you Kill an Enemy",
+	"(120-150)% increased Evasion and Energy Shield",
+	"+(30-45) to maximum Energy Shield",
+	"+(60-80) to maximum Life",
+	"+(30-40)% to Cold Resistance",
+	"75% increased Effect of Shrine Buffs on you",
+	"50% increased Duration of Shrine Effects on you",
+]
+
+[uniques.heretics_veil]
+# Before 2.6.0.
+mods = [
+	"+2 to Level of Socketed Curse Gems",
+	"Socketed Gems are Supported by Level 22 Blasphemy",
+	"Socketed Curse Gems have 30% increased Reservation Efficiency",
+	"(130-150)% increased Evasion and Energy Shield",
+	"+(40-50) to maximum Energy Shield",
+]
+
+[uniques.heretics_veil]
+# Before 3.0.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"Socketed Gems are Supported by Level 22 Blasphemy",
+	"Socketed Curse Gems have 30% increased Reservation Efficiency",
+	"(130-150)% increased Evasion and Energy Shield",
+	"+(40-50) to maximum Energy Shield",
+]
+
+[uniques.heretics_veil]
+# Before 3.20.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"Socketed Gems are Supported by Level 22 Blasphemy",
+	"Socketed Curse Gems have 30% increased Reservation Efficiency",
+	"(90-110)% increased Evasion and Energy Shield",
+	"+(40-50) to maximum Energy Shield",
+]
+
+[uniques.leer_cast]
+# Before 3.19.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"30% reduced Damage",
+	"+(20-30) to maximum Life",
+	"+(20-30) to maximum Mana",
+	"You and nearby allies gain 15% increased Damage",
+]
+
+[uniques.replica_leer_cast]
+# Before 3.19.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"+(20-30) to maximum Life",
+	"+(20-30) to maximum Mana",
+	"60% reduced Mana Regeneration Rate",
+	# Not in the game now: "You and nearby Allies have 30% increased Mana Regeneration Rate"
+]
+
+[uniques.malachais_simula]
+# Before 1.0.0.
+mods = [
+	"+20 to Strength",
+	"(15-30)% increased Spell Damage",
+	"(20-30)% increased Lightning Damage",
+	"+10% to Lightning Resistance",
+	"100% reduced Mana Cost of Skills",
+	"Blood Magic",
+]
+
+[uniques.malachais_simula]
+# Before 2.0.0.
+mods = [
+	"+20 to Strength",
+	"(15-30)% increased Spell Damage",
+	"(20-30)% increased Lightning Damage",
+	"+10% to Lightning Resistance",
+	"20% reduced Mana Cost of Skills",
+	"Blood Magic",
+]
+
+[uniques.malachais_simula]
+# Before 3.7.0.
+mods = [
+	"+20 to Strength",
+	"(15-30)% increased Spell Damage",
+	"(20-30)% increased Lightning Damage",
+	"+10% to Lightning Resistance",
+	"Blood Magic",
+]
+
+[uniques.malachais_simula]
+# Before 3.17.0.
+mods = [
+	"+20 to Strength",
+	"(15-30)% increased Spell Damage",
+	"(20-30)% increased Lightning Damage",
+	"+10% to Lightning Resistance",
+	"Blood Magic",
+	"Blood Magic",
+]
+
+[uniques.malachais_simula]
+# Before 3.19.0.
+mods = [
+	"+20 to Strength",
+	"(15-30)% increased Spell Damage",
+	"(20-30)% increased Lightning Damage",
+	"+10% to Lightning Resistance",
+	"Blood Magic",
+]
+
+[uniques.mind_of_the_council]
+# Before 3.10.0.
+mods = [
+	"(230-260)% increased Evasion and Energy Shield",
+	"(20-30)% increased maximum Mana",
+	"10% chance to Shock",
+	"+20% chance to be Shocked",
+	"30% of Lightning Damage is taken from Mana before Life",
+	"Recover 3% of Mana when you Shock an Enemy",
+]
+
+[uniques.faithguard]
+# Before 3.19.0.
+mods = [
+	"+(20-30) to Intelligence",
+	"(25-35)% increased Ward",
+	"(20-30)% faster Restoration of Ward",
+	"(15-25)% increased Light Radius",
+	"Increases and Reductions to Maximum Energy Shield instead apply to Ward",
+]

@@ -41,6 +41,10 @@ public sealed partial class ModText
 
     public bool Described(string stat) => _byStat.ContainsKey(stat);
 
+    /// <summary>Whether a line says something about the stat when an item has these.</summary>
+    public bool Says(IReadOnlyList<StatRange> stats, string stat) => _byStat.TryGetValue(stat, out var description)
+        && Word([.. stats.Where(s => description.Stats.Contains(s.Stat))]).Count > 0;
+
     // ---- Words ----
 
     /// <summary>The lines an item shows for these stats.</summary>
@@ -198,6 +202,48 @@ public sealed partial class ModText
         }
     }
 
+    /// <summary>What these stats read as, to compare with a written line.</summary>
+    public Line Worded(IReadOnlyList<StatRange> ranges) => Read(string.Join(' ', Word(ranges)));
+
+    /// <summary>A modifier's ranges with the words' numbers, or null when it can't read so.</summary>
+    /// <param name="drop">Whether what the words leave out goes to 0; else they have to say all the modifier does.</param>
+    public List<StatRange>? Fit(List<StatRange> stock, string words, bool drop = false)
+    {
+        var line = Read(words);
+        if (Same(Worded(stock), line)) return stock;
+        foreach (var reading in Readings(words, stat => stock.FirstOrDefault(s => s.Stat == stat) is { Stat: not null } s ? s : null))
+        {
+            if (!reading.Where(r => r is not { Min: 0, Max: 0 }).All(r => stock.Any(s => s.Stat == r.Stat))) continue;
+            foreach (bool dropping in drop ? new[] { false, true } : [false])
+            {
+                var ranges = stock.Select(s => reading.FirstOrDefault(r => r.Stat == s.Stat) is { Stat: not null } r ? r
+                    : dropping && Says(stock, s.Stat) ? new(s.Stat, 0, 0) : s).ToList();
+                if (Same(Worded(ranges), line)) return ranges;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Every way to read the words: each description takes one line or a few, and their stats are put together.</summary>
+    public IEnumerable<List<StatRange>> Readings(string words, Func<string, StatRange?>? stock)
+    {
+        string[] lines = [.. words.Replace("\r", "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0)];
+        int left = 500;
+        return From(0);
+
+        IEnumerable<List<StatRange>> From(int at)
+        {
+            if (at == lines.Length) { yield return []; yield break; }
+            for (int take = 1; take <= Math.Min(LongestDescription, lines.Length - at); take++)
+                foreach (var first in Parse(Read(string.Join(' ', lines, at, take)), stock))
+                    foreach (var rest in From(at + take))
+                    {
+                        if (left-- <= 0) yield break;
+                        if (!rest.Any(r => first.Any(f => f.Stat == r.Stat))) yield return [.. first, .. rest];
+                    }
+        }
+    }
+
     /// <summary>How many lines of an item one description can take.</summary>
     public const int LongestDescription = 4;
 
@@ -257,7 +303,7 @@ public sealed partial class ModText
         decimal value = shown;
         foreach (string name in handlers.Reverse())
             if (Changes.TryGetValue(name, out var c)) value = (value - c.Plus) * c.Over / c.Times;
-        if (Math.Abs(value) > int.MaxValue) return null;
+        if (Math.Abs(value) > 1_000_000_000) return null;
         int whole = (int)Math.Round(value, MidpointRounding.AwayFromZero);
         return Show(handlers, whole) == shown ? whole : null;
     }

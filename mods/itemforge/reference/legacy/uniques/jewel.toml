@@ -1,0 +1,680 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.the_anima_stone]
+# Before 3.23.0.
+mods = [
+	"+1 to maximum number of Summoned Golems",
+	"+1 to maximum number of Summoned Golems if you have 3 Primordial Items Socketed or Equipped",
+]
+
+[uniques.the_blue_dream]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Lightning Damage as Extra Chaos Damage",
+	"Passives granting Lightning Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain a Power Charge on Kill",
+]
+
+[uniques.the_blue_nightmare]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Lightning Damage as Extra Chaos Damage",
+	"Passives granting Lightning Resistance or all Elemental Resistances in Radius\nalso grant Chance to Block Spell Damage at 35% of its value",
+	"Passives granting Lightning Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain a Power Charge on Kill",
+]
+
+[uniques.bloodnotch]
+# Before 3.28.0.
+mods = [
+	"(40-60)% of Damage taken from Stunning Hits is Recovered as Life",
+]
+
+[uniques.coated_shrapnel]
+# Before 3.8.0.
+mods = [
+	"Traps and Mines deal (3-5) to (10-15) additional Physical Damage",
+	"Traps and Mines have a 25% chance to Poison on Hit",
+]
+
+[uniques.fragile_bloom]
+# Before 3.11.0.
+mods = [
+	"Regenerate 2% of Life per second",
+	"10% increased Damage taken",
+]
+
+[uniques.from_dust]
+# Before 3.8.0.
+mods = [
+	"Summon 2 additional Skeletons with Summon Skeletons",
+	"+1 second to Summon Skeleton Cooldown",
+]
+
+[uniques.grand_spectrum]
+# Before 3.0.0.
+# Not in the game now: base = "Cobalt Jewel"
+mods = [
+	"Gain 15 Mana per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 3.10.0.
+# Not in the game now: base = "Cobalt Jewel"
+mods = [
+	"Gain 30 Mana per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 3.0.0.
+# Not in the game now: base = "Crimson Jewel"
+mods = [
+	"Gain 75 Armour per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 3.10.0.
+# Not in the game now: base = "Crimson Jewel"
+mods = [
+	"Gain 200 Armour per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 2.5.0.
+mods = [
+	"5% increased Elemental Damage per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 3.0.0.
+mods = [
+	"4% increased Elemental Damage per Grand Spectrum",
+]
+
+[uniques.grand_spectrum]
+# Before 3.10.0.
+mods = [
+	"12% increased Elemental Damage per Grand Spectrum",
+]
+
+[uniques.the_green_dream]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Cold Damage as Extra Chaos Damage",
+	"Passives granting Cold Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain a Frenzy Charge on Kill",
+]
+
+[uniques.the_green_nightmare]
+# Before 3.16.0.
+mods = [
+	"Gain 5% of Cold Damage as Extra Chaos Damage",
+	"Passives granting Cold Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain a Frenzy Charge on Kill",
+	"Passives granting Cold Resistance or all Elemental Resistances in Radius\nalso grant Chance to Suppress Spell Damage at 35% of its value",
+]
+
+[uniques.the_green_nightmare]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Cold Damage as Extra Chaos Damage",
+	"Passives granting Cold Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain a Frenzy Charge on Kill",
+	"Passives granting Cold Resistance or all Elemental Resistances in Radius\nalso grant Chance to Suppress Spell Damage at 50% of its value",
+]
+
+[uniques.hair_trigger]
+# Before 2.6.0.
+mods = [
+	"(15-25)% increased Trap Damage",
+	"(20-30)% increased Trap Trigger Area of Effect",
+]
+
+# Before 3.11.0: Hotheaded, Viridian Jewel. It is not among the uniques the server has.
+#   (10-15)% increased Movement Speed while Ignited
+
+[uniques.lord_of_steel]
+# Impale Chance (before 3.13.0).
+mods = [
+	"10% chance to Impale Enemies on Hit with Attacks",
+	"Call of Steel deals Reflected Damage with (40-50)% increased Area of Effect",
+	"Call of Steel causes (40-50)% increased Reflected Damage",
+]
+
+[uniques.lord_of_steel]
+# Impale Overwhelm (before 3.13.0).
+mods = [
+	"Impale Damage dealt to Enemies Impaled by you Overwhelms 10% Physical Damage Reduction",
+	"Call of Steel has (80-100)% increased Use Speed",
+	"Call of Steel causes (40-50)% increased Reflected Damage",
+]
+
+[uniques.martial_artistry]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Area of Effect while Unarmed",
+]
+
+[uniques.melding_of_the_flesh]
+# Before 3.19.0.
+mods = [
+	"-(80-70)% to all Elemental Resistances",
+	"Elemental Resistances are capped by your highest Maximum Elemental Resistance instead",
+]
+
+[uniques.nadir_mode]
+# Before 3.26.
+mods = [
+	"(20-25)% increased Spell Damage",
+	"Spells have 30% increased Critical Strike Chance per Intensity",
+	"Spells which have gained Intensity Recently lose 1 Intensity every 0.5 Seconds",
+]
+
+[uniques.primordial_harmony]
+# Before 3.3.0.
+mods = [
+	"Golem Skills have (20-30)% increased Cooldown Recovery Rate",
+	"Summoned Golems have (10-15)% increased Cooldown Recovery Rate",
+	"(16-20)% increased Golem Damage for each Type of Golem you have Summoned",
+	"Summoned Golems Regenerate 2% of their Life per second",
+	"Primordial",
+]
+
+# Before 3.20.0: Pure Talent, Viridian Jewel. These can't be written as an edit.
+#   While your Passive Skill Tree connects to a class' starting location, you gain:
+#   Marauder: Melee Skills have 15% increased Area of Effect
+#   Duelist: 1% of Attack Damage Leeched as Life
+#   Ranger: 7% increased Movement Speed
+#   Shadow: +0.5% to Critical Strike Chance
+#   Witch: 0.5% of Mana Regenerated per second
+#   Templar: Damage Penetrates 5% Elemental Resistances
+#   Scion: +25 to All Attributes
+
+[uniques.replica_reckless_defence]
+# Before 3.25.0.
+mods = [
+	"+(2-4)% Chance to Block Attack Damage",
+	"+(2-4)% Chance to Block Spell Damage",
+	"+10% chance to be Frozen, Shocked and Ignited",
+]
+
+[uniques.the_red_dream]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Fire Damage as Extra Chaos Damage",
+	"Passives granting Fire Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain an Endurance Charge on Kill",
+]
+
+[uniques.the_red_nightmare]
+# Before 3.21.0.
+mods = [
+	"Gain 5% of Fire Damage as Extra Chaos Damage",
+	"Passives granting Fire Resistance or all Elemental Resistances in Radius\nalso grant Chance to Block Attack Damage at 35% of its value",
+	"Passives granting Fire Resistance or all Elemental Resistances in Radius\nalso grant an equal chance to gain an Endurance Charge on Kill",
+]
+
+[uniques.tempered_flesh]
+# Before 3.8.0.
+mods = [
+	"-1 Strength per 1 Strength on Allocated Passives in Radius",
+	"+5% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius",
+]
+
+[uniques.tempered_flesh]
+# Before 3.10.0.
+mods = [
+	"-1 Strength per 1 Strength on Allocated Passives in Radius",
+	"+7% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius",
+]
+
+[uniques.transcendent_flesh]
+# Before 3.8.0.
+mods = [
+	"-1 Strength per 1 Strength on Allocated Passives in Radius",
+	"1% additional Physical Damage Reduction per 10 Strength on Allocated Passives in Radius",
+	"+5% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius",
+]
+
+[uniques.transcendent_flesh]
+# Before 3.10.0.
+mods = [
+	"-1 Strength per 1 Strength on Allocated Passives in Radius",
+	"1% additional Physical Damage Reduction per 10 Strength on Allocated Passives in Radius",
+	"+7% to Critical Strike Multiplier per 10 Strength on Unallocated Passives in Radius",
+]
+
+[uniques.tempered_mind]
+# Before 3.8.0.
+mods = [
+	"-1 Intelligence per 1 Intelligence on Allocated Passives in Radius",
+	"+100 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius",
+]
+
+[uniques.tempered_mind]
+# Before 3.10.0.
+mods = [
+	"-1 Intelligence per 1 Intelligence on Allocated Passives in Radius",
+	"+125 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius",
+]
+
+[uniques.transcendent_mind]
+# Before 3.8.0.
+mods = [
+	"-1 Intelligence per 1 Intelligence on Allocated Passives in Radius",
+	"Regenerate 0.4% of Energy Shield per Second for\nevery 10 Intelligence on Allocated Passives in Radius",
+	"+100 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius",
+]
+
+[uniques.transcendent_mind]
+# Before 3.10.0.
+mods = [
+	"-1 Intelligence per 1 Intelligence on Allocated Passives in Radius",
+	"Regenerate 0.4% of Energy Shield per Second for\nevery 10 Intelligence on Allocated Passives in Radius",
+	"+125 to Accuracy Rating per 10 Intelligence on Unallocated Passives in Radius",
+]
+
+[uniques.tempered_spirit]
+# Before 3.10.0.
+mods = [
+	"-1 Dexterity per 1 Dexterity on Allocated Passives in Radius",
+	"+15 to Maximum Mana per 10 Dexterity on Unallocated Passives in Radius",
+]
+
+[uniques.transcendent_spirit]
+# Before 3.10.0.
+mods = [
+	"-1 Dexterity per 1 Dexterity on Allocated Passives in Radius",
+	"2% increased Movement Speed per 10 Dexterity on Allocated Passives in Radius",
+	"+15 to Maximum Mana per 10 Dexterity on Unallocated Passives in Radius",
+]
+
+[uniques.combat_focus]
+# Before 3.21.0.
+base = "Crimson Jewel"
+mods = [
+	"(10-15)% increased Elemental Damage with Attack Skills",
+	"With 40 total Strength and Intelligence in Radius, Prismatic Skills deal 50% less Cold Damage",
+	# Not in the game now: "With 40 total Strength and Intelligence in Radius, Prismatic Skills cannot choose Cold"
+]
+
+[uniques.combat_focus]
+# Before 3.21.0.
+base = "Cobalt Jewel"
+mods = [
+	"(10-15)% increased Elemental Damage with Attack Skills",
+	"With 40 total Intelligence and Dexterity in Radius, Prismatic Skills deal 50% less Fire Damage",
+	# Not in the game now: "With 40 total Intelligence and Dexterity in Radius, Prismatic Skills cannot choose Fire"
+]
+
+[uniques.combat_focus]
+# Before 3.21.0.
+mods = [
+	"(10-15)% increased Elemental Damage with Attack Skills",
+	"With 40 total Dexterity and Strength in Radius, Prismatic Skills deal 50% less Lightning Damage",
+	# Not in the game now: "With 40 total Dexterity and Strength in Radius, Prismatic Skills cannot choose Lightning"
+]
+
+[uniques.dead_reckoning]
+# Before 3.0.0.
+mods = [
+	"Minions have +(7-10)% to all Elemental Resistances",
+	"With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 3 Skeleton Mages",
+]
+
+[uniques.dead_reckoning]
+# Before 3.8.0.
+mods = [
+	"Minions have +(7-10)% to all Elemental Resistances",
+	"With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 5 Skeleton Mages",
+]
+
+[uniques.dead_reckoning]
+# Before 3.23.0.
+mods = [
+	"Minions have +(7-10)% to all Elemental Resistances",
+	"With at least 40 Intelligence in Radius, Summon Skeletons can Summon up to 15 Skeleton Mages",
+]
+
+[uniques.growing_agony]
+# Before 2.6.0.
+mods = [
+	"(4-12)% increased Damage over Time",
+	"With at least 40 Dexterity in Radius, Viper Strike deals 2% increased Damage with Hits and Poison for each Poison on the Enemy",
+]
+
+[uniques.hazardous_research]
+# Before 3.17.0.
+mods = [
+	"(10-15)% increased Lightning Damage",
+	"With at least 40 Intelligence in Radius, 2 additional Spark Projectiles",
+	"With at least 40 Intelligence in Radius, Spark fires Projectiles in a circle",
+	"(20-15)% reduced Spark Duration",
+]
+
+[uniques.inevitability]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Fire Damage",
+	"With at least 40 Intelligence in Radius, Rolling Magma fires an additional Projectile",
+	# Not in the game now: "With at least 40 Intelligence in Radius, Rolling Magma\nhas 10% increased Area of Effect per Chain"
+]
+
+[uniques.might_and_influence]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Global Physical Damage",
+	"With at least 40 Dexterity in Radius, Dual Strike has a 20% chance\nto deal Double Damage with the Main-Hand Weapon",
+	# Not in the game now: "With at least 40 Dexterity in Radius, Dual Strike deals Off Hand Splash Damage\nto surrounding targets"
+]
+
+[uniques.omen_on_the_winds]
+# Before 3.1.0.
+mods = [
+	"(15-20)% increased Damage with Hits against Chilled Enemies",
+	"With at least 40 Dexterity in Radius, Ice Shot has 25% increased Area of Effect",
+	"With at least 40 Dexterity in Radius, Ice Shot Pierces 5 additional Targets",
+]
+
+[uniques.pitch_darkness]
+# Before 2.6.0.
+mods = [
+	"+10% to Fire Damage over Time Multiplier",
+	"(5-15)% increased Fire Damage",
+]
+
+[uniques.rapid_expansion]
+# Before 2.6.0.
+mods = [
+	"(4-12)% increased Global Physical Damage",
+	"With at least 40 Strength in Radius, Ground Slam\nhas a 20% increased angle",
+]
+
+[uniques.rapid_expansion]
+# Before 3.3.0.
+mods = [
+	"(8-12)% increased Global Physical Damage",
+	"With at least 40 Strength in Radius, Ground Slam has a 25% chance\nto grant an Endurance Charge when you Stun an Enemy",
+	"With at least 40 Strength in Radius, Ground Slam\nhas a 35% increased angle",
+]
+
+[uniques.ring_of_blades]
+# Before 3.0.0.
+mods = [
+	"(10-15)% increased Global Physical Damage",
+	"With at least 40 Dexterity in Radius, Ethereal Knives fires Projectiles in a circle\nWith at least 40 Dexterity in Radius, Ethereal Knives fires 10 additional Projectiles",
+]
+
+[uniques.ring_of_blades]
+# Before 3.17.0.
+mods = [
+	"(10-15)% increased Global Physical Damage",
+	"With at least 40 Dexterity in Radius, Ethereal Knives fires Projectiles in a circle\nWith at least 40 Dexterity in Radius, Ethereal Knives fires 5 additional Projectiles",
+]
+
+[uniques.rolling_flames]
+# Before 2.6.0.
+mods = [
+	"(5-15)% increased Fire Damage",
+	"With at least 40 Intelligence in Radius, Fireball Projectiles gain Area as they travel farther, up to 50% increased Area of Effect",
+]
+
+[uniques.rolling_flames]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Fire Damage",
+	"With at least 40 Intelligence in Radius, Projectiles gain radius as they travel farther, up to a maximum of +0.4 metres to radius",
+]
+
+[uniques.shattered_chains]
+# Before 2.6.0.
+mods = [
+	"(5-15)% increased Cold Damage",
+	# Not in the game now: "With at least 40 Strength in Radius, 20% increased"
+]
+
+[uniques.spirit_guards]
+# Before 2.6.0.
+mods = [
+	"Minions deal (8-12)% increased Damage",
+	"With at least 40 Dexterity in Radius, Animate Weapon can Animate up to 4 Ranged Weapons",
+]
+
+[uniques.spirit_guards]
+# Before 3.20.0.
+mods = [
+	"Minions deal (8-12)% increased Damage",
+	"With at least 40 Dexterity in Radius, Animate Weapon can Animate up to 12 Ranged Weapons",
+]
+
+[uniques.spirited_response]
+# Before 2.6.0.
+mods = [
+	"(5-10)% increased maximum Mana",
+	"With at least 40 Intelligence in Radius, 10% of Damage taken Recouped as Mana if you've Warcried Recently",
+]
+
+[uniques.spreading_rot]
+# Before 3.17.0.
+mods = [
+	"(7-13)% increased Chaos Damage",
+	"With at least 40 Intelligence in Radius, Blight inflicts Withered for 2 seconds",
+	"With at least 40 Intelligence in Radius, Blight has 50% increased Hinder Duration",
+]
+
+[uniques.steel_spirit]
+# Before 2.6.0.
+mods = [
+	"(6-10)% increased Projectile Damage",
+	"With at least 40 Dexterity in Radius, each Spectral Throw Projectile gains 4% increased Damage each time it Hits",
+]
+
+[uniques.unending_hunger]
+# Before 2.6.0.
+mods = [
+	"Minions have (5-8)% increased Area of Effect",
+	"With at least 40 Intelligence in Radius, Raised Spectres have a 50% chance to gain Soul Eater for 20 seconds on Kill",
+]
+
+[uniques.the_vigil]
+# Before 2.6.0.
+mods = [
+	"(8-15)% increased Armour",
+	"With at least 40 Strength in Radius, Hits with Vigilant Strike Fortify you and Nearby Allies for 3 seconds",
+]
+
+[uniques.the_vigil]
+# Before 3.14.0.
+mods = [
+	"(8-15)% increased Armour",
+	"With at least 40 Strength in Radius, Hits with Vigilant Strike Fortify you and Nearby Allies for 12 seconds",
+]
+
+[uniques.volley_fire]
+# Before 2.6.0.
+mods = [
+	"(6-10)% increased Projectile Damage",
+	"With at least 40 Dexterity in Radius, Barrage fires an additional 2 projectiles simultaneously on the first and final attacks",
+]
+
+[uniques.volley_fire]
+# Before 3.9.0.
+mods = [
+	"(7-10)% increased Projectile Damage",
+	"With at least 40 Dexterity in Radius, Barrage fires an additional 2 projectiles simultaneously on the first and final attacks",
+]
+
+[uniques.wildfire]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Fire Damage",
+	"With at least 40 Strength in Radius, Molten Strike fires 2 additional Projectiles\nWith at least 40 Strength in Radius, Molten Strike has 25% increased Area of Effect",
+]
+
+[uniques.atziris_reign]
+# Before 3.14.0.
+mods = [
+	"Vaal Skills have (15-20)% increased Skill Effect Duration",
+]
+
+[uniques.energy_from_within]
+# Before 2.5.0.
+mods = [
+	"(8-12)% increased maximum Energy Shield",
+	"Increases and Reductions to Life in Radius are Transformed to apply to Energy Shield",
+]
+
+[uniques.fevered_mind]
+# Before 3.10.0.
+mods = [
+	"(20-30)% increased Spell Damage",
+	"100% increased Mana Cost of Skills",
+]
+
+[uniques.fevered_mind]
+# Before 3.11.0.
+mods = [
+	"(30-40)% increased Spell Damage",
+	"50% increased Mana Cost of Skills",
+]
+
+[uniques.fortress_covenant]
+# Before 3.20.0.
+mods = [
+	"Minions deal (35-45)% increased Damage",
+	"Minions have +(10-12)% Chance to Block Attack Damage",
+	"Minions have +(10-12)% Chance to Block Spell Damage",
+	"Notable Passive Skills in Radius are Transformed to\ninstead grant: Minions take 20% increased Damage",
+]
+
+[uniques.quickening_covenant]
+# Before 3.20.0.
+mods = [
+	"Minions have (12-16)% increased Attack Speed",
+	"Minions have (12-16)% increased Cast Speed",
+	"Minions have +(20-24)% chance to Suppress Spell Damage",
+	"Notable Passive Skills in Radius are Transformed to\ninstead grant: Minions have 25% reduced Movement Speed",
+]
+
+[uniques.reckless_defence]
+# Before 3.4.0.
+mods = [
+	"(2-4)% Chance to Block Attack Damage",
+	"+6% Chance to Block Spell Damage",
+	"Hits have (140-200)% increased Critical Strike Chance against you",
+]
+
+[uniques.reckless_defence]
+# Before 3.20.0.
+mods = [
+	"(2-4)% Chance to Block Attack Damage",
+	"+(2-4)% Chance to Block Spell Damage",
+	"Hits have (140-200)% increased Critical Strike Chance against you",
+]
+
+[uniques.reckless_defence]
+# Before 3.25.0.
+mods = [
+	"(2-4)% Chance to Block Attack Damage",
+	"+(2-4)% Chance to Block Spell Damage",
+	"Hits have (140-200)% increased Critical Strike Chance against you",
+]
+
+# Before 3.16.0: Seething Fury, Viridian Jewel. It is not among the uniques the server has.
+#   (10-15)% increased Attack Damage while holding a Shield
+#   +0.2% to Off Hand Critical Strike Chance per 10 Maximum Energy Shield on Shield
+#   +4% to Off Hand Critical Strike Multiplier per 10 Maximum Energy Shield on Shield
+
+# Before 3.20.0: Seething Fury, Viridian Jewel. It is not among the uniques the server has.
+#   (10-15)% increased Attack Damage while holding a Shield
+#   +0.15% to Off Hand Critical Strike Chance per 10 Maximum Energy Shield on Shield
+#   +4% to Off Hand Critical Strike Multiplier per 10 Maximum Energy Shield on Shield
+
+[uniques.to_dust]
+# Before 3.0.0.
+mods = [
+	"(10-20)% reduced Skeleton Duration",
+	"Minions deal (8-12)% increased Damage",
+	"2% increased Skeleton Attack Speed",
+]
+
+[uniques.to_dust]
+# Before 3.20.0.
+mods = [
+	"(10-20)% reduced Skeleton Duration",
+	"Minions deal (8-12)% increased Damage",
+	"(7-10)% increased Skeleton Attack Speed",
+	"(7-10)% increased Skeleton Cast Speed",
+	"(3-5)% increased Skeleton Movement Speed",
+]
+
+[uniques.conquerors_longevity]
+# Before 3.16.0.
+mods = [
+	"+3% chance to Suppress Spell Damage",
+	"3% chance to Avoid Elemental Ailments",
+	"8% increased Life Recovery from Flasks",
+]
+
+[uniques.survival_instincts]
+# Before 3.16.0.
+mods = [
+	"+20 to Dexterity",
+	"+6% to all Elemental Resistances",
+	"Survival",
+]
+
+[uniques.survival_secrets]
+# Before 3.16.0.
+mods = [
+	"Regenerate 3 Mana per second",
+	"10% increased Elemental Damage",
+	"Survival",
+]
+
+[uniques.survival_skills]
+# Before 3.16.0.
+mods = [
+	"10% increased Global Physical Damage",
+	"+50 to Armour",
+	"Survival",
+]
+
+[uniques.warlords_reach]
+# Before 3.16.0.
+mods = [
+	"8% increased Attack Damage",
+	"+0.1 metres to Melee Strike Range",
+]
+
+[uniques.the_adorned]
+# Before 3.25.0.
+mods = [
+	"(50-150)% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+]
+
+# Deshret (Wind Dancer) (before 3.11.0): Brutal Restraint, Timeless Jewel. These can't be written as an edit.
+#   Denoted service of (500-8000) dekhara in the akhara of Deshret
+#   Passives in radius are Conquered by the Maraketh
+#   Historic
+
+# Chitus (Supreme Ego) (before 3.11.0): Elegant Hubris, Timeless Jewel. These can't be written as an edit.
+#   Commissioned (2000-160000) coins to commemorate Chitus
+#   Passives in radius are Conquered by the Eternal Empire
+#   Historic
+
+# Zerphi (Eternal Youth) (before 3.11.0): Glorious Vanity, Timeless Jewel. These can't be written as an edit.
+#   Bathed in the blood of (100-8000) sacrificed in the name of Zerphi
+#   Passives in radius are Conquered by the Vaal
+#   Historic
+
+# Kiloava (Glancing Blows) (before 3.11.0): Lethal Pride, Timeless Jewel. These can't be written as an edit.
+#   Commanded leadership over (10000-18000) warriors under Kiloava
+#   Passives in radius are Conquered by the Karui
+#   Historic
+
+# Venarius (The Agnostic) (before 3.11.0): Militant Faith, Timeless Jewel. These can't be written as an edit.
+#   Carved to glorify (2000-10000) new faithful converted by High Templar Venarius
+#   Passives in radius are Conquered by the Templars
+#   Historic
+
+# Skill Cost (before 3.29.0): Militant Faith, Timeless Jewel. These can't be written as an edit.
+#   1% reduced Mana Cost of Skills per 10 Devotion
+#   Passives in radius are Conquered by the Templars
+#   Historic

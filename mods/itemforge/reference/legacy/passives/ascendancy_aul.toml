@@ -1,0 +1,27 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.27 to 3.28: Defences of the Aul. These can't be written as an edit.
+#   15% increased Global Defences
+
+[passives.AlternateAscendancyAul2choice1]
+# The King's Contempt of the Aul. In 3.27.
+effects = [
+	# Not in the game now: "Discipline has 50% increased Aura Effect while you have no Power Charges"
+	"Wrath has 50% increased Aura Effect while at maximum Power Charges",
+]
+
+[passives.AlternateAscendancyAul2choice2]
+# The King's Heritage of the Aul. In 3.27.
+effects = [
+	# Not in the game now: "Determination has 50% increased Aura Effect while you have no Endurance Charges"
+	"Anger has 50% increased Aura Effect while at maximum Endurance Charges",
+]
+
+[passives.AlternateAscendancyAul2choice3]
+# The King's Might of the Aul. In 3.27.
+effects = [
+	# Not in the game now: "Grace has 50% increased Aura Effect while you have no Frenzy Charges"
+	"Hatred has 50% increased Aura Effect while at maximum Frenzy Charges",
+]

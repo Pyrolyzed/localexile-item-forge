@@ -3,7 +3,7 @@ using GameServer.Core;
 namespace ItemForge;
 
 /// <summary>
-/// The server's catalogs of skills and supports, built again from the gem tables with the edited rows. The server asks for
+/// The server's catalogs of skills and supports, built again from the gem and weapon tables with the edited rows. The server asks for
 /// them anew each time it needs one, so the new ones count at once; the game's own come back when no gem is changed.
 /// </summary>
 public sealed class ServerGems
@@ -20,7 +20,7 @@ public sealed class ServerGems
     /// <param name="owner">The mod's id.</param>
     public void Apply(IReadOnlyDictionary<string, Dictionary<int, Dictionary<string, object>>> changes, string owner)
     {
-        var edited = DatTable.Gems.Where(t => changes.ContainsKey(t.Name)).Select(t => (t.Name, Rows: t.ForServer(changes[t.Name])))
+        var edited = DatTable.Gems.Append(DatTable.WeaponTypes).Where(t => changes.ContainsKey(t.Name)).Select(t => (t.Name, Rows: t.ForServer(changes[t.Name])))
             .Where(t => t.Rows.Count > 0).ToDictionary(t => t.Name, t => Changed(ClientTables.Table(t.Name), t.Rows));
         _tables = edited.Count == 0 ? null : [.. ClientTables.Names.Select(n => edited.GetValueOrDefault(n) ?? ClientTables.Table(n))];
         using var _ = _tables is null ? null : ClientTables.Use(_tables);
@@ -31,7 +31,7 @@ public sealed class ServerGems
         // What worn items grant holds the catalog it was made with.
         if (Game.Supports is not null) Game.LoadWornGrantedSkillsData();
         _owner = owner;
-        WorkOutAgain();
+        WorkOutAgain(_owner);
     }
 
     /// <summary>Gives the Ruthless data the changes too once the game has loaded it.</summary>
@@ -40,12 +40,12 @@ public sealed class ServerGems
         if (_tables is null || !_ruthless.New) return;
         using var _ = ClientTables.Use(_tables);
         _ruthless.To(() => new("data", hardMode: true));
-        WorkOutAgain();
+        WorkOutAgain(_owner);
     }
 
-    /// <summary>The server keeps each player's worked out skills until something they come from changes, and doesn't count the
+    /// <summary>The server keeps each player's worked out skills and defences until something they come from changes, and doesn't count the
     /// catalogs. A hook that comes and goes does count.</summary>
-    void WorkOutAgain() => GameHooks.SkillTypes.Add(_owner, (_, _) => null).Dispose();
+    public static void WorkOutAgain(string owner) => GameHooks.SkillTypes.Add(owner, (_, _) => null).Dispose();
 
     public static ClientTable Changed(ClientTable table, IReadOnlyDictionary<int, Dictionary<string, object>> changes)
     {

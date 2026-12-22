@@ -1,0 +1,539 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.beltimber_blade]
+# Before 3.5.0.
+mods = [
+	"(170-190)% increased Physical Damage",
+	"(15-20)% increased Attack Speed",
+	"80% increased Evasion Rating while moving",
+	"Skills fire 2 additional Projectiles if you've used a Movement Skill Recently",
+	"Far Shot",
+]
+
+[uniques.dreamfeather]
+# Before 2.0.0.
+mods = [
+	"Adds (15-30) to (35-50) Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(180-200) to Evasion Rating",
+	"3% increased Movement Speed",
+	"+(180-200) to Accuracy Rating",
+	"1% increased Attack Damage per 450 Evasion Rating",
+]
+
+[uniques.dreamfeather]
+# Before 2.6.0.
+mods = [
+	"Adds (20-40) to (55-70) Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(180-200) to Evasion Rating",
+	"3% increased Movement Speed",
+	"+(180-200) to Accuracy Rating",
+	"1% increased Attack Damage per 450 Evasion Rating",
+]
+
+[uniques.dreamfeather]
+# Before 3.7.0.
+mods = [
+	"Adds (30-50) to (65-80) Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(180-200) to Evasion Rating",
+	"3% increased Movement Speed",
+	"+(180-200) to Accuracy Rating",
+	"1% increased Attack Damage per 450 Evasion Rating",
+]
+
+[uniques.ephemeral_edge]
+# Before 2.0.0.
+mods = [
+	"+10 to Intelligence",
+	"100% increased Physical Damage",
+	"50% increased Global Critical Strike Chance",
+	"(40-50)% increased maximum Energy Shield",
+	"10% reduced maximum Life",
+	"(0.6-1)% of Physical Attack Damage Leeched as Mana",
+]
+
+[uniques.ephemeral_edge]
+# Before 2.6.0.
+mods = [
+	"+10 to Intelligence",
+	"150% increased Physical Damage",
+	"50% increased Global Critical Strike Chance",
+	"(40-50)% increased maximum Energy Shield",
+	"10% reduced maximum Life",
+	"(0.6-1)% of Physical Attack Damage Leeched as Mana",
+]
+
+[uniques.ephemeral_edge]
+# Before 3.19.0.
+mods = [
+	"+10 to Intelligence",
+	"150% increased Physical Damage",
+	"50% increased Global Critical Strike Chance",
+	"(40-50)% increased maximum Energy Shield",
+	"10% reduced maximum Life",
+	"(0.6-1)% of Physical Attack Damage Leeched as Mana",
+]
+
+[uniques.ephemeral_edge]
+# Before 3.23.0.
+mods = [
+	"+10 to Intelligence",
+	"Adds 1 to 75 Lightning Damage",
+	"50% increased Global Critical Strike Chance",
+	"(40-50)% increased maximum Energy Shield",
+	"25% reduced maximum Life",
+	"Attacks with this Weapon have Added Maximum Lightning Damage equal to 20% of Player's Maximum Energy Shield",
+]
+
+[uniques.ephemeral_edge]
+# Before 3.26.0.
+mods = [
+	"+10 to Intelligence",
+	"Adds 1 to 75 Lightning Damage",
+	"50% increased Global Critical Strike Chance",
+	"(40-50)% increased maximum Energy Shield",
+	"25% reduced maximum Life",
+	"Attacks with this Weapon have Added Maximum Lightning Damage equal to 20% of Player's Maximum Energy Shield",
+]
+
+[uniques.the_goddess_scorned]
+# Before 2.2.0.
+mods = [
+	"Uses both hand slots",
+	"(250-300)% increased Physical Damage",
+	"(90-110)% increased Critical Strike Chance",
+	"+(15-20)% to Global Critical Strike Multiplier",
+	"+(40-50)% to Fire Resistance",
+	"Cannot be Ignited",
+	"100% of Physical Damage Converted to Fire Damage",
+	"Ignites you inflict deal Damage 50% faster",
+	"You can only deal Damage with this Weapon or Ignite",
+]
+
+[uniques.the_goddess_unleashed]
+# Before 2.6.0.
+mods = [
+	"Uses both hand slots",
+	"Adds (3-6) to (33-66) Physical Damage",
+	"(44-66)% increased Critical Strike Chance",
+	"33% increased Ignite Duration on Enemies",
+	"Gain (66-99)% of Sword Physical Damage as Extra Fire Damage",
+	"Gain Her Blessing for 3 seconds when you Ignite an Enemy",
+	"33% chance to Blind nearby Enemies when gaining Her Blessing",
+	"100% chance to Avoid being Ignited, Chilled or Frozen with Her Blessing",
+	"20% increased Attack and Movement Speed with Her Blessing",
+]
+
+[uniques.grelwood_shank]
+# Before 3.5.0.
+mods = [
+	"(170-190)% increased Physical Damage",
+	"(15-20)% increased Attack Speed",
+	"80% increased Armour while stationary",
+	"Skills fire 2 additional Projectiles if you've been Hit Recently",
+	"Point Blank",
+	"Iron Reflexes while stationary",
+]
+
+[uniques.hyaons_fury]
+# Before 1.3.0.
+mods = [
+	"Adds 1 to (500-600) Lightning Damage",
+	"(7-10)% increased Attack Speed",
+	"6% increased Damage taken per Frenzy Charge",
+	"12% increased Lightning Damage per Frenzy Charge",
+	"20 Life gained on Kill per Frenzy Charge",
+]
+
+[uniques.hyaons_fury]
+# Before 2.0.0.
+mods = [
+	"Adds 1 to (500-600) Lightning Damage",
+	"(7-10)% increased Attack Speed",
+	"3% increased Damage taken per Frenzy Charge",
+	"12% increased Lightning Damage per Frenzy Charge",
+	"20 Life gained on Kill per Frenzy Charge",
+]
+
+[uniques.hyaons_fury]
+# Before 2.6.0.
+mods = [
+	"Adds 1 to (550-650) Lightning Damage",
+	"(7-10)% increased Attack Speed",
+	"3% increased Damage taken per Frenzy Charge",
+	"12% increased Lightning Damage per Frenzy Charge",
+	"20 Life gained on Kill per Frenzy Charge",
+]
+
+[uniques.hyaons_fury]
+# Before 3.0.0.
+mods = [
+	"Adds 1 to (550-650) Lightning Damage",
+	"(7-10)% increased Attack Speed",
+	"3% increased Damage taken per Frenzy Charge",
+	"12% increased Lightning Damage per Frenzy Charge",
+	"20 Life gained on Kill per Frenzy Charge",
+]
+
+[uniques.hyaons_fury]
+# Before 3.11.0.
+mods = [
+	"Adds 1 to (550-650) Lightning Damage",
+	"(7-10)% increased Attack Speed",
+	"1% increased Damage taken per Frenzy Charge",
+	"12% increased Lightning Damage per Frenzy Charge",
+	"20 Life gained on Kill per Frenzy Charge",
+]
+
+[uniques.ichimonji]
+# Before 2.6.0.
+mods = [
+	"(60-80)% increased Physical Damage",
+	"Adds (5-10) to (13-20) Physical Damage",
+	"(10-15)% increased Attack Speed",
+	"10% increased Effect of Buffs on you",
+	"10% increased Mana Reservation Efficiency of Skills",
+	"Allies' Aura Buffs do not affect you",
+	"Your Aura Buffs do not affect allies",
+]
+
+[uniques.replica_innsbury_edge]
+# Before 3.25.0.
+mods = [
+	"(100-140)% increased Physical Damage",
+	"0.2% of Chaos Damage Leeched as Life",
+	"50% of Physical Damage Converted to Chaos Damage",
+	"10% of Physical Damage from Hits taken as Chaos Damage",
+	"Inflict Withered for 2 seconds on Hit with this Weapon",
+]
+
+[uniques.the_iron_mass]
+# Before 3.24.0.
+mods = [
+	"(140-175)% increased Physical Damage",
+	"(14-18)% increased Attack Speed",
+	"Unholy Might",
+	"Summoned Skeleton Warriors and Soldiers wield this Weapon while in your Main Hand",
+	"Summoned Skeleton Warriors and Soldiers deal Triple Damage with this\nWeapon if you've Hit with this Weapon Recently",
+]
+
+[uniques.the_princess]
+# Before 2.6.0.
+mods = [
+	"(20-50)% increased Physical Damage",
+	"Adds (3-4) to (5-8) Physical Damage",
+	"15% increased Attack Speed",
+	"Gain 10% of Physical Damage as Extra Cold Damage",
+	"10% increased Damage taken from Skeletons",
+	"10% increased Damage taken from Ghosts",
+]
+
+[uniques.prismatic_eclipse]
+# Before 1.3.0.
+mods = [
+	"+10% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (20-30) to (31-40) Physical Damage",
+	"25% increased Global Physical Damage per Red Socket",
+	"12% increased Global Attack Speed per Green Socket",
+	"0.4% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"+0.2 metres to Melee Strike Range per White Socket",
+]
+
+[uniques.prismatic_eclipse]
+# Before 2.6.0.
+mods = [
+	"+8% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (20-30) to (31-40) Physical Damage",
+	"25% increased Global Physical Damage per Red Socket",
+	"12% increased Global Attack Speed per Green Socket",
+	"0.4% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"+0.2 metres to Melee Strike Range per White Socket",
+]
+
+[uniques.prismatic_eclipse]
+# Before 3.7.0.
+mods = [
+	"+8% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (20-30) to (31-40) Physical Damage",
+	"25% increased Global Physical Damage per Red Socket",
+	"12% increased Global Attack Speed per Green Socket",
+	"0.4% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"+0.2 metres to Melee Strike Range per White Socket",
+]
+
+[uniques.prismatic_eclipse]
+# Before 3.29.0.
+mods = [
+	"+8% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (60-70) to (71-80) Physical Damage",
+	"25% increased Global Physical Damage per Red Socket",
+	"12% increased Global Attack Speed per Green Socket",
+	"0.4% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"+0.2 metres to Melee Strike Range per White Socket",
+]
+
+[uniques.razor_of_the_seventh_sun]
+# Before 2.6.0.
+mods = [
+	"Adds (65-75) to (110-130) Physical Damage",
+	"100% increased Burning Damage if you've Ignited an Enemy Recently",
+	"Recover 1% of Life when you Ignite an Enemy",
+	"100% increased Melee Physical Damage against Ignited Enemies",
+]
+
+[uniques.razor_of_the_seventh_sun]
+# Before 3.5.0.
+mods = [
+	"Adds (65-75) to (110-130) Physical Damage",
+	"100% increased Burning Damage if you've Ignited an Enemy Recently",
+	"Recover 1% of Life when you Ignite an Enemy",
+	"100% increased Melee Physical Damage against Ignited Enemies",
+]
+
+[uniques.razor_of_the_seventh_sun]
+# Before 3.11.0.
+mods = [
+	"Adds (90-110) to (145-170) Physical Damage",
+	"25% of Physical Damage Converted to Fire Damage",
+	"25% chance to Ignite",
+	"100% increased Burning Damage if you've Ignited an Enemy Recently",
+	"Recover 1% of Life when you Ignite an Enemy",
+	"100% increased Melee Physical Damage against Ignited Enemies",
+]
+
+[uniques.rebuke_of_the_vaal]
+# Before 1.0.0.
+mods = [
+	"Adds (15-24) to (25-35) Physical Damage",
+	"Adds (15-24) to (25-35) Fire Damage",
+	"Adds (15-24) to (25-35) Cold Damage",
+	"Adds 1 to (40-60) Lightning Damage",
+	"Adds (15-24) to (25-35) Chaos Damage",
+	"(10-20)% increased Attack Speed",
+]
+
+[uniques.rebuke_of_the_vaal]
+# Before 2.6.0.
+mods = [
+	"Adds (19-28) to (31-40) Physical Damage",
+	"Adds (19-28) to (31-40) Fire Damage",
+	"Adds (19-28) to (31-40) Cold Damage",
+	"Adds 1 to (50-70) Lightning Damage",
+	"Adds (19-28) to (31-40) Chaos Damage",
+	"(10-20)% increased Attack Speed",
+]
+
+[uniques.rebuke_of_the_vaal]
+# Before 3.7.0.
+mods = [
+	"Adds (19-28) to (31-40) Physical Damage",
+	"Adds (19-28) to (31-40) Fire Damage",
+	"Adds (19-28) to (31-40) Cold Damage",
+	"Adds 1 to (50-70) Lightning Damage",
+	"Adds (19-28) to (31-40) Chaos Damage",
+	"(10-20)% increased Attack Speed",
+]
+
+[uniques.dreadbeak]
+# Before 2.6.0.
+mods = [
+	"100% increased Damage when on Low Life",
+	"50% increased Physical Damage",
+	"Adds (90-98) to (133-140) Physical Damage",
+	"10% increased Attack Speed",
+	"+(20-30) to maximum Life",
+	"Grants 2 Life per Enemy Hit",
+	"You have Onslaught while on Low Life",
+]
+
+[uniques.dreadbeak]
+# Before 3.7.0.
+mods = [
+	"100% increased Damage when on Low Life",
+	"50% increased Physical Damage",
+	"Adds (90-98) to (133-140) Physical Damage",
+	"10% increased Attack Speed",
+	"+(20-30) to maximum Life",
+	"Grants 2 Life per Enemy Hit",
+	"You have Onslaught while on Low Life",
+]
+
+[uniques.rigwalds_command]
+# Before 2.6.0.
+mods = [
+	"+10% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (60-80) to (150-180) Physical Damage",
+	"80% increased Physical Damage with Axes",
+	"+(350-400) to Accuracy Rating",
+	"15% chance to gain a Frenzy Charge on Kill",
+]
+
+[uniques.rigwalds_command]
+# Before 3.11.0.
+mods = [
+	"+10% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (60-80) to (150-180) Physical Damage",
+	"80% increased Physical Damage with Axes",
+	"+(350-400) to Accuracy Rating",
+	"15% chance to gain a Frenzy Charge on Kill",
+]
+
+[uniques.rigwalds_command]
+# Before 3.25.0.
+mods = [
+	"+10% Chance to Block Attack Damage while Dual Wielding",
+	"Adds (60-80) to (150-180) Physical Damage",
+	"+(350-400) to Accuracy Rating",
+	"Each Rage also grants +1% to Damage over Time Multiplier for Bleeding while wielding an Axe",
+]
+
+[uniques.the_saviour]
+# Before 3.20.0.
+mods = [
+	"Triggers Level 20 Reflection when Equipped",
+	"(40-50)% increased Physical Damage",
+	"Adds (16-22) to (40-45) Physical Damage",
+	"(8-12)% increased Attack Speed",
+	"(8-12)% increased Critical Strike Chance",
+]
+
+[uniques.scaeva]
+# Before 2.6.0.
+mods = [
+	"Adds (75-92) to (125-154) Physical Damage",
+	"(15-25)% increased Critical Strike Chance",
+	"0.3% of Physical Attack Damage Leeched as Life per Red Socket",
+	"+10% to Global Critical Strike Multiplier per Green Socket",
+	"0.3% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"8% increased Global Defences per White Socket",
+	"(60-80)% increased Global Critical Strike Chance when in Main Hand",
+	"+8% Chance to Block Attack Damage when in Off Hand",
+]
+
+[uniques.scaeva]
+# Before 3.29.0.
+mods = [
+	"Adds (75-92) to (125-154) Physical Damage",
+	"(15-25)% increased Critical Strike Chance",
+	"0.3% of Physical Attack Damage Leeched as Life per Red Socket",
+	"+10% to Global Critical Strike Multiplier per Green Socket",
+	"0.3% of Physical Attack Damage Leeched as Mana per Blue Socket",
+	"8% increased Global Defences per White Socket",
+	"(60-80)% increased Global Critical Strike Chance when in Main Hand",
+	"+8% Chance to Block Attack Damage when in Off Hand",
+]
+
+[uniques.severed_in_sleep]
+# Before 2.6.0.
+mods = [
+	"+(10-20) to all Attributes",
+	"Minions deal (20-30)% increased Damage",
+	"Minions have +17% to Chaos Resistance",
+	"Minions Poison Enemies on Hit",
+	"Minions Recover 20% of Life on Killing a Poisoned Enemy",
+]
+
+[uniques.severed_in_sleep]
+# Before 3.0.0.
+mods = [
+	"+(10-20) to all Attributes",
+	"Minions deal (20-30)% increased Damage",
+	"Minions have +17% to Chaos Resistance",
+	"Minions Poison Enemies on Hit",
+	"Minions Recover 20% of Life on Killing a Poisoned Enemy",
+]
+
+[uniques.severed_in_sleep]
+# Before 3.21.0.
+mods = [
+	"+(10-20) to all Attributes",
+	"Minions deal (20-30)% increased Damage",
+	"Minions have +17% to Chaos Resistance",
+	"Minions have 60% chance to Poison Enemies on Hit",
+	"Minions Recover 20% of Life on Killing a Poisoned Enemy",
+]
+
+[uniques.united_in_dream]
+# Before 2.6.0.
+mods = [
+	"Grants Level 15 Envy Skill",
+	"Minions deal (30-40)% increased Damage",
+	"Minions have +29% to Chaos Resistance",
+	"Minions Poison Enemies on Hit",
+	"Minions Leech 5% of Damage as Life against Poisoned Enemies",
+]
+
+[uniques.united_in_dream]
+# Before 3.0.0.
+mods = [
+	"Grants Level 15 Envy Skill",
+	"Minions deal (30-40)% increased Damage",
+	"Minions have +29% to Chaos Resistance",
+	"Minions Poison Enemies on Hit",
+	"Minions Leech 5% of Damage as Life against Poisoned Enemies",
+]
+
+[uniques.united_in_dream]
+# Before 3.16.0.
+mods = [
+	"Grants Level 15 Envy Skill",
+	"Minions deal (30-40)% increased Damage",
+	"Minions have +29% to Chaos Resistance",
+	"Minions have 60% chance to Poison Enemies on Hit",
+	"Minions Leech 5% of Damage as Life against Poisoned Enemies",
+]
+
+[uniques.united_in_dream]
+# Before 3.21.0.
+mods = [
+	"Grants Level 25 Envy Skill",
+	"Minions deal (60-80)% increased Damage",
+	"Minions have +29% to Chaos Resistance",
+	"Minions have 60% chance to Poison Enemies on Hit",
+	"Minions Leech 5% of Damage as Life against Poisoned Enemies",
+]
+
+[uniques.story_of_the_vaal]
+# Before 3.14.0.
+base = "Variscite Blade"
+mods = [
+	"(110-120)% increased Physical Damage",
+	"(10-15)% increased Attack Speed",
+	"Gain (20-30) Life per Enemy Killed",
+	"50% of Physical Damage from Hits with this Weapon is Converted to a random Element",
+	"Hits with this Weapon always Ignite, Freeze, and Shock",
+]
+
+[uniques.fate_of_the_vaal]
+# Before 3.10.0.
+mods = [
+	"(160-180)% increased Physical Damage",
+	"(10-15)% increased Attack Speed",
+	"100% of Physical Damage from Hits with this Weapon is Converted to a random Element",
+	"Hits with this Weapon always Ignite, Freeze, and Shock",
+	"Hits with this Weapon deal (30-60)% increased Damage to Ignited Enemies",
+	"Hits with this Weapon deal (30-60)% increased Damage to Frozen Enemies",
+	"Hits with this Weapon deal (30-60)% increased Damage to Shocked Enemies",
+]
+
+[uniques.varunastra]
+# Before 2.6.0.
+mods = [
+	"(40-60)% increased Physical Damage",
+	"Adds (30-45) to (80-100) Physical Damage",
+	"Grants (2-3) Mana per Enemy Hit",
+	"Counts as all One Handed Melee Weapon Types",
+]
+
+[uniques.varunastra]
+# Before 3.20.0.
+mods = [
+	"(40-60)% increased Physical Damage",
+	"Adds (30-45) to (80-100) Physical Damage",
+	"Grants (2-3) Mana per Enemy Hit",
+	"Counts as all One Handed Melee Weapon Types",
+]

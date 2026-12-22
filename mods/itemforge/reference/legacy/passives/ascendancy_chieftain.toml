@@ -1,0 +1,350 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 2.6 to 3.6: Arohongui, Moon's Presence of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Enemies near your Totems deal 8% less Damage
+#   Enemies near your Totems take 16% increased Physical and Fire Damage
+
+# From 3.7 to 3.12: Arohongui, Moon's Presence of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Totems are Immune to Fire Damage
+#   Enemies near your Totems deal 8% less Damage
+#   Enemies near your Totems take 16% increased Physical and Fire Damage
+
+# From 3.13 to 3.21: Arohongui, Moon's Presence of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Totems are Immune to Fire Damage
+#   Enemies near your Totems deal 8% less Damage
+#   Enemies near your Totems take 16% increased Physical and Fire Damage
+#   25% increased Area of Effect while you have a Totem
+
+# From 3.22 to 3.24: Arohongui, Moon's Presence of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Recoup 25% of Damage Taken by your Totems as Life
+#   Totems Regenerate 1 Life per second per 4 of your Life Recovery per second from Regeneration
+#   Totems Taunt Enemies around them for 4 seconds when Summoned
+
+[passives.hinekora_deaths_fury]
+# Hinekora, Death's Fury of the Chieftain. In 2.6.
+effects = [
+	"1% of Fire Damage Leeched as Life",
+	"Damage Penetrates 10% Fire Resistance",
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	"Gain 20% of Physical Damage as Extra Fire Damage if you or your Totems have Killed Recently",
+]
+
+[passives.hinekora_deaths_fury]
+# Hinekora, Death's Fury of the Chieftain. In 3.6.
+effects = [
+	"1% of Fire Damage Leeched as Life",
+	"10% increased Strength",
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	"10% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+]
+
+[passives.hinekora_deaths_fury]
+# Hinekora, Death's Fury of the Chieftain. From 3.7 to 3.10.
+effects = [
+	"1% of Fire Damage Leeched as Life",
+	"20% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+	"10% increased Strength",
+]
+
+[passives.hinekora_deaths_fury]
+# Hinekora, Death's Fury of the Chieftain. From 3.11 to 3.21.
+effects = [
+	"1% of Fire Damage Leeched as Life",
+	"Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+	"10% increased Strength",
+]
+
+# In 3.22: Hinekora, Death's Fury of the Chieftain. These can't be written as an edit.
+#   Enemies you Kill have 5% chance to Explode, dealing 500% of their maximum Life as Fire Damage
+
+# From 3.23 to 3.27: Hinekora, Death's Fury of the Chieftain. These can't be written as an edit.
+#   Enemies you or your Totems Kill have 5% chance to Explode, dealing 500% of their maximum Life as Fire Damage
+
+# From 3.11 to 3.21: Life Regeneration, Area of Effect of the Chieftain. The game no longer has it: put its effects on another passive.
+#   10% increased Area of Effect
+#   Regenerate 0.5% of Life per second
+
+# From 3.6 to 3.7: Life Regeneration, Endurance Charge Duration of the Chieftain. The game no longer has it: put its effects on another passive.
+#   0.5% of Life Regenerated per second
+#   15% increased Endurance Charge Duration
+
+# From 3.8 to 3.10: Life Regeneration, Endurance Charge Duration of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Regenerate 0.5% of Life per second
+#   15% increased Endurance Charge Duration
+
+# From 3.6 to 3.7: Life Regeneration, Endurance Charge Duration of the Chieftain. The game no longer has it: put its effects on another passive.
+#   0.5% of Life Regenerated per second
+#   15% increased Endurance Charge Duration
+
+# From 3.8 to 3.10: Life Regeneration, Endurance Charge Duration of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Regenerate 0.5% of Life per second
+#   15% increased Endurance Charge Duration
+
+# From 3.11 to 3.21: Life Regeneration, Endurance Charge on Kill of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Regenerate 0.5% of Life per second
+#   5% chance to gain an Endurance Charge on Kill
+
+[passives.AscendancyChieftan17]
+# Life Regeneration, Fire Damage of the Chieftain. In 3.7.
+effects = [
+	"10% increased Fire Damage",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+[passives.AscendancyChieftan13]
+# Life Regeneration, Fire Damage of the Chieftain. In 3.7.
+effects = [
+	"10% increased Fire Damage",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+# From 2.6 to 3.7: Life Regeneration, Fire Damage of the Chieftain. The game no longer has it: put its effects on another passive.
+#   10% increased Fire Damage
+#   0.5% of Life Regenerated per second
+
+# From 3.8 to 3.21: Life Regeneration, Fire Damage of the Chieftain. The game no longer has it: put its effects on another passive.
+#   10% increased Fire Damage
+#   Regenerate 0.5% of Life per second
+
+# In 2.6: Life Regeneration, Fire Damage of the Chieftain. The game no longer has it: put its effects on another passive.
+#   10% increased Fire Damage
+#   0.5% of Life Regenerated per second
+
+# In 2.6: Life Regeneration, Fire Damage of the Chieftain. The game no longer has it: put its effects on another passive.
+#   10% increased Fire Damage
+#   0.5% of Life Regenerated per second
+
+[passives.AscendancyChieftan4]
+# Life Regeneration, Fire Damage of the Chieftain. From 3.6 to 3.7.
+effects = [
+	"10% increased Fire Damage",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+[passives.AscendancyChieftan15]
+# Life Regeneration, Fire Resistance of the Chieftain. In 3.7.
+effects = [
+	"+10% to Fire Resistance",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+# In 2.6: Life Regeneration, Strength of the Chieftain. The game no longer has it: put its effects on another passive.
+#   0.5% of Life Regenerated per second
+#   +20 to Strength
+
+# From 2.6 to 3.7: Life Regeneration, Totem Placement Speed of the Chieftain. The game no longer has it: put its effects on another passive.
+#   0.5% of Life Regenerated per second
+#   10% increased Totem Placement speed
+
+# From 3.8 to 3.21: Life Regeneration, Totem Placement Speed of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Regenerate 0.5% of Life per second
+#   10% increased Totem Placement speed
+
+# From 2.6 to 3.7: Life Regeneration, Totem Placement Speed of the Chieftain. The game no longer has it: put its effects on another passive.
+#   0.5% of Life Regenerated per second
+#   10% increased Totem Placement speed
+
+# From 3.8 to 3.24: Life Regeneration, Totem Placement Speed of the Chieftain. The game no longer has it: put its effects on another passive.
+#   Regenerate 0.5% of Life per second
+#   10% increased Totem Placement speed
+
+[passives.ngamahu_flames_advance]
+# Ngamahu, Flame's Advance of the Chieftain. In 2.6.
+effects = [
+	"15% chance to Ignite",
+	# Not in the game now: "35% increased damage against Burning Enemies"
+]
+
+[passives.ngamahu_flames_advance]
+# Ngamahu, Flame's Advance of the Chieftain. In 3.6.
+effects = [
+	"50% of Physical Damage Converted to Fire Damage",
+	"Damage Penetrates 10% Fire Resistance",
+	# Not in the game now: "Every 10 seconds, gain 70% of Physical Damage as Extra Fire Damage for 3 seconds"
+]
+
+[passives.ngamahu_flames_advance]
+# Ngamahu, Flame's Advance of the Chieftain. From 3.7 to 3.21.
+effects = [
+	"50% of Physical Damage Converted to Fire Damage",
+	"Every 10 seconds, gain 100% of Physical Damage\nas Extra Fire Damage for 4 seconds",
+]
+
+[passives.ngamahu_flames_advance]
+# Ngamahu, Flame's Advance of the Chieftain. From 3.22 to 3.26.
+effects = [
+	"Non-Unique Jewels cause Increases and Reductions to other Damage Types in a Large Radius to be Transformed to apply to Fire Damage",
+	"Non-Unique Jewels cause Small and Notable Passive Skills in a Large Radius to\nalso grant +3 to Strength",
+]
+
+[passives.ramako_suns_light]
+# Ramako, Sun's Light of the Chieftain. In 2.6.
+effects = [
+	# Not in the game now: "0.5% of maximum Life Regenerated per second per Endurance Charge"
+	"Cannot be Ignited",
+	# Not in the game now: "When you or your Totems Kill a Burning Enemy, 20% chance for you"
+	# Not in the game now: "and your Totems to each gain an Endurance Charge"
+]
+
+[passives.ramako_suns_light]
+# Ramako, Sun's Light of the Chieftain. In 3.6.
+effects = [
+	"+100% to Fire Resistance",
+	# Not in the game now: "1% of Life Regenerated per second"
+	"10% of Physical Damage from Hits taken as Fire Damage",
+	# Not in the game now: "2% of Life Regenerated per second if you've taken Fire Damage from a Hit Recently"
+	"Unaffected by Ignite",
+]
+
+[passives.ramako_suns_light]
+# Ramako, Sun's Light of the Chieftain. In 3.7.
+effects = [
+	"25% chance to Ignite",
+	"15% more Burning Damage",
+	"Damage Penetrates 15% Fire Resistance",
+]
+
+[passives.ramako_suns_light]
+# Ramako, Sun's Light of the Chieftain. From 3.8 to 3.21.
+effects = [
+	"+25% to Fire Damage over Time Multiplier",
+	"25% chance to Ignite",
+	"Damage Penetrates 15% Fire Resistance",
+]
+
+[passives.tasalio_cleansing_water]
+# Tasalio, Cleansing Water of the Chieftain. In 3.7.
+effects = [
+	"+100% to Fire Resistance",
+	# Not in the game now: "2% of Life Regenerated per second"
+	"10% of Physical Damage from Hits taken as Fire Damage",
+	"50% increased Life Recovery Rate if you've taken Fire\nDamage from an Enemy Hit Recently",
+	"Unaffected by Ignite",
+]
+
+[passives.tasalio_cleansing_water]
+# Tasalio, Cleansing Water of the Chieftain. From 3.8 to 3.12.
+effects = [
+	"+100% to Fire Resistance",
+	"Regenerate 2% of Life per second",
+	"10% of Physical Damage from Hits taken as Fire Damage",
+	"50% increased Life Recovery Rate if you've taken Fire Damage from an Enemy Hit Recently",
+	"Unaffected by Ignite",
+]
+
+[passives.tasalio_cleansing_water]
+# Tasalio, Cleansing Water of the Chieftain. From 3.13 to 3.15.
+effects = [
+	"+100% to Fire Resistance",
+	"15% of Physical Damage from Hits taken as Fire Damage",
+	"50% increased Life Recovery Rate if you've taken Fire Damage from an Enemy Hit Recently",
+	"Unaffected by Ignite",
+]
+
+[passives.tasalio_cleansing_water]
+# Tasalio, Cleansing Water of the Chieftain. From 3.16 to 3.21.
+effects = [
+	"+100% to Fire Resistance",
+	"20% of Physical Damage from Hits taken as Fire Damage",
+	"20% increased Life Recovery Rate if you've taken Fire Damage from an Enemy Hit Recently",
+	"Unaffected by Ignite",
+]
+
+[passives.tawhoa_forests_strength]
+# Tawhoa, Forest's Strength of the Chieftain. In 2.6.
+effects = [
+	"40% increased Armour",
+	"+10% to all Elemental Resistances",
+	"10% reduced Mana Cost of Skills",
+	"10% increased Strength",
+]
+
+[passives.tawhoa_forests_strength]
+# Tawhoa, Forest's Strength of the Chieftain. In 3.6.
+effects = [
+	# Not in the game now: "0.5% of maximum Life Regenerated per second per Endurance Charge"
+	"When you or your Totems Kill a Burning Enemy, 20% chance for you\nand your Totems to each gain an Endurance Charge",
+	"6% increased Fire Damage per Endurance Charge",
+]
+
+[passives.tawhoa_forests_strength]
+# Tawhoa, Forest's Strength of the Chieftain. From 3.7 to 3.10.
+effects = [
+	"35% chance to gain an Endurance Charge when you use a Fire skill",
+	"5% increased Physical Damage per Endurance Charge",
+	"5% increased Fire Damage per Endurance Charge",
+]
+
+# From 3.11 to 3.21: Tawhoa, Forest's Strength of the Chieftain. These can't be written as an edit.
+#   Trigger Level 20 Tawhoa's Chosen when you Attack with a Non-Vaal Slam Skill near an Enemy
+
+[passives.tukohama_wars_herald]
+# Tukohama, War's Herald of the Chieftain. In 2.6.
+effects = [
+	"Totems are Immune to Fire Damage",
+	"Totems have 50% of your Armour",
+	"Skills used by Totems have a 20% chance to Taunt on Hit",
+	# Not in the game now: "Totems Reflect 8% of their maximum Life as Fire Damage to"
+	# Not in the game now: "nearby Enemies when Hit"
+]
+
+[passives.tukohama_wars_herald]
+# Tukohama, War's Herald of the Chieftain. In 3.6.
+effects = [
+	"Totems are Immune to Fire Damage",
+	"Totems have 50% of your Armour",
+	"Skills used by Totems have a 20% chance to Taunt on Hit",
+	"Totems Reflect 15% of their maximum Life as Fire Damage to\nnearby Enemies when Hit",
+]
+
+[passives.tukohama_wars_herald]
+# Tukohama, War's Herald of the Chieftain. From 3.7 to 3.12.
+effects = [
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	# Not in the game now: "50% increased Effect of Buffs granted by your Active Ancestor Totems"
+	"Ancestor Totems have 100% increased Activation range",
+	"25% increased Area of Effect while you have a Totem",
+]
+
+[passives.tukohama_wars_herald]
+# Tukohama, War's Herald of the Chieftain. From 3.13 to 3.14.
+effects = [
+	"2% of Damage dealt by your Totems is Leeched to you as Life",
+	# Not in the game now: "100% increased Effect of Buffs granted by your Active Ancestor Totems"
+	"Ancestor Totems have 100% increased Activation range",
+]
+
+[passives.tukohama_wars_herald]
+# Tukohama, War's Herald of the Chieftain. From 3.15 to 3.21.
+effects = [
+	"2% of Damage dealt by your Totems is Leeched to you as Life",
+	"100% increased Effect of Buffs your Ancestor Totems grant while Active",
+	"Ancestor Totems have 100% increased Activation range",
+]
+
+[passives.valako_storms_embrace]
+# Valako, Storm's Embrace of the Chieftain. In 3.7.
+effects = [
+	# Not in the game now: "0.5% of maximum Life Regenerated per second per Endurance Charge"
+	# Not in the game now: "3% more Damage for each Endurance Charge lost recently, up to 15%"
+	"+1 to Maximum Endurance Charges",
+]
+
+[passives.valako_storms_embrace]
+# Valako, Storm's Embrace of the Chieftain. From 3.8 to 3.10.
+effects = [
+	"Regenerate 0.5% of Life per second per Endurance Charge",
+	# Not in the game now: "3% more Damage for each Endurance Charge lost recently, up to 15%"
+	"+1 to Maximum Endurance Charges",
+]
+
+[passives.valako_storms_embrace]
+# Valako, Storm's Embrace of the Chieftain. From 3.11 to 3.21.
+effects = [
+	"Regenerate 0.5% of Life per second per Endurance Charge",
+	"15% more Damage if you've lost an Endurance Charge in the past 8 seconds",
+	"Gain 1 Endurance Charge every second if you've used a Warcry Recently",
+	"+1 to Maximum Endurance Charges",
+]

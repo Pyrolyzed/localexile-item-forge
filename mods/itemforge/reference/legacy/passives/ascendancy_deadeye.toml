@@ -1,0 +1,164 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.endless_munitions]
+# Endless Munitions of the Deadeye. In 2.6.
+effects = [
+	"+200 to Accuracy Rating",
+	# Not in the game now: "50% increased Area of Effect of Area Skills"
+	"Skills fire an additional Projectile",
+]
+
+[passives.endless_munitions]
+# Endless Munitions of the Deadeye. From 3.6 to 3.12.
+effects = [
+	"+200 to Accuracy Rating",
+	"50% increased Area of Effect",
+	"Skills fire an additional Projectile",
+]
+
+# In 2.6: Far Shot of the Deadeye. These can't be written as an edit.
+#   Projectile Attacks gain damage as they travel farther, dealing up to 30% more Damage to targets
+
+[passives.far_shot]
+# Far Shot of the Deadeye. From 3.6 to 3.12.
+effects = [
+	"30% increased Projectile Speed",
+	"Far Shot",
+]
+
+[passives.far_shot]
+# Far Shot of the Deadeye. From 3.13 to 3.24.
+effects = [
+	"Far Shot",
+	"Projectile Barrages have no spread",
+]
+
+# In 2.6: Fast and Deadly of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   30% increased Projectile Speed
+#   30% increased Projectile Damage
+
+# In 3.6: Fast and Deadly of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   30% increased Projectile Damage
+#   Accuracy Rating is Doubled
+#   100% increased Blink Arrow and Mirror Arrow Cooldown Recovery Speed
+
+# From 3.7 to 3.11: Fast and Deadly of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   30% increased Projectile Damage
+#   50% more Global Accuracy Rating
+#   100% increased Blink Arrow and Mirror Arrow Cooldown Recovery Speed
+
+# In 3.12: Fast and Deadly of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   30% increased Projectile Damage
+#   50% more Global Accuracy Rating
+#   Blink Arrow and Mirror Arrow have 100% increased Cooldown Recovery Rate
+
+[passives.focal_point]
+# Focal Point of the Deadeye. From 3.13 to 3.16.
+effects = [
+	"75% increased Effect of your Marks",
+	"25% less Damage taken from other Enemies near your Marked Enemy",
+	"Marks you inflict are not removed from Dying Enemies",
+]
+
+[passives.gathering_winds]
+# Gathering Winds of the Deadeye. From 3.6 to 3.12.
+effects = [
+	"+1000 Evasion Rating while you have Tailwind",
+	"If you've used a Skill Recently, you and nearby Allies have Tailwind",
+	# Not in the game now: "10% increased Effect of Tailwind on you for each Skill you've used Recently, up to 100%"
+]
+
+[passives.gathering_winds]
+# Gathering Winds of the Deadeye. From 3.13 to 3.24.
+effects = [
+	"Gain 1 Gale Force when you use a Skill\n15% increased Effect of Tailwind on you per Gale Force",
+	"You and nearby Allies have Tailwind",
+]
+
+# In 2.6: Powerful Precision of the Deadeye. These can't be written as an edit.
+#   Attack Projectiles Return to You after hitting targets
+#   Projectiles have 100% additional chance to Pierce targets at the start of their movement, losing this chance as the projectile travels farther
+#   Projectile Critical Strike Chance increased by Arrow Pierce Chance
+
+# In 2.6: Projectile Damage, Accuracy of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Accuracy Rating
+#   10% increased Projectile Damage
+
+# From 3.6 to 3.12: Projectile Damage, Accuracy of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Global Accuracy Rating
+#   10% increased Projectile Damage
+
+[passives.AscendancyDeadeye5]
+# Projectile Damage, Accuracy of the Deadeye. From 3.6 to 3.28.
+effects = [
+	# Not in the game now: "10% increased Global Accuracy Rating"
+	"10% increased Projectile Damage",
+]
+
+[passives.AscendancyDeadeye11]
+# Projectile Damage, Accuracy of the Deadeye. From 3.25 to 3.28.
+effects = [
+	# Not in the game now: "10% increased Global Accuracy Rating"
+	"10% increased Projectile Damage",
+]
+
+[passives.AscendancyDeadeye17]
+# Projectile Damage, Accuracy of the Deadeye. From 3.13 to 3.28.
+effects = [
+	# Not in the game now: "10% increased Global Accuracy Rating"
+	"10% increased Projectile Damage",
+]
+
+# From 3.6 to 3.12: Projectile Damage, Accuracy of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Global Accuracy Rating
+#   10% increased Projectile Damage
+
+# From 2.6 to 3.12: Projectile Damage, Attack Speed of the Deadeye. The game no longer has it: put its effects on another passive.
+#   5% increased Attack Speed
+#   10% increased Projectile Damage
+
+# From 2.6 to 3.24: Projectile Damage, Critical Strike Chance of the Deadeye. The game no longer has it: put its effects on another passive.
+#   10% increased Projectile Damage
+#   10% increased Critical Strike Chance
+
+[passives.ricochet]
+# Ricochet of the Deadeye. In 2.6.
+effects = [
+	"Skills Chain +1 times",
+]
+
+[passives.ricochet]
+# Ricochet of the Deadeye. From 3.6 to 3.12.
+effects = [
+	"Skills Chain +1 times",
+	# Not in the game now: "Projectiles deal 10% more Damage for each remaining Chain"
+]
+
+# In 2.6: Rupture of the Deadeye. The game no longer has it: put its effects on another passive.
+#   Attacks have 25% chance to cause Bleeding
+#   +40% to Critical Strike Multiplier against Bleeding Enemies
+#   80% increased Critical Strike Chance against Bleeding Enemies
+#   Moving while Bleeding doesn't cause you to take extra Damage
+
+# From 3.6 to 3.12: Rupture of the Deadeye. The game no longer has it: put its effects on another passive.
+#   Attacks have 25% chance to cause Bleeding
+#   +40% to Critical Strike Multiplier against Bleeding Enemies
+#   80% increased Critical Strike Chance against Bleeding Enemies
+#   Moving while Bleeding doesn't cause you to take extra Damage
+#   Gain +30 Life when you Hit a Bleeding Enemy
+
+# From 3.13 to 3.24: Rupturing of the Deadeye. The game no longer has it: put its effects on another passive.
+#   Critical Strikes which inflict Bleeding also inflict Rupture
+
+[passives.wind_ward]
+# Wind Ward of the Deadeye. From 3.13 to 3.24.
+effects = [
+	"3% less Damage taken per Gale Force",
+	"Lose all Gale Force when Hit",
+]

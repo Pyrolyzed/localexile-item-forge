@@ -1,0 +1,311 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.6 to 3.12: Attack and Cast Speed, Damage Over Time of the Trickster. The game no longer has it: put its effects on another passive.
+#   10% increased Damage over Time
+#   4% increased Attack and Cast Speed
+
+# From 3.6 to 3.18: Attack and Cast Speed, Damage Over Time of the Trickster. The game no longer has it: put its effects on another passive.
+#   10% increased Damage over Time
+#   4% increased Attack and Cast Speed
+
+# From 3.13 to 3.18: Attack and Cast Speed, Damage of the Trickster. The game no longer has it: put its effects on another passive.
+#   10% increased Damage
+#   4% increased Attack and Cast Speed
+
+# In 3.6: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   8% increased Evasion Rating
+#   8% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# From 3.7 to 3.18: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   14% increased Evasion Rating
+#   5% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# From 2.6 to 3.6: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   8% increased Evasion Rating
+#   8% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# From 3.7 to 3.18: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   14% increased Evasion Rating
+#   5% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# From 2.6 to 3.6: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   8% increased Evasion Rating
+#   8% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# From 3.7 to 3.18: Attack and Cast Speed, Evasion and Energy Shield of the Trickster. The game no longer has it: put its effects on another passive.
+#   14% increased Evasion Rating
+#   5% increased maximum Energy Shield
+#   4% increased Attack and Cast Speed
+
+# In 2.6: Attack and Cast Speed, Frenzy Charge Duration of the Trickster. The game no longer has it: put its effects on another passive.
+#   4% increased Attack and Cast Speed
+#   10% increased Frenzy Charge Duration
+
+# From 3.6 to 3.12: Attack and Cast Speed, Frenzy Charge Duration of the Trickster. The game no longer has it: put its effects on another passive.
+#   4% increased Attack and Cast Speed
+#   10% increased Frenzy Charge Duration
+#   10% increased Power Charge Duration
+
+# From 3.13 to 3.18: Attack and Cast Speed, Frenzy Charge Duration of the Trickster. The game no longer has it: put its effects on another passive.
+#   4% increased Attack and Cast Speed
+#   15% increased Frenzy Charge Duration
+#   15% increased Power Charge Duration
+
+# In 2.6: Attack and Cast Speed, Maximum Mana of the Trickster. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Mana
+#   4% increased Attack and Cast Speed
+
+# From 2.6 to 3.18: Attack and Cast Speed, Maximum Mana of the Trickster. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Mana
+#   4% increased Attack and Cast Speed
+
+[passives.escape_artist]
+# Escape Artist of the Trickster. In 3.6.
+effects = [
+	# Not in the game now: "+5 to Evasion Rating per 1 Maximum Energy Shield on Helmet"
+	# Not in the game now: "+1 to maximum Energy Shield per 6 Evasion Rating on Body Armour"
+	"12% increased Attack and Cast Speed per Ghost Shroud",
+	"Cannot be Stunned while you have Ghost Shrouds",
+	# Not in the game now: "20% chance to Dodge Spell Hits if you have Energy Shield"
+]
+
+[passives.escape_artist]
+# Escape Artist of the Trickster. From 3.7 to 3.12.
+effects = [
+	# Not in the game now: "+5 to Evasion Rating per 1 Maximum Energy Shield on Helmet"
+	# Not in the game now: "+1 to maximum Energy Shield per 6 Evasion Rating on Body Armour"
+	"6% increased Attack and Cast Speed per Ghost Shroud",
+	"Cannot be Stunned while you have Ghost Shrouds",
+	# Not in the game now: "10% chance to Dodge Spell Hits if you have Energy Shield"
+]
+
+[passives.escape_artist]
+# Escape Artist of the Trickster. From 3.13 to 3.15.
+effects = [
+	# Not in the game now: "+5 to Evasion Rating per 1 Maximum Energy Shield on Helmet"
+	# Not in the game now: "+1 to maximum Energy Shield per 6 Evasion Rating on Body Armour"
+	"5% increased Attack and Cast Speed per Ghost Shroud",
+	"Cannot be Stunned while you have Ghost Shrouds",
+]
+
+# From 3.16 to 3.20: Escape Artist of the Trickster. These can't be written as an edit.
+#   +5 to Evasion Rating per 1 Maximum Energy Shield on Helmet
+#   +1 to maximum Energy Shield per 6 Evasion Rating on Body Armour
+
+[passives.escape_artist]
+# Escape Artist of the Trickster. From 3.21 to 3.25.
+effects = [
+	"+5 to Evasion Rating per 1 Maximum Energy Shield on Equipped Helmet",
+	"+1 to maximum Energy Shield per 6 Evasion Rating on Equipped Body Armour",
+]
+
+[passives.ghost_dance]
+# Ghost Dance of the Trickster. In 2.6.
+effects = [
+	"20% faster start of Energy Shield Recharge",
+	# Not in the game now: "5% chance to Dodge Attacks"
+	# Not in the game now: "5% chance to Dodge Spell Damage"
+	"10% increased Movement Speed while on Full Energy Shield",
+]
+
+[passives.ghost_dance]
+# Ghost Dance of the Trickster. In 3.6.
+effects = [
+	"+5% to Chance to Evade while you have Energy Shield",
+	"3% reduced Damage taken per Ghost Shroud",
+	# Not in the game now: "Every second, gain a Ghost Shroud, up to a maximum of 3"
+	# Not in the game now: "When Hit, lose a Ghost Shroud and recover Energy Shield equal to 5% of your Evasion Rating"
+	"10% increased Movement Speed while you have Energy Shield",
+]
+
+[passives.ghost_dance]
+# Ghost Dance of the Trickster. In 3.7.
+effects = [
+	"+5% to Chance to Evade while you have Energy Shield",
+	"3% reduced Damage taken per Ghost Shroud",
+	# Not in the game now: "Every 2 seconds, gain a Ghost Shroud, up to a maximum of 3"
+	# Not in the game now: "When Hit, lose a Ghost Shroud and recover Energy Shield equal to 5% of your Evasion Rating"
+	"10% increased Movement Speed while you have Energy Shield",
+]
+
+[passives.ghost_dance]
+# Ghost Dance of the Trickster. From 3.8 to 3.12.
+effects = [
+	"+3% to Chance to Evade while you have Energy Shield",
+	"2% reduced Damage taken per Ghost Shroud",
+	# Not in the game now: "Every 2 seconds, gain a Ghost Shroud, up to a maximum of 3"
+	# Not in the game now: "When Hit, lose a Ghost Shroud and Recover Energy Shield equal to 4% of your Evasion Rating"
+	"10% increased Movement Speed while you have Energy Shield",
+]
+
+[passives.ghost_dance]
+# Ghost Dance of the Trickster. From 3.13 to 3.15.
+effects = [
+	"3% reduced Damage taken per Ghost Shroud",
+	# Not in the game now: "Every 2 seconds, gain a Ghost Shroud, up to a maximum of 3"
+	# Not in the game now: "When Hit, lose a Ghost Shroud and Recover Energy Shield equal to 5% of your Evasion Rating"
+]
+
+[passives.harness_the_void]
+# Harness the Void of the Trickster. From 3.6 to 3.12.
+effects = [
+	"25% chance to gain 25% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+	"15% chance to gain 50% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+	"5% chance to gain 100% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+]
+
+[passives.heartstopper]
+# Heartstopper of the Trickster. From 3.16 to 3.18.
+effects = [
+	"Every 10 seconds, take no Damage over Time for 5 seconds",
+]
+
+[passives.heartstopper]
+# Heartstopper of the Trickster. From 3.19 to 3.26.
+effects = [
+	"Every 10 seconds:\nTake 40% less Damage from Hits for 5 seconds\nTake 40% less Damage over Time for 5 seconds",
+]
+
+# From 3.19 to 3.26: One Step Ahead of the Trickster. These can't be written as an edit.
+#   Your Action Speed is at least 108% of base value
+#   Nearby Enemy Monsters' Action Speed is at most 92% of base value
+
+# In 2.6: Patient Reaper of the Trickster. The game no longer has it: put its effects on another passive.
+#   30% increased Damage over Time
+#   60% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently
+
+# From 3.6 to 3.7: Patient Reaper of the Trickster. The game no longer has it: put its effects on another passive.
+#   50% increased Damage over Time
+#   Recover 2% of Maximum Life on Kill
+#   Recover 2% of Maximum Energy Shield on Kill
+#   Recover 4% of Maximum Mana on Kill
+#   70% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently
+
+# From 3.8 to 3.12: Patient Reaper of the Trickster. The game no longer has it: put its effects on another passive.
+#   50% increased Damage over Time
+#   Recover 2% of Life on Kill
+#   Recover 2% of Energy Shield on Kill
+#   Recover 4% of Mana on Kill
+#   70% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently
+
+# From 3.13 to 3.15: Patient Reaper of the Trickster. The game no longer has it: put its effects on another passive.
+#   Recover 3% of Life on Kill
+#   Recover 3% of Energy Shield on Kill
+#   Recover 3% of Mana on Kill
+#   70% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently
+
+# From 3.16 to 3.18: Patient Reaper of the Trickster. The game no longer has it: put its effects on another passive.
+#   Recover 3% of Life on Kill
+#   Recover 3% of Energy Shield on Kill
+#   Recover 3% of Mana on Kill
+#   50% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently
+
+[passives.polymath]
+# Polymath of the Trickster. From 3.19 to 3.25.
+effects = [
+	"3% more Damage for each different type of Mastery you have Allocated",
+	"Recover 1% of Life on Kill for each different type of Mastery you have Allocated",
+	"Recover 1% of Energy Shield on Kill for each different type of Mastery you have Allocated",
+	"Recover 1% of Mana on Kill for each different type of Mastery you have Allocated",
+]
+
+# From 3.6 to 3.12: Prolonged Pain of the Trickster. The game no longer has it: put its effects on another passive.
+#   20% increased Skill Effect Duration
+#   10% reduced Damage taken from Damage Over Time
+#   20% increased Poison Duration
+#   20% more Damage over Time
+
+# From 3.13 to 3.18: Prolonged Pain of the Trickster. The game no longer has it: put its effects on another passive.
+#   20% increased Skill Effect Duration
+#   10% reduced Damage taken from Damage Over Time
+#   20% more Damage over Time
+
+# In 2.6: Shade Form of the Trickster. The game no longer has it: put its effects on another passive.
+#   +500 to Evasion Rating
+#   +250 to maximum Energy Shield
+#   20% increased Attack and Cast Speed if Energy
+#   Shield Recharge has started Recently
+#   20% more chance to Evade Attacks while not on full Energy Shield
+
+[passives.soul_drinker]
+# Soul Drinker of the Trickster. From 3.18 to 3.26.
+effects = [
+	"2% of Damage Leeched as Energy Shield",
+	"20% increased Attack and Cast Speed while Leeching Energy Shield",
+	"Energy Shield Leech effects are not removed when Energy Shield is Filled",
+]
+
+[passives.spellbreaker]
+# Spellbreaker of the Trickster. From 3.19 to 3.26.
+effects = [
+	"+20% chance to Suppress Spell Damage",
+	"Prevent +10% of Suppressed Spell Damage while on Full Energy Shield",
+	"50% chance for Energy Shield Recharge to start when you Suppress Spell Damage",
+]
+
+[passives.swift_killer]
+# Swift Killer of the Trickster. In 2.6.
+effects = [
+	"15% chance to gain a Frenzy Charge on Kill",
+	"+1 to Maximum Frenzy Charges",
+]
+
+[passives.swift_killer]
+# Swift Killer of the Trickster. From 3.6 to 3.18.
+effects = [
+	"+1 to Maximum Frenzy Charges and Maximum Power Charges",
+	"15% chance to gain a Frenzy Charge and a Power Charge on Kill",
+	"5% increased Damage per Frenzy Charge",
+	"5% increased Damage per Power Charge",
+	"Gain a Power or Frenzy Charge each second while Channelling",
+]
+
+# In 2.6: Walk the Aether of the Trickster. The game no longer has it: put its effects on another passive.
+#   Movement Skills cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+
+# In 2.6: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   25% increased maximum Mana
+#   50% increased Mana Regeneration Rate
+#   20% chance to Recover 10% of Maximum Mana when you use a Skill
+#   8% reduced Damage Taken for 4 seconds after spending 200 Mana
+
+# In 3.6: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   25% increased maximum Mana
+#   Movement Skills cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+#   20% chance to Recover 10% of Maximum Mana when you use a Skill
+#   6% reduced Damage Taken for 4 seconds after Spending a total of  200 Mana
+
+# In 3.7: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   25% increased maximum Mana
+#   Movement Skills cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+#   20% chance to Recover 10% of Maximum Mana when you use a Skill
+#   6% reduced Damage Taken for 4 seconds after Spending a total of 200 Mana
+
+# From 3.8 to 3.12: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   25% increased maximum Mana
+#   Movement Skills cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+#   20% chance to Recover 10% of Mana when you use a Skill
+#   6% reduced Damage Taken for 4 seconds after Spending a total of 200 Mana
+
+# In 3.13: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   30% increased maximum Mana
+#   Movement Skills cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+#   30% chance to Recover 10% of Mana when you use a Skill
+
+# From 3.14 to 3.18: Weave the Arcane of the Trickster. The game no longer has it: put its effects on another passive.
+#   30% increased maximum Mana
+#   Movement Skills Cost no Mana
+#   20% increased Attack and Cast Speed if you've used a Movement Skill Recently
+#   30% chance to Recover 10% of Mana when you use a Skill

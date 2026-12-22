@@ -1,0 +1,170 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.brightbeak]
+# Before 2.6.0.
+mods = [
+	"(50-75)% increased Physical Damage",
+	"50% increased Attack Speed",
+	"25% increased Critical Strike Chance",
+	"+(20-30)% to Fire Resistance",
+	"+(20-30)% to Lightning Resistance",
+]
+
+[uniques.brightbeak]
+# Before 3.7.0.
+mods = [
+	"(50-75)% increased Physical Damage",
+	"50% increased Attack Speed",
+	"25% increased Critical Strike Chance",
+	"+(20-30)% to Fire Resistance",
+	"+(20-30)% to Lightning Resistance",
+]
+
+[uniques.clayshaper]
+# Before 2.6.0.
+mods = [
+	"Grants Level 12 Summon Stone Golem Skill",
+	"Adds (24-30) to (34-40) Physical Damage",
+	"(8-10)% increased Attack Speed",
+	"Minions have (20-30)% increased maximum Life",
+	"+1 to maximum number of Summoned Golems",
+	"Minions deal (5-8) to (12-16) additional Attack Physical Damage",
+]
+
+[uniques.clayshaper]
+# Before 3.19.0.
+mods = [
+	"Grants Level 12 Summon Stone Golem Skill",
+	"Adds (24-30) to (34-40) Physical Damage",
+	"(8-10)% increased Attack Speed",
+	"Minions have (20-30)% increased maximum Life",
+	"+1 to maximum number of Summoned Golems",
+	"Minions deal (5-8) to (12-16) additional Attack Physical Damage",
+]
+
+[uniques.flesh_eater]
+# Before 2.6.0.
+mods = [
+	"(60-80)% increased Physical Damage",
+	"Adds 10 to 15 Physical Damage",
+	"10% increased Attack Speed",
+	"1% of Physical Attack Damage Leeched as Life",
+	"1% of Attack Damage Leeched as Life against Bleeding Enemies",
+	"10% chance to cause Bleeding on Hit",
+]
+
+[uniques.frostbreath]
+# Before 2.6.0.
+mods = [
+	"Adds (16-22) to (26-32) Physical Damage",
+	"Adds (16-22) to (26-32) Cold Damage",
+	"(8-14)% increased Attack Speed",
+	"+(40-50)% to Fire Resistance",
+	"(35-50)% increased Chill Duration on Enemies",
+	"Attacks with this Weapon deal Double Damage to Chilled Enemies",
+]
+
+[uniques.frostbreath]
+# Before 3.0.0.
+mods = [
+	"Adds (16-22) to (26-32) Physical Damage",
+	"Adds (16-22) to (26-32) Cold Damage",
+	"(8-14)% increased Attack Speed",
+	"+(40-50)% to Fire Resistance",
+	"(35-50)% increased Chill Duration on Enemies",
+	"Attacks with this Weapon deal Double Damage to Chilled Enemies",
+]
+
+[uniques.gorebreaker]
+# Before 2.6.0.
+mods = [
+	"(300-360)% increased Physical Damage",
+	"20% reduced Attack Speed",
+	"(10-20)% reduced Enemy Stun Threshold",
+	"(30-50)% increased Stun Duration on Enemies",
+	"30% increased Melee Damage against Bleeding Enemies",
+]
+
+[uniques.laviangas_wisdom]
+# Before 2.6.0.
+mods = [
+	"(130-160)% increased Physical Damage",
+	"+(10-20) to maximum Life",
+	"+(10-20) to maximum Mana",
+	"5% reduced Movement Speed",
+	"10% increased Area of Effect",
+	"(10-15)% increased Area Damage",
+]
+
+[uniques.laviangas_wisdom]
+# Before 3.7.0.
+mods = [
+	"(130-160)% increased Physical Damage",
+	"+(10-20) to maximum Life",
+	"+(10-20) to maximum Mana",
+	"5% reduced Movement Speed",
+	"10% increased Area of Effect",
+	"(10-15)% increased Area Damage",
+]
+
+[uniques.mj_lner]
+# Before 2.0.0.
+mods = [
+	"50% chance to Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown\nSocketed Lightning Spells have no Cost if Triggered",
+	"+300 Intelligence Requirement",
+	"+200 Strength Requirement",
+	"(80-120)% increased Physical Damage",
+	"(30-40)% increased Lightning Damage",
+	"Skills Chain +1 times",
+	# Not in the game now: "Socketed Lightning Spells deal 100% increased Spell Damage if Triggered"
+]
+
+[uniques.mj_lner]
+# Before 2.4.0.
+mods = [
+	"30% chance to Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown\nSocketed Lightning Spells have no Cost if Triggered",
+	"+300 Intelligence Requirement",
+	"+200 Strength Requirement",
+	"(80-120)% increased Physical Damage",
+	"(30-40)% increased Lightning Damage",
+	"Skills Chain +1 times",
+	# Not in the game now: "Socketed Lightning Spells deal 100% increased Spell Damage if Triggered"
+]
+
+[uniques.mj_lner]
+# Before 2.6.0.
+mods = [
+	"Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown\nSocketed Lightning Spells have no Cost if Triggered",
+	"+300 Intelligence Requirement",
+	"+200 Strength Requirement",
+	"(80-120)% increased Physical Damage",
+	"(30-40)% increased Lightning Damage",
+	"Skills Chain +1 times",
+	# Not in the game now: "Socketed Lightning Spells deal 100% increased Spell Damage if Triggered"
+]
+
+[uniques.mj_lner]
+# Before 3.15.0.
+mods = [
+	"Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown\nSocketed Lightning Spells have no Cost if Triggered",
+	"+300 Intelligence Requirement",
+	"+200 Strength Requirement",
+	"(80-120)% increased Physical Damage",
+	"(30-40)% increased Lightning Damage",
+	"Skills Chain +1 times",
+	# Not in the game now: "Socketed Lightning Spells deal 100% increased Spell Damage if Triggered"
+]
+
+[uniques.nebuloch]
+# Before 3.4.0.
+mods = [
+	"Adds (45-60) to (100-120) Physical Damage",
+	"Gain (30-40)% of Physical Attack Damage as Extra Fire Damage",
+	"+4% to Chaos Resistance per Endurance Charge",
+	"1% reduced Elemental Damage taken from Hits per Endurance Charge",
+	"Adds 5 to 8 Physical Damage per Endurance Charge",
+	"+500 to Armour per Endurance Charge",
+	"400 Fire Damage taken per second per Endurance Charge if you've been Hit Recently",
+]

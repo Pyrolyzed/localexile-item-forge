@@ -1,6 +1,6 @@
 namespace ItemForge;
 
-/// <summary>edits/example.toml.txt: every setting of a unique, a gem, a passive, a mastery choice and [player]. A line that starts with a single # is an example that works
+/// <summary>edits/example.toml.txt: every setting of everything that can be edited. A line that starts with a single # is an example that works
 /// once the # is gone; ## starts an explanation.</summary>
 public static class ExampleFile
 {
@@ -12,6 +12,8 @@ public static class ExampleFile
         ##
         ## - Every unique with its current values is in ../reference/uniques, one file for each kind of item, and every gem
         ##   in ../reference/gems, every passive in ../reference/passives, every mastery choice in ../reference/masteries.
+        ##   Base items, modifiers, map_modifiers, scarabs and attributes have a folder each too. ../reference/legacy has how
+        ##   uniques, gems, passives and masteries were in past versions of the game.
         ##   Copy the [header] and only the lines to change: a line left out stays as the game has it.
         ## - A saved file applies within a few seconds. title, flavor_text and what the tooltip of a gem or passive says show
         ##   after the game is restarted.
@@ -267,10 +269,91 @@ public static class ExampleFile
         #[player.necromancer]
         #effects = ["+1 to maximum number of Raised Zombies"]
 
+        ## ==== ATTRIBUTES ============================================================================================
+
+        ## What the attributes give. "1 per 2" is 1 for every full 2 points, 3 alone is 3 for each point, 0 is nothing.
+        #[attributes.strength]
+        #life = "1 per 1"
+        #melee_physical_damage = "1 per 5"
+        ## More of them: effects (or stats) once for every full so many points. They can't raise attributes.
+        #[[attributes.strength.bonus]]
+        #per = 50
+        #effects = ["1% increased Attack Speed"]
+        #[attributes.dexterity]
+        #accuracy = 3
+        #evasion = "1 per 5"
+        #[attributes.intelligence]
+        #mana = "1 per 2"
+        #energy_shield = "1 per 5"
+
+        ## ==== BASE ITEMS ============================================================================================
+
+        ## Every base of weapons, armour, jewellery, jewels, flasks and tinctures, by name as in ../reference/bases. It can
+        ## only have what its entry there has: a sword gets no armour. [100, 120] is rolled on each item.
+        #[bases.vaal_regalia]
+        #level = 60
+        #str_requirement = 0
+        #dex_requirement = 0
+        #int_requirement = 150
+        #energy_shield = [200, 240]
+        #[bases.exquisite_blade]
+        #physical_damage = [60, 110]
+        #critical_chance = 6.5
+        #attacks_per_second = 1.4
+        #range = 14
+        #[bases.titanium_spirit_shield]
+        #block = 28
+        #[bases.divine_life_flask]
+        #life = 3000
+        #duration = 5
+        #charges_per_use = 10
+        #max_charges = 50
+        ## effects: what a utility flask gives while it lasts. Only its numbers can change.
+        #[bases.granite_flask]
+        #effects = ["+2000 to Armour"]
+        ## implicits: the list replaces the base's own. Each has to be a modifier of the game with these numbers; with other
+        ## numbers, one the base has already changes, on every base that shares it. [] removes them all.
+        #[bases.leather_belt]
+        #implicits = ["+(50-80) to maximum Life"]
+
+        ## ==== MODIFIERS OF ITEMS AND MAPS ===========================================================================
+
+        ## Every prefix, suffix, implicit, enchantment and unique modifier, by the game's id: ../reference/modifiers has a
+        ## file for each kind (item_prefixes, flask_suffixes, cluster_jewel_prefixes...), and ../reference/map_modifiers
+        ## those of maps and other areas. A change counts for everything with the modifier. Items keep what they rolled.
+        ## What a league adds to an area by itself (Delirium, Ritual, Expedition, Heist wings, strongboxes...) can keep the
+        ## game's numbers, also where the game then shows yours. The README has the full list.
+        #[modifiers.IncreasedLife12]
+        ## The affix's name, shown on magic items and with Alt.
+        #name = "Prime"
+        ## The item level it needs (0-100). A character needs 4/5 of it to wear the item, also for items you have: to stop
+        ## a modifier from coming, use weights. max_level: the highest item level it still comes at.
+        #level = 80
+        ## Only the numbers can change, not what it does.
+        #effects = ["+(200-250) to maximum Life"]
+        ## How often it comes, by the tag of the item: the first tag the item has counts, default is for the rest. Tags left
+        ## out stay, a tag it didn't have goes first, 0 is never. The tags of an item are above its entry in ../reference/bases.
+        #weights = { body_armour = 500, ring = 100, default = 0 }
+        ## generation_weights: % of its own weight, by tag too (0-1000): 100 is all of it, 0 is never. They also
+        ## see the tags that other modifiers give the item, for which often only 0 counts.
+        ## stats: numbers the game has no words for, by their id: { "some_stat" = 5 } or [5, 10].
+        #[map_modifiers.MapMonsterLife3MapWorlds]
+        #weights = { top_tier_map = 0 }
+
+        ## ==== SCARABS AND FRAGMENTS =================================================================================
+
+        ## By name, as in ../reference/scarabs. limit: how many of it a map takes. area_level: the least level of the map.
+        ## drop_weight: how many times as often monsters drop it; 0 is never.
+        #[scarabs.abyss_scarab]
+        #effects = ["Area contains 3 additional Abysses"]
+        #limit = 2
+        #area_level = 1
+        #drop_weight = 2
+
         ## ==== REQUIREMENTS ==========================================================================================
 
-        ## level_requirement sets the level. Strength, Dexterity and Intelligence have no setting, because the game takes
-        ## them from the base type: change base, or use a modifier that changes them.
+        ## level_requirement sets the level. Strength, Dexterity and Intelligence come from the base type: change it for
+        ## every item of that base in [bases], take another base, or use a modifier that changes them.
         #[uniques.kaoms_heart]
         #level_requirement = 1
         #mods = [
@@ -284,7 +367,8 @@ public static class ExampleFile
         ## - A gem's attribute requirements, art, visual effects and behaviour, and new gems.
         ## - Where a passive is on the tree and what it connects to, new passives, which choices a mastery offers and the Genesis Tree. A skill or
         ##   buff that a passive gives besides its effects stays.
-        ## - str_requirement, dex_requirement and int_requirement (see REQUIREMENTS).
+        ## - str_requirement, dex_requirement and int_requirement of one unique (see REQUIREMENTS).
+        ## - New modifiers and base items, monsters' modifiers, and the movement speed of armour.
         ## - Chosen socket colours, other than all white.
         ## - radius: a jewel's radius is one of its modifiers.
         ## - item_model: it comes with item_art.

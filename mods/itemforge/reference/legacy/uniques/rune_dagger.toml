@@ -1,0 +1,192 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.binos_kitchen_knife]
+# Before 2.2.0.
+mods = [
+	"30% increased Damage over Time",
+	"Adds (50-60) to (120-140) Physical Damage",
+	"(40-50)% increased Critical Strike Chance",
+	"+(10-15)% to Global Critical Strike Multiplier",
+	"On Killing a Poisoned Enemy, Enemies within 3 metres are Poisoned, and you and\nAllies Regenerate 400 Life per second for the Poison's duration if within 3 metres",
+]
+
+[uniques.binos_kitchen_knife]
+# Before 3.20.0.
+mods = [
+	"30% increased Damage over Time",
+	"Adds (50-60) to (120-140) Physical Damage",
+	"(40-50)% increased Critical Strike Chance",
+	"+(15-25)% to Global Critical Strike Multiplier",
+	"On Killing a Poisoned Enemy, Enemies within 3 metres are Poisoned, and you and\nAllies Regenerate 400 Life per second for the Poison's duration if within 3 metres",
+]
+
+[uniques.binos_kitchen_knife]
+# Before 3.28.0.
+mods = [
+	"Adds (140-155) to (210-235) Physical Damage",
+	"(40-50)% increased Critical Strike Chance",
+	"+(15-25)% to Global Critical Strike Multiplier",
+	"+(8-12)% to Chaos Resistance",
+	"On Killing a Poisoned Enemy, Enemies within 3 metres are Poisoned, and you and\nAllies Regenerate 400 Life per second for the Poison's duration if within 3 metres",
+]
+
+[uniques.the_consuming_dark]
+# Before 2.2.0.
+mods = [
+	"+(20-40) to Intelligence",
+	"(40-60)% increased Fire Damage",
+	"+1 to Level of all Fire Spell Skill Gems",
+	"45% of Fire Damage Converted to Chaos Damage",
+	"Your Chaos Damage Poisons Enemies",
+]
+
+[uniques.the_consuming_dark]
+# Before 3.0.0.
+mods = [
+	"+(20-40) to Intelligence",
+	"(40-60)% increased Fire Damage",
+	"+1 to Level of all Fire Spell Skill Gems",
+	"30% of Fire Damage Converted to Chaos Damage",
+	"Your Chaos Damage Poisons Enemies",
+]
+
+[uniques.divinarius]
+# Before 3.7.0.
+mods = [
+	"(50-70)% increased Spell Damage",
+	"Gain 10 Life per Enemy Killed",
+	"Gain 5 Mana per Enemy Killed",
+	"10% increased Area of Effect",
+]
+
+[uniques.divinarius]
+# Before 3.20.0.
+mods = [
+	"(50-70)% increased Spell Damage",
+	"Gain 30 Life per Enemy Killed",
+	"Gain 10 Mana per Enemy Killed",
+	"10% increased Area of Effect",
+	"(125-175)% increased Critical Strike Chance for Spells if you've Killed Recently",
+	"+(40-60)% to Critical Strike Multiplier for Spells if you haven't Killed Recently",
+]
+
+[uniques.heartbreaker]
+# Before 2.6.0.
+mods = [
+	"(40-50)% increased Spell Damage",
+	"+50 to maximum Energy Shield",
+	"10% faster start of Energy Shield Recharge",
+	"+(40-50) to maximum Mana",
+	"Your Spells have Culling Strike",
+]
+
+[uniques.heartbreaker]
+# Before 3.19.0.
+mods = [
+	"(60-70)% increased Spell Damage",
+	"+50 to maximum Energy Shield",
+	"10% faster start of Energy Shield Recharge",
+	"+(40-50) to maximum Mana",
+	"Your Spells have Culling Strike",
+]
+
+[uniques.replica_heartbreaker]
+# Before 3.19.0.
+mods = [
+	"(60-70)% increased Spell Damage",
+	"+50 to maximum Energy Shield",
+	"10% faster start of Energy Shield Recharge",
+	"+(40-50) to maximum Life",
+	"20% increased Impale Effect",
+	"20% chance to Impale on Spell Hit",
+]
+
+[uniques.mark_of_the_doubting_knight]
+# Before 2.0.0.
+mods = [
+	"+5% Chance to Block Attack Damage while Dual Wielding",
+	"(180-210)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+(6-10)% to all Elemental Resistances",
+	# Not in the game now: "Melee Critical Strikes have 25% chance to cause Bleeding"
+	"Melee Critical Strikes have 25% chance to Poison the Enemy",
+]
+
+[uniques.mark_of_the_doubting_knight]
+# Before 2.6.0.
+mods = [
+	"+5% Chance to Block Attack Damage while Dual Wielding",
+	"(210-240)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+(6-10)% to all Elemental Resistances",
+	# Not in the game now: "Melee Critical Strikes have 25% chance to cause Bleeding"
+	"Melee Critical Strikes have 25% chance to Poison the Enemy",
+]
+
+[uniques.mark_of_the_doubting_knight]
+# Before 3.26.0.
+mods = [
+	"+5% Chance to Block Attack Damage while Dual Wielding",
+	"(250-270)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"+(6-10)% to all Elemental Resistances",
+	"50% chance to Cause Bleeding on Critical Strike",
+	"50% chance to Cause Poison on Critical Strike",
+]
+
+[uniques.ungils_gauche]
+# Before 1.3.0.
+mods = [
+	"+20% Chance to Block Attack Damage while Dual Wielding",
+	"+(10-20) to Dexterity",
+	"(80-100)% increased Physical Damage",
+	"Adds 3 to 30 Lightning Damage",
+	"10% increased Attack Speed",
+	"50% increased Global Critical Strike Chance",
+]
+
+[uniques.vulconus]
+# Before 3.5.0.
+mods = [
+	"Adds (85-110) to (135-150) Physical Damage",
+	"Adds (130-160) to (220-240) Fire Damage",
+	"Attacks with this Weapon deal (80-100) to (160-200) added Fire Damage to Bleeding Enemies",
+	"Attacks with this Weapon deal (80-100) to (160-200) added Physical Damage to Ignited Enemies",
+	"Attacks with this Weapon have 25% chance to inflict Bleeding against Ignited Enemies",
+	"Every 8 seconds, gain Avatar of Fire for 4 seconds",
+	"(80-120)% increased Critical Strike Chance while you have Avatar of Fire",
+	"50% of Physical Damage Converted to Fire while you have Avatar of Fire",
+	"+1000 Armour while you do not have Avatar of Fire",
+]
+
+[uniques.white_wind]
+# Before 3.11.0.
+mods = [
+	"Adds (160-190) to (280-320) Cold Damage",
+	"(10-15)% increased Attack Speed",
+	"+(300-400) to Evasion Rating",
+	"100% increased Cold Damage while your Off Hand is empty",
+	"+(15-25)% chance to Suppress Spell Damage while your Off Hand is empty",
+]
+
+[uniques.white_wind]
+# Before 3.16.0.
+mods = [
+	"Adds (160-190) to (280-320) Cold Damage",
+	"(10-15)% increased Attack Speed",
+	"+(1000-1500) to Evasion Rating",
+	"(100-200)% increased Cold Damage while your Off Hand is empty",
+	"+(15-25)% chance to Suppress Spell Damage while your Off Hand is empty",
+]
+
+[uniques.widowmaker]
+# Before 3.0.0.
+mods = [
+	"Adds (15-25) to (35-45) Physical Damage",
+	"(22-30)% increased Critical Strike Chance",
+	"+(30-40)% to Global Critical Strike Multiplier",
+	"100% increased Critical Strike Chance against Enemies that are on Full Life",
+	"1% of Attack Damage Leeched as Life on Critical Strike",
+]

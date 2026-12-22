@@ -1,0 +1,654 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.abberaths_horn]
+# Before 2.3.0.
+mods = [
+	"(20-30)% increased Fire Damage",
+	"Adds (4-6) to (8-12) Fire Damage to Spells",
+	"(40-60)% increased Global Critical Strike Chance",
+	"Gain 10 Life per Ignited Enemy Killed",
+	"25% reduced Ignite Duration on Enemies",
+]
+
+[uniques.abberaths_horn]
+# Before 3.21.0.
+mods = [
+	"(20-30)% increased Fire Damage",
+	"Adds (4-6) to (8-12) Fire Damage to Spells",
+	"(40-60)% increased Global Critical Strike Chance",
+	"Gain 10 Life per Ignited Enemy Killed",
+	"25% reduced Ignite Duration on Enemies",
+]
+
+[uniques.abberaths_horn]
+# Before 3.29.0.
+mods = [
+	"(20-30)% increased Fire Damage",
+	"Adds (4-6) to (8-12) Fire Damage to Spells",
+	"(40-60)% increased Global Critical Strike Chance",
+	"Gain 10 Life per Ignited Enemy Killed",
+	"25% reduced Ignite Duration on Enemies",
+]
+
+[uniques.apeps_rage]
+# Before 2.3.0.
+base = "Opal Wand"
+mods = [
+	"Adds (50-65) to (90-105) Chaos Damage to Spells",
+	"(25-30)% increased Cast Speed",
+	"+(5-10)% to Chaos Resistance",
+	"40% increased Mana Cost of Skills",
+]
+
+[uniques.apeps_rage]
+# Before 3.7.0.
+base = "Opal Wand"
+mods = [
+	"Adds (50-65) to (90-105) Chaos Damage to Spells",
+	"(25-30)% increased Cast Speed",
+	"+(5-10)% to Chaos Resistance",
+	"40% increased Mana Cost of Skills",
+]
+
+[uniques.apeps_rage]
+# Before 3.11.0.
+base = "Opal Wand"
+mods = [
+	"Adds (90-130) to (140-190) Chaos Damage to Spells",
+	"(25-30)% increased Cast Speed",
+	"+(5-10)% to Chaos Resistance",
+	"40% increased Mana Cost of Skills",
+	"Poisons you inflict deal Damage 20% faster",
+]
+
+[uniques.apeps_rage]
+# Before 3.19.0.
+base = "Opal Wand"
+mods = [
+	"Adds (90-130) to (140-190) Chaos Damage to Spells",
+	"(25-30)% increased Cast Speed",
+	"+(5-10)% to Chaos Resistance",
+	"Poisons you inflict deal Damage 20% faster",
+	"Lose 40 Mana when you use a Skill",
+]
+
+[uniques.apeps_rage]
+# Before 3.21.0.
+base = "Opal Wand"
+mods = [
+	"Adds (90-130) to (140-190) Chaos Damage to Spells",
+	"(25-30)% increased Cast Speed",
+	"+(5-10)% to Chaos Resistance",
+	"Poisons you inflict deal Damage (30-50)% faster",
+	"Lose 40 Mana when you use a Skill",
+]
+
+[uniques.ashcaller]
+# Before 3.8.0.
+base = "Quartz Wand"
+mods = [
+	"10% chance to Trigger Level 10 Summon Raging Spirit on Kill",
+	"Adds (10-14) to (18-22) Fire Damage",
+	"Adds (4-6) to (7-9) Fire Damage to Spells",
+	"(40-50)% increased Burning Damage",
+	"(16-22)% chance to Ignite",
+]
+
+[uniques.ashcaller]
+# Before 3.19.0.
+base = "Quartz Wand"
+mods = [
+	"10% chance to Trigger Level 10 Summon Raging Spirit on Kill",
+	"+(15-25)% to Fire Damage over Time Multiplier",
+	"Adds (4-6) to (7-9) Fire Damage to Spells",
+	"(20-30)% increased Burning Damage",
+	"(16-22)% chance to Ignite",
+]
+
+[uniques.ashcaller]
+# Before 3.21.0.
+base = "Quartz Wand"
+mods = [
+	"25% chance to Trigger Level 10 Summon Raging Spirit on Kill",
+	"Adds (20-24) to (38-46) Fire Damage",
+	"Adds (20-24) to (38-46) Fire Damage to Spells",
+	"10% chance to Cover Enemies in Ash on Hit",
+]
+
+[uniques.ashcaller]
+# Before 3.27.0.
+base = "Carved Wand"
+mods = [
+	"25% chance to Trigger Level 10 Summon Raging Spirit on Kill",
+	"Adds (20-24) to (38-46) Fire Damage",
+	"Adds (20-24) to (38-46) Fire Damage to Spells",
+	"10% chance to Cover Enemies in Ash on Hit",
+]
+
+[uniques.eclipse_solaris]
+# Before 2.2.0.
+base = "Crystal Wand"
+mods = [
+	"Adds (18-22) to (36-44) Physical Damage",
+	"+(18-30)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"Nearby Enemies are Blinded",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+]
+
+[uniques.eclipse_solaris]
+# Before 2.3.0.
+base = "Crystal Wand"
+mods = [
+	"Adds (18-22) to (36-44) Physical Damage",
+	"+(27-33)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"Nearby Enemies are Blinded",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+]
+
+[uniques.eclipse_solaris]
+# Before 3.10.0.
+base = "Crystal Wand"
+mods = [
+	"Adds (18-22) to (36-44) Physical Damage",
+	"+(27-33)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"Nearby Enemies are Blinded",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+]
+
+[uniques.eclipse_solaris]
+# Before 3.21.0.
+base = "Crystal Wand"
+mods = [
+	"Adds (30-45) to (60-80) Fire Damage",
+	"(6-10)% increased Attack Speed",
+	"+(27-33)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"Nearby Enemies are Blinded",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+]
+
+[uniques.eclipse_solaris]
+# Before 3.27.0.
+base = "Engraved Wand"
+mods = [
+	"Adds (30-45) to (60-80) Fire Damage",
+	"(6-10)% increased Attack Speed",
+	"+(27-33)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"Nearby Enemies are Blinded",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+]
+
+[uniques.corona_solaris]
+# Before 3.10.0.
+mods = [
+	"Triggers Level 20 Blinding Aura when Equipped",
+	"Adds (18-22) to (36-44) Physical Damage",
+	"+(27-33)% to Global Critical Strike Multiplier",
+	"20% increased Light Radius",
+	"(120-140)% increased Critical Strike Chance against Blinded Enemies",
+	"Increases and Reductions to Light Radius also apply to Accuracy",
+	"Adds (145-157) to (196-210) Fire Damage to Hits with this Weapon against Blinded Enemies",
+]
+
+[uniques.grace_of_the_goddess]
+# Before 3.26.0.
+mods = [
+	"(300-350)% increased Physical Damage",
+	"Gain (10-30)% of Physical Damage as Extra Fire Damage",
+	"Gain (10-30)% of Physical Damage as Extra Cold Damage",
+	"Gain (10-30)% of Physical Damage as Extra Lightning Damage",
+	"+1 to maximum number of Sacred Wisps\n+1 to number of Sacred Wisps Summoned",
+]
+
+[uniques.midnight_bargain]
+# Before 2.3.0.
+base = "Engraved Wand"
+mods = [
+	"Cannot be used with Chaos Inoculation",
+	# Not in the game now: "Reserves 30% of Life"
+	"+(10-20) to Intelligence",
+	"Minions have (10-20)% increased Movement Speed",
+	"Minions deal (10-30)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.midnight_bargain]
+# Before 3.8.0.
+base = "Engraved Wand"
+mods = [
+	"Cannot be used with Chaos Inoculation",
+	# Not in the game now: "Reserves 30% of Life"
+	"+(10-20) to Intelligence",
+	"Minions have (10-20)% increased Movement Speed",
+	"Minions deal (10-30)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.midnight_bargain]
+# Before 3.27.0.
+base = "Engraved Wand"
+mods = [
+	"Cannot be used with Chaos Inoculation",
+	# Not in the game now: "Reserves 30% of Life"
+	"+(10-20) to Intelligence",
+	"Minions have (20-30)% increased Movement Speed",
+	"Minions deal (50-70)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.replica_midnight_bargain]
+# Before 3.27.0.
+base = "Engraved Wand"
+mods = [
+	"Cannot be used with Chaos Inoculation",
+	# Not in the game now: "Reserves 30% of Life"
+	"+(10-20) to Intelligence",
+	"Minions have (40-50)% increased Movement Speed",
+	"Minions deal (50-70)% increased Damage",
+	"+6 to maximum number of Raging Spirits",
+	"+3 to maximum number of Summoned Phantasms",
+]
+
+[uniques.moonsorrow]
+# Before 2.0.0.
+base = "Imbued Wand"
+mods = [
+	"Socketed Gems are supported by Level 5 Blind",
+	"+10 to Intelligence",
+	"(30-40)% increased Spell Damage",
+	"125% increased Physical Damage",
+	"(20-30)% increased Lightning Damage",
+	"10% increased Cast Speed",
+	"10% chance to Blind Enemies on hit",
+]
+
+[uniques.moonsorrow]
+# Before 2.3.0.
+base = "Imbued Wand"
+mods = [
+	"Socketed Gems are supported by Level 5 Blind",
+	"+10 to Intelligence",
+	"(30-40)% increased Spell Damage",
+	"175% increased Physical Damage",
+	"(20-30)% increased Lightning Damage",
+	"10% increased Cast Speed",
+	"10% chance to Blind Enemies on hit",
+]
+
+[uniques.moonsorrow]
+# Before 3.0.0.
+base = "Imbued Wand"
+mods = [
+	"Socketed Gems are supported by Level 5 Blind",
+	"+10 to Intelligence",
+	"(30-40)% increased Spell Damage",
+	"175% increased Physical Damage",
+	"(20-30)% increased Lightning Damage",
+	"10% increased Cast Speed",
+	"10% chance to Blind Enemies on hit",
+]
+
+[uniques.moonsorrow]
+# Before 3.27.0.
+base = "Imbued Wand"
+mods = [
+	"Socketed Gems are supported by Level 20 Blind",
+	"+10 to Intelligence",
+	"(30-40)% increased Spell Damage",
+	"(250-275)% increased Physical Damage",
+	"(20-30)% increased Lightning Damage",
+	"10% increased Cast Speed",
+	"10% chance to Blind Enemies on hit",
+]
+
+[uniques.mystic_refractor]
+# Before 3.29.0.
+mods = [
+	"Skills fire (2-3) additional Projectiles",
+	"(10-20)% increased Projectile Speed",
+	"(30-50)% increased Projectile Damage",
+	"Projectiles cannot continue after colliding with targets",
+]
+
+[uniques.obliteration]
+# Before 2.3.0.
+base = "Demon's Horn"
+mods = [
+	"Adds (24-30) to (80-92) Physical Damage",
+	"(26-32)% increased Critical Strike Chance",
+	"Gain (13-15)% of Physical Damage as Extra Chaos Damage",
+	"Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[uniques.obliteration]
+# Before 3.10.0.
+base = "Demon's Horn"
+mods = [
+	"Adds (24-30) to (80-92) Physical Damage",
+	"(26-32)% increased Critical Strike Chance",
+	"Gain (13-15)% of Physical Damage as Extra Chaos Damage",
+	"Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[uniques.obliteration]
+# Before 3.19.0.
+base = "Demon's Horn"
+mods = [
+	"Adds (25-50) to (85-125) Physical Damage",
+	"(26-32)% increased Critical Strike Chance",
+	"Gain (13-15)% of Physical Damage as Extra Chaos Damage",
+	"Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[uniques.obliteration]
+# Before 3.21.0.
+base = "Demon's Horn"
+mods = [
+	"Gain (30-40)% of Physical Damage as Extra Chaos Damage",
+	"Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[uniques.obliteration]
+# Before 3.27.0.
+base = "Imbued Wand"
+mods = [
+	"Gain (30-40)% of Physical Damage as Extra Chaos Damage",
+	"Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[uniques.piscators_vigil]
+# Before 2.3.0.
+base = "Tornado Wand"
+mods = [
+	"No Physical Damage",
+	"(10-18)% increased Attack Speed",
+	"(20-30)% increased Critical Strike Chance",
+	"+(340-400) to Accuracy Rating",
+	"Attacks with this Weapon have (100-115)% increased Elemental Damage",
+]
+
+[uniques.piscators_vigil]
+# Before 2.6.0.
+base = "Tornado Wand"
+mods = [
+	"No Physical Damage",
+	"(10-18)% increased Attack Speed",
+	"(20-30)% increased Critical Strike Chance",
+	"+(340-400) to Accuracy Rating",
+	"Attacks with this Weapon have (100-115)% increased Elemental Damage",
+]
+
+[uniques.piscators_vigil]
+# Before 3.21.0.
+base = "Tornado Wand"
+mods = [
+	"No Physical Damage",
+	"(10-18)% increased Attack Speed",
+	"(20-30)% increased Critical Strike Chance",
+	"+(340-400) to Accuracy Rating",
+	"Attacks with this Weapon have (100-115)% increased Elemental Damage",
+	"Damage with Weapons Penetrates 5% Elemental Resistances",
+]
+
+[uniques.piscators_vigil]
+# Before 3.27.0.
+base = "Imbued Wand"
+mods = [
+	"No Physical Damage",
+	"(10-18)% increased Attack Speed",
+	"(20-30)% increased Critical Strike Chance",
+	"+(340-400) to Accuracy Rating",
+	"Attacks with this Weapon have (100-115)% increased Elemental Damage",
+	"Damage with Weapons Penetrates 5% Elemental Resistances",
+]
+
+[uniques.the_poets_pen]
+# Before 3.27.0.
+base = "Carved Wand"
+mods = [
+	"+1 to Level of Socketed Skill Gems per 25 Player Levels",
+	"Trigger a Socketed Spell when you Attack with this Weapon, with a 0.25 second Cooldown",
+	"Adds 3 to 5 Physical Damage to Attacks with this Weapon per 3 Player Levels",
+	"(8-12)% increased Attack Speed",
+]
+
+[uniques.reverberation_rod]
+# Before 2.3.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems are Supported by Level 10 Spell Echo",
+	"+(10-30) to Intelligence",
+]
+
+[uniques.reverberation_rod]
+# Before 3.11.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems are Supported by Level 10 Spell Echo",
+	"+(10-30) to Intelligence",
+]
+
+[uniques.reverberation_rod]
+# Before 3.19.0.
+mods = [
+	"+2 to Level of Socketed Gems",
+	"Socketed Gems are Supported by Level 10 Spell Echo",
+	"+(10-30) to Intelligence",
+]
+
+[uniques.relic_of_the_pact]
+# Before 3.21.0.
+base = "Spiraled Wand"
+mods = [
+	"Grants Level 1 Blood Sacrament Skill",
+	"Your Critical Strike Chance is Lucky while on Low Life",
+]
+
+[uniques.amplification_rod]
+# Before 3.11.0.
+mods = [
+	"+1 to Level of Socketed Gems",
+	"Socketed Gems are Supported by Level 10 Intensify",
+	"Socketed Gems are Supported by Level 10 Spell Echo",
+	"Socketed Gems are Supported by Level 10 Controlled Destruction",
+	"+(10-30) to Intelligence",
+]
+
+[uniques.shade_of_solaris]
+# Before 3.5.0.
+mods = [
+	"Gain (10-20)% of Elemental Damage as Extra Chaos Damage",
+	"Critical Strikes deal no Damage",
+	"120% increased Spell Damage if you've dealt a Critical Strike in the past 8 seconds",
+]
+
+[uniques.shimmeron]
+# Before 3.4.0.
+mods = [
+	"(30-40)% increased Spell Damage",
+	"Adds (26-35) to (95-105) Lightning Damage to Spells",
+	"+(6-10)% to Critical Strike Multiplier per Power Charge",
+	"+0.3% to Critical Strike Chance per Power Charge",
+	"+2% Chance to Block Spell Damage per Power Charge",
+	"Adds 3 to 9 Lightning Damage to Spells per Power Charge",
+	"400 Lightning Damage taken per second per Power Charge if\nyour Skills have dealt a Critical Strike Recently",
+]
+
+[uniques.shimmeron]
+# Before 3.21.0.
+mods = [
+	"(30-40)% increased Spell Damage",
+	"Adds (26-35) to (95-105) Lightning Damage to Spells",
+	"+(6-10)% to Critical Strike Multiplier per Power Charge",
+	"+0.3% to Critical Strike Chance per Power Charge",
+	"+2% Chance to Block Spell Damage per Power Charge",
+	"Adds 3 to 9 Lightning Damage to Spells per Power Charge",
+	"200 Lightning Damage taken per second per Power Charge if\nyour Skills have dealt a Critical Strike Recently",
+]
+
+[uniques.shimmeron]
+# Before 3.29.0.
+mods = [
+	"(30-40)% increased Spell Damage",
+	"Adds (26-35) to (95-105) Lightning Damage to Spells",
+	"+(6-10)% to Critical Strike Multiplier per Power Charge",
+	"+0.3% to Critical Strike Chance per Power Charge",
+	"+2% Chance to Block Spell Damage per Power Charge",
+	"Adds 3 to 9 Lightning Damage to Spells per Power Charge",
+	"200 Lightning Damage taken per second per Power Charge if\nyour Skills have dealt a Critical Strike Recently",
+]
+
+[uniques.storm_prison]
+# Before 2.3.0.
+base = "Carved Wand"
+mods = [
+	"(40-60)% increased Physical Damage",
+	"Adds 1 to (35-45) Lightning Damage",
+	"(15-25)% increased Mana Regeneration Rate",
+	"+1 to Maximum Power Charges",
+	"(25-35)% chance to gain a Power Charge on Kill",
+]
+
+[uniques.storm_prison]
+# Before 3.21.0.
+base = "Carved Wand"
+mods = [
+	"(40-60)% increased Physical Damage",
+	"Adds 1 to (35-45) Lightning Damage",
+	"(15-25)% increased Mana Regeneration Rate",
+	"+1 to Maximum Power Charges",
+	"(25-35)% chance to gain a Power Charge on Kill",
+]
+
+[uniques.tulborn]
+# Before 3.16.0.
+base = "Spiraled Wand"
+mods = [
+	"(10-15)% increased Cast Speed",
+	"50% chance to gain a Power Charge on Killing a Frozen Enemy",
+	"Adds 10 to 20 Cold Damage to Spells per Power Charge",
+	"+(20-25) Mana gained on Killing a Frozen Enemy",
+]
+
+[uniques.tulborn]
+# Before 3.21.0.
+base = "Spiraled Wand"
+mods = [
+	"(10-15)% increased Cast Speed",
+	"50% chance to gain a Power Charge on Killing a Frozen Enemy",
+	"Adds 10 to 20 Cold Damage to Spells per Power Charge",
+	"+(20-25) Mana gained on Killing a Frozen Enemy",
+]
+
+[uniques.tulfall]
+# Before 3.16.0.
+base = "Tornado Wand"
+mods = [
+	"(10-15)% increased Cast Speed",
+	"50% chance to gain a Power Charge on Killing a Frozen Enemy",
+	"Adds 15 to 25 Cold Damage to Spells per Power Charge",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Gain a Frenzy Charge on reaching Maximum Power Charges",
+	"(10-15)% increased Cold Damage per Frenzy Charge",
+]
+
+[uniques.tulfall]
+# Before 3.21.0.
+base = "Tornado Wand"
+mods = [
+	"(10-15)% increased Cast Speed",
+	"Gain a Power Charge on Killing a Frozen Enemy",
+	"Adds 15 to 25 Cold Damage to Spells per Power Charge",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Gain a Frenzy Charge on reaching Maximum Power Charges",
+	"(15-20)% increased Cold Damage per Frenzy Charge",
+]
+
+[uniques.replica_tulfall]
+# Before 3.21.0.
+base = "Tornado Wand"
+mods = [
+	"(15-25)% increased Cast Speed",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Gain a Frenzy Charge on reaching Maximum Power Charges",
+	"(15-20)% increased Cold Damage per Frenzy Charge",
+	"50% chance to gain a Power Charge when you Hit a Frozen Enemy",
+	"Take 500 Cold Damage on reaching Maximum Power Charges",
+]
+
+[uniques.replica_tulfall]
+# Before 3.29.0.
+mods = [
+	"(15-25)% increased Cast Speed",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Gain a Frenzy Charge on reaching Maximum Power Charges",
+	"(15-20)% increased Cold Damage per Frenzy Charge",
+	"50% chance to gain a Power Charge when you Hit a Frozen Enemy",
+	"Take 500 Cold Damage on reaching Maximum Power Charges",
+]
+
+[uniques.twyzel]
+# Before 2.3.0.
+base = "Sage Wand"
+mods = [
+	# Not in the game now: "Socketed Gems fire an additional Projectile"
+	"(80-120)% increased Physical Damage",
+	"Adds (5-8) to (13-17) Physical Damage",
+	"(5-10)% increased Attack Speed",
+	"(10-20)% increased Critical Strike Chance",
+]
+
+[uniques.twyzel]
+# Before 2.27.0.
+base = "Sage Wand"
+mods = [
+	# Not in the game now: "Socketed Gems fire an additional Projectile"
+	"(80-120)% increased Physical Damage",
+	"Adds (5-8) to (13-17) Physical Damage",
+	"(5-10)% increased Attack Speed",
+	"(10-20)% increased Critical Strike Chance",
+]
+
+[uniques.replica_twyzel]
+# Before 2.27.0.
+base = "Sage Wand"
+mods = [
+	"(110-170)% increased Physical Damage",
+	"(5-10)% increased Attack Speed",
+	"(20-40)% increased Critical Strike Chance",
+	"Attacks fire an additional Projectile",
+]
+
+[uniques.void_battery]
+# Before 2.3.0.
+mods = [
+	"80% reduced Spell Damage",
+	"(10-20)% increased Cast Speed",
+	"(50-65)% increased Global Critical Strike Chance",
+	"+(40-50) to maximum Mana",
+	"+1 to Maximum Power Charges",
+	"25% increased Spell Damage per Power Charge",
+]
+
+[uniques.void_battery]
+# Before 3.29.0.
+mods = [
+	"80% reduced Spell Damage",
+	"(10-20)% increased Cast Speed",
+	"(50-65)% increased Global Critical Strike Chance",
+	"+(40-50) to maximum Mana",
+	"+1 to Maximum Power Charges",
+	"25% increased Spell Damage per Power Charge",
+]

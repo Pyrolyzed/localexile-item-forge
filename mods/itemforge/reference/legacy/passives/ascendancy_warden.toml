@@ -1,0 +1,16 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.enduring_suffusion]
+# Enduring Suffusion of the Warden. In 3.23.
+effects = [
+	"Tinctures applied to you have 75% increased Effect per empty Flask Slot",
+]
+
+[passives.AlternateAscendancyWardenSaps2]
+# Nature's Concoction of the Warden. From 3.23 to 3.24.
+effects = [
+	# Not in the game now: "Flasks adjacent to applied Tincture gain 3 charges when you Hit an Enemy with a Weapon, no more than once every second"
+	"Flasks adjacent to applied Tincture have 30% increased Effect when used if you've Hit an enemy with a Weapon Recently",
+]

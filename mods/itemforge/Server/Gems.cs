@@ -269,6 +269,9 @@ public sealed class Gems
 
     public int TopOf(string key) => _gems[key].Top;
 
+    /// <summary>The words a gem's stats are shown with, for the tools.</summary>
+    public ModText WordsOf(string key) => Wording(_gems[key].Wording);
+
     List<(string Stat, decimal[] Values)> QualityOf(Gem gem)
     {
         if (gem.QualityRow is not { } at) return [];

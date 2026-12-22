@@ -1,0 +1,59 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.disintegrator]
+# Before 3.7.0.
+mods = [
+	"Adds (270-300) to (340-380) Physical Damage",
+	"+1 to Maximum Siphoning Charges per Elder or Shaper Item Equipped",
+	"25% chance to gain a Siphoning Charge when you use a Skill",
+	"Adds (12-14) to (15-16) Physical Damage to Attacks and Spells per Siphoning Charge",
+	"Gain 4% of Non-Chaos Damage as extra Chaos Damage per Siphoning Charge",
+	"1% additional Physical Damage Reduction from Hits per Siphoning Charge",
+	"0.2% of Damage Leeched as Life per Siphoning Charge",
+	"Take 150 Physical Damage per Second per Siphoning Charge if you've used a Skill Recently",
+	"Battlemage",
+]
+
+[uniques.disintegrator]
+# Before 3.11.0.
+mods = [
+	"Adds (250-280) to (315-355) Physical Damage",
+	"+1 to Maximum Siphoning Charges per Elder or Shaper Item Equipped",
+	"25% chance to gain a Siphoning Charge when you use a Skill",
+	"Adds (12-14) to (15-16) Physical Damage to Attacks and Spells per Siphoning Charge",
+	"Gain 4% of Non-Chaos Damage as extra Chaos Damage per Siphoning Charge",
+	"1% additional Physical Damage Reduction from Hits per Siphoning Charge",
+	"0.2% of Damage Leeched as Life per Siphoning Charge",
+	"Take 150 Physical Damage per Second per Siphoning Charge if you've used a Skill Recently",
+	"Battlemage",
+]
+
+[uniques.disintegrator]
+# Before 3.13.0.
+mods = [
+	"Adds (220-240) to (270-300) Physical Damage",
+	"+1 to Maximum Siphoning Charges per Elder or Shaper Item Equipped",
+	"25% chance to gain a Siphoning Charge when you use a Skill",
+	"Adds (12-14) to (15-16) Physical Damage to Attacks and Spells per Siphoning Charge",
+	"Gain 4% of Non-Chaos Damage as extra Chaos Damage per Siphoning Charge",
+	"1% additional Physical Damage Reduction from Hits per Siphoning Charge",
+	"0.2% of Damage Leeched as Life per Siphoning Charge",
+	"Take 150 Physical Damage per Second per Siphoning Charge if you've used a Skill Recently",
+	"Battlemage",
+]
+
+[uniques.disintegrator]
+# Before 3.29.0.
+mods = [
+	"Adds (220-240) to (270-300) Physical Damage",
+	"+1 to Maximum Siphoning Charges per Elder or Shaper Item Equipped",
+	"25% chance to gain a Siphoning Charge when you use a Skill",
+	"Adds (12-14) to (15-16) Physical Damage to Attacks and Spells per Siphoning Charge",
+	"Gain 4% of Non-Chaos Damage as extra Chaos Damage per Siphoning Charge",
+	"1% additional Physical Damage Reduction from Hits per Siphoning Charge",
+	"0.2% of Damage Leeched as Life per Siphoning Charge",
+	"Take 150 Physical Damage per Second per Siphoning Charge if you've used a Skill Recently",
+	"Battlemage",
+]

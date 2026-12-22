@@ -41,11 +41,13 @@ public sealed class ItemForgeClientMod : IClientMod
 
     public void Unload() { }
 
-    // What the server half changes or reads (its ClientTexts and TextFiles of Gems and Passives).
+    // What the server half changes or reads (its ClientTexts and TextFiles of Gems, Passives and ModTexts).
     static readonly string[] Tables =
     [
         "Words", "FlavourText", "GrantedEffectsPerLevel", "GrantedEffectStatSetsPerLevel", "GrantedEffectStatSets", "GrantedEffects",
         "GrantedEffectQualityStats", "ActiveSkills", "GemEffects", "BaseItemTypes", "PassiveSkillMasteryEffects",
+        "Mods", "WeaponTypes", "ArmourTypes", "ShieldTypes", "ComponentAttributeRequirements", "ComponentCharges", "Flasks", "Tinctures", "MapFragmentMods",
+        "ClientStrings",
     ];
 
     static readonly string[] Descriptions =
@@ -57,6 +59,8 @@ public sealed class ItemForgeClientMod : IClientMod
         "minion_skill_stat_descriptions", "banner_aura_skill_stat_descriptions", "variable_duration_skill_stat_descriptions",
         "beam_skill_stat_descriptions", "minion_spell_damage_skill_stat_descriptions",
         "passive_skill_stat_descriptions", "atlas_stat_descriptions", "map_stat_descriptions",
+        "sanctum_relic_stat_descriptions", "leaguestone_stat_descriptions", "heist_equipment_stat_descriptions", "expedition_relic_stat_descriptions",
+        "primordial_altar_stat_descriptions", "sentinel_stat_descriptions", "tincture_stat_descriptions", "graft_stat_descriptions",
     ];
 
     /// <summary>The game's own tables and gem descriptions, for the server half: it can't read them itself.</summary>

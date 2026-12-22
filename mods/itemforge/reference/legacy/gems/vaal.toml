@@ -1,0 +1,1413 @@
+# How gems were in past versions, from the data of Path of Building since 3.9 (see README.txt here). A list has a number for
+# each level. Only what differs from the game now is written, so an entry brings back those numbers and keeps the rest.
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[gems.vaal_absolution]
+# From 3.21 to 3.22.
+# At level 20: +15 seconds to Base duration
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"base_skill_effect_duration" = 15000,
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+quality_stats = { "minion_cooldown_recovery_+%" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_absolution]
+# From 3.23 to 3.24.
+# At level 20: +15 seconds to Base duration
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"base_skill_effect_duration" = 15000,
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_absolution]
+# From 3.25 to 3.27.
+# At level 20: +15 seconds to Base duration
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"base_skill_effect_duration" = 15000,
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+
+[gems.vaal_animate_weapon]
+# From 3.21 to 3.22.
+# At 20% quality: Minions have 20% increased Movement Speed
+quality_stats = { "base_movement_velocity_+%" = 20, "base_number_of_animated_weapons_allowed" = 0 }
+# It also had: number_of_animated_weapons_allowed = 5 to 10
+# It did not have: base_number_of_animated_weapons_allowed, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_animate_weapon]
+# From 3.23 to 3.24.
+# At 20% quality: +2 to maximum number of Animated Weapons
+quality_stats = { "number_of_animated_weapons_allowed" = 2, "base_number_of_animated_weapons_allowed" = 0 }
+# It also had: number_of_animated_weapons_allowed = 5 to 10
+# It did not have: base_number_of_animated_weapons_allowed, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_animate_weapon]
+# In 3.25.
+# At 20% quality: +2 to maximum number of Animated Weapons
+quality_stats = { "number_of_animated_weapons_allowed" = 2, "base_number_of_animated_weapons_allowed" = 0 }
+# It also had: number_of_animated_weapons_allowed = 5 to 10
+# It did not have: base_number_of_animated_weapons_allowed
+
+[gems.vaal_blade_vortex]
+# From 3.9 to 3.13.
+crit_chance = 6
+added_effectiveness = 75
+# At level 20: Deals 331 to 496 Physical Damage
+# At level 20: +3 seconds to Base duration
+# At level 20: Hits Enemies every 0.13 Seconds
+stats = {
+	"spell_minimum_base_physical_damage" = [14, 17, 22, 29, 37, 47, 59, 69, 81, 95, 111, 129, 149, 172, 199, 229, 251, 275, 302, 331, 362, 396, 433, 473, 516, 563, 615, 670, 731, 796, 831, 867, 905, 944, 985, 1027, 1072, 1118, 1166, 1215],
+	"spell_maximum_base_physical_damage" = [20, 25, 34, 44, 56, 71, 88, 104, 122, 143, 166, 193, 224, 258, 298, 343, 377, 413, 453, 496, 543, 594, 649, 709, 774, 845, 922, 1006, 1096, 1194, 1246, 1301, 1357, 1416, 1477, 1541, 1607, 1676, 1748, 1823],
+	"base_skill_effect_duration" = 3000,
+	"base_blade_vortex_hit_rate_ms" = 133,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "blade_vortex_hit_rate_+%_per_blade" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_blade_vortex]
+# From 3.14 to 3.22.
+crit_chance = 6
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "blade_vortex_hit_rate_+%_per_blade" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_blade_vortex]
+# From 3.23 to 3.24.
+crit_chance = 6
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_blade_vortex]
+# From 3.25 to 3.28.
+crit_chance = 6
+
+[gems.vaal_blight]
+# From 3.9 to 3.22.
+cast_time = 0.6
+# At level 20: Deals 524.7 Base Chaos Damage per second
+# At level 20: Hindered Enemies take 20% increased Chaos Damage
+stats = {
+	"base_chaos_damage_to_deal_per_minute" = [259, 295, 374, 514, 749, 1138, 1546, 2063, 2713, 3529, 4548, 5817, 7391, 9340, 11746, 14710, 18353, 22824, 26825, 31480, 34997, 38883, 43175, 47916, 53150, 58925, 65298, 72327, 80077, 88621, 93215, 98037, 103099, 108412, 113988, 119840, 125981, 132425, 139187, 146282],
+	"hinder_enemy_chaos_damage_taken_+%" = 20,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_blight]
+# From 3.23 to 3.24.
+cast_time = 0.6
+# At level 20: Deals 524.7 Base Chaos Damage per second
+# At level 20: Hindered Enemies take 20% increased Chaos Damage
+stats = {
+	"base_chaos_damage_to_deal_per_minute" = [259, 295, 374, 514, 749, 1138, 1546, 2063, 2713, 3529, 4548, 5817, 7391, 9340, 11746, 14710, 18353, 22824, 26825, 31480, 34997, 38883, 43175, 47916, 53150, 58925, 65298, 72327, 80077, 88621, 93215, 98037, 103099, 108412, 113988, 119840, 125981, 132425, 139187, 146282],
+	"hinder_enemy_chaos_damage_taken_+%" = 20,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_blight]
+# In 3.25.
+cast_time = 0.6
+# At level 20: Deals 651.1 Base Chaos Damage per second
+# At level 20: Hindered Enemies take 20% increased Chaos Damage
+stats = {
+	"base_chaos_damage_to_deal_per_minute" = [390, 442, 558, 761, 1096, 1642, 2206, 2910, 3785, 4869, 6206, 7848, 9862, 12324, 15326, 18981, 23419, 28801, 33569, 39066, 43188, 47716, 52690, 58150, 64142, 70717, 77929, 85838, 94507, 104009, 109096, 114420, 119993, 125825, 131928, 138315, 144998, 151990, 159307, 166961],
+	"hinder_enemy_chaos_damage_taken_+%" = 20,
+}
+
+[gems.vaal_blight]
+# From 3.26 to 3.28.
+cast_time = 0.6
+# At level 20: Deals 778.9 Base Chaos Damage per second
+# At level 20: Hindered Enemies take 20% increased Chaos Damage
+stats = {
+	"base_chaos_damage_to_deal_per_minute" = [390, 443, 562, 773, 1124, 1707, 2317, 3089, 4060, 5277, 6796, 8685, 11027, 13923, 17497, 21894, 27296, 33919, 39844, 46731, 51931, 57675, 64018, 71020, 78746, 87270, 96671, 107036, 118460, 131049, 137815, 144917, 152370, 160191, 168398, 177010, 186045, 195524, 205468, 215900],
+	"hinder_enemy_chaos_damage_taken_+%" = 20,
+}
+
+[gems.vaal_burning_arrow]
+# From 3.9 to 3.15.
+attack_damage = [160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228]
+added_effectiveness = [160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228]
+# At 20% quality: +10% to Fire Damage over Time Multiplier
+quality_stats = { "fire_dot_multiplier_+" = 10, "active_skill_ignite_damage_+%_final" = 0 }
+# It also had: active_skill_ignite_damage_+%_final = 150 to 188, ignite_triggered_ground_fire_base_damage_per_minute = 192 to 41182
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_burning_arrow]
+# In 3.16.
+attack_speed = 90
+attack_damage = [200, 204.4, 208.8, 213.3, 217.7, 222.1, 226.5, 230.9, 235.4, 239.8, 244.2, 248.6, 253.1, 257.5, 261.9, 266.3, 270.7, 275.2, 279.6, 284, 288.4, 292.8, 297.3, 301.7, 306.1, 310.5, 314.9, 319.4, 323.8, 328.2, 330.4, 332.6, 334.8, 337.1, 339.3, 341.5, 343.7, 345.9, 348.1, 350.3]
+added_effectiveness = [200, 204.4, 208.8, 213.3, 217.7, 222.1, 226.5, 230.9, 235.4, 239.8, 244.2, 248.6, 253.1, 257.5, 261.9, 266.3, 270.7, 275.2, 279.6, 284, 288.4, 292.8, 297.3, 301.7, 306.1, 310.5, 314.9, 319.4, 323.8, 328.2, 330.4, 332.6, 334.8, 337.1, 339.3, 341.5, 343.7, 345.9, 348.1, 350.3]
+# At 20% quality: +10% to Fire Damage over Time Multiplier
+quality_stats = { "fire_dot_multiplier_+" = 10, "active_skill_ignite_damage_+%_final" = 0 }
+# It also had: minimum_added_fire_damage_vs_ignited_enemies = 3 to 201, maximum_added_fire_damage_vs_ignited_enemies = 4 to 302
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_burning_arrow]
+# From 3.17 to 3.22.
+attack_damage = [280, 286.3, 292.6, 298.9, 305.3, 311.6, 317.9, 324.2, 330.5, 336.8, 343.2, 349.5, 355.8, 362.1, 368.4, 374.7, 381.1, 387.4, 393.7, 400, 406.3, 412.6, 418.9, 425.3, 431.6, 437.9, 444.2, 450.5, 456.8, 463.2, 466.3, 469.5, 472.6, 475.8, 478.9, 482.1, 485.3, 488.4, 491.6, 494.7]
+added_effectiveness = [280, 286.3, 292.6, 298.9, 305.3, 311.6, 317.9, 324.2, 330.5, 336.8, 343.2, 349.5, 355.8, 362.1, 368.4, 374.7, 381.1, 387.4, 393.7, 400, 406.3, 412.6, 418.9, 425.3, 431.6, 437.9, 444.2, 450.5, 456.8, 463.2, 466.3, 469.5, 472.6, 475.8, 478.9, 482.1, 485.3, 488.4, 491.6, 494.7]
+# At 20% quality: +10% to Fire Damage over Time Multiplier
+quality_stats = { "fire_dot_multiplier_+" = 10, "active_skill_ignite_damage_+%_final" = 0 }
+# It also had: minimum_added_fire_damage_vs_ignited_enemies = 3 to 201, maximum_added_fire_damage_vs_ignited_enemies = 4 to 302
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_burning_arrow]
+# From 3.23 to 3.24.
+attack_damage = [280, 286.3, 292.6, 298.9, 305.3, 311.6, 317.9, 324.2, 330.5, 336.8, 343.2, 349.5, 355.8, 362.1, 368.4, 374.7, 381.1, 387.4, 393.7, 400, 406.3, 412.6, 418.9, 425.3, 431.6, 437.9, 444.2, 450.5, 456.8, 463.2, 466.3, 469.5, 472.6, 475.8, 478.9, 482.1, 485.3, 488.4, 491.6, 494.7]
+added_effectiveness = [280, 286.3, 292.6, 298.9, 305.3, 311.6, 317.9, 324.2, 330.5, 336.8, 343.2, 349.5, 355.8, 362.1, 368.4, 374.7, 381.1, 387.4, 393.7, 400, 406.3, 412.6, 418.9, 425.3, 431.6, 437.9, 444.2, 450.5, 456.8, 463.2, 466.3, 469.5, 472.6, 475.8, 478.9, 482.1, 485.3, 488.4, 491.6, 494.7]
+# It also had: minimum_added_fire_damage_vs_ignited_enemies = 3 to 201, maximum_added_fire_damage_vs_ignited_enemies = 4 to 302
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_caustic_arrow]
+# From 3.20 to 3.22.
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_base_radius_+" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_clarity]
+# From 3.9 to 3.18.
+# At level 20: +9.9 seconds to Base duration
+stats = {
+	"base_skill_effect_duration" = [8000, 8100, 8200, 8300, 8400, 8500, 8600, 8700, 8800, 8900, 9000, 9100, 9200, 9300, 9400, 9500, 9600, 9700, 9800, 9900, 10000, 10100, 10200, 10300, 10400, 10500, 10600, 10700, 10800, 10900, 10900, 11000, 11000, 11100, 11100, 11200, 11200, 11300, 11300, 11400],
+}
+
+[gems.vaal_cleave]
+# From 3.20 to 3.22.
+attack_damage = [200, 210.5, 221.1, 231.6, 242.1, 252.6, 263.2, 273.7, 284.2, 294.7, 305.3, 315.8, 326.3, 336.8, 347.4, 357.9, 368.4, 378.9, 389.5, 400, 410.5, 421.1, 431.6, 442.1, 452.6, 463.2, 473.7, 484.2, 494.7, 505.3, 510.5, 515.8, 521.1, 526.3, 531.6, 536.8, 542.1, 547.4, 552.6, 557.9]
+added_effectiveness = [200, 210.5, 221.1, 231.6, 242.1, 252.6, 263.2, 273.7, 284.2, 294.7, 305.3, 315.8, 326.3, 336.8, 347.4, 357.9, 368.4, 378.9, 389.5, 400, 410.5, 421.1, 431.6, 442.1, 452.6, 463.2, 473.7, 484.2, 494.7, 505.3, 510.5, 515.8, 521.1, 526.3, 531.6, 536.8, 542.1, 547.4, 552.6, 557.9]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "cleave_+1_base_radius_per_nearby_enemy_up_to_10" = 0 }
+# It also had: attack_minimum_added_physical_damage = 2 to 75, attack_maximum_added_physical_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cleave]
+# From 3.23 to 3.24.
+attack_damage = [200, 210.5, 221.1, 231.6, 242.1, 252.6, 263.2, 273.7, 284.2, 294.7, 305.3, 315.8, 326.3, 336.8, 347.4, 357.9, 368.4, 378.9, 389.5, 400, 410.5, 421.1, 431.6, 442.1, 452.6, 463.2, 473.7, 484.2, 494.7, 505.3, 510.5, 515.8, 521.1, 526.3, 531.6, 536.8, 542.1, 547.4, 552.6, 557.9]
+added_effectiveness = [200, 210.5, 221.1, 231.6, 242.1, 252.6, 263.2, 273.7, 284.2, 294.7, 305.3, 315.8, 326.3, 336.8, 347.4, 357.9, 368.4, 378.9, 389.5, 400, 410.5, 421.1, 431.6, 442.1, 452.6, 463.2, 473.7, 484.2, 494.7, 505.3, 510.5, 515.8, 521.1, 526.3, 531.6, 536.8, 542.1, 547.4, 552.6, 557.9]
+# At 20% quality: +2 metres to radius per Nearby Enemy, up to a maximum of +1 metre
+quality_stats = { "cleave_+1_base_radius_per_nearby_enemy_up_to_10" = 20 }
+# It also had: attack_minimum_added_physical_damage = 2 to 75, attack_maximum_added_physical_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cleave]
+# From 3.25 to 3.28.
+# At 20% quality: +2 metres to radius per Nearby Enemy, up to a maximum of +1 metre
+quality_stats = { "cleave_+1_base_radius_per_nearby_enemy_up_to_10" = 20 }
+
+[gems.vaal_cold_snap]
+# From 3.9 to 3.13.
+cast_time = 0.85
+crit_chance = 6
+added_effectiveness = 200
+# At level 20: Deals 1002 to 1502 Cold Damage
+# At level 20: Deals 1495.5 Base Cold Damage per second
+stats = {
+	"spell_minimum_base_cold_damage" = [35, 48, 64, 85, 103, 125, 152, 182, 219, 261, 312, 370, 439, 520, 581, 649, 724, 807, 900, 1002, 1115, 1239, 1378, 1530, 1699, 1886, 2092, 2319, 2570, 2847, 2996, 3152, 3317, 3489, 3670, 3861, 4061, 4270, 4491, 4722],
+	"spell_maximum_base_cold_damage" = [53, 72, 96, 127, 155, 188, 227, 274, 328, 392, 468, 556, 659, 780, 872, 973, 1086, 1211, 1349, 1502, 1672, 1859, 2066, 2296, 2549, 2828, 3137, 3478, 3855, 4270, 4494, 4728, 4975, 5234, 5506, 5791, 6091, 6405, 6736, 7083],
+	"base_cold_damage_to_deal_per_minute" = [1764, 2501, 3477, 4759, 6025, 7577, 9473, 11782, 14584, 17978, 22076, 27016, 32955, 40082, 46006, 52726, 60340, 68960, 78709, 89727, 102167, 116202, 132025, 149850, 169917, 192492, 217871, 246386, 278404, 314335, 337030, 361203, 386944, 414349, 443516, 474553, 507570, 542686, 580026, 619721],
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_chill_effect_+%_final" = 0 }
+# It also had: chill_effect_+% = 0 to 19
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cold_snap]
+# From 3.14 to 3.15.
+cast_time = 0.85
+crit_chance = 6
+added_effectiveness = 350
+# At level 20: Deals 1571 to 2356 Cold Damage
+# At level 20: Deals 1532.7 Base Cold Damage per second
+stats = {
+	"spell_minimum_base_cold_damage" = [46, 63, 86, 114, 141, 173, 211, 257, 312, 377, 454, 545, 653, 782, 880, 989, 1112, 1248, 1401, 1571, 1760, 1972, 2207, 2469, 2761, 3086, 3447, 3849, 4296, 4793, 5062, 5345, 5644, 5958, 6290, 6640, 7008, 7396, 7805, 8236],
+	"spell_maximum_base_cold_damage" = [69, 95, 128, 172, 212, 260, 317, 386, 468, 565, 681, 818, 980, 1172, 1320, 1484, 1668, 1873, 2101, 2356, 2641, 2958, 3311, 3704, 4142, 4629, 5171, 5774, 6444, 7189, 7593, 8018, 8466, 8938, 9435, 9960, 10512, 11095, 11708, 12355],
+	"base_cold_damage_to_deal_per_minute" = [2056, 2905, 4027, 5526, 6936, 8729, 10838, 13345, 16499, 20168, 24767, 29984, 36348, 43964, 49849, 56679, 63924, 72302, 81716, 91962, 103428, 115840, 129669, 145584, 162215, 181940, 203245, 226942, 253292, 282583, 298430, 315134, 332742, 351299, 370858, 391470, 413190, 436077, 460193, 485601],
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_chill_effect_+%_final" = 0 }
+# It also had: chill_effect_+% = 0 to 19
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cold_snap]
+# From 3.16 to 3.22.
+cast_time = 0.85
+crit_chance = 6
+added_effectiveness = 350
+# At level 20: Deals 1571 to 2356 Cold Damage
+# At level 20: Deals 2454.5 Base Cold Damage per second
+stats = {
+	"spell_minimum_base_cold_damage" = [46, 63, 86, 114, 141, 173, 211, 257, 312, 377, 454, 545, 653, 782, 880, 989, 1112, 1248, 1401, 1571, 1760, 1972, 2207, 2469, 2761, 3086, 3447, 3849, 4296, 4793, 5062, 5345, 5644, 5958, 6290, 6640, 7008, 7396, 7805, 8236],
+	"spell_maximum_base_cold_damage" = [69, 95, 128, 172, 212, 260, 317, 386, 468, 565, 681, 818, 980, 1172, 1320, 1484, 1668, 1873, 2101, 2356, 2641, 2958, 3311, 3704, 4142, 4629, 5171, 5774, 6444, 7189, 7593, 8018, 8466, 8938, 9435, 9960, 10512, 11095, 11708, 12355],
+	"base_cold_damage_to_deal_per_minute" = [2266, 3299, 4722, 6694, 8582, 11074, 14010, 17632, 22280, 27780, 34787, 42932, 53093, 65457, 75140, 86565, 98666, 113134, 129286, 147271, 167245, 189781, 214736, 243840, 274385, 311162, 351191, 396949, 447513, 504256, 535697, 567910, 603168, 640532, 678814, 720692, 765059, 810518, 860219, 911145],
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_chill_effect_+%_final" = 0 }
+# It also had: chill_effect_+% = 0 to 19
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cold_snap]
+# From 3.23 to 3.24.
+cast_time = 0.85
+crit_chance = 6
+added_effectiveness = 350
+# At level 20: Deals 1571 to 2356 Cold Damage
+# At level 20: Deals 2454.5 Base Cold Damage per second
+stats = {
+	"spell_minimum_base_cold_damage" = [46, 63, 86, 114, 141, 173, 211, 257, 312, 377, 454, 545, 653, 782, 880, 989, 1112, 1248, 1401, 1571, 1760, 1972, 2207, 2469, 2761, 3086, 3447, 3849, 4296, 4793, 5062, 5345, 5644, 5958, 6290, 6640, 7008, 7396, 7805, 8236],
+	"spell_maximum_base_cold_damage" = [69, 95, 128, 172, 212, 260, 317, 386, 468, 565, 681, 818, 980, 1172, 1320, 1484, 1668, 1873, 2101, 2356, 2641, 2958, 3311, 3704, 4142, 4629, 5171, 5774, 6444, 7189, 7593, 8018, 8466, 8938, 9435, 9960, 10512, 11095, 11708, 12355],
+	"base_cold_damage_to_deal_per_minute" = [2266, 3299, 4722, 6694, 8582, 11074, 14010, 17632, 22280, 27780, 34787, 42932, 53093, 65457, 75140, 86565, 98666, 113134, 129286, 147271, 167245, 189781, 214736, 243840, 274385, 311162, 351191, 396949, 447513, 504256, 535697, 567910, 603168, 640532, 678814, 720692, 765059, 810518, 860219, 911145],
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cold_snap]
+# In 3.25.
+cast_time = 0.85
+crit_chance = 6
+added_effectiveness = 350
+# At level 20: Deals 1571 to 2356 Cold Damage
+# At level 20: Deals 2454.5 Base Cold Damage per second
+stats = {
+	"spell_minimum_base_cold_damage" = [46, 63, 86, 114, 141, 173, 211, 257, 312, 377, 454, 545, 653, 782, 880, 989, 1112, 1248, 1401, 1571, 1760, 1972, 2207, 2469, 2761, 3086, 3447, 3849, 4296, 4793, 5062, 5345, 5644, 5958, 6290, 6640, 7008, 7396, 7805, 8236],
+	"spell_maximum_base_cold_damage" = [69, 95, 128, 172, 212, 260, 317, 386, 468, 565, 681, 818, 980, 1172, 1320, 1484, 1668, 1873, 2101, 2356, 2641, 2958, 3311, 3704, 4142, 4629, 5171, 5774, 6444, 7189, 7593, 8018, 8466, 8938, 9435, 9960, 10512, 11095, 11708, 12355],
+	"base_cold_damage_to_deal_per_minute" = [2266, 3299, 4722, 6694, 8582, 11074, 14010, 17632, 22280, 27780, 34787, 42932, 53093, 65457, 75140, 86565, 98666, 113134, 129286, 147271, 167245, 189781, 214736, 243840, 274385, 311162, 351191, 396949, 447513, 504256, 535697, 567910, 603168, 640532, 678814, 720692, 765059, 810518, 860219, 911145],
+}
+
+[gems.vaal_cold_snap]
+# From 3.26 to 3.28.
+cast_time = 0.85
+crit_chance = 6
+# At level 20: Deals 2924.2 Base Cold Damage per second
+stats = {
+	"base_cold_damage_to_deal_per_minute" = [2254, 3325, 4824, 6930, 8975, 11697, 14949, 19003, 24254, 30545, 38636, 48161, 60161, 74918, 86578, 100410, 115214, 132994, 153001, 175454, 200586, 229142, 261011, 298375, 338002, 385877, 438437, 498886, 566207, 642278, 684610, 728206, 776005, 826834, 879184, 936547, 997531, 1060342, 1129128, 1199977],
+}
+
+[gems.vaal_cyclone]
+# From 3.9 to 3.13.
+attack_speed = 400
+attack_damage = [50, 50.6, 51.2, 51.8, 52.4, 53, 53.6, 54.2, 54.8, 55.4, 56, 56.6, 57.2, 57.8, 58.4, 59, 59.6, 60.2, 60.8, 61.4, 62, 62.6, 63.2, 63.8, 64.4, 65, 65.6, 66.2, 66.8, 67.4, 67.7, 68, 68.3, 68.6, 68.9, 69.2, 69.5, 69.8, 70.1, 70.4]
+added_effectiveness = [50, 50.6, 51.2, 51.8, 52.4, 53, 53.6, 54.2, 54.8, 55.4, 56, 56.6, 57.2, 57.8, 58.4, 59, 59.6, 60.2, 60.8, 61.4, 62, 62.6, 63.2, 63.8, 64.4, 65, 65.6, 66.2, 66.8, 67.4, 67.7, 68, 68.3, 68.6, 68.9, 69.2, 69.5, 69.8, 70.1, 70.4]
+# At level 20: 8% increased Area of Effect per 0.1 metre additional Melee Strike Range
+stats = {
+	"cyclone_area_of_effect_+%_per_additional_melee_range" = 8,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "cyclone_area_of_effect_+%_per_additional_melee_range" = 0 }
+# It also had: attack_minimum_added_physical_damage = 5 to 28, attack_maximum_added_physical_damage = 8 to 42
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cyclone]
+# In 3.14.
+attack_damage = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 0, 101, 102, 103, 104, 105, 106, 107, 108, 109, 109.5, 110, 110.5, 111, 111.5, 112, 112.5, 113, 113.5, 114]
+added_effectiveness = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 0, 101, 102, 103, 104, 105, 106, 107, 108, 109, 109.5, 110, 110.5, 111, 111.5, 112, 112.5, 113, 113.5, 114]
+# At level 20: 8% increased Area of Effect per 0.1 metre additional Melee Strike Range
+stats = {
+	"cyclone_area_of_effect_+%_per_additional_melee_range" = 8,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "cyclone_area_of_effect_+%_per_additional_melee_range" = 0 }
+# It also had: attack_minimum_added_physical_damage = 5 to 28, attack_maximum_added_physical_damage = 8 to 42
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cyclone]
+# From 3.15 to 3.22.
+attack_damage = [80, 81.5, 83.1, 84.6, 86.1, 87.6, 89.2, 90.7, 92.2, 93.7, 95.3, 96.8, 98.3, 99.8, 101.4, 102.9, 104.4, 105.9, 107.5, 109, 110.5, 112.1, 113.6, 115.1, 116.6, 118.2, 119.7, 121.2, 122.7, 124.3, 125, 125.8, 126.6, 127.3, 128.1, 128.8, 129.6, 130.4, 131.1, 131.9]
+added_effectiveness = [80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 0, 101, 103, 104, 106, 107, 109, 111, 112, 114, 115, 117, 118, 120, 121, 123, 124, 125, 126, 127, 127, 128, 129, 130, 130, 131, 132]
+# At level 20: 8% increased Area of Effect per 0.1 metre additional Melee Strike Range
+stats = {
+	"cyclone_area_of_effect_+%_per_additional_melee_range" = 8,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "cyclone_area_of_effect_+%_per_additional_melee_range" = 0 }
+# It also had: attack_minimum_added_physical_damage = 5 to 28, attack_maximum_added_physical_damage = 8 to 42
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cyclone]
+# From 3.23 to 3.24.
+attack_damage = [80, 81.5, 83.1, 84.6, 86.1, 87.6, 89.2, 90.7, 92.2, 93.7, 95.3, 96.8, 98.3, 99.8, 101.4, 102.9, 104.4, 105.9, 107.5, 109, 110.5, 112.1, 113.6, 115.1, 116.6, 118.2, 119.7, 121.2, 122.7, 124.3, 125, 125.8, 126.6, 127.3, 128.1, 128.8, 129.6, 130.4, 131.1, 131.9]
+added_effectiveness = [80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 0, 101, 103, 104, 106, 107, 109, 111, 112, 114, 115, 117, 118, 120, 121, 123, 124, 125, 126, 127, 127, 128, 129, 130, 130, 131, 132]
+# At level 20: 10% increased Area of Effect per 0.1 metre additional Melee Strike Range
+stats = {
+	"cyclone_area_of_effect_+%_per_additional_melee_range" = 10,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "cyclone_area_of_effect_+%_per_additional_melee_range" = 0 }
+# It also had: attack_minimum_added_physical_damage = 5 to 28, attack_maximum_added_physical_damage = 8 to 42
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_cyclone]
+# In 3.25.
+attack_damage = [108.1, 111.2, 114.4, 117.7, 121.1, 124.5, 128.1, 131.8, 135.5, 139.4, 143.4, 147.5, 151.7, 156.1, 160.6, 165.2, 169.9, 174.8, 179.8, 184.9, 190.2, 195.7, 201.3, 207, 213, 219.1, 225.3, 231.8, 238.4, 245.3, 255.9, 259.6, 263.3, 267.1, 270.9, 274.8, 278.7, 282.7, 286.8, 290.9]
+added_effectiveness = [108.1, 111.2, 114.4, 117.7, 121.1, 124.5, 128.1, 131.8, 135.5, 139.4, 143.4, 147.5, 151.7, 156.1, 160.6, 165.2, 169.9, 174.8, 179.8, 184.9, 190.2, 195.7, 201.3, 207, 213, 219.1, 225.3, 231.8, 238.4, 245.3, 255.9, 259.6, 263.3, 267.1, 270.9, 274.8, 278.7, 282.7, 286.8, 290.9]
+# At level 20: 10% increased Area of Effect per 0.1 metre additional Melee Strike Range
+stats = {
+	"cyclone_area_of_effect_+%_per_additional_melee_range" = 10,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "cyclone_area_of_effect_+%_per_additional_melee_range" = 0 }
+
+[gems.vaal_cyclone]
+# In 3.26.
+attack_damage = [108.1, 111.2, 114.4, 117.7, 121.1, 124.5, 128.1, 131.8, 135.5, 139.4, 143.4, 147.5, 151.7, 156.1, 160.6, 165.2, 169.9, 174.8, 179.8, 184.9, 190.2, 195.7, 201.3, 207, 213, 219.1, 225.3, 231.8, 238.4, 245.3, 255.9, 259.6, 263.3, 267.1, 270.9, 274.8, 278.7, 282.7, 286.8, 290.9]
+added_effectiveness = [108.1, 111.2, 114.4, 117.7, 121.1, 124.5, 128.1, 131.8, 135.5, 139.4, 143.4, 147.5, 151.7, 156.1, 160.6, 165.2, 169.9, 174.8, 179.8, 184.9, 190.2, 195.7, 201.3, 207, 213, 219.1, 225.3, 231.8, 238.4, 245.3, 255.9, 259.6, 263.3, 267.1, 270.9, 274.8, 278.7, 282.7, 286.8, 290.9]
+
+[gems.vaal_detonate_dead]
+# From 3.9 to 3.17.
+# At 20% quality: 20% increased Area Damage
+quality_stats = { "area_damage_+%" = 20, "detonate_dead_%_chance_to_detonate_additional_corpse" = 0 }
+# It also had: corpse_explosion_monster_life_% = 9, active_skill_base_radius_+ = 0 to 4
+# It did not have: corpse_explosion_monster_life_permillage_fire, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_detonate_dead]
+# In 3.18.
+# At 20% quality: 20% increased Area Damage
+quality_stats = { "area_damage_+%" = 20, "detonate_dead_%_chance_to_detonate_additional_corpse" = 0 }
+# It also had: active_skill_base_radius_+ = 0 to 4, corpse_explosion_monster_life_% = 9
+# It did not have: corpse_explosion_monster_life_permillage_fire, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_detonate_dead]
+# From 3.19 to 3.22.
+# At 20% quality: 20% increased Area Damage
+quality_stats = { "area_damage_+%" = 20, "detonate_dead_%_chance_to_detonate_additional_corpse" = 0 }
+# It also had: active_skill_base_radius_+ = 0 to 4
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_domination]
+# From 3.21 to 3.22.
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+quality_stats = { "minion_cooldown_recovery_+%" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_domination]
+# From 3.23 to 3.24.
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_domination]
+# From 3.25 to 3.27.
+# At level 20: Ascended Sentinels deal 200% more Damage
+stats = {
+	"vaal_upgrade_minion_damage_+%_final" = 200,
+}
+
+[gems.vaal_double_strike]
+# From 3.9 to 3.11.
+attack_damage = [28, 28.3, 28.5, 28.8, 29.1, 29.3, 29.6, 29.8, 30.1, 30.4, 30.6, 30.9, 31.2, 31.4, 31.7, 31.9, 32.2, 32.5, 32.7, 33, 33.3, 33.5, 33.8, 34.1, 34.3, 34.6, 34.8, 35.1, 35.4, 35.6, 35.8, 35.9, 36, 36.2, 36.3, 36.4, 36.6, 36.7, 36.8, 36.9]
+added_effectiveness = [28, 28.3, 28.5, 28.8, 29.1, 29.3, 29.6, 29.8, 30.1, 30.4, 30.6, 30.9, 31.2, 31.4, 31.7, 31.9, 32.2, 32.5, 32.7, 33, 33.3, 33.5, 33.8, 34.1, 34.3, 34.6, 34.8, 35.1, 35.4, 35.6, 35.8, 35.9, 36, 36.2, 36.3, 36.4, 36.6, 36.7, 36.8, 36.9]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "chance_to_deal_double_damage_%_vs_bleeding_enemies" = 0 }
+# It also had: global_minimum_added_physical_damage_vs_bleeding_enemies = 3 to 113, global_maximum_added_physical_damage_vs_bleeding_enemies = 5 to 169, melee_range_+ = 0 to 282
+# It did not have: skill_cannot_be_stunned_before_contact_point, maximum_number_of_summoned_doubles
+
+[gems.vaal_double_strike]
+# From 3.12 to 3.14.
+attack_damage = [28, 28.3, 28.5, 28.8, 29.1, 29.3, 29.6, 29.8, 30.1, 30.4, 30.6, 30.9, 31.2, 31.4, 31.7, 31.9, 32.2, 32.5, 32.7, 33, 33.3, 33.5, 33.8, 34.1, 34.3, 34.6, 34.8, 35.1, 35.4, 35.6, 35.8, 35.9, 36, 36.2, 36.3, 36.4, 36.6, 36.7, 36.8, 36.9]
+added_effectiveness = [28, 28.3, 28.5, 28.8, 29.1, 29.3, 29.6, 29.8, 30.1, 30.4, 30.6, 30.9, 31.2, 31.4, 31.7, 31.9, 32.2, 32.5, 32.7, 33, 33.3, 33.5, 33.8, 34.1, 34.3, 34.6, 34.8, 35.1, 35.4, 35.6, 35.8, 35.9, 36, 36.2, 36.3, 36.4, 36.6, 36.7, 36.8, 36.9]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "chance_to_deal_double_damage_%_vs_bleeding_enemies" = 0 }
+# It also had: global_minimum_added_physical_damage_vs_bleeding_enemies = 3 to 113, global_maximum_added_physical_damage_vs_bleeding_enemies = 5 to 169, melee_range_+ = 0 to 2
+# It did not have: skill_cannot_be_stunned_before_contact_point, maximum_number_of_summoned_doubles
+
+[gems.vaal_double_strike]
+# In 3.15.
+attack_damage = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+added_effectiveness = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "chance_to_deal_double_damage_%_vs_bleeding_enemies" = 0 }
+# It also had: global_minimum_added_physical_damage_vs_bleeding_enemies = 3 to 113, global_maximum_added_physical_damage_vs_bleeding_enemies = 5 to 169, melee_range_+ = 0 to 2
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_double_strike]
+# From 3.16 to 3.22.
+attack_damage = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+added_effectiveness = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "chance_to_deal_double_damage_%_vs_bleeding_enemies" = 0 }
+# It also had: global_minimum_added_physical_damage_vs_bleeding_enemies = 3 to 113, global_maximum_added_physical_damage_vs_bleeding_enemies = 5 to 169
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_double_strike]
+# From 3.23 to 3.24.
+attack_damage = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+added_effectiveness = [28, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.5, 34.2, 34.8, 35.5, 36.2, 36.9, 37.6, 38.3, 38.9, 39.6, 40.3, 41, 41.7, 42.4, 43.1, 43.7, 44.4, 45.1, 45.8, 46.5, 47.2, 47.8, 48.2, 48.5, 48.9, 49.2, 49.6, 49.9, 50.2, 50.6, 50.9, 51.3]
+# It also had: global_minimum_added_physical_damage_vs_bleeding_enemies = 3 to 113, global_maximum_added_physical_damage_vs_bleeding_enemies = 5 to 169
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# From 3.9 to 3.10.
+attack_damage = [50, 50.6, 51.2, 51.8, 52.4, 53, 53.6, 54.2, 54.8, 55.4, 56, 56.6, 57.2, 57.8, 58.4, 59, 59.6, 60.2, 60.8, 61.4, 62, 62.6, 63.2, 63.8, 64.4, 65, 65.6, 66.2, 66.8, 67.4, 67.7, 68, 68.3, 68.6, 68.9, 69.2, 69.5, 69.8, 70.1, 70.4]
+added_effectiveness = [50, 50.6, 51.2, 51.8, 52.4, 53, 53.6, 54.2, 54.8, 55.4, 56, 56.6, 57.2, 57.8, 58.4, 59, 59.6, 60.2, 60.8, 61.4, 62, 62.6, 63.2, 63.8, 64.4, 65, 65.6, 66.2, 66.8, 67.4, 67.7, 68, 68.3, 68.6, 68.9, 69.2, 69.5, 69.8, 70.1, 70.4]
+# At level 20: Ongoing effect ends after 7 Aftershocks
+stats = {
+	"vaal_earthquake_maximum_aftershocks" = 7,
+}
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "quake_slam_fully_charged_explosion_damage_+%_final" = 0 }
+# It also had: earthquake_aftershock_minimum_added_physical_damage = 30 to 169, earthquake_aftershock_maximum_added_physical_damage = 46 to 254
+# It did not have: force_lite_skill_effects, is_player_earthquake, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# From 3.11 to 3.13.
+attack_damage = [60, 60.6, 61.2, 61.7, 62.3, 62.9, 63.5, 64.1, 64.6, 65.2, 65.8, 66.4, 66.9, 67.5, 68.1, 68.7, 69.3, 69.8, 70.4, 71, 71.6, 72.2, 72.7, 73.3, 73.9, 74.5, 75.1, 75.6, 76.2, 76.8, 77.1, 77.4, 77.7, 77.9, 78.2, 78.5, 78.8, 79.1, 79.4, 79.5]
+added_effectiveness = [60, 60.6, 61.2, 61.7, 62.3, 62.9, 63.5, 64.1, 64.6, 65.2, 65.8, 66.4, 66.9, 67.5, 68.1, 68.7, 69.3, 69.8, 70.4, 71, 71.6, 72.2, 72.7, 73.3, 73.9, 74.5, 75.1, 75.6, 76.2, 76.8, 77.1, 77.4, 77.7, 77.9, 78.2, 78.5, 78.8, 79.1, 79.4, 79.5]
+# At level 20: Ongoing effect ends after 7 Aftershocks
+stats = {
+	"vaal_earthquake_maximum_aftershocks" = 7,
+}
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "quake_slam_fully_charged_explosion_damage_+%_final" = 0 }
+# It did not have: is_player_earthquake, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# In 3.14.
+attack_damage = [70, 70.8, 71.6, 72.4, 73.2, 73.9, 74.7, 75.5, 76.3, 77.1, 77.9, 78.7, 79.5, 80.3, 81.1, 81.8, 82.6, 83.4, 84.2, 85, 85.8, 86.6, 87.4, 88.2, 88.9, 89.7, 90.5, 91.3, 92.1, 92.9, 93.3, 93.7, 94.1, 94.5, 94.9, 95.3, 95.7, 96.1, 96.4, 96.8]
+added_effectiveness = [70, 70.8, 71.6, 72.4, 73.2, 73.9, 74.7, 75.5, 76.3, 77.1, 77.9, 78.7, 79.5, 80.3, 81.1, 81.8, 82.6, 83.4, 84.2, 85, 85.8, 86.6, 87.4, 88.2, 88.9, 89.7, 90.5, 91.3, 92.1, 92.9, 93.3, 93.7, 94.1, 94.5, 94.9, 95.3, 95.7, 96.1, 96.4, 96.8]
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "quake_slam_fully_charged_explosion_damage_+%_final" = 0 }
+# It did not have: is_player_earthquake, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# In 3.15.
+attack_damage = [70, 71.9, 73.8, 75.7, 77.6, 79.5, 81.4, 83.3, 85.2, 87.1, 88.9, 90.8, 92.7, 94.6, 96.5, 98.4, 100.3, 102.2, 104.1, 106, 107.9, 109.8, 111.7, 113.6, 115.5, 117.4, 119.3, 121.2, 123.1, 124.9, 125.9, 126.8, 127.8, 128.7, 129.7, 130.6, 131.6, 132.5, 133.5, 134.4]
+added_effectiveness = [70, 72, 74, 76, 78, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 98, 0, 102, 104, 106, 108, 110, 112, 114, 115, 117, 119, 121, 123, 125, 126, 127, 128, 129, 130, 131, 132, 133, 133, 134]
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "quake_slam_fully_charged_explosion_damage_+%_final" = 0 }
+# It did not have: is_player_earthquake, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# From 3.16 to 3.22.
+attack_damage = [70, 71.9, 73.8, 75.7, 77.6, 79.5, 81.4, 83.3, 85.2, 87.1, 88.9, 90.8, 92.7, 94.6, 96.5, 98.4, 100.3, 102.2, 104.1, 106, 107.9, 109.8, 111.7, 113.6, 115.5, 117.4, 119.3, 121.2, 123.1, 124.9, 125.9, 126.8, 127.8, 128.7, 129.7, 130.6, 131.6, 132.5, 133.5, 134.4]
+added_effectiveness = [70, 72, 74, 76, 78, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 98, 0, 102, 104, 106, 108, 110, 112, 114, 115, 117, 119, 121, 123, 125, 126, 127, 128, 129, 130, 131, 132, 133, 133, 134]
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "quake_slam_fully_charged_explosion_damage_+%_final" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_earthquake]
+# From 3.23 to 3.24.
+attack_damage = [70, 71.9, 73.8, 75.7, 77.6, 79.5, 81.4, 83.3, 85.2, 87.1, 88.9, 90.8, 92.7, 94.6, 96.5, 98.4, 100.3, 102.2, 104.1, 106, 107.9, 109.8, 111.7, 113.6, 115.5, 117.4, 119.3, 121.2, 123.1, 124.9, 125.9, 126.8, 127.8, 128.7, 129.7, 130.6, 131.6, 132.5, 133.5, 134.4]
+added_effectiveness = [70, 72, 74, 76, 78, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 98, 0, 102, 104, 106, 108, 110, 112, 114, 115, 117, 119, 121, 123, 125, 126, 127, 128, 129, 130, 131, 132, 133, 133, 134]
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_fireball]
+# From 3.25 to 3.28.
+crit_chance = 6
+added_effectiveness = 240
+# At level 20: Deals 1095 to 1643 Fire Damage
+# At level 20: Base radius is 1.4 metres
+stats = {
+	"spell_minimum_base_fire_damage" = [9, 10, 13, 18, 26, 40, 54, 72, 95, 124, 159, 204, 258, 326, 410, 513, 640, 795, 934, 1095, 1217, 1352, 1501, 1665, 1846, 2046, 2266, 2509, 2777, 3072, 3231, 3397, 3572, 3755, 3947, 4149, 4361, 4583, 4816, 5061],
+	"spell_maximum_base_fire_damage" = [14, 16, 20, 27, 40, 60, 81, 109, 143, 186, 239, 305, 388, 490, 615, 770, 960, 1193, 1401, 1643, 1826, 2028, 2251, 2497, 2769, 3069, 3399, 3763, 4165, 4608, 4846, 5095, 5358, 5633, 5921, 6224, 6542, 6875, 7224, 7591],
+	"active_skill_base_area_of_effect_radius" = [9, 9, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17],
+}
+# At 20% quality: Base radius is 0.2 metres
+quality_stats = { "active_skill_base_area_of_effect_radius" = 2 }
+
+[gems.vaal_firestorm]
+# From 3.21 to 3.22.
+added_effectiveness = 760
+# At level 20: Burning Ground lasts 4 seconds
+stats = {
+	"firestorm_drop_burning_ground_duration_ms" = 4000,
+}
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "active_skill_base_area_of_effect_radius" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_firestorm]
+# From 3.23 to 3.24.
+added_effectiveness = 760
+# At level 20: Burning Ground lasts 4 seconds
+# At level 20: Base radius is 1.3 metres
+stats = {
+	"firestorm_drop_burning_ground_duration_ms" = 4000,
+	"active_skill_base_area_of_effect_radius" = 13,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_firestorm]
+# From 3.25 to 3.28.
+added_effectiveness = [600, 610, 620, 630, 650, 650, 660, 670, 680, 690, 700, 710, 720, 720, 730, 740, 750, 760, 770, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760, 760]
+# At level 20: Burning Ground lasts 4 seconds
+# At level 20: Base radius is 1.3 metres
+stats = {
+	"firestorm_drop_burning_ground_duration_ms" = 4000,
+	"active_skill_base_area_of_effect_radius" = 13,
+}
+
+[gems.vaal_flameblast]
+# From 3.9 to 3.12.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 110% more Spell Damage for each stage
+# At level 20: 90% more Damage with Ailments for each stage
+# At level 20: -0.1 metres to radius per Stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 110,
+	"flameblast_ailment_damage_+%_final_per_stack" = 90,
+	"vaal_flameblast_radius_+_per_stage" = -1,
+}
+# It also had: flameblast_ignite_chance_+%_per_stage = 5
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_chance_to_ignite_%
+
+[gems.vaal_flameblast]
+# In 3.13.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 110% more Spell Damage for each stage
+# At level 20: 90% more Damage with Ailments for each stage
+# At level 20: -0.1 metres to radius per Stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 110,
+	"flameblast_ailment_damage_+%_final_per_stack" = 90,
+	"vaal_flameblast_radius_+_per_stage" = -1,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# In 3.14.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 120% more Spell Damage for each stage
+# At level 20: 100% more Damage with Ailments for each stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 120,
+	"flameblast_ailment_damage_+%_final_per_stack" = 100,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# In 3.15.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 140% more Spell Damage for each stage
+# At level 20: 100% more Damage with Ailments for each stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 140,
+	"flameblast_ailment_damage_+%_final_per_stack" = 100,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# In 3.16.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 140% more Spell Damage for each stage
+# At level 20: 70% more Damage with Ailments for each stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 140,
+	"flameblast_ailment_damage_+%_final_per_stack" = 70,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# From 3.17 to 3.18.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+# At level 20: 140% more Spell Damage for each stage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+	"charged_blast_spell_damage_+%_final_per_stack" = 140,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# From 3.19 to 3.24.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_flameblast]
+# From 3.25 to 3.28.
+added_effectiveness = 60
+# At level 20: Deals 280 to 419 Fire Damage
+stats = {
+	"spell_minimum_base_fire_damage" = [31, 37, 44, 52, 62, 69, 77, 85, 95, 105, 116, 129, 142, 157, 173, 191, 210, 231, 254, 280, 307, 337, 370, 406, 445, 487, 533, 584, 639, 699, 730, 764, 798, 834, 872, 911, 952, 995, 1040, 1086],
+	"spell_maximum_base_fire_damage" = [46, 56, 66, 79, 93, 103, 115, 128, 142, 157, 174, 193, 213, 235, 260, 286, 315, 347, 382, 419, 461, 506, 555, 609, 667, 731, 800, 876, 958, 1048, 1096, 1145, 1197, 1252, 1308, 1367, 1429, 1493, 1560, 1629],
+}
+
+[gems.vaal_flicker_strike]
+# From 3.20 to 3.22.
+attack_damage = [142, 145.6, 149.2, 152.7, 156.3, 159.9, 163.5, 167.1, 170.6, 174.2, 177.8, 181.4, 184.9, 188.5, 192.1, 195.7, 199.3, 202.8, 206.4, 210, 213.6, 217.2, 220.7, 224.3, 227.9, 231.5, 235.1, 238.6, 242.2, 245.8, 247.6, 249.4, 251.2, 252.9, 254.7, 256.5, 258.3, 260.1, 261.9, 263.7]
+added_effectiveness = [142, 145.6, 149.2, 152.7, 156.3, 159.9, 163.5, 167.1, 170.6, 174.2, 177.8, 181.4, 184.9, 188.5, 192.1, 195.7, 199.3, 202.8, 206.4, 210, 213.6, 217.2, 220.7, 224.3, 227.9, 231.5, 235.1, 238.6, 242.2, 245.8, 247.6, 249.4, 251.2, 252.9, 254.7, 256.5, 258.3, 260.1, 261.9, 263.7]
+# At 20% quality: 5% chance to gain a Frenzy Charge on Hit
+quality_stats = { "add_frenzy_charge_on_skill_hit_%" = 5 }
+
+[gems.vaal_flicker_strike]
+# From 3.23 to 3.24.
+attack_damage = [142, 145.6, 149.2, 152.7, 156.3, 159.9, 163.5, 167.1, 170.6, 174.2, 177.8, 181.4, 184.9, 188.5, 192.1, 195.7, 199.3, 202.8, 206.4, 210, 213.6, 217.2, 220.7, 224.3, 227.9, 231.5, 235.1, 238.6, 242.2, 245.8, 247.6, 249.4, 251.2, 252.9, 254.7, 256.5, 258.3, 260.1, 261.9, 263.7]
+added_effectiveness = [142, 145.6, 149.2, 152.7, 156.3, 159.9, 163.5, 167.1, 170.6, 174.2, 177.8, 181.4, 184.9, 188.5, 192.1, 195.7, 199.3, 202.8, 206.4, 210, 213.6, 217.2, 220.7, 224.3, 227.9, 231.5, 235.1, 238.6, 242.2, 245.8, 247.6, 249.4, 251.2, 252.9, 254.7, 256.5, 258.3, 260.1, 261.9, 263.7]
+
+[gems.vaal_glacial_hammer]
+# From 3.9 to 3.11.
+attack_damage = [155, 157.4, 159.7, 162.1, 164.5, 166.8, 169.2, 171.6, 173.9, 176.3, 178.7, 181.1, 183.4, 185.8, 188.2, 190.5, 192.9, 195.3, 197.6, 200, 202.4, 204.7, 207.1, 209.5, 211.8, 214.2, 216.6, 218.9, 221.3, 223.7, 224.9, 226.1, 227.2, 228.4, 229.6, 230.8, 232, 233.2, 234.3, 235.5]
+added_effectiveness = [155, 157.4, 159.7, 162.1, 164.5, 166.8, 169.2, 171.6, 173.9, 176.3, 178.7, 181.1, 183.4, 185.8, 188.2, 190.5, 192.9, 195.3, 197.6, 200, 202.4, 204.7, 207.1, 209.5, 211.8, 214.2, 216.6, 218.9, 221.3, 223.7, 224.9, 226.1, 227.2, 228.4, 229.6, 230.8, 232, 233.2, 234.3, 235.5]
+# At level 20: 60% of Physical Damage Converted to Cold Damage
+stats = {
+	"skill_physical_damage_%_to_convert_to_cold" = 60,
+}
+# At 20% quality: 40% increased Chill Duration on enemies
+# At 20% quality: 20% increased Freeze Duration on enemies
+quality_stats = { "chill_duration_+%" = 40, "freeze_duration_+%" = 20, "cold_ailment_duration_+%" = 0 }
+# It also had: chill_duration_+% = 35, minimum_added_cold_damage_vs_chilled_enemies = 2 to 75, maximum_added_cold_damage_vs_chilled_enemies = 3 to 113, chill_effect_+% = 10 to 29, melee_range_+ = 2 to 4
+# It did not have: cold_ailment_effect_+%, skill_cannot_be_stunned_before_contact_point, cold_ailment_duration_+%
+
+[gems.vaal_glacial_hammer]
+# From 3.12 to 3.14.
+attack_damage = [155, 157.4, 159.7, 162.1, 164.5, 166.8, 169.2, 171.6, 173.9, 176.3, 178.7, 181.1, 183.4, 185.8, 188.2, 190.5, 192.9, 195.3, 197.6, 200, 202.4, 204.7, 207.1, 209.5, 211.8, 214.2, 216.6, 218.9, 221.3, 223.7, 224.9, 226.1, 227.2, 228.4, 229.6, 230.8, 232, 233.2, 234.3, 235.5]
+added_effectiveness = [155, 157.4, 159.7, 162.1, 164.5, 166.8, 169.2, 171.6, 173.9, 176.3, 178.7, 181.1, 183.4, 185.8, 188.2, 190.5, 192.9, 195.3, 197.6, 200, 202.4, 204.7, 207.1, 209.5, 211.8, 214.2, 216.6, 218.9, 221.3, 223.7, 224.9, 226.1, 227.2, 228.4, 229.6, 230.8, 232, 233.2, 234.3, 235.5]
+# At level 20: 60% of Physical Damage Converted to Cold Damage
+stats = {
+	"skill_physical_damage_%_to_convert_to_cold" = 60,
+}
+# It also had: minimum_added_cold_damage_vs_chilled_enemies = 2 to 75, maximum_added_cold_damage_vs_chilled_enemies = 3 to 113, melee_range_+ = 2 to 4
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_glacial_hammer]
+# In 3.15.
+attack_damage = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+added_effectiveness = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+# At level 20: 60% of Physical Damage Converted to Cold Damage
+stats = {
+	"skill_physical_damage_%_to_convert_to_cold" = 60,
+}
+# It also had: minimum_added_cold_damage_vs_chilled_enemies = 2 to 75, maximum_added_cold_damage_vs_chilled_enemies = 3 to 113, melee_range_+ = 2 to 4
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_glacial_hammer]
+# From 3.16 to 3.20.
+attack_damage = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+added_effectiveness = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+# At level 20: 60% of Physical Damage Converted to Cold Damage
+stats = {
+	"skill_physical_damage_%_to_convert_to_cold" = 60,
+}
+# It also had: minimum_added_cold_damage_vs_chilled_enemies = 2 to 75, maximum_added_cold_damage_vs_chilled_enemies = 3 to 113, melee_range_+ = 2
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_glacial_hammer]
+# From 3.21 to 3.24.
+attack_damage = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+added_effectiveness = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 302.5, 305, 307.5, 310, 312.5, 315, 317.5, 320, 322.5, 325]
+# It also had: minimum_added_cold_damage_vs_chilled_enemies = 2 to 75, maximum_added_cold_damage_vs_chilled_enemies = 3 to 113, melee_range_+ = 2
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_ground_slam]
+# From 3.9 to 3.10.
+attack_damage = [185, 187.2, 189.4, 191.6, 193.8, 196, 198.2, 200.4, 202.6, 204.8, 207, 209.2, 211.4, 213.6, 215.8, 218, 220.2, 222.4, 224.6, 226.8, 229, 231.2, 233.4, 235.6, 237.8, 240, 242.2, 244.4, 246.6, 248.8, 249.9, 251, 252.1, 253.2, 254.3, 255.4, 256.5, 257.6, 258.7, 259.8]
+added_effectiveness = [185, 187.2, 189.4, 191.6, 193.8, 196, 198.2, 200.4, 202.6, 204.8, 207, 209.2, 211.4, 213.6, 215.8, 218, 220.2, 222.4, 224.6, 226.8, 229, 231.2, 233.4, 235.6, 237.8, 240, 242.2, 244.4, 246.6, 248.8, 249.9, 251, 252.1, 253.2, 254.3, 255.4, 256.5, 257.6, 258.7, 259.8]
+# At 20% quality: 20% increased Stun Duration on enemies
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_stun_duration_+%" = 20, "base_skill_area_of_effect_+%" = 10, "groundslam_damage_to_close_targets_+%_final" = 0 }
+# It also had: attack_minimum_added_physical_damage = 2 to 75, attack_maximum_added_physical_damage = 3 to 113, always_stun = 1
+# It did not have: vaal_skill_exertable, skill_cannot_be_stunned_before_contact_point, base_stun_threshold_reduction_+%
+
+[gems.vaal_ground_slam]
+# From 3.11 to 3.13.
+attack_damage = [190, 195.8, 201.6, 207.4, 213.2, 218.9, 224.7, 230.5, 236.3, 242.1, 247.9, 253.7, 259.5, 265.3, 271.1, 276.8, 282.6, 288.4, 294.2, 300, 305.8, 311.6, 317.4, 323.2, 328.9, 334.7, 340.5, 346.3, 352.1, 357.9, 360.8, 363.7, 366.6, 369.5, 372.4, 375.3, 378.2, 381.1, 383.9, 384]
+added_effectiveness = [190, 196, 202, 207, 213, 219, 225, 231, 236, 242, 248, 254, 259, 265, 271, 277, 283, 288, 294, 300, 306, 312, 317, 323, 329, 335, 341, 346, 352, 358, 361, 364, 367, 369, 372, 375, 378, 381, 384, 387]
+# At 20% quality: 20% increased Stun Duration on enemies
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_stun_duration_+%" = 20, "base_skill_area_of_effect_+%" = 10, "groundslam_damage_to_close_targets_+%_final" = 0 }
+# It also had: always_stun = 1
+# It did not have: vaal_skill_exertable, skill_cannot_be_stunned_before_contact_point, base_stun_threshold_reduction_+%
+
+[gems.vaal_ground_slam]
+# In 3.14.
+attack_damage = [250, 257.9, 265.8, 273.7, 281.6, 289.5, 297.4, 305.3, 313.2, 321.1, 328.9, 336.8, 344.7, 352.6, 360.5, 368.4, 376.3, 384.2, 392.1, 400, 407.9, 415.8, 423.7, 431.6, 439.5, 447.4, 455.3, 463.2, 471.1, 478.9, 482.9, 486.8, 490.8, 494.7, 498.7, 502.6, 506.6, 510.5, 514.5, 518.4]
+added_effectiveness = [250, 257.9, 265.8, 273.7, 281.6, 289.5, 297.4, 305.3, 313.2, 321.1, 328.9, 336.8, 344.7, 352.6, 360.5, 368.4, 376.3, 384.2, 392.1, 400, 407.9, 415.8, 423.7, 431.6, 439.5, 447.4, 455.3, 463.2, 471.1, 478.9, 482.9, 486.8, 490.8, 494.7, 498.7, 502.6, 506.6, 510.5, 514.5, 518.4]
+# At 20% quality: 20% increased Stun Duration on enemies
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_stun_duration_+%" = 20, "base_skill_area_of_effect_+%" = 10, "groundslam_damage_to_close_targets_+%_final" = 0 }
+# It also had: always_stun = 1
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_stun_threshold_reduction_+%
+
+[gems.vaal_ground_slam]
+# From 3.15 to 3.22.
+attack_damage = [190, 199.7, 209.5, 219.2, 228.9, 238.7, 248.4, 258.2, 267.9, 277.6, 287.4, 297.1, 306.8, 316.6, 326.3, 336.1, 345.8, 355.5, 365.3, 375, 384.7, 394.5, 404.2, 413.9, 423.7, 433.4, 443.2, 452.9, 462.6, 472.4, 477.2, 482.1, 487, 491.8, 496.7, 501.6, 506.4, 511.3, 516.2, 521.1]
+added_effectiveness = [190, 199.7, 209.5, 219.2, 228.9, 238.7, 248.4, 258.2, 267.9, 277.6, 287.4, 297.1, 306.8, 316.6, 326.3, 336.1, 345.8, 355.5, 365.3, 375, 384.7, 394.5, 404.2, 413.9, 423.7, 433.4, 443.2, 452.9, 462.6, 472.4, 477.2, 482.1, 487, 491.8, 496.7, 501.6, 506.4, 511.3, 516.2, 521.1]
+# At 20% quality: 20% increased Stun Duration on enemies
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_stun_duration_+%" = 20, "base_skill_area_of_effect_+%" = 10, "groundslam_damage_to_close_targets_+%_final" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_ground_slam]
+# From 3.23 to 3.24.
+attack_damage = [190, 199.7, 209.5, 219.2, 228.9, 238.7, 248.4, 258.2, 267.9, 277.6, 287.4, 297.1, 306.8, 316.6, 326.3, 336.1, 345.8, 355.5, 365.3, 375, 384.7, 394.5, 404.2, 413.9, 423.7, 433.4, 443.2, 452.9, 462.6, 472.4, 477.2, 482.1, 487, 491.8, 496.7, 501.6, 506.4, 511.3, 516.2, 521.1]
+added_effectiveness = [190, 199.7, 209.5, 219.2, 228.9, 238.7, 248.4, 258.2, 267.9, 277.6, 287.4, 297.1, 306.8, 316.6, 326.3, 336.1, 345.8, 355.5, 365.3, 375, 384.7, 394.5, 404.2, 413.9, 423.7, 433.4, 443.2, 452.9, 462.6, 472.4, 477.2, 482.1, 487, 491.8, 496.7, 501.6, 506.4, 511.3, 516.2, 521.1]
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_haste]
+# From 3.9 to 3.18.
+# At level 20: You and nearby allies gain 13% increased Movement Speed
+stats = {
+	"base_movement_velocity_+%" = [10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16],
+}
+
+[gems.vaal_ice_nova]
+# From 3.9 to 3.13.
+cast_time = 0.8
+crit_chance = 6
+added_effectiveness = 70
+# At level 20: Deals 274 to 428 Cold Damage
+# At level 20: 20% reduced Area of Effect each repeat
+stats = {
+	"spell_minimum_base_cold_damage" = [11, 14, 18, 24, 31, 39, 49, 57, 67, 78, 91, 106, 123, 143, 164, 190, 208, 228, 250, 274, 300, 328, 359, 393, 429, 468, 511, 558, 608, 663, 692, 722, 754, 786, 821, 856, 893, 932, 972, 1014],
+	"spell_maximum_base_cold_damage" = [17, 22, 29, 37, 48, 61, 76, 89, 105, 123, 143, 166, 193, 223, 257, 296, 325, 357, 391, 428, 469, 513, 561, 613, 670, 732, 799, 871, 950, 1036, 1081, 1128, 1177, 1229, 1282, 1338, 1396, 1456, 1519, 1584],
+	"ice_nova_radius_+%_per_repeat" = -20,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_base_area_of_effect_radius" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_chance_to_freeze_%
+
+[gems.vaal_ice_nova]
+# From 3.14 to 3.22.
+crit_chance = 6
+added_effectiveness = 120
+# At level 20: Deals 518 to 762 Cold Damage
+# At level 20: 20% reduced Area of Effect each repeat
+stats = {
+	"spell_minimum_base_cold_damage" = [18, 23, 30, 40, 51, 66, 83, 99, 117, 138, 162, 190, 222, 259, 301, 350, 387, 426, 470, 518, 570, 628, 690, 759, 833, 915, 1004, 1102, 1208, 1324, 1386, 1451, 1519, 1589, 1663, 1740, 1820, 1904, 1992, 2083],
+	"spell_maximum_base_cold_damage" = [26, 33, 44, 58, 75, 97, 122, 145, 172, 203, 238, 279, 326, 381, 443, 515, 568, 627, 691, 762, 839, 923, 1015, 1116, 1226, 1346, 1477, 1620, 1777, 1947, 2039, 2134, 2233, 2337, 2445, 2559, 2677, 2800, 2929, 3064],
+	"ice_nova_radius_+%_per_repeat" = -20,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_base_area_of_effect_radius" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_chance_to_freeze_%
+
+[gems.vaal_ice_nova]
+# From 3.23 to 3.24.
+crit_chance = 6
+added_effectiveness = 120
+# At level 20: Deals 518 to 762 Cold Damage
+# At level 20: 20% reduced Area of Effect each repeat
+stats = {
+	"spell_minimum_base_cold_damage" = [18, 23, 30, 40, 51, 66, 83, 99, 117, 138, 162, 190, 222, 259, 301, 350, 387, 426, 470, 518, 570, 628, 690, 759, 833, 915, 1004, 1102, 1208, 1324, 1386, 1451, 1519, 1589, 1663, 1740, 1820, 1904, 1992, 2083],
+	"spell_maximum_base_cold_damage" = [26, 33, 44, 58, 75, 97, 122, 145, 172, 203, 238, 279, 326, 381, 443, 515, 568, 627, 691, 762, 839, 923, 1015, 1116, 1226, 1346, 1477, 1620, 1777, 1947, 2039, 2134, 2233, 2337, 2445, 2559, 2677, 2800, 2929, 3064],
+	"ice_nova_radius_+%_per_repeat" = -20,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_chance_to_freeze_%
+
+[gems.vaal_ice_nova]
+# From 3.25 to 3.28.
+crit_chance = 6
+added_effectiveness = 120
+# At level 20: Deals 518 to 762 Cold Damage
+# At level 20: 20% reduced Area of Effect each repeat
+stats = {
+	"spell_minimum_base_cold_damage" = [18, 23, 30, 40, 51, 66, 83, 99, 117, 138, 162, 190, 222, 259, 301, 350, 387, 426, 470, 518, 570, 628, 690, 759, 833, 915, 1004, 1102, 1208, 1324, 1386, 1451, 1519, 1589, 1663, 1740, 1820, 1904, 1992, 2083],
+	"spell_maximum_base_cold_damage" = [26, 33, 44, 58, 75, 97, 122, 145, 172, 203, 238, 279, 326, 381, 443, 515, 568, 627, 691, 762, 839, 923, 1015, 1116, 1226, 1346, 1477, 1620, 1777, 1947, 2039, 2134, 2233, 2337, 2445, 2559, 2677, 2800, 2929, 3064],
+	"ice_nova_radius_+%_per_repeat" = -20,
+}
+# It did not have: base_chance_to_freeze_%
+
+[gems.vaal_ice_shot]
+# From 3.21 to 3.22.
+attack_damage = [65, 66.1, 67.3, 68.4, 69.6, 70.8, 71.9, 73.1, 74.2, 75.4, 76.6, 77.7, 78.9, 80, 81.2, 82.3, 83.5, 84.7, 85.8, 87, 88.1, 89.3, 90.4, 91.6, 92.8, 93.9, 95.1, 96.2, 97.4, 98.6, 99.1, 99.7, 100.3, 100.9, 101.5, 102.1, 102.7, 103.2, 103.8, 104.4]
+added_effectiveness = [65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 99, 99, 0, 0, 101, 101, 102, 103, 103, 104, 104]
+# At 20% quality: 20% increased Cold Damage
+quality_stats = { "cold_damage_+%" = 20, "skill_area_angle_+%" = 0 }
+# It also had: attack_minimum_added_cold_damage = 2 to 75, attack_maximum_added_cold_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_ice_shot]
+# In 3.23.
+attack_damage = [65, 66.1, 67.3, 68.4, 69.6, 70.8, 71.9, 73.1, 74.2, 75.4, 76.6, 77.7, 78.9, 80, 81.2, 82.3, 83.5, 84.7, 85.8, 87, 88.1, 89.3, 90.4, 91.6, 92.8, 93.9, 95.1, 96.2, 97.4, 98.6, 99.1, 99.7, 100.3, 100.9, 101.5, 102.1, 102.7, 103.2, 103.8, 104.4]
+added_effectiveness = [65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 99, 99, 0, 0, 101, 101, 102, 103, 103, 104, 104]
+# At 20% quality: 60% increased Area of Effect angle
+quality_stats = { "skill_area_angle_+%" = 60 }
+# It also had: attack_minimum_added_cold_damage = 2 to 75, attack_maximum_added_cold_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_ice_shot]
+# In 3.24.
+attack_damage = [65, 66.1, 67.3, 68.4, 69.6, 70.8, 71.9, 73.1, 74.2, 75.4, 76.6, 77.7, 78.9, 80, 81.2, 82.3, 83.5, 84.7, 85.8, 87, 88.1, 89.3, 90.4, 91.6, 92.8, 93.9, 95.1, 96.2, 97.4, 98.6, 99.1, 99.7, 100.3, 100.9, 101.5, 102.1, 102.7, 103.2, 103.8, 104.4]
+added_effectiveness = [65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 99, 99, 0, 0, 101, 101, 102, 103, 103, 104, 104]
+# It also had: attack_minimum_added_cold_damage = 2 to 75, attack_maximum_added_cold_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_immortal_call]
+# In 3.9.
+cooldown = 3
+# It also had: instant_skill_is_added_to_held_skills_list = 1
+
+[gems.vaal_immortal_call]
+# From 3.10 to 3.15.
+cooldown = 3
+
+[gems.vaal_lightning_arrow]
+# From 3.21 to 3.22.
+attack_damage = [62, 63.1, 64.1, 65.1, 66.1, 67.1, 68, 68.9, 69.8, 70.7, 71.5, 72.3, 73.1, 73.9, 74.6, 75.3, 76, 76.7, 77.4, 78, 78.6, 79.2, 79.8, 80.4, 81, 81.5, 82, 82.5, 83, 83.5, 83.7, 83.9, 84.1, 84.3, 84.5, 84.7, 84.9, 85.1, 85.3, 85.5]
+added_effectiveness = [62, 63.1, 64.1, 65.1, 66.1, 67.1, 68, 68.9, 69.8, 70.7, 71.5, 72.3, 73.1, 73.9, 74.6, 75.3, 76, 76.7, 77.4, 78, 78.6, 79.2, 79.8, 80.4, 81, 81.5, 82, 82.5, 83, 83.5, 83.7, 83.9, 84.1, 84.3, 84.5, 84.7, 84.9, 85.1, 85.3, 85.5]
+# At 20% quality: 20% chance to Shock enemies
+quality_stats = { "base_chance_to_shock_%" = 20, "lightning_arrow_maximum_number_of_extra_targets" = 0 }
+# It also had: attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179, base_number_of_additional_arrows = 4
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_number_of_arrows
+
+[gems.vaal_lightning_arrow]
+# From 3.23 to 3.24.
+attack_damage = [62, 63.1, 64.1, 65.1, 66.1, 67.1, 68, 68.9, 69.8, 70.7, 71.5, 72.3, 73.1, 73.9, 74.6, 75.3, 76, 76.7, 77.4, 78, 78.6, 79.2, 79.8, 80.4, 81, 81.5, 82, 82.5, 83, 83.5, 83.7, 83.9, 84.1, 84.3, 84.5, 84.7, 84.9, 85.1, 85.3, 85.5]
+added_effectiveness = [62, 63.1, 64.1, 65.1, 66.1, 67.1, 68, 68.9, 69.8, 70.7, 71.5, 72.3, 73.1, 73.9, 74.6, 75.3, 76, 76.7, 77.4, 78, 78.6, 79.2, 79.8, 80.4, 81, 81.5, 82, 82.5, 83, 83.5, 83.7, 83.9, 84.1, 84.3, 84.5, 84.7, 84.9, 85.1, 85.3, 85.5]
+# It also had: attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# From 3.9 to 3.13.
+attack_damage = [80, 81, 81.9, 82.9, 83.8, 84.8, 85.8, 86.7, 87.7, 88.6, 89.6, 90.6, 91.5, 92.5, 93.4, 94.4, 95.4, 96.3, 97.3, 98.2, 99.2, 100.2, 101.1, 102.1, 103, 104, 105, 105.9, 106.9, 107.8, 108.25, 108.7, 109.15, 109.6, 110.05, 110.5, 110.95, 111.4, 111.85, 112.3]
+added_effectiveness = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 91, 92, 93, 94, 95, 96, 97, 98, 99, 0, 101, 102, 103, 104, 105, 106, 107, 108, 108, 109, 109, 110, 110, 111, 111, 111, 112, 112]
+# At level 20: +8 seconds to Base duration
+stats = {
+	"base_skill_effect_duration" = 8000,
+}
+# At 20% quality: 20% increased Damage
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "damage_+%" = 20, "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: number_of_additional_projectiles = 4 to 8, attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179
+# It did not have: base_number_of_projectiles, console_skill_dont_chase, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# In 3.14.
+attack_damage = [105, 106.3, 107.6, 108.9, 110.3, 111.6, 112.9, 114.2, 115.5, 116.8, 118.2, 119.5, 120.8, 122.1, 123.4, 124.7, 126.1, 127.4, 128.7, 130, 131.3, 132.6, 133.9, 135.3, 136.6, 137.9, 139.2, 140.5, 141.8, 143.2, 143.8, 144.5, 145.1, 145.8, 146.4, 147.1, 147.8, 148.4, 149.1, 149.7]
+added_effectiveness = [105, 106.3, 107.6, 108.9, 110.3, 111.6, 112.9, 114.2, 115.5, 116.8, 118.2, 119.5, 120.8, 122.1, 123.4, 124.7, 126.1, 127.4, 128.7, 130, 131.3, 132.6, 133.9, 135.3, 136.6, 137.9, 139.2, 140.5, 141.8, 143.2, 143.8, 144.5, 145.1, 145.8, 146.4, 147.1, 147.8, 148.4, 149.1, 149.7]
+# At 20% quality: 20% increased Damage
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "damage_+%" = 20, "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: number_of_additional_projectiles = 4 to 8, attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# From 3.15 to 3.17.
+attack_damage = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+added_effectiveness = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+# At 20% quality: 20% increased Damage
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "damage_+%" = 20, "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: number_of_additional_projectiles = 4 to 8, attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# From 3.18 to 3.19.
+attack_damage = [0, 105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3]
+added_effectiveness = [0, 105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3]
+# At 20% quality: 20% increased Damage
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "damage_+%" = 20, "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: attack_minimum_added_lightning_damage = 0 to 9, attack_maximum_added_lightning_damage = 0 to 179, number_of_additional_projectiles = 0 to 8
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# In 3.20.
+attack_damage = [0, 105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3]
+added_effectiveness = [0, 105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3]
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: attack_minimum_added_lightning_damage = 0 to 9, attack_maximum_added_lightning_damage = 0 to 179, number_of_additional_projectiles = 0 to 8
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# From 3.21 to 3.22.
+attack_damage = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+added_effectiveness = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+# At 20% quality: 20% increased Projectile Speed
+quality_stats = { "base_projectile_speed_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179, number_of_additional_projectiles = 4 to 8
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# From 3.23 to 3.24.
+attack_damage = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+added_effectiveness = [105, 108.1, 111.1, 114.2, 117.2, 120.3, 123.3, 126.4, 129.4, 132.5, 135.5, 138.6, 141.6, 144.7, 147.7, 150.8, 153.8, 156.9, 159.9, 163, 166.1, 169.1, 172.2, 175.2, 178.3, 181.3, 184.4, 187.4, 190.5, 193.5, 195.1, 196.6, 198.1, 199.6, 201.2, 202.7, 204.2, 205.7, 207.3, 208.8]
+# It also had: attack_minimum_added_lightning_damage = 1 to 9, attack_maximum_added_lightning_damage = 13 to 179
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_lightning_strike]
+# In 3.25.
+attack_damage = [114, 118.5, 123.2, 128, 133, 138.3, 143.7, 149.3, 155.2, 161.3, 167.6, 174.2, 181, 188.1, 195.5, 203.2, 211.2, 219.5, 228.1, 237.1, 246.4, 256.1, 266.1, 276.6, 287.4, 298.7, 310.4, 322.6, 335.3, 348.5, 369.3, 376.5, 383.9, 391.4, 399.1, 407, 414.9, 423.1, 431.4, 439.9]
+added_effectiveness = [114, 118.5, 123.2, 128, 133, 138.3, 143.7, 149.3, 155.2, 161.3, 167.6, 174.2, 181, 188.1, 195.5, 203.2, 211.2, 219.5, 228.1, 237.1, 246.4, 256.1, 266.1, 276.6, 287.4, 298.7, 310.4, 322.6, 335.3, 348.5, 369.3, 376.5, 383.9, 391.4, 399.1, 407, 414.9, 423.1, 431.4, 439.9]
+
+[gems.vaal_lightning_trap]
+# From 3.9 to 3.10.
+added_effectiveness = 135
+# At level 20: Deals 466 to 1399 Lightning Damage
+stats = {
+	"spell_minimum_base_lightning_damage" = [18, 23, 30, 39, 50, 64, 80, 95, 111, 131, 153, 178, 207, 240, 277, 320, 352, 387, 425, 466, 512, 561, 614, 673, 736, 805, 880, 962, 1051, 1147, 1199, 1252, 1308, 1366, 1427, 1490, 1556, 1625, 1696, 1770],
+	"spell_maximum_base_lightning_damage" = [54, 68, 90, 117, 151, 191, 240, 284, 334, 392, 458, 533, 620, 719, 832, 961, 1056, 1161, 1275, 1399, 1535, 1682, 1843, 2018, 2209, 2416, 2641, 2886, 3153, 3442, 3596, 3757, 3924, 4099, 4281, 4470, 4668, 4874, 5088, 5311],
+}
+# It also had: number_of_additional_projectiles = 8
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_number_of_projectiles
+
+[gems.vaal_lightning_trap]
+# From 3.11 to 3.13.
+added_effectiveness = 170
+# At level 20: Deals 466 to 1399 Lightning Damage
+stats = {
+	"spell_minimum_base_lightning_damage" = [18, 23, 30, 39, 50, 64, 80, 95, 111, 131, 153, 178, 207, 240, 277, 320, 352, 387, 425, 466, 512, 561, 614, 673, 736, 805, 880, 962, 1051, 1147, 1199, 1252, 1308, 1366, 1427, 1490, 1556, 1625, 1696, 1770],
+	"spell_maximum_base_lightning_damage" = [54, 68, 90, 117, 151, 191, 240, 284, 334, 392, 458, 533, 620, 719, 832, 961, 1056, 1161, 1275, 1399, 1535, 1682, 1843, 2018, 2209, 2416, 2641, 2886, 3153, 3442, 3596, 3757, 3924, 4099, 4281, 4470, 4668, 4874, 5088, 5311],
+}
+# It also had: number_of_additional_projectiles = 8
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_number_of_projectiles
+
+[gems.vaal_molten_shell]
+# In 3.9.
+# At level 20: Buff grants +1030 to Armour
+# At level 20: 80% of Damage from Hits is taken from the Buff before your Life or Energy Shield
+# At level 20: Buff can take Damage equal to 60% of your Armour, up to a maximum of 30000
+# At level 20: Reflects 3000% of Damage taken from Buff as Fire Damage when Buff expires or is depleted
+stats = {
+	"base_physical_damage_reduction_rating" = [60, 71, 89, 109, 137, 170, 205, 245, 290, 339, 393, 454, 520, 594, 654, 719, 788, 863, 943, 1030, 1090, 1154, 1221, 1291, 1365, 1441, 1522, 1606, 1694, 1786, 1834, 1883, 1932, 1983, 2036, 2089, 2144, 2199, 2256, 2315],
+	"molten_shell_damage_absorbed_%" = 80,
+	"molten_shell_damage_absorb_limit_%_of_armour" = 60,
+	"molten_shell_%_of_absorbed_damage_dealt_as_reflected_fire" = [100, 130, 180, 250, 330, 420, 530, 650, 780, 920, 1080, 1250, 1430, 1620, 1820, 2040, 2260, 2500, 2740, 3000, 3270, 3550, 3830, 4130, 4440, 4760, 5090, 5430, 5770, 6130, 6500, 6880, 7260, 7660, 8060, 8480, 8900, 9340, 9780, 10230],
+	"molten_shell_max_damage_absorbed" = 30000,
+}
+# It also had: instant_skill_is_added_to_held_skills_list = 1
+# It did not have: damage_originates_from_initiator_location, base_skill_effect_duration
+
+[gems.vaal_molten_shell]
+# In 3.10.
+# At level 20: Buff grants +1030 to Armour
+# At level 20: 80% of Damage from Hits is taken from the Buff before your Life or Energy Shield
+# At level 20: Buff can take Damage equal to 60% of your Armour, up to a maximum of 30000
+# At level 20: Reflects 3000% of Damage taken from Buff as Fire Damage when Buff expires or is depleted
+stats = {
+	"base_physical_damage_reduction_rating" = [60, 71, 89, 109, 137, 170, 205, 245, 290, 339, 393, 454, 520, 594, 654, 719, 788, 863, 943, 1030, 1090, 1154, 1221, 1291, 1365, 1441, 1522, 1606, 1694, 1786, 1834, 1883, 1932, 1983, 2036, 2089, 2144, 2199, 2256, 2315],
+	"molten_shell_damage_absorbed_%" = 80,
+	"molten_shell_damage_absorb_limit_%_of_armour" = 60,
+	"molten_shell_%_of_absorbed_damage_dealt_as_reflected_fire" = [100, 130, 180, 250, 330, 420, 530, 650, 780, 920, 1080, 1250, 1430, 1620, 1820, 2040, 2260, 2500, 2740, 3000, 3270, 3550, 3830, 4130, 4440, 4760, 5090, 5430, 5770, 6130, 6500, 6880, 7260, 7660, 8060, 8480, 8900, 9340, 9780, 10230],
+	"molten_shell_max_damage_absorbed" = 30000,
+}
+# It did not have: damage_originates_from_initiator_location, base_skill_effect_duration
+
+[gems.vaal_molten_shell]
+# From 3.11 to 3.15.
+# At level 20: Buff grants +429 to Armour
+# At level 20: 35% of Damage from Hits is taken from the Buff before your Life or Energy Shield
+# At level 20: Buff can take Damage equal to 30% of your Armour, up to a maximum of 30000
+stats = {
+	"base_physical_damage_reduction_rating" = [25, 30, 37, 46, 58, 71, 86, 102, 121, 141, 164, 189, 217, 248, 273, 300, 329, 360, 393, 429, 455, 481, 509, 538, 569, 601, 634, 669, 706, 744, 764, 785, 805, 827, 848, 871, 893, 917, 940, 965],
+	"molten_shell_damage_absorbed_%" = [30, 30, 31, 31, 31, 31, 32, 32, 32, 33, 33, 33, 33, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36, 37, 37, 37, 37, 38, 38, 38, 38, 39, 39, 39, 39, 39, 39, 39, 40, 40],
+	"molten_shell_damage_absorb_limit_%_of_armour" = 30,
+	"molten_shell_max_damage_absorbed" = 30000,
+}
+# It also had: vaal_molten_shall_armour_+%_final = 20 to 29
+# It did not have: base_skill_effect_duration
+
+[gems.vaal_molten_shell]
+# From 3.16 to 3.17.
+# At level 20: Buff grants +858 to Armour
+# At level 20: 0% of Damage from Hits is taken from the Buff before your Life or Energy Shield
+# At level 20: Buff can take Damage equal to 30% of your Armour, up to a maximum of 30000
+stats = {
+	"base_physical_damage_reduction_rating" = [50, 60, 74, 91, 115, 141, 171, 204, 241, 282, 328, 378, 433, 495, 545, 599, 657, 719, 786, 858, 909, 962, 1018, 1076, 1137, 1201, 1268, 1338, 1412, 1488, 1528, 1569, 1610, 1653, 1696, 1741, 1786, 1833, 1880, 1929],
+	"molten_shell_damage_absorb_limit_%_of_armour" = 30,
+	"molten_shell_max_damage_absorbed" = 30000,
+}
+# It did not have: base_skill_effect_duration
+
+[gems.vaal_molten_shell]
+# From 3.18 to 3.20.
+# At level 20: Buff grants +858 to Armour
+# At level 20: 0% of Damage from Hits is taken from the Buff before your Life or Energy Shield
+# At level 20: Buff can take Damage equal to 30% of your Armour, up to a maximum of 30000
+stats = {
+	"base_physical_damage_reduction_rating" = [50, 60, 74, 91, 115, 141, 171, 204, 241, 282, 328, 378, 433, 495, 545, 599, 657, 719, 786, 858, 909, 962, 1018, 1076, 1137, 1201, 1268, 1338, 1412, 1488, 1528, 1569, 1610, 1653, 1696, 1741, 1786, 1833, 1880, 1929],
+	"molten_shell_damage_absorb_limit_%_of_armour" = 30,
+	"molten_shell_max_damage_absorbed" = 30000,
+}
+
+[gems.vaal_molten_shell]
+# From 3.21 to 3.24.
+# At level 20: Buff grants +858 to Armour
+stats = {
+	"base_physical_damage_reduction_rating" = [50, 60, 74, 91, 115, 141, 171, 204, 241, 282, 328, 378, 433, 495, 545, 599, 657, 719, 786, 858, 909, 962, 1018, 1076, 1137, 1201, 1268, 1338, 1412, 1488, 1528, 1569, 1610, 1653, 1696, 1741, 1786, 1833, 1880, 1929],
+}
+
+[gems.vaal_molten_strike]
+# From 3.20 to 3.22.
+attack_damage = [70, 72.1, 74.2, 76.3, 78.4, 80.5, 82.6, 84.7, 86.8, 88.9, 91.1, 93.2, 95.3, 97.4, 99.5, 101.6, 103.7, 105.8, 107.9, 110, 112.1, 114.2, 116.3, 118.4, 120.5, 122.6, 124.7, 126.8, 128.9, 131.1, 132.1, 133.2, 134.2, 135.3, 136.3, 137.4, 138.4, 139.5, 140.5, 141.6]
+added_effectiveness = [70, 72.1, 74.2, 76.3, 78.4, 80.5, 82.6, 84.7, 86.8, 88.9, 91.1, 93.2, 95.3, 97.4, 99.5, 101.6, 103.7, 105.8, 107.9, 110, 112.1, 114.2, 116.3, 118.4, 120.5, 122.6, 124.7, 126.8, 128.9, 131.1, 132.1, 133.2, 134.2, 135.3, 136.3, 137.4, 138.4, 139.5, 140.5, 141.6]
+# At 20% quality: 20% increased Fire Damage
+quality_stats = { "fire_damage_+%" = 20, "active_skill_hit_ailment_damage_with_projectile_+%_final" = 0 }
+# It also had: attack_minimum_added_fire_damage = 2 to 75, attack_maximum_added_fire_damage = 3 to 113, number_of_additional_projectiles = 8
+# It did not have: skill_cannot_be_stunned_before_contact_point, base_number_of_projectiles
+
+[gems.vaal_molten_strike]
+# From 3.23 to 3.24.
+attack_damage = [70, 72.1, 74.2, 76.3, 78.4, 80.5, 82.6, 84.7, 86.8, 88.9, 91.1, 93.2, 95.3, 97.4, 99.5, 101.6, 103.7, 105.8, 107.9, 110, 112.1, 114.2, 116.3, 118.4, 120.5, 122.6, 124.7, 126.8, 128.9, 131.1, 132.1, 133.2, 134.2, 135.3, 136.3, 137.4, 138.4, 139.5, 140.5, 141.6]
+added_effectiveness = [70, 72.1, 74.2, 76.3, 78.4, 80.5, 82.6, 84.7, 86.8, 88.9, 91.1, 93.2, 95.3, 97.4, 99.5, 101.6, 103.7, 105.8, 107.9, 110, 112.1, 114.2, 116.3, 118.4, 120.5, 122.6, 124.7, 126.8, 128.9, 131.1, 132.1, 133.2, 134.2, 135.3, 136.3, 137.4, 138.4, 139.5, 140.5, 141.6]
+# It also had: attack_minimum_added_fire_damage = 2 to 75, attack_maximum_added_fire_damage = 3 to 113
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_power_siphon]
+# From 3.9 to 3.13.
+# At level 20: +10% to Critical Strike Multiplier per Power Charge
+stats = {
+	"critical_strike_multiplier_+_per_power_charge" = 10,
+}
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "critical_strike_multiplier_+_per_power_charge" = 0 }
+# It also had: critical_strike_chance_+%_per_power_charge = 20
+# It did not have: skill_cannot_be_stunned_before_contact_point, critical_strike_chance_+%_final_per_power_charge_from_power_siphon, active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value
+
+[gems.vaal_power_siphon]
+# From 3.14 to 3.22.
+# At 20% quality: 20% increased Damage
+quality_stats = { "damage_+%" = 20, "critical_strike_multiplier_+_per_power_charge" = 0 }
+# It also had: critical_strike_chance_+%_per_power_charge = 50
+# It did not have: skill_cannot_be_stunned_before_contact_point, critical_strike_chance_+%_final_per_power_charge_from_power_siphon, active_skill_additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value
+
+[gems.vaal_rain_of_arrows]
+# From 3.9 to 3.13.
+# At level 20: Fires 3 additional sequences of arrows
+stats = {
+	"rain_of_arrows_additional_sequences" = 3,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_number_of_arrows" = 0 }
+# It also had: base_number_of_additional_arrows = 17 to 21
+# It did not have: base_number_of_arrows, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_rain_of_arrows]
+# From 3.14 to 3.22.
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_number_of_arrows" = 0 }
+# It also had: base_number_of_additional_arrows = 27 to 33
+# It did not have: base_number_of_arrows, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reap]
+# From 3.21 to 3.22.
+added_effectiveness = 420
+# At level 20: Deals 1886 to 2828 Physical Damage
+# At level 20: Deals 2946.2 Base Physical Damage per second
+# At level 20: Effects of Boiling Blood Linger for 2 seconds
+stats = {
+	"spell_minimum_base_physical_damage" = [115, 143, 178, 220, 271, 311, 357, 408, 466, 532, 606, 690, 784, 891, 1012, 1147, 1301, 1473, 1667, 1886, 2131, 2408, 2718, 3068, 3460, 3900, 4394, 4949, 5571, 6269, 6649, 7052, 7478, 7929, 8406, 8911, 9446, 10013, 10612, 11246],
+	"spell_maximum_base_physical_damage" = [172, 215, 267, 330, 407, 467, 535, 612, 699, 797, 909, 1034, 1176, 1337, 1517, 1721, 1951, 2209, 2501, 2828, 3197, 3612, 4078, 4601, 5190, 5850, 6591, 7423, 8357, 9404, 9974, 10577, 11216, 11893, 12609, 13367, 14170, 15019, 15918, 16869],
+	"base_physical_damage_to_deal_per_minute" = [10743, 13428, 16692, 20653, 25449, 29191, 33432, 38237, 43676, 49828, 56784, 64644, 73518, 83534, 94832, 107569, 121922, 138089, 156290, 176774, 199817, 225729, 254855, 287583, 324346, 365626, 411965, 463966, 522302, 587728, 623358, 661083, 701024, 743307, 788068, 835448, 885597, 938674, 994847, 1054292],
+	"blood_ground_leaving_area_lasts_for_ms" = 2000,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "blood_scythe_damage_+%_final_per_charge" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reap]
+# From 3.23 to 3.24.
+added_effectiveness = 420
+# At level 20: Deals 1886 to 2828 Physical Damage
+# At level 20: Deals 2946.2 Base Physical Damage per second
+# At level 20: Effects of Boiling Blood Linger for 2 seconds
+stats = {
+	"spell_minimum_base_physical_damage" = [115, 143, 178, 220, 271, 311, 357, 408, 466, 532, 606, 690, 784, 891, 1012, 1147, 1301, 1473, 1667, 1886, 2131, 2408, 2718, 3068, 3460, 3900, 4394, 4949, 5571, 6269, 6649, 7052, 7478, 7929, 8406, 8911, 9446, 10013, 10612, 11246],
+	"spell_maximum_base_physical_damage" = [172, 215, 267, 330, 407, 467, 535, 612, 699, 797, 909, 1034, 1176, 1337, 1517, 1721, 1951, 2209, 2501, 2828, 3197, 3612, 4078, 4601, 5190, 5850, 6591, 7423, 8357, 9404, 9974, 10577, 11216, 11893, 12609, 13367, 14170, 15019, 15918, 16869],
+	"base_physical_damage_to_deal_per_minute" = [10743, 13428, 16692, 20653, 25449, 29191, 33432, 38237, 43676, 49828, 56784, 64644, 73518, 83534, 94832, 107569, 121922, 138089, 156290, 176774, 199817, 225729, 254855, 287583, 324346, 365626, 411965, 463966, 522302, 587728, 623358, 661083, 701024, 743307, 788068, 835448, 885597, 938674, 994847, 1054292],
+	"blood_ground_leaving_area_lasts_for_ms" = 2000,
+}
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reap]
+# In 3.25.
+added_effectiveness = [310, 310, 320, 330, 340, 340, 350, 350, 360, 360, 370, 370, 380, 390, 390, 400, 400, 410, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420]
+# At level 20: Deals 1886 to 2828 Physical Damage
+# At level 20: Deals 2946.2 Base Physical Damage per second
+# At level 20: Effects of Boiling Blood Linger for 2 seconds
+stats = {
+	"spell_minimum_base_physical_damage" = [115, 143, 178, 220, 271, 311, 357, 408, 466, 532, 606, 690, 784, 891, 1012, 1147, 1301, 1473, 1667, 1886, 2131, 2408, 2718, 3068, 3460, 3900, 4394, 4949, 5571, 6269, 6649, 7052, 7478, 7929, 8406, 8911, 9446, 10013, 10612, 11246],
+	"spell_maximum_base_physical_damage" = [172, 215, 267, 330, 407, 467, 535, 612, 699, 797, 909, 1034, 1176, 1337, 1517, 1721, 1951, 2209, 2501, 2828, 3197, 3612, 4078, 4601, 5190, 5850, 6591, 7423, 8357, 9404, 9974, 10577, 11216, 11893, 12609, 13367, 14170, 15019, 15918, 16869],
+	"base_physical_damage_to_deal_per_minute" = [10743, 13428, 16692, 20653, 25449, 29191, 33432, 38237, 43676, 49828, 56784, 64644, 73518, 83534, 94832, 107569, 121922, 138089, 156290, 176774, 199817, 225729, 254855, 287583, 324346, 365626, 411965, 463966, 522302, 587728, 623358, 661083, 701024, 743307, 788068, 835448, 885597, 938674, 994847, 1054292],
+	"blood_ground_leaving_area_lasts_for_ms" = 2000,
+}
+
+[gems.vaal_reap]
+# In 3.26.
+# At level 20: Deals 3375.2 Base Physical Damage per second
+# At level 20: Effects of Boiling Blood Linger for 2 seconds
+stats = {
+	"base_physical_damage_to_deal_per_minute" = [10702, 13511, 16964, 21200, 26385, 30466, 35125, 40441, 46502, 53408, 61270, 70216, 80388, 91950, 105083, 119993, 136912, 156102, 177857, 202511, 230437, 262058, 297847, 338340, 384139, 435921, 494449, 560579, 635277, 719628, 765798, 814850, 866961, 922317, 981116, 1043569, 1109898, 1180340, 1255144, 1334576],
+	"blood_ground_leaving_area_lasts_for_ms" = 2000,
+}
+
+[gems.vaal_reap]
+# From 3.27 to 3.28.
+# At level 20: Deals 3881.5 Base Physical Damage per second
+# At level 20: Effects of Boiling Blood Linger for 2 seconds
+stats = {
+	"base_physical_damage_to_deal_per_minute" = [12307, 15537, 19508, 24380, 30342, 35035, 40394, 46508, 53478, 61419, 70460, 80748, 92447, 105742, 120845, 137992, 157449, 179517, 204536, 232888, 265003, 301366, 342524, 389091, 441760, 501310, 568616, 644666, 730569, 827572, 880668, 937078, 997005, 1060665, 1128284, 1200105, 1276383, 1357391, 1443416, 1534762],
+	"blood_ground_leaving_area_lasts_for_ms" = 2000,
+}
+
+[gems.vaal_reave]
+# From 3.9 to 3.12.
+attack_damage = [0, 101.2, 102.4, 103.6, 104.8, 106, 107.2, 108.4, 109.6, 110.8, 112, 113.2, 114.4, 115.6, 116.8, 118, 119.2, 120.4, 121.6, 122.8, 124, 125.2, 126.4, 127.6, 128.8, 130, 131.2, 132.4, 133.6, 134.8, 135.4, 136, 136.6, 137.2, 137.8, 138.4, 139, 139.6, 140.2, 140.8]
+added_effectiveness = [0, 101.2, 102.4, 103.6, 104.8, 106, 107.2, 108.4, 109.6, 110.8, 112, 113.2, 114.4, 115.6, 116.8, 118, 119.2, 120.4, 121.6, 122.8, 124, 125.2, 126.4, 127.6, 128.8, 130, 131.2, 132.4, 133.6, 134.8, 135.4, 136, 136.6, 137.2, 137.8, 138.4, 139, 139.6, 140.2, 140.8]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "reave_additional_max_stacks" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reave]
+# In 3.13.
+attack_damage = [150, 151.6, 153.2, 154.7, 156.3, 157.9, 159.5, 161.1, 162.6, 164.2, 165.8, 167.4, 168.9, 170.5, 172.1, 173.7, 175.3, 176.8, 178.4, 180, 181.6, 183.2, 184.7, 186.3, 187.9, 189.5, 191.1, 192.6, 194.2, 195.8, 196.6, 197.4, 198.2, 198.9, 199.7, 200.5, 201.3, 202.1, 202.9, 203.7]
+added_effectiveness = [150, 151.6, 153.2, 154.7, 156.3, 157.9, 159.5, 161.1, 162.6, 164.2, 165.8, 167.4, 168.9, 170.5, 172.1, 173.7, 175.3, 176.8, 178.4, 180, 181.6, 183.2, 184.7, 186.3, 187.9, 189.5, 191.1, 192.6, 194.2, 195.8, 196.6, 197.4, 198.2, 198.9, 199.7, 200.5, 201.3, 202.1, 202.9, 203.7]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "reave_additional_max_stacks" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reave]
+# In 3.14.
+attack_damage = [200, 202.6, 205.3, 207.9, 210.5, 213.2, 215.8, 218.4, 221.1, 223.7, 226.3, 228.9, 231.6, 234.2, 236.8, 239.5, 242.1, 244.7, 247.4, 250, 252.6, 255.3, 257.9, 260.5, 263.2, 265.8, 268.4, 271.1, 273.7, 276.3, 277.6, 278.9, 280.3, 281.6, 282.9, 284.2, 285.5, 286.8, 288.2, 289.5]
+added_effectiveness = [200, 202.6, 205.3, 207.9, 210.5, 213.2, 215.8, 218.4, 221.1, 223.7, 226.3, 228.9, 231.6, 234.2, 236.8, 239.5, 242.1, 244.7, 247.4, 250, 252.6, 255.3, 257.9, 260.5, 263.2, 265.8, 268.4, 271.1, 273.7, 276.3, 277.6, 278.9, 280.3, 281.6, 282.9, 284.2, 285.5, 286.8, 288.2, 289.5]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "reave_additional_max_stacks" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reave]
+# From 3.15 to 3.18.
+attack_damage = [200, 205.9, 211.9, 217.8, 223.8, 229.7, 235.7, 241.6, 247.6, 253.5, 259.5, 265.4, 271.4, 277.3, 283.3, 289.2, 295.2, 301.1, 307.1, 313, 318.9, 324.9, 330.8, 336.8, 342.7, 348.7, 354.6, 360.6, 366.5, 372.5, 375.4, 378.4, 381.4, 384.4, 387.3, 390.3, 393.3, 396.3, 399.2, 402.2]
+added_effectiveness = [200, 205.9, 211.9, 217.8, 223.8, 229.7, 235.7, 241.6, 247.6, 253.5, 259.5, 265.4, 271.4, 277.3, 283.3, 289.2, 295.2, 301.1, 307.1, 313, 318.9, 324.9, 330.8, 336.8, 342.7, 348.7, 354.6, 360.6, 366.5, 372.5, 375.4, 378.4, 381.4, 384.4, 387.3, 390.3, 393.3, 396.3, 399.2, 402.2]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "reave_additional_max_stacks" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reave]
+# From 3.19 to 3.22.
+attack_damage = [250, 255.3, 260.5, 265.8, 271.1, 276.3, 281.6, 286.8, 292.1, 297.4, 302.6, 307.9, 313.2, 318.4, 323.7, 328.9, 334.2, 339.5, 344.7, 350, 355.3, 360.5, 365.8, 371.1, 376.3, 381.6, 386.8, 392.1, 397.4, 402.6, 405.3, 407.9, 410.5, 413.2, 415.8, 418.4, 421.1, 423.7, 426.3, 428.9]
+added_effectiveness = [250, 255.3, 260.5, 265.8, 271.1, 276.3, 281.6, 286.8, 292.1, 297.4, 302.6, 307.9, 313.2, 318.4, 323.7, 328.9, 334.2, 339.5, 344.7, 350, 355.3, 360.5, 365.8, 371.1, 376.3, 381.6, 386.8, 392.1, 397.4, 402.6, 405.3, 407.9, 410.5, 413.2, 415.8, 418.4, 421.1, 423.7, 426.3, 428.9]
+# At 20% quality: 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "reave_additional_max_stacks" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_reave]
+# From 3.23 to 3.24.
+attack_damage = [250, 255.3, 260.5, 265.8, 271.1, 276.3, 281.6, 286.8, 292.1, 297.4, 302.6, 307.9, 313.2, 318.4, 323.7, 328.9, 334.2, 339.5, 344.7, 350, 355.3, 360.5, 365.8, 371.1, 376.3, 381.6, 386.8, 392.1, 397.4, 402.6, 405.3, 407.9, 410.5, 413.2, 415.8, 418.4, 421.1, 423.7, 426.3, 428.9]
+added_effectiveness = [250, 255.3, 260.5, 265.8, 271.1, 276.3, 281.6, 286.8, 292.1, 297.4, 302.6, 307.9, 313.2, 318.4, 323.7, 328.9, 334.2, 339.5, 344.7, 350, 355.3, 360.5, 365.8, 371.1, 376.3, 381.6, 386.8, 392.1, 397.4, 402.6, 405.3, 407.9, 410.5, 413.2, 415.8, 418.4, 421.1, 423.7, 426.3, 428.9]
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_rejuvenation_totem]
+# From 3.21 to 3.22.
+# At 20% quality: 60% increased Aura Area of Effect
+quality_stats = { "base_aura_area_of_effect_+%" = 60, "totem_life_+%_final" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_righteous_fire]
+# In 3.9.
+# At level 20: Sacrifices 30% of your total Energy Shield and Life
+# At level 20: Deals 180% of Sacrificed Energy Shield and Life as Fire Damage per second
+# At level 20: Grants 28% more Spell Damage
+stats = {
+	"vaal_righteous_fire_life_and_es_%_to_lose_on_use" = 30,
+	"vaal_righteous_fire_life_and_es_%_as_damage_per_second" = [161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200],
+	"vaal_righteous_fire_spell_damage_+%_final" = [15, 16, 17, 17, 18, 19, 19, 20, 21, 21, 22, 23, 23, 24, 25, 25, 26, 27, 27, 28, 29, 29, 30, 31, 31, 32, 33, 33, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38],
+}
+# At 20% quality: 20% increased Burning Damage
+quality_stats = { "burn_damage_+%" = 20, "active_skill_base_area_of_effect_radius" = 0 }
+# It also had: instant_skill_is_added_to_held_skills_list = 1
+
+[gems.vaal_righteous_fire]
+# From 3.10 to 3.13.
+# At level 20: Sacrifices 30% of your total Energy Shield and Life
+# At level 20: Deals 180% of Sacrificed Energy Shield and Life as Fire Damage per second
+# At level 20: Grants 28% more Spell Damage
+stats = {
+	"vaal_righteous_fire_life_and_es_%_to_lose_on_use" = 30,
+	"vaal_righteous_fire_life_and_es_%_as_damage_per_second" = [161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200],
+	"vaal_righteous_fire_spell_damage_+%_final" = [15, 16, 17, 17, 18, 19, 19, 20, 21, 21, 22, 23, 23, 24, 25, 25, 26, 27, 27, 28, 29, 29, 30, 31, 31, 32, 33, 33, 34, 35, 35, 35, 36, 36, 36, 37, 37, 37, 38, 38],
+}
+# At 20% quality: 20% increased Burning Damage
+quality_stats = { "burn_damage_+%" = 20, "active_skill_base_area_of_effect_radius" = 0 }
+
+[gems.vaal_righteous_fire]
+# From 3.14 to 3.15.
+# At level 20: Sacrifices 0% of your total Energy Shield and Life
+# At level 20: Deals 99% of Sacrificed Energy Shield and Life as Fire Damage per second
+stats = {
+	"vaal_righteous_fire_life_and_es_%_as_damage_per_second" = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 109, 110, 110, 111, 111, 112, 112, 113, 113, 114],
+}
+# At 20% quality: 20% increased Burning Damage
+quality_stats = { "burn_damage_+%" = 20, "active_skill_base_area_of_effect_radius" = 0 }
+
+[gems.vaal_righteous_fire]
+# From 3.16 to 3.22.
+# At 20% quality: 20% increased Burning Damage
+quality_stats = { "burn_damage_+%" = 20, "active_skill_base_area_of_effect_radius" = 0 }
+
+[gems.vaal_smite]
+# From 3.20 to 3.22.
+attack_damage = [300, 306.8, 313.7, 320.5, 327.4, 334.2, 341.1, 347.9, 354.7, 361.6, 368.4, 375.3, 382.1, 388.9, 395.8, 402.6, 409.5, 416.3, 423.2, 430, 436.8, 443.7, 450.5, 457.4, 464.2, 471.1, 477.9, 484.7, 491.6, 498.4, 501.8, 505.3, 508.7, 512.1, 515.5, 518.9, 522.4, 525.8, 529.2, 532.6]
+added_effectiveness = [300, 306.8, 313.7, 320.5, 327.4, 334.2, 341.1, 347.9, 354.7, 361.6, 368.4, 375.3, 382.1, 388.9, 395.8, 402.6, 409.5, 416.3, 423.2, 430, 436.8, 443.7, 450.5, 457.4, 464.2, 471.1, 477.9, 484.7, 491.6, 498.4, 501.8, 505.3, 508.7, 512.1, 515.5, 518.9, 522.4, 525.8, 529.2, 532.6]
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "active_skill_area_damage_+%_final" = 0 }
+# It also had: active_skill_base_radius_+ = 0 to 6
+# It did not have: skill_cannot_be_stunned_before_contact_point, smite_lightning_target_range
+
+[gems.vaal_smite]
+# From 3.23 to 3.24.
+attack_damage = [300, 306.8, 313.7, 320.5, 327.4, 334.2, 341.1, 347.9, 354.7, 361.6, 368.4, 375.3, 382.1, 388.9, 395.8, 402.6, 409.5, 416.3, 423.2, 430, 436.8, 443.7, 450.5, 457.4, 464.2, 471.1, 477.9, 484.7, 491.6, 498.4, 501.8, 505.3, 508.7, 512.1, 515.5, 518.9, 522.4, 525.8, 529.2, 532.6]
+added_effectiveness = [300, 306.8, 313.7, 320.5, 327.4, 334.2, 341.1, 347.9, 354.7, 361.6, 368.4, 375.3, 382.1, 388.9, 395.8, 402.6, 409.5, 416.3, 423.2, 430, 436.8, 443.7, 450.5, 457.4, 464.2, 471.1, 477.9, 484.7, 491.6, 498.4, 501.8, 505.3, 508.7, 512.1, 515.5, 518.9, 522.4, 525.8, 529.2, 532.6]
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_spark]
+# From 3.25 to 3.28.
+cast_time = 0.65
+crit_chance = 5
+added_effectiveness = 40
+# At level 20: Deals 24 to 454 Lightning Damage
+# At level 20: +2 seconds to Base duration
+stats = {
+	"spell_minimum_base_lightning_damage" = [1, 1, 1, 1, 1, 2, 3, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 19, 21, 24, 26, 28, 30, 32, 35, 37, 40, 43, 46, 50, 51, 53, 55, 57, 59, 61, 63, 65, 68, 70],
+	"spell_maximum_base_lightning_damage" = [11, 12, 15, 19, 27, 37, 48, 60, 74, 91, 110, 133, 159, 188, 223, 263, 308, 361, 405, 454, 489, 527, 568, 611, 658, 707, 760, 816, 877, 941, 975, 1010, 1046, 1083, 1121, 1161, 1202, 1244, 1288, 1333],
+	"base_skill_effect_duration" = 2000,
+}
+
+[gems.vaal_spectral_throw]
+# From 3.25 to 3.26.
+attack_speed = 110
+attack_damage = [85, 87.6, 90.3, 92.9, 95.5, 98.2, 100.8, 103.4, 106.1, 108.7, 111.3, 113.9, 116.6, 119.2, 121.8, 124.5, 127.1, 129.7, 132.4, 135, 137.6, 140.3, 142.9, 145.5, 148.2, 150.8, 153.4, 156.1, 158.7, 161.3, 162.6, 163.9, 165.3, 166.6, 167.9, 169.2, 170.5, 171.8, 173.2, 174.5]
+added_effectiveness = [85, 87.6, 90.3, 92.9, 95.5, 98.2, 100.8, 103.4, 106.1, 108.7, 111.3, 113.9, 116.6, 119.2, 121.8, 124.5, 127.1, 129.7, 132.4, 135, 137.6, 140.3, 142.9, 145.5, 148.2, 150.8, 153.4, 156.1, 158.7, 161.3, 162.6, 163.9, 165.3, 166.6, 167.9, 169.2, 170.5, 171.8, 173.2, 174.5]
+# At 20% quality: Projectiles that have Pierced deal 10% more Damage
+quality_stats = { "projectile_damage_+%_final_if_pierced_enemy" = 10 }
+
+[gems.vaal_storm_call]
+# From 3.9 to 3.11.
+cast_time = 0.5
+# At level 20: Deals 370 to 687 Lightning Damage
+# At level 20: Strikes an Enemy every 0.25 seconds
+stats = {
+	"spell_minimum_base_lightning_damage" = [14, 18, 24, 31, 40, 50, 63, 75, 88, 103, 121, 141, 163, 190, 220, 254, 279, 307, 337, 370, 406, 445, 487, 534, 584, 639, 699, 764, 835, 911, 952, 995, 1039, 1086, 1134, 1184, 1237, 1291, 1348, 1408],
+	"spell_maximum_base_lightning_damage" = [26, 33, 44, 57, 74, 94, 118, 139, 163, 192, 224, 261, 304, 352, 408, 471, 518, 570, 626, 687, 753, 826, 905, 991, 1085, 1187, 1298, 1419, 1550, 1693, 1769, 1848, 1930, 2016, 2106, 2200, 2297, 2398, 2504, 2614],
+	"vaal_storm_call_base_delay_ms" = 250,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+# It also had: shock_effect_+% = 10 to 29
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_storm_call]
+# From 3.12 to 3.13.
+cast_time = 0.5
+# At level 20: Deals 370 to 687 Lightning Damage
+# At level 20: Strikes an Enemy every 0.25 seconds
+stats = {
+	"spell_minimum_base_lightning_damage" = [14, 18, 24, 31, 40, 50, 63, 75, 88, 103, 121, 141, 163, 190, 220, 254, 279, 307, 337, 370, 406, 445, 487, 534, 584, 639, 699, 764, 835, 911, 952, 995, 1039, 1086, 1134, 1184, 1237, 1291, 1348, 1408],
+	"spell_maximum_base_lightning_damage" = [26, 33, 44, 57, 74, 94, 118, 139, 163, 192, 224, 261, 304, 352, 408, 471, 518, 570, 626, 687, 753, 826, 905, 991, 1085, 1187, 1298, 1419, 1550, 1693, 1769, 1848, 1930, 2016, 2106, 2200, 2297, 2398, 2504, 2614],
+	"vaal_storm_call_base_delay_ms" = 250,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+# It also had: lightning_ailment_effect_+% = 10 to 29
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_storm_call]
+# From 3.14 to 3.22.
+cast_time = 0.5
+added_effectiveness = 130
+# At level 20: Deals 510 to 947 Lightning Damage
+# At level 20: Strikes an Enemy every 0.25 seconds
+stats = {
+	"spell_minimum_base_lightning_damage" = [21, 26, 34, 45, 57, 72, 90, 106, 125, 146, 170, 198, 229, 265, 306, 352, 387, 425, 465, 510, 558, 611, 668, 730, 798, 871, 951, 1037, 1131, 1233, 1287, 1343, 1402, 1463, 1526, 1593, 1661, 1733, 1808, 1886],
+	"spell_maximum_base_lightning_damage" = [38, 48, 64, 83, 106, 134, 168, 198, 232, 271, 316, 367, 426, 492, 568, 655, 719, 788, 864, 947, 1037, 1135, 1241, 1356, 1482, 1618, 1766, 1926, 2100, 2289, 2390, 2494, 2603, 2717, 2835, 2958, 3086, 3219, 3357, 3502],
+	"vaal_storm_call_base_delay_ms" = 250,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+# It also had: lightning_ailment_effect_+% = 10 to 29
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_storm_call]
+# From 3.23 to 3.24.
+cast_time = 0.5
+added_effectiveness = 130
+# At level 20: Deals 510 to 947 Lightning Damage
+# At level 20: Strikes an Enemy every 0.25 seconds
+stats = {
+	"spell_minimum_base_lightning_damage" = [21, 26, 34, 45, 57, 72, 90, 106, 125, 146, 170, 198, 229, 265, 306, 352, 387, 425, 465, 510, 558, 611, 668, 730, 798, 871, 951, 1037, 1131, 1233, 1287, 1343, 1402, 1463, 1526, 1593, 1661, 1733, 1808, 1886],
+	"spell_maximum_base_lightning_damage" = [38, 48, 64, 83, 106, 134, 168, 198, 232, 271, 316, 367, 426, 492, 568, 655, 719, 788, 864, 947, 1037, 1135, 1241, 1356, 1482, 1618, 1766, 1926, 2100, 2289, 2390, 2494, 2603, 2717, 2835, 2958, 3086, 3219, 3357, 3502],
+	"vaal_storm_call_base_delay_ms" = 250,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_storm_call]
+# From 3.25 to 3.28.
+cast_time = 0.5
+added_effectiveness = 130
+# At level 20: Deals 510 to 947 Lightning Damage
+# At level 20: Strikes an Enemy every 0.25 seconds
+stats = {
+	"spell_minimum_base_lightning_damage" = [21, 26, 34, 45, 57, 72, 90, 106, 125, 146, 170, 198, 229, 265, 306, 352, 387, 425, 465, 510, 558, 611, 668, 730, 798, 871, 951, 1037, 1131, 1233, 1287, 1343, 1402, 1463, 1526, 1593, 1661, 1733, 1808, 1886],
+	"spell_maximum_base_lightning_damage" = [38, 48, 64, 83, 106, 134, 168, 198, 232, 271, 316, 367, 426, 492, 568, 655, 719, 788, 864, 947, 1037, 1135, 1241, 1356, 1482, 1618, 1766, 1926, 2100, 2289, 2390, 2494, 2603, 2717, 2835, 2958, 3086, 3219, 3357, 3502],
+	"vaal_storm_call_base_delay_ms" = 250,
+}
+# At 20% quality: 10% increased Area of Effect
+quality_stats = { "base_skill_area_of_effect_+%" = 10, "base_skill_effect_duration" = 0 }
+
+[gems.vaal_summon_skeletons]
+# From 3.9 to 3.20.
+# At level 20: Summons 5 Skeleton Mages
+# At level 20: +36 to Maximum Summoned Skeletons
+stats = {
+	"number_of_mage_skeletons_to_summon" = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 10],
+	"base_number_of_skeletons_allowed" = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51],
+}
+# At 20% quality: Minions deal 20% increased Damage
+quality_stats = { "damage_+%" = 20, "base_number_of_skeletons_allowed" = 0 }
+# It did not have: skeletons_are_vaal, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_summon_skeletons]
+# In 3.21.
+# At level 20: Summons 5 Skeleton Mages
+# At level 20: +36 to Maximum Summoned Skeletons
+stats = {
+	"number_of_mage_skeletons_to_summon" = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 10],
+	"base_number_of_skeletons_allowed" = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51],
+}
+# At 20% quality: Minions deal 20% increased Damage
+quality_stats = { "damage_+%" = 20, "base_number_of_skeletons_allowed" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_summon_skeletons]
+# In 3.22.
+# At 20% quality: Minions deal 20% increased Damage
+quality_stats = { "damage_+%" = 20, "base_number_of_skeletons_allowed" = 0 }
+# It did not have: skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_volcanic_fissure]
+# From 3.20 to 3.22.
+attack_damage = [150, 153.7, 157.4, 161.1, 164.7, 168.4, 172.1, 175.8, 179.5, 183.2, 186.8, 190.5, 194.2, 197.9, 201.6, 205.3, 208.9, 212.6, 216.3, 220, 223.7, 227.4, 231.1, 234.7, 238.4, 242.1, 245.8, 249.5, 253.2, 256.8, 258.7, 260.5, 262.4, 264.2, 266.1, 267.9, 269.7, 271.6, 273.4, 275.3]
+added_effectiveness = [150, 153.7, 157.4, 161.1, 164.7, 168.4, 172.1, 175.8, 179.5, 183.2, 186.8, 190.5, 194.2, 197.9, 201.6, 205.3, 208.9, 212.6, 216.3, 220, 223.7, 227.4, 231.1, 234.7, 238.4, 242.1, 245.8, 249.5, 253.2, 256.8, 258.7, 260.5, 262.4, 264.2, 266.1, 267.9, 269.7, 271.6, 273.4, 275.3]
+# At 20% quality: 20% increased Fire Damage
+quality_stats = { "fire_damage_+%" = 20, "base_number_of_projectiles" = 0 }
+# It also had: number_of_additional_projectiles = 8
+# It did not have: base_number_of_projectiles, skill_cannot_be_stunned_before_contact_point
+
+[gems.vaal_volcanic_fissure]
+# From 3.23 to 3.24.
+attack_damage = [150, 153.7, 157.4, 161.1, 164.7, 168.4, 172.1, 175.8, 179.5, 183.2, 186.8, 190.5, 194.2, 197.9, 201.6, 205.3, 208.9, 212.6, 216.3, 220, 223.7, 227.4, 231.1, 234.7, 238.4, 242.1, 245.8, 249.5, 253.2, 256.8, 258.7, 260.5, 262.4, 264.2, 266.1, 267.9, 269.7, 271.6, 273.4, 275.3]
+added_effectiveness = [150, 153.7, 157.4, 161.1, 164.7, 168.4, 172.1, 175.8, 179.5, 183.2, 186.8, 190.5, 194.2, 197.9, 201.6, 205.3, 208.9, 212.6, 216.3, 220, 223.7, 227.4, 231.1, 234.7, 238.4, 242.1, 245.8, 249.5, 253.2, 256.8, 258.7, 260.5, 262.4, 264.2, 266.1, 267.9, 269.7, 271.6, 273.4, 275.3]
+# It did not have: skill_cannot_be_stunned_before_contact_point

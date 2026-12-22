@@ -1,7 +1,7 @@
 # Item Forge
 
-A [LocalExile](https://github.com/LocalExile/LocalExile) mod for changing the game's uniques, gems, passives and your
-characters' own base stats in plain text files. Buff them, nerf them, rename them or give them modifiers from other items. No coding needed.
+A [LocalExile](https://github.com/LocalExile/LocalExile) mod for changing the game's items, modifiers, maps, gems, passives
+and characters in plain text files. Buff them, nerf them, rename them or bring back how they once were. No coding needed.
 
 ```toml
 [uniques.kaoms_heart]
@@ -16,13 +16,25 @@ effects = [
     "10% increased Attack Speed",
 ]
 
-[player]
-effects = ["+50 to maximum Life"]
+[modifiers.IncreasedLife12]
+effects = ["+(200-250) to maximum Life"]
+weights = { body_armour = 500, ring = 100 }
+
+[bases.ruby_flask]
+effects = ["+50% to Fire Resistance", "+7% to maximum Fire Resistance"]
+
+[attributes.strength]
+life = "1 per 1"
 ```
 
 | | What you can change |
 |---|---|
 | Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
+| Base items | Defences, damage, critical chance, attack speed, block, implicits, requirements, and all of flasks and tinctures |
+| Item modifiers | Rolls, weights, level and affix name of every prefix, suffix, implicit, enchantment and unique modifier, for all kinds of items |
+| Map modifiers | The same for maps, Heist contracts, logbooks and other things that change an area |
+| Scarabs | Effects, how many a map takes, the map level they need, how often monsters drop them |
+| Attributes | What a point of Strength, Dexterity or Intelligence gives, and bonuses of your own for every so many points |
 | Gems | Costs, damage, effects and other numbers at every level, quality, name, description, tags, skill types (which supports fit) |
 | Passives | Small passives, notables and keystones of the skill tree, ascendancies, cluster jewels and Atlas tree |
 | Masteries | What each choice of a mastery does |
@@ -30,7 +42,7 @@ effects = ["+50 to maximum Life"]
 
 ## Install
 
-You need LocalExile 0.8.0-beta or newer and [Waypoint](https://github.com/LocalExile/Waypoint), its launcher.
+You need LocalExile 0.9.0-beta or newer and [Waypoint](https://github.com/LocalExile/Waypoint), its launcher.
 
 1. Close Path of Exile and stop LocalExile.
 2. In Waypoint, open **Settings** and find **LECE (LocalExile Client Extender)**. If it isn't installed yet, click
@@ -72,17 +84,17 @@ and enchant modifiers. Skip this if you don't need them. You need [Git](https://
    powershell -ExecutionPolicy Bypass -File .\install-core-patches.ps1 -LocalExile "C:\Path\To\LocalExile"
    ```
 
-Run it again after every LocalExile update. Add `-Restore` to remove the patch. If you run LocalExile from source, use
+The patch fits LocalExile 0.9.0-beta and 0.9.1-beta. Run it again after every LocalExile update. Add `-Restore` to remove the patch. If you run LocalExile from source, use
 `git apply` on `foulborn-overlay-hook.patch` and build instead.
 
 ## Make your first change
 
-1. Open `data\mods\itemforge\reference`. It lists every unique, gem, passive and mastery choice with its current values,
-   and the classes' base stats.
+1. Open `data\mods\itemforge\reference`. It lists everything that can be changed with its current values, in a folder
+   for each kind. `reference\legacy` has past versions to copy from (see below).
 2. Find the one to change and copy its `[header]` and the lines you want to edit.
 3. Paste them into a new file in `data\mods\itemforge\edits`, such as `my-changes.toml`. The name must end in `.toml`.
 4. Edit the lines and save. The server uses them within a few seconds.
-5. Restart the game to see new names, flavour texts, and gem and passive tooltips.
+5. Restart the game to see new names, flavour texts, tooltips and roll ranges (Alt).
 
 Lines you leave out keep the game's values. A list such as `mods` or `effects` replaces the whole list, so keep the lines
 you still want. `edits\example.toml.txt` explains every setting with examples.
@@ -90,9 +102,27 @@ you still want. `edits\example.toml.txt` explains every setting with examples.
 If you make a mistake, that entry keeps the game's values and the main menu shows the file and line to fix. The pop-up needs
 DirectX 12 or Vulkan; the server log always has it.
 
+### Past versions
+
+`reference\legacy` has how things were before, ready to copy: about 1,400 versions of uniques, gems league by league since
+3.9, keystones, notables and ascendancies since 2.6, and masteries since 3.16. `gems\before_release.toml` has gems that were
+shown with other numbers than they came out with, such as Kinetic Rain. What the game can't do any more is there as a comment.
+
 ## Good to know
 
 - Items you already have keep their modifiers and rolls.
+- Items you already have take the new defences, damage, block and flask numbers of their base; their implicits keep what they rolled.
+- A modifier's change counts for everything that has it. To change it on one unique only, write it in `[uniques]`. An
+  implicit given other numbers in `[bases]` changes on every base that shares it, and the server log says which.
+- `weights` are for drops, currency and unveiling. The crafting bench and essences have none, but take new numbers.
+- A modifier's `level` also sets the character level its items need (4/5 of it), for items you have too.
+- What a league adds to an area by itself keeps the game's numbers and weights, even where the game then shows yours: Delirium,
+  Ritual, Betrayal, Expedition relics and logbook implicits, Heist wings, strongboxes, Labyrinth and an area's own modifiers.
+  Those of eldritch altars can't be changed.
+- A modifier or base can't get a kind of effect or defence it doesn't have. A unique can: give it another modifier.
+- `drop_weight` of scarabs only counts for monsters, not for chests, shops or rewards.
+- Mercenaries and golems have attribute bonuses of their own. Of `[attributes]`, mercenaries only take the melee damage.
+- Where another mod gives a base item its own defences, damage or flask effects, those win over yours.
 - New modifiers, gems and passives can't be made, and a gem or passive only does what the game already has rules for.
 - A gem's `tags` decide which gem level bonuses count for it, `skill_types` which supports fit. They don't change the
   skill's own numbers or give it new behaviour. Restart the game after changing them.
@@ -102,16 +132,22 @@ DirectX 12 or Vulkan; the server log always has it.
 - Drops, shops, vendor recipes, divination cards and crafting still go by the game's own gem tags.
 - Which choices a mastery offers, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
 - Changed names and flavour texts of uniques and gems, gem tags and skill types, and changed mastery tooltips, only show in English.
+  So may the names, texts and roll ranges of modifiers, base items, scarabs and attributes: the server uses them in any language.
 - `[player]` stats count like the class's own life and attributes, not as a buff. The character sheet shows the totals.
 - A mod that multiplies masteries (Pyro's Tweaks) multiplies edited choices too, in game and in their tooltips.
-- Holding Alt can show a different range than the one you set. Items and Divine Orbs use yours.
+- Holding Alt shows your range from the second start after a change on. For a unique's modifier that other uniques have too, it
+  shows the game's range, or the one of `[modifiers]`. Items and Divine Orbs always use yours.
 
 ## Build
 
 `.\build.ps1` needs the .NET 10 SDK and LECE's `LocalExile.Client.Sdk.dll`. It writes `out\itemforge` for
-**Install from folder…** and the release zip.
+**Install from folder…** and the release zip. `tools/legacy/build-legacy.ps1` makes most of
+`reference/legacy` from a clone of Path of Building.
 
 ## License
 
-Public domain, under the [Unlicense](LICENSE), except `core-patch/*.patch`: they change LocalExile's source, so they stay
-under LocalExile's GPL-2.0 license.
+Public domain, under the [Unlicense](LICENSE), except:
+
+- `core-patch/*.patch` change LocalExile's source, so they stay under LocalExile's GPL-2.0 license.
+- `mods/itemforge/reference/legacy` is made from the data of [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding),
+  under its MIT license, which its README.txt has. The game's texts belong to Grinding Gear Games.

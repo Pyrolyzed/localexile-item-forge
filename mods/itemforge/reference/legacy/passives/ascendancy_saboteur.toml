@@ -1,0 +1,352 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.21 to 3.25: Area of Effect, Elemental Resistances of the Saboteur. The game no longer has it: put its effects on another passive.
+#   +6% to all Elemental Resistances
+#   8% increased Area of Effect
+
+# In 2.6: Blinding Assault of the Saboteur. The game no longer has it: put its effects on another passive.
+#   Cannot be Blinded
+#   25% chance to create a Smoke Cloud when Hit
+#   25% chance to Blind Enemies on Hit
+
+[passives.bomb_specialist]
+# Bomb Specialist of the Saboteur. In 2.6.
+effects = [
+	"Can have up to 2 additional Remote Mines placed at a time",
+	"You gain 8% increased Damage for each Trap",
+	"You gain 8% increased Area of Effect for each Mine",
+	"10% Chance for Traps to Trigger an additional time",
+]
+
+[passives.bomb_specialist]
+# Bomb Specialist of the Saboteur. From 3.6 to 3.7.
+effects = [
+	"Can have up to 2 additional Remote Mines placed at a time",
+	# Not in the game now: "20% increased Mine Laying Speed if you Detonated Mines Recently"
+	"40% increased Damage if you Detonated Mines Recently",
+]
+
+[passives.bomb_specialist]
+# Bomb Specialist of the Saboteur. From 3.8 to 3.12.
+effects = [
+	"You gain 4% increased Area of Effect for each Mine",
+	"20% increased Mine Throwing Speed if you Detonated Mines Recently",
+	"40% increased Damage if you Detonated Mines Recently",
+	"Mines have 20% increased Detonation Speed",
+]
+
+[passives.bomb_specialist]
+# Bomb Specialist of the Saboteur. From 3.13 to 3.20.
+effects = [
+	"You gain 5% increased Area of Effect for each Mine",
+	"25% increased Mine Throwing Speed if you Detonated Mines Recently",
+	"Mines have 25% increased Detonation Speed",
+]
+
+[passives.bomb_specialist]
+# Bomb Specialist of the Saboteur. From 3.21 to 3.25.
+effects = [
+	"Hits have 20% chance to deal 50% more Area Damage",
+	"20% chance to take 50% less Area Damage from Hits",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. In 2.6.
+effects = [
+	# Not in the game now: "30% increased Damage against Blinded Enemies"
+	"6% reduced Damage taken from Blinded Enemies",
+	"50% increased Blind duration",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. From 3.6 to 3.7.
+effects = [
+	"Cannot be Blinded",
+	"10% reduced Damage taken from Blinded Enemies",
+	"Nearby Enemies are Blinded",
+	"30% increased Damage with Hits and Ailments against Blinded Enemies",
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. From 3.11 to 3.12.
+effects = [
+	"Cannot be Blinded",
+	"10% reduced Damage taken from Blinded Enemies",
+	"Nearby Enemies are Blinded",
+	"30% increased Damage with Hits and Ailments against Blinded Enemies",
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. From 3.8 to 3.10.
+effects = [
+	"Cannot be Blinded",
+	"10% reduced Damage taken from Blinded Enemies",
+	"30% increased Damage with Hits and Ailments against Blinded Enemies",
+	"25% chance to Blind Enemies on Hit",
+	"Nearby Enemies are Blinded",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. From 3.13 to 3.15.
+effects = [
+	"Cannot be Blinded",
+	"10% reduced Damage taken from Blinded Enemies",
+	"Nearby Enemies are Blinded",
+	"Blind Enemies on Hit",
+]
+
+[passives.born_in_the_shadows]
+# Born in the Shadows of the Saboteur. In 3.20.
+effects = [
+	"100% chance to Avoid Blind",
+	"15% reduced Damage taken from Blinded Enemies",
+	"Nearby Enemies are Blinded",
+	"Blind Enemies on Hit",
+]
+
+[passives.calculated_risk]
+# Calculated Risk of the Saboteur. From 3.26 to 3.27.
+effects = [
+	"Your Critical Strike Chance is Lucky",
+	"Damage with Hits is Unlucky",
+]
+
+[passives.chain_reaction]
+# Chain Reaction of the Saboteur. In 2.6.
+effects = [
+	"20% increased Trap Damage",
+	# Not in the game now: "40% increased Cooldown Recovery Speed for throwing Traps"
+	# Not in the game now: "20% increased Area of Effect for Traps"
+	"When your Traps Trigger, your nearby Traps also Trigger",
+]
+
+[passives.chain_reaction]
+# Chain Reaction of the Saboteur. From 3.6 to 3.11.
+effects = [
+	"30% increased Trap Damage",
+	# Not in the game now: "15% increased Cooldown Recovery Speed for throwing Traps"
+	"Skills used by Traps have 20% increased Area of Effect",
+	"When your Traps Trigger, your nearby Traps also Trigger",
+]
+
+[passives.chain_reaction]
+# Chain Reaction of the Saboteur. In 3.12.
+effects = [
+	"30% increased Trap Damage",
+	"15% increased Cooldown Recovery Rate for throwing Traps",
+	"Skills used by Traps have 20% increased Area of Effect",
+	"When your Traps Trigger, your nearby Traps also Trigger",
+]
+
+[passives.chain_reaction]
+# Chain Reaction of the Saboteur. From 3.13 to 3.20.
+effects = [
+	"50% increased Cooldown Recovery Rate for throwing Traps",
+	"Skills used by Traps have 50% increased Area of Effect",
+	"When your Traps Trigger, your nearby Traps also Trigger",
+]
+
+[passives.demolitions_specialist]
+# Demolitions Specialist of the Saboteur. In 2.6.
+effects = [
+	# Not in the game now: "20% increased Mine Laying Speed if you Detonated Mines Recently"
+	"40% increased Damage if you Detonated Mines Recently",
+	# Not in the game now: "20% chance when Placing Mines to Place an additional Mine"
+	"100% increased Mine Arming Speed",
+]
+
+[passives.demolitions_specialist]
+# Demolitions Specialist of the Saboteur. From 3.6 to 3.7.
+effects = [
+	"You gain 8% increased Area of Effect for each Mine",
+	# Not in the game now: "20% chance when Placing Mines to Place an additional Mine"
+	"100% increased Mine Arming Speed",
+]
+
+[passives.demolitions_specialist]
+# Demolitions Specialist of the Saboteur. From 3.8 to 3.12.
+effects = [
+	"100% increased Effect of Auras from Mines",
+	# Not in the game now: "Mines Hinder Enemies near them for 2 seconds when they Land,"
+	# Not in the game now: "reducing Movement Speed by 40%"
+]
+
+[passives.demolitions_specialist]
+# Demolitions Specialist of the Saboteur. From 3.13 to 3.20.
+effects = [
+	"150% increased Effect of Auras from Mines",
+	# Not in the game now: "Mines Hinder Enemies near them for 2 seconds when they Land,"
+	# Not in the game now: "reducing Movement Speed by 40%"
+]
+
+# In 2.6: Elemental Damage and Resistances of the Saboteur. The game no longer has it: put its effects on another passive.
+#   +6% to all Elemental Resistances
+#   10% increased Elemental Damage
+
+# In 2.6: Elemental Damage, Movement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   4% increased Movement Speed
+#   10% increased Elemental Damage
+
+# In 2.6: Elemental Damage, Movement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   4% increased Movement Speed
+#   10% increased Elemental Damage
+
+# In 2.6: Elemental Damage, Trap and Mine Placement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   8% increased Trap Throwing Speed
+#   8% increased Mine Laying Speed
+#   10% increased Elemental Damage
+
+# In 2.6: Elemental Damage, Trap and Mine Placement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   8% increased Trap Throwing Speed
+#   8% increased Mine Laying Speed
+#   10% increased Elemental Damage
+
+# In 2.6: Elemental Damage, Trap and Mine Placement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   8% increased Trap Throwing Speed
+#   8% increased Mine Laying Speed
+#   10% increased Elemental Damage
+
+# In 2.6: Explosives Expert of the Saboteur. The game no longer has it: put its effects on another passive.
+#   Gain 10% of Physical Damage as Extra Fire Damage
+#   Damage Penetrates 10% Elemental Resistances
+#   10% reduced Damage taken from Traps and Mines
+
+# From 3.6 to 3.7: Explosives Expert of the Saboteur. The game no longer has it: put its effects on another passive.
+#   20% increased Area of Effect
+#   20% increased Area Damage
+#   Damage Penetrates 10% Elemental Resistances
+#   10% reduced Damage taken from Trap or Mine Hits
+
+# From 3.8 to 3.12: Explosives Expert of the Saboteur. The game no longer has it: put its effects on another passive.
+#   30% increased Area of Effect
+#   8% reduced Area Damage taken from Hits
+#   +30% to Critical Strike Multiplier against Burning Enemies
+#   80% increased Critical Strike Chance against Shocked Enemies
+#   Damage Penetrates 10% Elemental Resistances against Chilled Enemies
+
+# From 3.13 to 3.25: Explosives Expert of the Saboteur. The game no longer has it: put its effects on another passive.
+#   +40% to Critical Strike Multiplier against Burning Enemies
+#   80% increased Critical Strike Chance against Shocked Enemies
+#   Damage Penetrates 10% Elemental Resistances against Chilled Enemies
+
+[passives.like_clockwork]
+# Like Clockwork of the Saboteur. From 3.21 to 3.26.
+effects = [
+	"30% increased Cooldown Recovery Rate",
+	# Not in the game now: "Nearby Enemies have 10% reduced Cooldown Recovery Rate"
+]
+
+[passives.like_clockwork]
+# Like Clockwork of the Saboteur. In 3.27.
+effects = [
+	"40% increased Cooldown Recovery Rate",
+	# Not in the game now: "Nearby Enemies have 10% reduced Cooldown Recovery Rate"
+]
+
+[passives.perfect_crime]
+# Perfect Crime of the Saboteur. From 3.6 to 3.11.
+effects = [
+	# Not in the game now: "10% increased Cooldown Recovery Speed for throwing Traps"
+	"You gain 8% increased Damage for each Trap",
+	"20% Chance for Traps to Trigger an additional time",
+]
+
+[passives.perfect_crime]
+# Perfect Crime of the Saboteur. In 3.12.
+effects = [
+	"10% increased Cooldown Recovery Rate for throwing Traps",
+	"You gain 8% increased Damage for each Trap",
+	"20% Chance for Traps to Trigger an additional time",
+]
+
+[passives.perfect_crime]
+# Perfect Crime of the Saboteur. In 3.13.
+effects = [
+	"You gain 10% increased Damage for each Trap",
+	"25% Chance for Traps to Trigger an additional time",
+	# Not in the game now: "25% reduced Mana Cost of Skills that throw Traps"
+]
+
+[passives.perfect_crime]
+# Perfect Crime of the Saboteur. From 3.14 to 3.20.
+effects = [
+	"You gain 10% increased Damage for each Trap",
+	"25% Chance for Traps to Trigger an additional time",
+	"25% reduced Cost of Skills that throw Traps",
+]
+
+[passives.perfect_crime]
+# Perfect Crime of the Saboteur. From 3.21 to 3.27.
+effects = [
+	"Triggers Level 20 Summon Triggerbots when Allocated",
+	"35% less Damage with Triggered Spells",
+]
+
+[passives.pyromaniac]
+# Pyromaniac of the Saboteur. From 3.6 to 3.7.
+effects = [
+	"Immune to Ignite",
+	"Immune to Shock",
+	# Not in the game now: "1% Life Regenerated per Second for each of your Mines Detonated Recently, up to 20%"
+	# Not in the game now: "1% Life Regenerated per Second for each of your Traps Triggered Recently, up to 20%"
+	# Not in the game now: "25% reduced Mana Cost of Skills that place Mines or throw Traps"
+]
+
+[passives.pyromaniac]
+# Pyromaniac of the Saboteur. From 3.8 to 3.12.
+effects = [
+	"Immune to Ignite and Shock",
+	"Regenerate 1% of Life per second for each Mine Detonated Recently, up to 10% per second",
+	"Regenerate 1% of Life per Second for each Trap Triggered Recently, up to 10% per second",
+	# Not in the game now: "20% reduced Mana Cost of Skills that throw Traps"
+	# Not in the game now: "20% reduced Mana Reservation of Skills that throw Mines"
+]
+
+# From 3.6 to 3.20: Trap and Mine Damage, Elemental Resistances of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   +6% to all Elemental Resistances
+
+# From 3.6 to 3.7: Trap and Mine Damage, Mine Placement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Mine Laying Speed
+
+# From 3.6 to 3.7: Trap and Mine Damage, Mine Placement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Mine Laying Speed
+
+# From 3.8 to 3.20: Trap and Mine Damage, Mine Throwing Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Mine Throwing Speed
+
+# From 3.8 to 3.20: Trap and Mine Damage, Mine Throwing Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Mine Throwing Speed
+
+# From 3.6 to 3.20: Trap and Mine Damage, Movement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   4% increased Movement Speed
+
+# From 3.6 to 3.20: Trap and Mine Damage, Movement Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   4% increased Movement Speed
+
+# From 3.6 to 3.20: Trap and Mine Damage, Trap Throwing Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Trap Throwing Speed
+
+# From 3.6 to 3.20: Trap and Mine Damage, Trap Throwing Speed of the Saboteur. The game no longer has it: put its effects on another passive.
+#   10% increased Trap Damage
+#   10% increased Mine Damage
+#   5% increased Trap Throwing Speed

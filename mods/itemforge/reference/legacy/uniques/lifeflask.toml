@@ -1,0 +1,35 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.blood_of_the_karui]
+# Before 1.3.0.
+mods = [
+	"(20-30)% reduced Recovery rate",
+	"Recover Full Life at the end of the Effect",
+	"Cannot gain Life during effect",
+]
+
+[uniques.blood_of_the_karui]
+# Before 2.6.0.
+mods = [
+	"(5-20)% increased Recovery rate",
+	"Recover Full Life at the end of the Effect",
+	"Cannot gain Life during effect",
+]
+
+[uniques.blood_of_the_karui]
+# Before 3.15.0.
+mods = [
+	"100% increased Life Recovered",
+	"(5-20)% increased Recovery rate",
+	"Recover Full Life at the end of the Effect",
+]
+
+[uniques.blood_of_the_karui]
+# Before 3.16.0.
+mods = [
+	"50% increased Life Recovered",
+	"(5-20)% increased Recovery rate",
+	"Recover Full Life at the end of the Effect",
+]

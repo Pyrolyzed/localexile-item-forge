@@ -1,0 +1,764 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.atziris_acuity]
+# Before 3.1.0.
+mods = [
+	"+(60-80) to Intelligence",
+	"(200-220)% increased Armour",
+	"+(60-75) to maximum Life",
+	"Life and Mana Leech from Critical Strikes are instant",
+]
+
+[uniques.atziris_acuity]
+# Before 3.16.0.
+mods = [
+	"+(60-80) to Intelligence",
+	"(25-35)% increased Global Critical Strike Chance",
+	"(200-220)% increased Armour",
+	"+(60-75) to maximum Life",
+	"You have Vaal Pact if you've dealt a Critical Strike Recently",
+]
+
+[uniques.kaoms_spirit]
+# Before 3.23.0.
+mods = [
+	"+(50-70) to maximum Life",
+	"+(20-30)% to Fire Resistance",
+	"(0.3-0.5)% of Physical Attack Damage Leeched as Life",
+	"Life Recovery from Regeneration is not applied",
+	"Regenerate 1 Rage per second for every 100 Life Recovery per second from Regeneration\nDoes not delay Inherent Loss of Rage",
+]
+
+[uniques.kaoms_spirit]
+# Before 3.26.0.
+mods = [
+	"+(50-70) to maximum Life",
+	"+(20-30)% to Fire Resistance",
+	"(0.3-0.5)% of Physical Attack Damage Leeched as Life",
+	"Life Recovery from Regeneration is not applied",
+	"Regenerate 1 Rage per second for every 300 Life Recovery per second from Regeneration\nDoes not delay Inherent Loss of Rage",
+]
+
+[uniques.doryanis_fist]
+# Before 3.0.0.
+mods = [
+	"+30 to maximum Energy Shield",
+	"10% chance to Shock",
+	"Adds (225-335) to (785-900) Lightning Damage to Unarmed Melee Hits",
+	"Adds (60-90) to (210-240) Lightning Damage to Spells while Unarmed",
+	"+30 Energy Shield gained on Killing a Shocked Enemy",
+]
+
+[uniques.doryanis_fist]
+# Before 3.5.0.
+mods = [
+	"Grants Level 20 Doryani's Touch Skill",
+	"+30 to maximum Energy Shield",
+	"10% chance to Shock",
+	"Adds (225-335) to (785-900) Lightning Damage to Unarmed Melee Hits",
+	"Adds (60-90) to (210-240) Lightning Damage to Spells while Unarmed",
+	"+30 Energy Shield gained on Killing a Shocked Enemy",
+]
+
+[uniques.doryanis_fist]
+# Before 3.10.0.
+mods = [
+	"Grants Level 20 Doryani's Touch Skill",
+	"+30 to maximum Energy Shield",
+	"10% chance to Shock",
+	"Adds (150-225) to (525-600) Lightning Damage to Unarmed Melee Hits",
+	"Adds (90-135) to (315-360) Lightning Damage to Spells while Unarmed",
+	"+30 Energy Shield gained on Killing a Shocked Enemy",
+]
+
+[uniques.hateforge]
+# Before 3.29.0.
+mods = [
+	"Socketed Gems are Supported by Level 30 Rage",
+	"(120-150)% increased Armour",
+	"(10-25)% reduced Rage Cost of Skills",
+	"Vaal Attack Skills you Use yourself Cost Rage instead of requiring Souls",
+	"You cannot gain Rage during Soul Gain Prevention",
+]
+
+[uniques.giantsbane]
+# Before 3.19.0.
+mods = [
+	"+(30-40) to Strength",
+	"Adds (3-6) to (10-12) Physical Damage to Attacks",
+	"(80-100)% increased Armour",
+	"Iron Grip",
+]
+
+[uniques.lochtonial_caress]
+# Before 2.6.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"+(10-20) to Armour",
+	"(10-15)% reduced maximum Mana",
+	"Conduit",
+]
+
+[uniques.lochtonial_caress]
+# Before 3.19.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-15)% increased Cast Speed",
+	"+(20-30) to maximum Life",
+	"(10-15)% reduced maximum Mana",
+	"10% chance to gain a Power, Frenzy or Endurance Charge on Kill",
+	"Conduit",
+]
+
+[uniques.meginords_vise]
+# Before 1.1.0.
+mods = [
+	"+100 to Strength",
+	"10% increased Global Physical Damage",
+	"(5-15)% reduced Attack Speed",
+	"(40-60)% increased Armour",
+]
+
+[uniques.meginords_vise]
+# Before 2.6.0.
+mods = [
+	"+100 to Strength",
+	"10% increased Global Physical Damage",
+	"(40-60)% increased Armour",
+]
+
+[uniques.meginords_vise]
+# Before 3.19.0.
+mods = [
+	"+100 to Strength",
+	"10% increased Global Physical Damage",
+	"(40-60)% increased Armour",
+	"Regenerate 2% of Life per second with at least 400 Strength",
+]
+
+[uniques.winds_of_change]
+# Before 2.6.0.
+mods = [
+	"+(30-60) to maximum Life",
+	"30% increased Projectile Speed",
+	"10% reduced Movement Speed",
+	"10% chance to Knock Enemies Back on hit",
+	"(30-50)% increased Projectile Damage",
+]
+
+[uniques.hrimsorrow]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"+50 to Evasion Rating",
+	"+(10-20)% to Cold Resistance",
+	"25% of Physical Damage Converted to Cold Damage",
+	"Reflects 10 Cold Damage to Melee Attackers",
+]
+
+[uniques.hrimsorrow]
+# Before 3.19.0.
+mods = [
+	"+(20-30) to Strength",
+	"Adds (5-7) to (13-15) Cold Damage to Spells and Attacks",
+	"+(40-50) to Evasion Rating",
+	"+(20-30)% to Cold Resistance",
+	"50% of Physical Damage Converted to Cold Damage",
+	"Reflects 10 Cold Damage to Melee Attackers",
+]
+
+[uniques.hrimburn]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Strength",
+	"+50 to Evasion Rating",
+	"+(10-20)% to Cold Resistance",
+	"25% of Physical Damage Converted to Cold Damage",
+	"Reflects 10 Cold Damage to Melee Attackers",
+	"Your Cold Damage can Ignite",
+]
+
+[uniques.maligaros_virtuosity]
+# Before 1.1.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"5% increased Attack Speed",
+	"50% increased Global Critical Strike Chance",
+	"+(40-50)% to Global Critical Strike Multiplier",
+	"(60-80)% increased Evasion Rating",
+]
+
+[uniques.maligaros_virtuosity]
+# Before 3.0.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"5% increased Attack Speed",
+	"50% increased Global Critical Strike Chance",
+	"+(28-36)% to Global Critical Strike Multiplier",
+	"(60-80)% increased Evasion Rating",
+]
+
+[uniques.maligaros_virtuosity]
+# Before 3.7.0.
+mods = [
+	"+(20-30) to Dexterity",
+	"5% increased Attack Speed",
+	"50% increased Global Critical Strike Chance",
+	"+(20-30)% to Global Critical Strike Multiplier",
+	"(60-80)% increased Evasion Rating",
+]
+
+[uniques.mercenarys_lot]
+# Before 3.26.0.
+mods = [
+	"+(80-120) to Evasion Rating",
+	"(5-8)% increased Attack and Cast Speed",
+	"Mark Skills have (10-15)% increased Cast Speed",
+	"(30-50)% increased Damage with Hits and Ailments against Marked Enemy",
+	"Your Mark Transfers to another Enemy when Marked Enemy dies",
+]
+
+[uniques.oskarm]
+# Before 3.16.0.
+mods = [
+	"Trigger Level 10 Assassin's Mark when you Hit a Rare or Unique Enemy and have no Mark",
+	"+(7-8)% chance to Suppress Spell Damage",
+	"(30-40)% increased Global Accuracy Rating",
+	"+(40-50) to maximum Life",
+	"-(20-10)% to Chaos Resistance",
+	"2% increased Attack Critical Strike Chance per 200 Accuracy Rating",
+]
+
+[uniques.allelopathy]
+# Before 3.19.0.
+base = "Sorcerer Gloves"
+mods = [
+	"Grants Level 22 Blight Skill",
+	"(20-30)% increased Damage over Time",
+	"(100-120)% increased Energy Shield",
+	"10% increased Area of Effect",
+	"Blight has (20-30)% increased Hinder Duration",
+	"You cannot be Hindered",
+]
+
+[uniques.allelopathy]
+# Before 3.26.0.
+mods = [
+	"Grants Level 22 Blight Skill",
+	"(100-120)% increased Energy Shield",
+	"10% increased Area of Effect",
+	"Blight has (20-30)% increased Hinder Duration",
+	"You cannot be Hindered",
+]
+
+[uniques.replica_allelopathy]
+# Before 3.19.0.
+base = "Sorcerer Gloves"
+mods = [
+	"Grants Level 22 Wintertide Brand Skill",
+	"(20-30)% increased Damage over Time",
+	"(100-120)% increased Energy Shield",
+	"10% increased Area of Effect",
+	"Immune to Chill",
+	"Wintertide Brand has (20-30)% increased Chill Effect",
+]
+
+[uniques.replica_allelopathy]
+# Before 3.26.0.
+mods = [
+	"Grants Level 22 Wintertide Brand Skill",
+	"(100-120)% increased Energy Shield",
+	"10% increased Area of Effect",
+	"Immune to Chill",
+	"Wintertide Brand has (20-30)% increased Chill Effect",
+]
+
+[uniques.asenaths_gentle_touch]
+# Before 2.6.0.
+mods = [
+	"+(20-30) to Intelligence",
+	"+(20-30) to maximum Life",
+	"+(20-30) to maximum Mana",
+	"Curse Enemies with Temporal Chains on Hit",
+]
+
+[uniques.asenaths_gentle_touch]
+# Before 3.7.0.
+mods = [
+	"+(20-30) to Intelligence",
+	"+(20-30) to maximum Life",
+	"+(20-30) to maximum Mana",
+	"Curse Enemies with Temporal Chains on Hit",
+]
+
+[uniques.demon_stitcher]
+# Before 3.19.0.
+mods = [
+	"(15-20)% increased Cast Speed",
+	"+(50-70) to maximum Energy Shield",
+	"+(50-70) to maximum Life",
+	"Sacrifice 5% of Life to gain that much Energy Shield when you Cast a Spell",
+]
+
+[uniques.doedres_tenure]
+# Before 2.6.0.
+mods = [
+	"+10 to Intelligence",
+	"(40-50)% increased Spell Damage",
+	"20% reduced Cast Speed",
+	"+16 to maximum Energy Shield",
+]
+
+[uniques.doedres_tenure]
+# Before 3.19.0.
+mods = [
+	"+20 to Intelligence",
+	"(50-60)% increased Spell Damage",
+	"15% reduced Cast Speed",
+	"+32 to maximum Energy Shield",
+]
+
+[uniques.doedres_malevolence]
+# Before 3.11.0.
+mods = [
+	"+20 to Intelligence",
+	"(50-60)% increased Spell Damage",
+	"Adds (48-56) to (73-84) Chaos Damage to Spells",
+	"15% reduced Cast Speed",
+	"+(64-96) to maximum Energy Shield",
+	"+50 to Total Mana Cost of Skills",
+]
+
+[uniques.sadimas_touch]
+# Before 1.1.0.
+mods = [
+	"Adds 4 to 8 Fire Damage to Attacks",
+	"Adds 1 to 13 Lightning Damage to Attacks",
+	"+18 to maximum Energy Shield",
+	"(18-24)% increased Quantity of Items found",
+]
+
+[uniques.sadimas_touch]
+# Before 3.5.0.
+mods = [
+	"Adds 4 to 8 Fire Damage to Attacks",
+	"Adds 1 to 13 Lightning Damage to Attacks",
+	"+18 to maximum Energy Shield",
+	"(12-16)% increased Quantity of Items found",
+]
+
+[uniques.sadimas_touch]
+# Before 3.25.0.
+mods = [
+	"Adds 4 to 8 Fire Damage to Attacks",
+	"Adds 1 to 13 Lightning Damage to Attacks",
+	"+18 to maximum Energy Shield",
+	"(5-10)% increased Quantity of Items found",
+]
+
+[uniques.voidbringer]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Elemental Gems",
+	"(125-150)% increased Spell Critical Strike Chance",
+	"(280-350)% increased Energy Shield",
+	"80% increased Mana Cost of Skills",
+	"Gain (15-20) Energy Shield per Enemy Killed",
+]
+
+[uniques.voidbringer]
+# Before 3.0.0.
+mods = [
+	"+1 to Level of Socketed Elemental Gems",
+	"(125-150)% increased Spell Critical Strike Chance",
+	"(280-350)% increased Energy Shield",
+	"(40-80)% increased Mana Cost of Skills",
+	"Gain (15-20) Energy Shield per Enemy Killed",
+]
+
+[uniques.voidbringer]
+# Before 3.11.0.
+mods = [
+	"+1 to Level of Socketed Elemental Gems",
+	"(125-150)% increased Spell Critical Strike Chance",
+	"(180-250)% increased Energy Shield",
+	"(40-80)% increased Mana Cost of Skills",
+	"Gain (15-20) Energy Shield per Enemy Killed",
+]
+
+[uniques.slitherpinch]
+# Before 2.6.0.
+mods = [
+	"+(40-50) to Dexterity",
+	"5% increased Attack Speed",
+	"(60-100)% increased Evasion Rating",
+	"0.6% of Physical Attack Damage Leeched as Life",
+	"0.4% of Physical Attack Damage Leeched as Mana",
+]
+
+[uniques.surgebinders]
+# Before 2.6.0.
+mods = [
+	"(90-110)% increased Armour and Evasion",
+	"(4-7)% increased Elemental Damage per Frenzy Charge",
+	"(4-7)% increased Physical Damage per Endurance Charge",
+	"(4-7)% increased Spell Damage per Power Charge",
+	"10% chance to Steal Power, Frenzy, and Endurance Charges on Hit",
+	"(10-30)% reduced Endurance, Frenzy and Power Charge Duration",
+]
+
+[uniques.tombfist]
+# Before 3.6.0.
+mods = [
+	"(6-10)% increased Attack Speed",
+	"(4-6)% increased maximum Life",
+]
+
+[uniques.tombfist]
+# Before 3.21.0.
+mods = [
+	"(6-10)% increased Attack Speed",
+	"(4-6)% increased maximum Life",
+]
+
+[uniques.vaal_caress]
+# Before 2.6.0.
+mods = [
+	"+2 to Level of Socketed Vaal Gems",
+	"(120-140)% increased Armour and Evasion",
+	"+(30-40) to maximum Life",
+	"+30% to Cold Resistance",
+	"You gain Onslaught for 5 seconds on using a Vaal Skill",
+]
+
+[uniques.vaal_caress]
+# Before 3.19.0.
+mods = [
+	"+2 to Level of Socketed Vaal Gems",
+	"(120-140)% increased Armour and Evasion",
+	"+(50-70) to maximum Life",
+	"+40% to Cold Resistance",
+	"You gain Onslaught for 5 seconds on using a Vaal Skill",
+]
+
+[uniques.wyrmsign]
+# Before 3.29.0.
+mods = [
+	"Socketed Gems are Supported by Level 5 Concentrated Effect",
+	"(120-160)% increased Armour and Evasion",
+	"+(50-70) to maximum Life",
+	"4% reduced Mana Cost per Endurance Charge",
+	"Gain Rampage while at Maximum Endurance Charges",
+	"Lose all Endurance Charges when Rampage ends",
+]
+
+[uniques.command_of_the_pit]
+# Before 3.27.0 One Abyssal Socket.
+mods = [
+	"Has 1 Abyssal Socket",
+	"(6-10)% increased Cast Speed",
+	"(4-6)% increased maximum Life",
+	"With a Ghastly Eye Jewel Socketed, Minions have +1000 to Accuracy Rating",
+	"With a Hypnotic Eye Jewel Socketed, gain Arcane Surge on Hit with Spells",
+]
+
+[uniques.command_of_the_pit]
+# Before 3.27.0 Two Abyssal Sockets.
+mods = [
+	"Has 2 Abyssal Sockets",
+	"(6-10)% increased Cast Speed",
+	"(4-6)% increased maximum Life",
+	"With a Ghastly Eye Jewel Socketed, Minions have +1000 to Accuracy Rating",
+	"With a Hypnotic Eye Jewel Socketed, gain Arcane Surge on Hit with Spells",
+]
+
+[uniques.hand_of_the_fervent]
+# Before 3.25.0.
+mods = [
+	"(70-130)% increased Armour and Energy Shield",
+	"+(50-70) to maximum Life",
+	"Gain Sacrificial Zeal when you use a Skill, dealing you 150% of the Skill's Mana Cost as Physical Damage per Second",
+	"Hits have (10-15)% chance to ignore Enemy Physical Damage Reduction while you have Sacrificial Zeal",
+]
+
+[uniques.repentance]
+# Before 3.19.0.
+mods = [
+	"500% increased Attribute Requirements",
+	"(120-180)% increased Armour and Energy Shield",
+	"+(8-16) to maximum Energy Shield",
+	"Iron Will",
+	"(0-30)% reduced Spell Damage",
+]
+
+[uniques.shackles_of_the_wretched]
+# Before 1.2.0.
+mods = [
+	"Hexes applied by Socketed Curse Skills are Reflected back to you",
+	"(40-60)% increased Stun and Block Recovery",
+	"You cannot be Chilled for 3 seconds after being Chilled",
+	"You cannot be Frozen for 3 seconds after being Frozen",
+	"You cannot be Ignited for 3 seconds after being Ignited",
+	"You cannot be Shocked for 1 second after being Shocked",
+	"You grant (4-6) Frenzy Charges to allies on Death",
+]
+
+[uniques.shapers_touch]
+# Before 2.6.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+2 Accuracy Rating per 2 Intelligence",
+	"+1 Life per 4 Dexterity",
+	"+1 Mana per 4 Strength",
+	"1% increased Energy Shield per 10 Strength",
+	"1% increased Evasion Rating per 10 Intelligence",
+	"1% increased Melee Physical Damage per 10 Dexterity",
+]
+
+[uniques.shapers_touch]
+# Before 3.10.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+4 Accuracy Rating per 2 Intelligence",
+	"+1 Life per 4 Dexterity",
+	"+2 Mana per 4 Strength",
+	"2% increased Energy Shield per 10 Strength",
+	"2% increased Evasion Rating per 10 Intelligence",
+	"2% increased Melee Physical Damage per 10 Dexterity",
+]
+
+[uniques.shapers_touch]
+# Before 3.28.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+4 Accuracy Rating per 2 Intelligence",
+	"+1 Life per 4 Dexterity",
+	"+1 Mana per 4 Strength",
+	"1% increased Energy Shield per 10 Strength",
+	"2% increased Evasion Rating per 10 Intelligence",
+	"2% increased Melee Physical Damage per 10 Dexterity",
+]
+
+[uniques.southbound]
+# Before 2.6.0.
+mods = [
+	"Adds (30-36) to (44-50) Cold Damage to Attacks",
+	"(12-16)% increased maximum Life",
+	"+(40-50)% to Cold Resistance",
+	"25% increased Freeze Duration on Enemies",
+	"Your Hits can only Kill Frozen Enemies",
+]
+
+[uniques.southbound]
+# Before 3.19.0.
+mods = [
+	"Adds (30-36) to (44-50) Cold Damage to Attacks",
+	"(12-16)% increased maximum Life",
+	"+(40-50)% to Cold Resistance",
+	"25% increased Freeze Duration on Enemies",
+	"Your Hits can only Kill Frozen Enemies",
+	"50% increased Herald of Ice Damage",
+]
+
+[uniques.triad_grip]
+# Before 3.29.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"Minions convert 25% of Physical Damage to Fire Damage per Red Socket",
+	"Minions convert 25% of Physical Damage to Cold Damage per Green Socket",
+	"Minions convert 25% of Physical Damage to Lightning Damage per Blue Socket",
+	"Minions convert 25% of Physical Damage to Chaos Damage per White Socket",
+	"Minions have (5-10)% chance to Freeze, Shock and Ignite",
+]
+
+[uniques.hand_of_heresy]
+# Before 3.28.0.
+mods = [
+	"(40-80)% increased Armour and Energy Shield",
+	"(15-25)% increased Life Regeneration rate",
+	"15% increased Area of Effect of Aura Skills",
+	"Excommunicate Enemies on Melee Hit for 3 seconds",
+]
+
+[uniques.architects_hand]
+# Before 3.14.0.
+base = "Strapped Mitts"
+mods = [
+	"+(30-40) to Dexterity",
+	"(100-125)% increased Evasion and Energy Shield",
+	"(20-30)% reduced Trap Throwing Speed",
+	"Skills used by Traps have (10-20)% increased Area of Effect",
+	"Increases and Reductions to Cast Speed also Apply to Trap Throwing Speed",
+]
+
+[uniques.facebreaker]
+# Before 1.0.0.
+mods = [
+	"+60% to Global Critical Strike Multiplier",
+	"10% reduced Enemy Stun Threshold",
+	"(800-1000)% more Physical Damage with Unarmed Melee Attacks",
+	"Extra gore",
+]
+
+[uniques.facebreaker]
+# Before 2.2.0.
+mods = [
+	"+60% to Global Critical Strike Multiplier",
+	"10% reduced Enemy Stun Threshold",
+	"(600-800)% more Physical Damage with Unarmed Melee Attacks",
+	"Extra gore",
+]
+
+[uniques.facebreaker]
+# Before 2.5.0.
+mods = [
+	"+90% to Global Critical Strike Multiplier",
+	"10% reduced Enemy Stun Threshold",
+	"(600-800)% more Physical Damage with Unarmed Melee Attacks",
+	"Extra gore",
+]
+
+[uniques.facebreaker]
+# Before 3.0.0.
+mods = [
+	"+45% to Global Critical Strike Multiplier",
+	"10% reduced Enemy Stun Threshold",
+	"(600-800)% more Physical Damage with Unarmed Melee Attacks",
+	"Extra gore",
+]
+
+[uniques.facebreaker]
+# Before 3.26.0.
+mods = [
+	"+30% to Global Critical Strike Multiplier",
+	"10% reduced Enemy Stun Threshold",
+	"(600-800)% more Physical Damage with Unarmed Melee Attacks",
+	"Extra gore",
+]
+
+[uniques.soul_ascension]
+# Before 3.24.0.
+mods = [
+	"(120-150)% increased Evasion and Energy Shield",
+	"+(17-29)% to Chaos Resistance",
+	# Not in the game now: "Eat a Soul when you Hit a Rare or Unique Enemy, no more than once every 0 seconds"
+	"+(-10-10) to maximum number of Eaten Souls",
+]
+
+[uniques.ondars_clasp]
+# Before 1.1.0.
+mods = [
+	"20% increased Attack Speed when on Full Life",
+	"Adds 1 to 13 Lightning Damage to Attacks",
+	"+(50-80) to Accuracy Rating",
+	"(10-15)% increased Movement Speed when on Low Life",
+]
+
+[uniques.ondars_clasp]
+# Before 3.19.0.
+mods = [
+	"30% increased Attack Speed when on Full Life",
+	"Adds 1 to 13 Lightning Damage to Attacks",
+	"+(50-80) to Accuracy Rating",
+	"20% increased Movement Speed when on Low Life",
+]
+
+[uniques.shadows_and_dust]
+# Before 2.2.0.
+mods = [
+	"(20-30)% increased Global Critical Strike Chance",
+	"+(15-30)% to Global Critical Strike Multiplier",
+	"(100-130)% increased Evasion and Energy Shield",
+	"0.2% of Physical Attack Damage Leeched as Mana",
+	"Creates a Smoke Cloud on Rampage",
+	"Gain Unholy Might for 3 seconds on Rampage",
+	"Rampage",
+]
+
+[uniques.shadows_and_dust]
+# Before 3.0.0.
+mods = [
+	"(20-30)% increased Global Critical Strike Chance",
+	"+(25-45)% to Global Critical Strike Multiplier",
+	"(100-130)% increased Evasion and Energy Shield",
+	"0.2% of Physical Attack Damage Leeched as Mana",
+	"Creates a Smoke Cloud on Rampage",
+	"Gain Unholy Might for 3 seconds on Rampage",
+	"Rampage",
+]
+
+[uniques.snakebite]
+# Before 3.0.0.
+mods = [
+	"(150-180)% increased Evasion Rating",
+	"+(60-70) to maximum Life",
+	"2% increased Attack Speed per Frenzy Charge",
+	"6% increased Accuracy Rating per Frenzy Charge",
+	"10% reduced Frenzy Charge Duration per Frenzy Charge",
+	"While at maximum Frenzy Charges, Attacks Poison Enemies",
+]
+
+[uniques.snakebite]
+# Before 3.9.0.
+mods = [
+	"(150-180)% increased Evasion Rating",
+	"+(60-70) to maximum Life",
+	"2% increased Attack Speed per Frenzy Charge",
+	"6% increased Accuracy Rating per Frenzy Charge",
+	"10% reduced Frenzy Charge Duration per Frenzy Charge",
+	"Attacks have 60% chance to Poison while at maximum Frenzy Charges",
+]
+
+[uniques.thunderfist]
+# Before 1.0.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Added Lightning Damage",
+	"Adds 1 to 100 Lightning Damage to Attacks",
+	"10% increased Attack Speed",
+	"+(25-30) to maximum Energy Shield",
+	"10% increased Stun Duration on Enemies",
+	"100% increased Duration of Lightning Ailments",
+]
+
+[uniques.thunderfist]
+# Before 2.6.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Added Lightning Damage",
+	"Adds 1 to 40 Lightning Damage to Attacks",
+	"10% increased Attack Speed",
+	"+(25-30) to maximum Energy Shield",
+	"10% increased Stun Duration on Enemies",
+	"100% increased Duration of Lightning Ailments",
+]
+
+[uniques.thunderfist]
+# Before 3.19.0.
+mods = [
+	"Socketed Gems are Supported by Level 18 Added Lightning Damage",
+	"Adds 1 to 100 Lightning Damage to Attacks",
+	"10% increased Attack Speed",
+	"+(25-30) to maximum Energy Shield",
+	"10% increased Stun Duration on Enemies",
+	"100% increased Duration of Lightning Ailments",
+]
+
+[uniques.nightgrip]
+# Before 3.16.0.
+mods = [
+	"(33-48)% increased Ward",
+	"+(17-23)% to Chaos Resistance",
+	"Gain Added Chaos Damage equal to 25% of Ward",
+	"75% of Damage taken bypasses Ward",
+]
+
+[uniques.nightgrip]
+# Before 3.25.0.
+mods = [
+	"(33-48)% increased Ward",
+	"+(17-23)% to Chaos Resistance",
+	"Gain Added Chaos Damage equal to 20% of Ward",
+	"75% of Damage taken bypasses Ward",
+]

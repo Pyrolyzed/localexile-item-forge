@@ -1,0 +1,278 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AscendancyGuardian9]
+# Armour and Energy Shield, Aura Effect of the Guardian. In 2.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	# Not in the game now: "5% increased effect of Non-Curse Auras you Cast"
+]
+
+[passives.AscendancyGuardian9]
+# Armour and Energy Shield, Aura Effect of the Guardian. In 3.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	"5% increased effect of Non-Curse Auras from your Skills",
+]
+
+[passives.AscendancyGuardian6]
+# Armour and Energy Shield, Aura Effect of the Guardian. In 2.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	# Not in the game now: "5% increased effect of Non-Curse Auras you Cast"
+]
+
+[passives.AscendancyGuardian6]
+# Armour and Energy Shield, Aura Effect of the Guardian. In 3.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	"5% increased effect of Non-Curse Auras from your Skills",
+]
+
+# In 2.6: Armour and Energy Shield, Block Chance of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   6% increased maximum Energy Shield
+#   2% additional Block Chance
+
+# In 3.6: Armour and Energy Shield, Block Chance of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   6% increased maximum Energy Shield
+#   +2% Chance to Block Attack Damage
+
+# From 3.7 to 3.21: Armour and Energy Shield, Block Chance of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   5% increased maximum Energy Shield
+#   +2% Chance to Block Attack Damage
+
+# From 2.6 to 3.6: Armour and Energy Shield, Charge Duration of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   6% increased maximum Energy Shield
+#   20% increased Endurance, Frenzy and Power Charge Duration
+
+# From 3.7 to 3.12: Armour and Energy Shield, Charge Duration of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   5% increased maximum Energy Shield
+#   20% increased Endurance, Frenzy and Power Charge Duration
+
+# From 3.13 to 3.21: Armour and Energy Shield, Charge Duration of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   5% increased maximum Energy Shield
+#   15% increased Endurance, Frenzy and Power Charge Duration
+
+[passives.AscendancyGuardian5]
+# Armour and Energy Shield, Life Regeneration of the Guardian. From 2.6 to 3.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+[passives.AscendancyGuardian5]
+# Armour and Energy Shield, Life Regeneration of the Guardian. In 3.7.
+effects = [
+	"14% increased Armour",
+	"5% increased maximum Energy Shield",
+	# Not in the game now: "0.5% of Life Regenerated per second"
+]
+
+# From 3.22 to 3.25: Armour and Energy Shield, Link Effect of the Guardian. The game no longer has it: put its effects on another passive.
+#   14% increased Armour
+#   5% increased maximum Energy Shield
+#   Link Skills have 5% increased Buff Effect
+
+[passives.AscendancyGuardian13]
+# Armour and Energy Shield, Minion Damage of the Guardian. In 3.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	"Minions deal 10% increased Damage",
+]
+
+[passives.AscendancyGuardian15]
+# Armour and Energy Shield, Minion Damage of the Guardian. In 3.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	"Minions deal 10% increased Damage",
+]
+
+[passives.AscendancyGuardian7]
+# Armour and Energy Shield, Warcry Duration of the Guardian. In 2.6.
+effects = [
+	"14% increased Armour",
+	"6% increased maximum Energy Shield",
+	"20% increased Warcry Duration",
+]
+
+# In 2.6: Bastion of Hope of the Guardian. These can't be written as an edit.
+#   5% additional Block Chance
+#   50% additional Block Chance for 1 second every 5 seconds
+#   You and nearby Allies cannot be Stunned if you've Blocked Recently
+
+[passives.bastion_of_hope]
+# Bastion of Hope of the Guardian. From 3.6 to 3.21.
+effects = [
+	"+50% Chance to Block Attack Damage for 2 seconds every 5 seconds",
+	# Not in the game now: "If you've Blocked in the past 10 seconds, you"
+	# Not in the game now: "and nearby Allies cannot be Stunned"
+	"If you've Attacked Recently, you\nand nearby Allies have +10% Chance to Block Attack Damage",
+	"If you've Cast a Spell Recently, you\nand nearby Allies have +10% Chance to Block Spell Damage",
+]
+
+[passives.harmony_of_purpose]
+# Harmony of Purpose of the Guardian. In 2.6.
+effects = [
+	"Nearby Enemies cannot gain Power, Frenzy or Endurance Charges",
+	"You and Nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+]
+
+[passives.harmony_of_purpose]
+# Harmony of Purpose of the Guardian. From 3.6 to 3.7.
+effects = [
+	"Nearby Enemies cannot gain Power, Frenzy or Endurance Charges",
+	"You and Nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+	"10% chance to gain a Power, Frenzy or Endurance Charge on Hit",
+]
+
+[passives.harmony_of_purpose]
+# Harmony of Purpose of the Guardian. From 3.8 to 3.12.
+effects = [
+	"Nearby Enemies cannot gain Power, Frenzy or Endurance Charges",
+	"You and nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+	"10% chance to gain a Power, Frenzy or Endurance Charge on Hit",
+]
+
+[passives.harmony_of_purpose]
+# Harmony of Purpose of the Guardian. From 3.13 to 3.21.
+effects = [
+	"Nearby Enemies cannot gain Power, Frenzy or Endurance Charges",
+	"You and nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+	"20% chance to gain a Power, Frenzy or Endurance Charge on Hit",
+]
+
+[passives.harmony_of_purpose]
+# Harmony of Purpose of the Guardian. From 3.22 to 3.25.
+effects = [
+	"Linked Targets and Allies in your Link Beams have +5% to all Maximum Elemental Resistances",
+	"Enemies in your Link Beams cannot apply Elemental Ailments",
+	"Enemies in your Link Beams have -20% to all Elemental Resistances",
+]
+
+[passives.prayer_of_glory]
+# Prayer of Glory of the Guardian. In 2.6.
+effects = [
+	# Not in the game now: "You and nearby allies have 15% increased Attack, Cast and Movement Speed if you've used a Warcry Recently"
+	"Using Warcries is Instant",
+	# Not in the game now: "Warcries cost no Mana"
+]
+
+[passives.radiant_crusade]
+# Radiant Crusade of the Guardian. From 3.6 to 3.7.
+effects = [
+	# Not in the game now: "You and Allies affected by your Aura Skills deal 20% increased Damage"
+	"10% more Damage while you have at least one nearby Ally",
+	"Herald of Purity has 40% increased Buff Effect",
+	"Summoned Sentinels of Purity have 50% increased Area of Effect",
+]
+
+[passives.radiant_crusade]
+# Radiant Crusade of the Guardian. From 3.8 to 3.21.
+effects = [
+	"+20% to all Elemental Resistances",
+	"While there are at least five nearby Allies, you and nearby Allies have Onslaught",
+	"While there is at least one nearby Ally, you and nearby Allies deal 10% more Damage",
+]
+
+[passives.radiant_faith]
+# Radiant Faith of the Guardian. From 2.6 to 3.9.
+effects = [
+	"Grants Armour equal to 160% of your Reserved Life to you and nearby Allies",
+	# Not in the game now: "Grants maximum Energy Shield equal to 15% of your Reserved Mana to"
+	# Not in the game now: "you and nearby Allies"
+]
+
+[passives.radiant_faith]
+# Radiant Faith of the Guardian. From 3.10 to 3.21.
+effects = [
+	"Grants Armour equal to 160% of your Reserved Life to you and nearby Allies",
+	"Grants maximum Energy Shield equal to 10% of your Reserved Mana to\nyou and nearby Allies",
+]
+
+[passives.time_of_need]
+# Time of Need of the Guardian. In 2.6.
+effects = [
+	"25% reduced Effect of Curses on You",
+	# Not in the game now: "Every 5 seconds, remove Curses and Elemental Status Ailments from you"
+	# Not in the game now: "Every 5 seconds, 30% of Maximum Life Regenerated over one second"
+]
+
+[passives.time_of_need]
+# Time of Need of the Guardian. From 3.6 to 3.7.
+effects = [
+	"25% reduced Effect of Curses on you",
+	# Not in the game now: "Every 5 seconds, remove Curses and Elemental Ailments from you"
+	# Not in the game now: "Every 5 seconds, 30% of Maximum Life Regenerated over one second"
+]
+
+[passives.time_of_need]
+# Time of Need of the Guardian. From 3.8 to 3.12.
+effects = [
+	"25% reduced Effect of Curses on you",
+	# Not in the game now: "Every 5 seconds, remove Curses and Elemental Ailments from you"
+	# Not in the game now: "Every 5 seconds, Regenerate 30% of Life over one second"
+]
+
+[passives.time_of_need]
+# Time of Need of the Guardian. From 3.13 to 3.21.
+effects = [
+	"80% reduced Effect of Curses on you",
+	"Every 4 seconds, Regenerate 30% of Life over one second",
+]
+
+[passives.time_of_need]
+# Time of Need of the Guardian. From 3.22 to 3.27.
+effects = [
+	# Not in the game now: "Every 4 seconds, remove Curses and Elemental Ailments from you"
+	"Every 4 seconds, Regenerate 100% of Life over one second",
+]
+
+[passives.unwavering_crusade]
+# Unwavering Crusade of the Guardian. From 3.6 to 3.7.
+effects = [
+	"10% increased Area of Effect for each Summoned Sentinel of Purity",
+	"Summoned Sentinels use Crusade Slam",
+	"100% increased Minion Accuracy Rating",
+	"Minions Intimidate Enemies for 4 seconds on Hit",
+	"If you've Hit an Enemy Recently, you and nearby Allies Regenerate 3.0% of Life per second",
+]
+
+# In 2.6: Unwavering Faith of the Guardian. These can't be written as an edit.
+#   Auras you Cast grant +1% Physical Damage Reduction to you and Allies
+#   Auras you Cast grant 0.2% of Maximum Life Regenerated per second to
+#   you and Allies
+
+[passives.unwavering_faith]
+# Unwavering Faith of the Guardian. From 3.6 to 3.7.
+effects = [
+	"Auras from your Skills grant +1% Physical Damage Reduction to you and Allies",
+	# Not in the game now: "Auras from your Skills grant 0.2% of Maximum Life Regenerated per second to"
+	# Not in the game now: "you and Allies"
+]
+
+[passives.unwavering_faith]
+# Unwavering Faith of the Guardian. From 3.8 to 3.21.
+effects = [
+	"Auras from your Skills grant +1% Physical Damage Reduction to you and Allies",
+	"Auras from your Skills grant 0.2% of Life Regenerated per second to\nyou and Allies",
+]
+
+[passives.unwavering_faith]
+# Unwavering Faith of the Guardian. From 3.22 to 3.25.
+effects = [
+	"Auras from your Skills grant 5% increased Recovery Rate of Life,\nMana and Energy Shield to you and Allies",
+]

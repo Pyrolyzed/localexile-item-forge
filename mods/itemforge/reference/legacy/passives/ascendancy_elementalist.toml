@@ -1,0 +1,262 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.bastion_of_elements]
+# Bastion of Elements of the Elementalist. In 3.13.
+effects = [
+	# Not in the game now: "Triggers Level 20 Primal Aegis when Allocated"
+	# Not in the game now: "Primal Aegis can take 100 Damage per Allocated Notable Passive Skill"
+	"Other Aegis Skills are Disabled",
+	"Cannot take Reflected Elemental Damage",
+]
+
+# In 2.6: Beacon of Ruin of the Elementalist. These can't be written as an edit.
+#   Elemental Status Effects caused by your Skills spread to other nearby Enemies
+#   Radius: 12
+
+[passives.beacon_of_ruin]
+# Beacon of Ruin of the Elementalist. In 3.6.
+effects = [
+	# Not in the game now: "Elemental Ailments caused by your Skills spread to other nearby Enemies"
+	# Not in the game now: "Radius: 18"
+	"Chills from your Hits always reduce Action Speed by at least 10%",
+	"20% more Damage with Ignite",
+	"Shocks from your Hits always increase Damage taken by at least 20%",
+]
+
+[passives.beacon_of_ruin]
+# Beacon of Ruin of the Elementalist. In 3.7.
+effects = [
+	"Chills from your Hits always reduce Action Speed by at least 10%",
+	"20% more Damage with Ignite",
+	"Shocks from your Hits always increase Damage taken by at least 15%",
+]
+
+[passives.beacon_of_ruin]
+# Beacon of Ruin of the Elementalist. From 3.8 to 3.9.
+effects = [
+	"Chills from your Hits always reduce Action Speed by at least 10%",
+	"20% more Damage with Ignite",
+	# Not in the game now: "30% increased Effect of non-Damaging Ailments on Enemies"
+	"Shocks from your Hits always increase Damage taken by at least 15%",
+]
+
+# From 3.6 to 3.7: Elemancer of the Elementalist. The game no longer has it: put its effects on another passive.
+#   20% increased Golem Damage for each Golem you have Summoned
+#   You cannot be Chilled or Frozen while you have an Ice Golem Summoned
+#   You cannot be Ignited while you have a Flame Golem Summoned
+#   You cannot be Shocked while you have a Lightning Golem Summoned
+#   Can Summon up to 1 additional Golem at a time
+
+# From 3.8 to 3.12: Elemancer of the Elementalist. The game no longer has it: put its effects on another passive.
+#   20% increased Golem Damage per Summoned Golem
+#   35% chance to Avoid Elemental Ailments per Summoned Golem
+#   25% increased Effect of Buffs granted by your Golems per Summoned Golem
+#   +1 to maximum number of Golems
+
+# From 3.13 to 3.14: Elemancer of the Elementalist. The game no longer has it: put its effects on another passive.
+#   Summoned Golems are Immune to Elemental Damage
+#   35% chance to Avoid Elemental Ailments per Summoned Golem
+#   25% increased Effect of Buffs granted by your Golems per Summoned Golem
+#   +1 to maximum number of Summoned Golems
+
+# From 3.15 to 3.25: Elemancer of the Elementalist. The game no longer has it: put its effects on another passive.
+#   Summoned Golems are Immune to Elemental Damage
+#   25% increased Effect of Buffs granted by your Golems per Summoned Golem
+#   +1 to maximum number of Summoned Golems
+
+[passives.AscendancyElementalist1]
+# Elemental Damage, Status Ailment Chance of the Elementalist. In 2.6.
+effects = [
+	"10% increased Elemental Damage",
+	"3% chance to Freeze, Shock and Ignite",
+]
+
+[passives.AscendancyElementalist2]
+# Elemental Damage, Status Ailment Chance of the Elementalist. In 2.6.
+effects = [
+	"10% increased Elemental Damage",
+	"3% chance to Freeze, Shock and Ignite",
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. In 2.6.
+effects = [
+	# Not in the game now: "40% increased Damage of each Damage Type for which you"
+	# Not in the game now: "have a matching Golem"
+	"Your Elemental Golems are Immune to Elemental Damage",
+	"100% increased Effect of Buffs granted by your Elemental Golems",
+	# Not in the game now: "Can Summon up to 1 additional Golem at a time"
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. From 3.6 to 3.7.
+effects = [
+	"Your Elemental Golems are Immune to Elemental Damage",
+	# Not in the game now: "20% increased Damage for each Summoned Golem"
+	# Not in the game now: "25% increased Effect of Buffs granted by your Golems for each Summoned Golem"
+	# Not in the game now: "Can Summon up to 1 additional Golem at a time"
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. From 3.8 to 3.12.
+effects = [
+	"Summoned Golems are Immune to Elemental Damage",
+	"20% increased Damage per Summoned Golem",
+	"25% increased Effect of Buffs granted by your Golems per Summoned Golem",
+	# Not in the game now: "+1 to maximum number of Golems"
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. From 3.13 to 3.14.
+effects = [
+	"25% increased Damage per Summoned Golem",
+	"25% increased Effect of Buffs granted by your Golems per Summoned Golem",
+	"Summoned Golems are Resummoned 4 seconds after being Killed",
+	"+1 to maximum number of Summoned Golems",
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. From 3.15 to 3.25.
+effects = [
+	"100% increased Effect of Buffs granted by your Golems",
+	"Summoned Golems are Resummoned 4 seconds after being Killed",
+	"+1 to maximum number of Summoned Golems",
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. In 3.26.
+effects = [
+	"Summoned Golems are Immune to Elemental Damage",
+	"100% increased Effect of Buffs granted by your Golems",
+	"Summoned Golems are Resummoned 4 seconds after being Killed",
+	"+2 to maximum number of Summoned Golems",
+]
+
+[passives.liege_of_the_primordial]
+# Liege of the Primordial of the Elementalist. In 3.27.
+effects = [
+	"Summoned Golems are Immune to Elemental Damage",
+	"50% increased Effect of Buffs granted by your Golems",
+	"Summoned Golems are Resummoned 4 seconds after being Killed",
+	"+2 to maximum number of Summoned Golems",
+]
+
+# In 2.6: Mastermind of Discord of the Elementalist. These can't be written as an edit.
+#   Damage Penetrates 25% Cold Resistance if you've
+#   used a Fire Skill in the past 10 seconds
+#   Damage Penetrates 25% Lightning Resistance if you've
+#   used a Cold Skill in the past 10 seconds
+#   Damage Penetrates 25% Fire Resistance if you've
+#   used a Lightning Skill in the past 10 seconds
+
+[passives.mastermind_of_discord]
+# Mastermind of Discord of the Elementalist. From 3.6 to 3.9.
+effects = [
+	"Damage penetrates 25% Cold Resistance while affected by Herald of Ice",
+	"Damage penetrates 25% Fire Resistance while affected by Herald of Ash",
+	"Damage penetrates 25% Lightning Resistance while affected by Herald of Thunder",
+	# Not in the game now: "25% increased Effect of Heralds on you"
+	# Not in the game now: "25% reduced Mana Reservation of Herald Skills"
+]
+
+[passives.mastermind_of_discord]
+# Mastermind of Discord of the Elementalist. From 3.10 to 3.12.
+effects = [
+	"Damage penetrates 25% Cold Resistance while affected by Herald of Ice",
+	"Damage penetrates 25% Fire Resistance while affected by Herald of Ash",
+	"Damage penetrates 25% Lightning Resistance while affected by Herald of Thunder",
+	"25% increased Effect of Herald Buffs on you",
+	# Not in the game now: "25% reduced Mana Reservation of Herald Skills"
+]
+
+# In 3.18: Nine Lives of the Elementalist. The game no longer has it: put its effects on another passive.
+#   25% of Damage taken Recouped as Life, Mana and Energy Shield
+#   Recoup Effects instead occur over 3 seconds
+
+# In 2.6: Paragon of Calamity of the Elementalist. The game no longer has it: put its effects on another passive.
+#   50% reduced Reflected Elemental Damage taken
+#   For each Element you've been hit by Damage of Recently, 40% increased Damage of that Element
+#   For each Element you've been hit by Damage of Recently, 8% reduced Damage taken of that Element
+
+# From 3.6 to 3.12: Paragon of Calamity of the Elementalist. The game no longer has it: put its effects on another passive.
+#   0.5% of Elemental Damage Leeched as Life
+#   For each Element you've been hit by Damage of Recently, 40% increased Damage of that Element
+#   For each Element you've been hit by Damage of Recently, 8% reduced Damage taken of that Element
+#   Cannot take Reflected Elemental Damage
+
+# In 2.6: Pendulum of Destruction of the Elementalist. The game no longer has it: put its effects on another passive.
+#   Every 10 seconds, gain 100% increased Elemental Damage for 4 seconds
+#   Every 10 seconds, gain 25% increased Area of Effect of Area Skills for 4 seconds
+
+# From 3.6 to 3.12: Pendulum of Destruction of the Elementalist. The game no longer has it: put its effects on another passive.
+#   Gain 75% increased Area of Effect for 5 seconds
+#   Gain 75% increased Elemental Damage for 5 seconds
+
+# From 2.6 to 3.12: Shaper of Desolation of the Elementalist. These can't be written as an edit.
+#   Every 14 seconds:
+#   Gain Chilling Conflux for 4 seconds
+#   Gain Shocking Conflux for 4 seconds
+#   Gain Igniting Conflux for 4 seconds
+#   Gain Chilling, Shocking and Igniting Conflux for 2 seconds
+
+[passives.shaper_of_flames]
+# Shaper of Flames of the Elementalist. From 3.13 to 3.14.
+effects = [
+	# Not in the game now: "Your Hits always Ignite"
+	"All Damage with Hits can Ignite",
+	"25% more Damage with Ignites you inflict with Hits for which the highest Damage Type is Fire",
+]
+
+[passives.shaper_of_flames]
+# Shaper of Flames of the Elementalist. From 3.15 to 3.17.
+effects = [
+	# Not in the game now: "Your Hits always Ignite"
+	# Not in the game now: "All Damage can Ignite"
+	"25% more Damage with Ignites you inflict with Hits for which the highest Damage Type is Fire",
+]
+
+[passives.shaper_of_flames]
+# Shaper of Flames of the Elementalist. From 3.18 to 3.25.
+effects = [
+	"Hits always Ignite",
+	# Not in the game now: "All Damage can Ignite"
+	"25% more Damage with Ignites you inflict with Hits for which the highest Damage Type is Fire",
+]
+
+[passives.shaper_of_storms]
+# Shaper of Storms of the Elementalist. From 3.13 to 3.14.
+effects = [
+	# Not in the game now: "Your Hits always Shock"
+	"All Damage with Hits can Shock",
+	"Shocks from your Hits always increase Damage taken by at least 15%",
+	"25% more Effect of Lightning Ailments you inflict with Hits if the highest Damage Type is Lightning",
+]
+
+[passives.shaper_of_storms]
+# Shaper of Storms of the Elementalist. From 3.15 to 3.17.
+effects = [
+	# Not in the game now: "Your Hits always Shock"
+	"Shocks from your Hits always increase Damage taken by at least 15%",
+	# Not in the game now: "All Damage can Shock"
+	"25% more Effect of Lightning Ailments you inflict with Hits if the highest Damage Type is Lightning",
+]
+
+[passives.shaper_of_storms]
+# Shaper of Storms of the Elementalist. From 3.18 to 3.25.
+effects = [
+	"Hits always Shock",
+	"Shocks from your Hits always increase Damage taken by at least 15%",
+	# Not in the game now: "All Damage can Shock"
+	"25% more Effect of Lightning Ailments you inflict with Hits if the highest Damage Type is Lightning",
+]
+
+[passives.shaper_of_winter]
+# Shaper of Winter of the Elementalist. From 3.13 to 3.25.
+effects = [
+	"All Damage with Hits can Chill",
+	"Chills from your Hits always reduce Action Speed by at least 15%",
+	"50% more Effect of Cold Ailments you inflict with Hits for which the highest Damage Type is Cold",
+	"Your Chills can reduce Action Speed by up to a maximum of 40%",
+]

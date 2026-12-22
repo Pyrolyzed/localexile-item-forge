@@ -1,10 +1,10 @@
 {
   "id": "itemforge",
   "name": "Item Forge",
-  "description": "Edit the game's unique items, gems, passives (skill tree, masteries, ascendancies, cluster jewels, Atlas tree) and the characters' own base stats in TOML files: modifiers, roll ranges, numbers at every gem level, gem tags, names, requirements and more.",
+  "description": "Edit the game's items, gems, passives and characters in TOML files: uniques, base items, every modifier's rolls and weights, map modifiers and scarabs, gem numbers at every level, the skill tree, masteries, ascendancies, the Atlas tree, base stats and what attributes give. With past versions of uniques, gems, passives and masteries to copy from.",
   "author": "Pyrolyzed",
-  "version": "1.4.0",
-  "compatibleClientVersions": ["0.8.0-beta", "0.8.0-main.202612131827"],
+  "version": "1.5.0",
+  "compatibleClientVersions": ["0.9.0-beta", "0.9.1-beta"],
   "kind": "feature",
   "depends": ["Game"],
   "leagues": "all",

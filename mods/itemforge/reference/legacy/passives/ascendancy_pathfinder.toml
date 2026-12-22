@@ -1,0 +1,269 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AscendancyPathfinder5]
+# Flask Effect and Charges Gained of the Pathfinder. In 2.6.
+effects = [
+	"10% increased Flask Charges gained",
+	# Not in the game now: "5% increased effect of Flasks"
+]
+
+[passives.AscendancyPathfinder5]
+# Flask Effect and Charges Gained of the Pathfinder. From 3.6 to 3.7.
+effects = [
+	"10% increased Flask Charges gained",
+	# Not in the game now: "5% increased Effect of Flasks on you"
+]
+
+[passives.AscendancyPathfinder7]
+# Flask Effect and Charges Gained of the Pathfinder. In 2.6.
+effects = [
+	"10% increased Flask Charges gained",
+	# Not in the game now: "5% increased effect of Flasks"
+]
+
+[passives.AscendancyPathfinder7]
+# Flask Effect and Charges Gained of the Pathfinder. From 3.6 to 3.7.
+effects = [
+	"10% increased Flask Charges gained",
+	# Not in the game now: "5% increased Effect of Flasks on you"
+]
+
+[passives.AscendancyPathfinder3]
+# Flask Effect and Duration of the Pathfinder. In 2.6.
+effects = [
+	"8% increased Flask effect duration",
+	# Not in the game now: "5% increased effect of Flasks"
+]
+
+[passives.AscendancyPathfinder3]
+# Flask Effect and Duration of the Pathfinder. From 3.6 to 3.7.
+effects = [
+	"8% increased Flask Effect Duration",
+	# Not in the game now: "5% increased Effect of Flasks on you"
+]
+
+[passives.AscendancyPathfinder1]
+# Flask Effect and Duration of the Pathfinder. In 2.6.
+effects = [
+	"8% increased Flask effect duration",
+	# Not in the game now: "5% increased effect of Flasks"
+]
+
+[passives.AscendancyPathfinder1]
+# Flask Effect and Duration of the Pathfinder. From 3.6 to 3.7.
+effects = [
+	"8% increased Flask Effect Duration",
+	# Not in the game now: "5% increased Effect of Flasks on you"
+]
+
+# In 2.6: Flask Effect, Attack Damage of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Damage
+#   5% increased effect of Flasks
+
+# From 3.6 to 3.7: Flask Effect, Attack Damage of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Damage
+#   5% increased Effect of Flasks on you
+
+# From 3.8 to 3.20: Flask Effect, Attack Damage of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Damage
+#   Flasks applied to you have 5% increased Effect
+
+# From 3.6 to 3.7: Flask Effect, Chaos Damage of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   15% increased Chaos Damage
+#   5% increased Effect of Flasks on you
+
+# From 3.8 to 3.12: Flask Effect, Chaos Damage of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   15% increased Chaos Damage
+#   Flasks applied to you have 5% increased Effect
+
+[passives.AscendancyPathfinder11]
+# Flask Effect, Chaos Damage of the Pathfinder. From 3.6 to 3.7.
+effects = [
+	"15% increased Chaos Damage",
+	# Not in the game now: "5% increased Effect of Flasks on you"
+]
+
+# In 2.6: Flask Effect, Damage Over Time of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   10% increased Damage over Time
+#   5% increased effect of Flasks
+
+# In 3.18: Fury of Nature of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   Non-Damaging Elemental Ailments you inflict spread to nearby enemies in a radius of 20
+#   Non-Damaging Elemental Ailments you inflict have 100% more Effect
+
+# In 2.6: Master Alchemist of the Pathfinder. These can't be written as an edit.
+#   Immune to Elemental Status Ailments while using a Flask
+#   40% increased Elemental Damage while using a Flask
+#   20% chance to Freeze, Shock and Ignite while using a Flask
+
+[passives.master_alchemist]
+# Master Alchemist of the Pathfinder. From 3.6 to 3.14.
+effects = [
+	"Immune to Elemental Ailments during any Flask Effect",
+	"40% increased Elemental Damage during any Flask Effect",
+	"20% chance to Freeze, Shock and Ignite during any Flask Effect",
+]
+
+[passives.master_alchemist]
+# Master Alchemist of the Pathfinder. From 3.15 to 3.18.
+effects = [
+	"Removes Elemental Ailments when you use a Flask",
+	"20% chance to Freeze, Shock and Ignite during any Flask Effect",
+]
+
+[passives.master_alchemist]
+# Master Alchemist of the Pathfinder. From 3.19 to 3.20.
+effects = [
+	"Magic Utility Flasks applied to you have 20% increased Effect",
+	"Removes Elemental Ailments when you use a Flask",
+]
+
+[passives.master_distiller]
+# Master Distiller of the Pathfinder. From 3.21 to 3.26.
+effects = [
+	"Grant bonuses to Non-Channelling Skills you use by consuming 3 Charges from a Flask of\neach of the following types, if possible:",
+	"If Diamond Flask Charges are consumed, 150% increased Critical Strike Chance",
+	"If Bismuth Flask Charges are consumed, Penetrate 20% Elemental Resistances",
+	"If Amethyst Flask Charges are consumed, 25% of Physical Damage as Extra Chaos Damage",
+]
+
+# In 2.6: Master Herbalist of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   20% increased Damage with Poison
+#   20% increased Poison Duration
+#   +30% to Chaos Resistance while using a Flask
+#   Always Poison on Hit while using a Flask
+
+[passives.master_surgeon]
+# Master Surgeon of the Pathfinder. In 2.6.
+effects = [
+	"30% increased Life Recovery from Flasks",
+	# Not in the game now: "Remove Bleeding on Flask use"
+	"Gain a Flask Charge when you deal a Critical Strike",
+]
+
+[passives.master_surgeon]
+# Master Surgeon of the Pathfinder. From 3.6 to 3.12.
+effects = [
+	"30% increased Life Recovery from Flasks",
+	"Removes Bleeding when you use a Flask",
+	"Gain a Flask Charge when you deal a Critical Strike",
+]
+
+[passives.master_surgeon]
+# Master Surgeon of the Pathfinder. In 3.13.
+effects = [
+	"Removes Bleeding when you use a Flask",
+	"Gain a Flask Charge when you deal a Critical Strike",
+	"Recover 6% of Life when you use a Flask",
+]
+
+[passives.master_surgeon]
+# Master Surgeon of the Pathfinder. From 3.14 to 3.20.
+effects = [
+	"Removes Bleeding when you use a Flask",
+	"Removes Corrupted Blood when you use a Flask",
+	"Gain a Flask Charge when you deal a Critical Strike",
+	"Recover 6% of Life when you use a Flask",
+]
+
+[passives.master_toxicist]
+# Master Toxicist of the Pathfinder. From 3.6 to 3.12.
+effects = [
+	"Gain 10% of Physical Damage as Extra Chaos Damage",
+	"10% of Physical Damage Converted to Chaos Damage",
+	"10% more Chaos Damage with Attack Skills",
+	"You lose Virulence 50% slower",
+	"Poisons you inflict during any Flask Effect have 40% chance to deal 100% more Damage",
+]
+
+[passives.master_toxicist]
+# Master Toxicist of the Pathfinder. From 3.13 to 3.14.
+effects = [
+	"Poisons you inflict during any Flask Effect have 30% chance to deal 100% more Damage",
+	# Not in the game now: "When you kill a Poisoned Enemy during any Flask Effect, nearby Enemies are Poisoned"
+]
+
+[passives.master_toxicist]
+# Master Toxicist of the Pathfinder. From 3.15 to 3.27.
+effects = [
+	# Not in the game now: "When you kill a Poisoned Enemy during any Flask Effect, nearby Enemies are Poisoned"
+	"Poisons you inflict during any Flask Effect have 20% chance to deal 100% more Damage",
+]
+
+# In 2.6: Nature's Adrenaline of the Pathfinder. These can't be written as an edit.
+#   15% increased Movement Speed while using a Flask
+#   20% increased Attack Speed while using a Flask
+
+[passives.natures_adrenaline]
+# Nature's Adrenaline of the Pathfinder. From 3.6 to 3.20.
+effects = [
+	"15% increased Movement Speed during any Flask Effect",
+	"20% increased Attack Speed during any Flask Effect",
+]
+
+[passives.natures_boon]
+# Nature's Boon of the Pathfinder. In 2.6.
+effects = [
+	"8% reduced Elemental Damage taken",
+	"Flasks gain a Charge every 3 seconds",
+	# Not in the game now: "20% chance for your Flasks to not consume Charges"
+]
+
+[passives.natures_boon]
+# Nature's Boon of the Pathfinder. From 3.6 to 3.8.
+effects = [
+	"6% reduced Elemental Damage taken",
+	"Flasks gain 3 Charges every 3 seconds",
+	# Not in the game now: "20% chance for your Flasks to not consume Charges"
+]
+
+[passives.natures_boon]
+# Nature's Boon of the Pathfinder. From 3.9 to 3.18.
+effects = [
+	"6% reduced Elemental Damage taken",
+	"Flasks gain 3 Charges every 3 seconds",
+	"20% chance for Flasks you use to not consume Charges",
+]
+
+[passives.natures_boon]
+# Nature's Boon of the Pathfinder. From 3.19 to 3.20.
+effects = [
+	"Flasks gain 3 Charges every 3 seconds",
+	"20% chance for Flasks you use to not consume Charges",
+]
+
+[passives.natures_reprisal]
+# Nature's Reprisal of the Pathfinder. From 3.6 to 3.12.
+effects = [
+	"30% increased Chaos Damage",
+	"Chaos Skills have 50% increased Area of Effect",
+	# Not in the game now: "When you kill a Poisoned Enemy during any Flask Effect, nearby Enemies are Poisoned"
+]
+
+[passives.natures_reprisal]
+# Nature's Reprisal of the Pathfinder. From 3.13 to 3.20.
+effects = [
+	"40% of Physical Damage Converted to Chaos Damage",
+	"15% more Chaos Damage with Attack Skills",
+	"Chaos Skills have 30% increased Area of Effect",
+]
+
+# In 2.6: Veteran Bowyer of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   Gain 10% of Physical Damage as Extra Damage of a random Element
+#   Damage Penetrates 10% Elemental Resistances
+#   Enemies you Kill that are affected by Elemental Status Ailments
+#   grant 100% increased Flask Charges
+
+# From 3.6 to 3.12: Veteran Bowyer of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   Gain 10% of Physical Damage as Extra Damage of a random Element
+#   Damage Penetrates 10% Elemental Resistances
+#   Enemies you Kill that are affected by Elemental Ailments
+#   grant 100% increased Flask Charges
+
+# From 3.13 to 3.20: Veteran Bowyer of the Pathfinder. The game no longer has it: put its effects on another passive.
+#   Gain 15% of Physical Damage as Extra Damage of a random Element
+#   Damage Penetrates 10% Elemental Resistances
+#   Enemies you Kill that are affected by Elemental Ailments
+#   grant 100% increased Flask Charges

@@ -1,0 +1,22 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AlternateAscendancyOlroth3choice2]
+# Boon of the Mountain of the Olroth. In 3.27.
+effects = [
+	"30% less Damage Taken from Damage over Time while you have Unbroken Ward",
+]
+
+[passives.AlternateAscendancyOlroth3choice3]
+# Boon of the Sun of the Olroth. In 3.27.
+effects = [
+	"20% faster Restoration of Ward per Enemy Hit taken Recently",
+]
+
+[passives.enhanced_starlight]
+# Enhanced Starlight of the Olroth. In 3.27.
+effects = [
+	"Damage taken bypasses Unbroken Ward if the Hit deals less Damage than 15% of Ward",
+	"40% increased Ward from Equipped Armour Items",
+]

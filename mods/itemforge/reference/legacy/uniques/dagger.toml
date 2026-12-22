@@ -1,0 +1,14 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.bloodplay]
+# Before 2.6.0.
+mods = [
+	"+20 to Dexterity",
+	"(20-40)% increased Physical Damage",
+	"Adds (3-6) to (9-13) Physical Damage",
+	"10% increased Attack Speed",
+	"10% chance to cause Bleeding on Hit",
+	"Extra gore",
+]

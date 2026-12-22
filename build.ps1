@@ -50,6 +50,10 @@ foreach ($s in $scripts) {
     Copy-Item $s.FullName $stage
 }
 
+# Files the mod gives its user to read.
+$reference = Join-Path $m 'reference'
+if (Test-Path $reference) { Copy-Item -Recurse $reference $stage }
+
 $native = $manifest.nativeClient
 if ($native -and $native.payloadDir) {
     $payload = Join-Path $m $native.payloadDir

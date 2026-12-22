@@ -1,0 +1,295 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 2.6: Beacon of Corruption of the Necromancer. The game no longer has it: put its effects on another passive.
+#   20% increased Chaos Damage
+#   +15% to Chaos Resistance
+#   Minions have +15% to Chaos Resistance
+#   Your Minions spread Caustic Cloud on Death, dealing 10% of their maximum Life as Chaos Damage per second
+
+[passives.bone_barrier]
+# Bone Barrier of the Necromancer. From 3.8 to 3.9.
+effects = [
+	"Grants Level 20 Bone Armour Skill",
+	"1% additional Physical Damage Reduction per Minion, up to 10%",
+	"+3% to all Elemental Resistances per Minion, up to 30%",
+	# Not in the game now: "3% increased Recovery Rate of Life and Energy Shield per Minion, up to 30%"
+	"Minions have 20% more Maximum Life",
+]
+
+[passives.bone_barrier]
+# Bone Barrier of the Necromancer. From 3.10 to 3.23.
+effects = [
+	"Grants Level 20 Bone Armour Skill",
+	"1% additional Physical Damage Reduction per Minion, up to 10%",
+	"2% increased Recovery Rate of Life and Energy Shield per Minion, up to 20%",
+	"Minions have 20% more Maximum Life",
+]
+
+# From 3.6 to 3.7: Bone Sculptor of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Skeletons deal 40% increased Damage
+#   Summon 2 additional Skeleton Warriors with Summon Skeleton
+#   100% increased Skeleton Movement Speed
+#   Summoned Skeletons' hits can't be Evaded
+#   +2 to Maximum number of Skeletons
+
+# In 2.6: Commander of Darkness of the Necromancer. These can't be written as an edit.
+#   Auras you Cast grant 10% increased Damage to you and Allies
+#   Auras you Cast grant 5% increased Attack and Cast Speed to you and Allies
+#   You and Allies affected by your Auras have +20% to all Elemental Resistances
+
+[passives.commander_of_darkness]
+# Commander of Darkness of the Necromancer. From 3.6 to 3.7.
+effects = [
+	"Auras from your Skills grant 3% increased Attack and Cast Speed to you and Allies",
+	# Not in the game now: "You and Allies affected by your Aura Skills deal 30% increased Damage"
+	# Not in the game now: "You and Allies affected by your Aura Skills have +20% to all Elemental Resistances"
+]
+
+[passives.commander_of_darkness]
+# Commander of Darkness of the Necromancer. In 3.8.
+effects = [
+	"Auras from your Skills grant 3% increased Attack and Cast\nSpeed to you and Allies",
+	# Not in the game now: "You and Allies affected by Auras from your Skills deal 30% increased Damage"
+	# Not in the game now: "You and Allies affected by Auras from your Skills have +20%"
+	# Not in the game now: "to Elemental Resistances"
+]
+
+[passives.commander_of_darkness]
+# Commander of Darkness of the Necromancer. In 3.9.
+effects = [
+	"Auras from your Skills grant 3% increased Attack and Cast\nSpeed to you and Allies",
+	"You and nearby Allies deal 30% increased Damage",
+	"You and nearby Allies have +20% to Elemental Resistances",
+]
+
+[passives.corpse_pact]
+# Corpse Pact of the Necromancer. From 3.8 to 3.10.
+effects = [
+	"30% increased Damage if you have Consumed a corpse Recently",
+	# Not in the game now: "2% increased Attack and Cast Speed for each corpse Consumed Recently"
+	"Enemies near corpses you Spawned Recently are Chilled and Shocked",
+	"Corpses you Spawn have 50% increased Maximum Life",
+]
+
+[passives.corpse_pact]
+# Corpse Pact of the Necromancer. From 3.11 to 3.12.
+effects = [
+	"30% increased Damage if you have Consumed a corpse Recently",
+	"2% increased Attack and Cast Speed for each corpse Consumed Recently, up to a maximum of 200%",
+	"Enemies near corpses you Spawned Recently are Chilled and Shocked",
+	"Corpses you Spawn have 50% increased Maximum Life",
+]
+
+[passives.corpse_pact]
+# Corpse Pact of the Necromancer. From 3.13 to 3.18.
+effects = [
+	"2% increased Attack and Cast Speed for each corpse Consumed Recently, up to a maximum of 200%",
+	"Enemies near corpses you Spawned Recently are Chilled and Shocked",
+	"Corpses you Spawn have 50% increased Maximum Life",
+]
+
+[passives.corpse_pact]
+# Corpse Pact of the Necromancer. From 3.19 to 3.26.
+effects = [
+	"2% increased Attack and Cast Speed for each corpse Consumed Recently, up to a maximum of 200%",
+	"Enemies near corpses you Spawned Recently are Chilled and Shocked",
+]
+
+[passives.essence_glutton]
+# Essence Glutton of the Necromancer. From 3.8 to 3.12.
+effects = [
+	"20% increased maximum Mana",
+	"For each nearby corpse, you and nearby Allies Regenerate 0.2% of Energy Shield per second, up to 2.0% per second",
+	"For each nearby corpse, you and nearby Allies Regenerate 5 Mana\nper second, up to 50 per second",
+	"Regenerate 8% of Energy Shield over 2 seconds when you Consume a corpse",
+	"Regenerate 8% of Mana over 2 seconds when you Consume a corpse",
+]
+
+[passives.essence_glutton]
+# Essence Glutton of the Necromancer. In 3.13.
+effects = [
+	"For each nearby corpse, you and nearby Allies Regenerate 0.2% of Energy Shield per second, up to 2.0% per second",
+	"For each nearby corpse, you and nearby Allies Regenerate 5 Mana\nper second, up to 50 per second",
+	"Regenerate 8% of Energy Shield over 2 seconds when you Consume a corpse",
+	"Regenerate 8% of Mana over 2 seconds when you Consume a corpse",
+]
+
+# In 2.6: Flesh Binder of the Necromancer. The game no longer has it: put its effects on another passive.
+#   You and your Minions have 1% additional Physical Damage Reduction for each Zombie you own
+
+# In 3.6: Flesh Binder of the Necromancer. The game no longer has it: put its effects on another passive.
+#   You and your Minions have 1% additional Physical Damage Reduction for each Zombie you own
+#   Your Raised Zombies spread Caustic Ground on Death, dealing 50% of their maximum Life as Chaos Damage per second
+#   Raised Zombies' Slam Attack has 100% increased Area of Effect
+#   Raised Zombies' Slam Attack has 100% increased Cooldown Recovery Speed
+#   +2 to Maximum number of Zombies
+
+# In 3.7: Flesh Binder of the Necromancer. The game no longer has it: put its effects on another passive.
+#   You and your Minions have 1% additional Physical Damage Reduction for each Raised Zombie
+#   Your Raised Zombies spread Caustic Ground on Death, dealing 50% of their maximum Life as Chaos Damage per second
+#   Raised Zombies' Slam Attack has 100% increased Area of Effect
+#   Raised Zombies' Slam Attack has 100% increased Cooldown Recovery Speed
+#   +2 to Maximum number of Raised Zombies
+
+# From 3.6 to 3.7: Invoker of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 20% increased maximum Life
+#   Minions deal 20% increased Damage
+#   Minions Regenerate 2% Life per second
+#   50% increased Convocation Cooldown Recovery Speed
+
+[passives.mindless_aggression]
+# Mindless Aggression of the Necromancer. In 3.8.
+effects = [
+	"Minions have 30% increased Movement Speed",
+	"Minions deal 30% increased Damage",
+	"Minions have 10% increased Attack Speed",
+	"Minions have 10% increased Cast Speed",
+]
+
+[passives.mindless_aggression]
+# Mindless Aggression of the Necromancer. From 3.9 to 3.23.
+effects = [
+	"Minions have 10% increased Movement Speed",
+	"Minions deal 30% increased Damage",
+	"Minions have 10% increased Attack Speed",
+	"Minions have 10% increased Cast Speed",
+]
+
+# From 2.6 to 3.12: Minion Damage and Life of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 10% increased maximum Life
+#   Minions deal 15% increased Damage
+
+# From 3.13 to 3.20: Minion Damage and Life of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 10% increased maximum Life
+#   Minions deal 10% increased Damage
+
+[passives.AscendancyNecromancer1]
+# Minion Damage and Life of the Necromancer. From 2.6 to 3.12.
+effects = [
+	"Minions have 10% increased maximum Life",
+	"Minions deal 15% increased Damage",
+]
+
+# From 3.6 to 3.12: Minion Damage and Life of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 10% increased maximum Life
+#   Minions deal 15% increased Damage
+
+# From 3.13 to 3.20: Minion Damage and Life of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 10% increased maximum Life
+#   Minions deal 10% increased Damage
+
+[passives.AscendancyNecromancer6]
+# Minion Damage, Aura Effect of the Necromancer. From 3.8 to 3.12.
+effects = [
+	"Minions deal 15% increased Damage",
+	"5% increased effect of Non-Curse Auras from your Skills",
+]
+
+# From 2.6 to 3.7: Minion Damage, Cast Speed of the Necromancer. The game no longer has it: put its effects on another passive.
+#   4% increased Cast Speed
+#   Minions deal 15% increased Damage
+
+[passives.AscendancyNecromancer15]
+# Minion Damage, Cast Speed of the Necromancer. From 3.8 to 3.12.
+effects = [
+	"4% increased Cast Speed",
+	"Minions deal 15% increased Damage",
+]
+
+# From 3.8 to 3.12: Minion Damage, Cast Speed of the Necromancer. The game no longer has it: put its effects on another passive.
+#   4% increased Cast Speed
+#   Minions deal 15% increased Damage
+
+# From 3.13 to 3.20: Minion Damage, Cast Speed of the Necromancer. The game no longer has it: put its effects on another passive.
+#   4% increased Cast Speed
+#   Minions deal 10% increased Damage
+
+# From 2.6 to 3.7: Minion Damage, Cast Speed of the Necromancer. The game no longer has it: put its effects on another passive.
+#   4% increased Cast Speed
+#   Minions deal 15% increased Damage
+
+# From 3.21 to 3.24: Minion Damage, Cast Speed of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 10% increased maximum Life
+#   Minions deal 10% increased Damage
+
+# In 2.6: Minion Damage, Chaos Resistance of the Necromancer. The game no longer has it: put its effects on another passive.
+#   +6% to Chaos Resistance
+#   Minions deal 15% increased Damage
+
+[passives.AscendancyNecromancer5]
+# Minion Damage, Mana of the Necromancer. From 3.8 to 3.12.
+effects = [
+	"8% increased maximum Mana",
+	"Minions deal 15% increased Damage",
+]
+
+# From 3.6 to 3.7: Minion Damage, Skill Duration of the Necromancer. The game no longer has it: put its effects on another passive.
+#   10% increased Skill Effect Duration
+#   Minions deal 15% increased Damage
+
+# From 2.6 to 3.12: Minion Damage, Skill Duration of the Necromancer. The game no longer has it: put its effects on another passive.
+#   10% increased Skill Effect Duration
+#   Minions deal 15% increased Damage
+
+# From 3.13 to 3.20: Minion Damage, Skill Duration of the Necromancer. The game no longer has it: put its effects on another passive.
+#   10% increased Skill Effect Duration
+#   Minions deal 10% increased Damage
+
+[passives.mistress_of_sacrifice]
+# Mistress of Sacrifice of the Necromancer. In 2.6.
+effects = [
+	"20% increased Skill Effect Duration",
+	"Your Offering Skills also affect you",
+]
+
+[passives.mistress_of_sacrifice]
+# Mistress of Sacrifice of the Necromancer. From 3.6 to 3.7.
+effects = [
+	"Your Offering Skills also affect you",
+	"Your Offerings have 50% reduced Effect on you",
+	"20% increased Skill Effect Duration",
+	"40% increased Damage if you have consumed a corpse Recently",
+	# Not in the game now: "2% increased Attack and Cast Speed for each corpse consumed Recently"
+]
+
+[passives.mistress_of_sacrifice]
+# Mistress of Sacrifice of the Necromancer. From 3.8 to 3.11.
+effects = [
+	"Your Offering Skills also affect you",
+	"Your Offerings have 25% reduced Effect on you",
+	"30% increased Skill Effect Duration",
+	"30% increased Minion Duration",
+]
+
+[passives.mistress_of_sacrifice]
+# Mistress of Sacrifice of the Necromancer. In 3.12.
+effects = [
+	"Your Offering Skills also affect you",
+	"Your Offerings have 50% reduced Effect on you",
+	"30% increased Skill Effect Duration",
+	"30% increased Minion Duration",
+]
+
+# From 3.6 to 3.7: Puppet Master of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions have 20% increased Movement Speed
+#   30% increased Minion Duration
+#   Minions have 12% increased Attack and Cast Speed if you or your Minions have Killed Recently
+#   30% increased Minion Damage if you've used a Minion Skill Recently
+
+# From 2.6 to 3.7: Soul Weaver of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Spectres have 100% increased maximum Life
+#   Spectres have 100% increased Damage
+
+# In 2.6: Spirit Eater of the Necromancer. The game no longer has it: put its effects on another passive.
+#   Minions deal 30% increased Damage
+#   Desecrate creates 2 additional Corpses
+#   40% increased Damage if you have consumed a corpse recently
+#   2% increased Attack and Cast Speed for each corpse consumed recently
+
+[passives.unnatural_strength]
+# Unnatural Strength of the Necromancer. From 3.8 to 3.18.
+effects = [
+	"+2 to Level of all Minion Skill Gems",
+]

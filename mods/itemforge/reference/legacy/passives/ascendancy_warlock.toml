@@ -1,0 +1,18 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.blood_hunt]
+# Blood Hunt of the Warlock. In 3.23.
+effects = [
+	"Grants Level 20 Ravenous Skill",
+]
+
+[passives.foul_pact]
+# Foul Pact of the Warlock. In 3.23.
+effects = [
+	"Enemies Pacified by you take 20% increased Damage",
+	"Minions affected by Affliction have Onslaught",
+	# Not in the game now: "Phantasms from Penance Mark have a 50% chance to grant a Vaal Soul on Death"
+	"Phantasms from Penance Mark grant 50% increased Flask Charges",
+]

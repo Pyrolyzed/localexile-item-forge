@@ -1,0 +1,10 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.unlight_silhouette]
+# Unlight Silhouette of the KingInTheMists. In 3.27.
+effects = [
+	"Skills gain Added Chaos Damage equal to 20% of Life Cost, if Life Cost is not higher than the maximum you could spend",
+	"Skills gain a Base Life Cost equal to 100% of Base Mana Cost",
+]

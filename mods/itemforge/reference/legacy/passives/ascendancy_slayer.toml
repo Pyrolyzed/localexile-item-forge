@@ -1,0 +1,254 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AscendancySlayer13]
+# Attack Damage, Frenzy and Endurance Charge Duration of the Slayer. From 3.7 to 3.12.
+effects = [
+	"10% increased Attack Damage",
+	"10% increased Endurance Charge Duration",
+	"10% increased Frenzy Charge Duration",
+]
+
+[passives.AscendancySlayer4]
+# Attack Damage, Life Leech of the Slayer. From 3.7 to 3.12.
+effects = [
+	"10% increased Attack Damage",
+	"0.2% of Attack Damage Leeched as Life",
+]
+
+[passives.AscendancySlayer5]
+# Attack Damage, Life Leech of the Slayer. From 3.7 to 3.12.
+effects = [
+	"10% increased Attack Damage",
+	"0.2% of Attack Damage Leeched as Life",
+]
+
+[passives.bane_of_legends]
+# Bane of Legends of the Slayer. From 2.6 to 3.6.
+effects = [
+	"Gain Onslaught for 20 seconds when you Kill a Rare or Unique Enemy",
+	"Kill Enemies that have 20% or lower Life when Hit by your Skills",
+]
+
+[passives.bane_of_legends]
+# Bane of Legends of the Slayer. In 3.7.
+effects = [
+	"Kill Enemies that have 20% or lower Life when Hit by your Skills",
+	"Gain 20% increased Attack Speed for 20 seconds when you Kill a Rare or Unique Enemy",
+	"Gain 20% increased Movement Speed for 20 seconds when you Kill an Enemy",
+]
+
+[passives.bane_of_legends]
+# Bane of Legends of the Slayer. From 3.8 to 3.14.
+effects = [
+	"Kill Enemies that have 20% or lower Life when Hit by your Skills",
+	"Gain 10% increased Attack Speed for 20 seconds when you Kill a Rare or Unique Enemy",
+	"Gain 10% increased Movement Speed for 20 seconds when you Kill an Enemy",
+]
+
+[passives.brutal_fervour]
+# Brutal Fervour of the Slayer. In 2.6.
+effects = [
+	# Not in the game now: "+10% of maximum Life per second to maximum Life Leech rate"
+	# Not in the game now: "100% increased Life Leeched per second"
+	"Cannot be Stunned while Leeching",
+	"You are Immune to Bleeding while Leeching",
+]
+
+[passives.brutal_fervour]
+# Brutal Fervour of the Slayer. In 3.6.
+effects = [
+	"100% increased total Recovery per second from Life Leech",
+	"30% increased Damage while Leeching",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+]
+
+[passives.brutal_fervour]
+# Brutal Fervour of the Slayer. From 3.7 to 3.12.
+effects = [
+	"15% increased Attack Speed while Leeching",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+	"50% increased Attack Damage while Leeching",
+	"6% reduced Damage taken while Leeching",
+]
+
+[passives.brutal_fervour]
+# Brutal Fervour of the Slayer. From 3.13 to 3.14.
+effects = [
+	"100% increased Maximum Recovery per Life Leech",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+	"10% reduced Damage taken while Leeching",
+]
+
+[passives.endless_hunger]
+# Endless Hunger of the Slayer. In 2.6.
+effects = [
+	"20% of Overkill Damage is Leeched as Life",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+]
+
+[passives.endless_hunger]
+# Endless Hunger of the Slayer. In 3.6.
+effects = [
+	"20% of Overkill Damage is Leeched as Life",
+	"You are Immune to Bleeding while Leeching",
+]
+
+[passives.endless_hunger]
+# Endless Hunger of the Slayer. From 3.7 to 3.8.
+effects = [
+	"20% of Overkill Damage is Leeched as Life",
+	"Cannot be Stunned while Leeching",
+	"You are Immune to Bleeding while Leeching",
+]
+
+[passives.endless_hunger]
+# Endless Hunger of the Slayer. From 3.9 to 3.12.
+effects = [
+	"20% of Overkill Damage is Leeched as Life",
+	"Cannot be Stunned while Leeching",
+	"You are Unaffected by Bleeding while Leeching",
+]
+
+[passives.headsman]
+# Headsman of the Slayer. In 2.6.
+effects = [
+	"50% reduced Reflected Physical Damage taken",
+	"20% more Damage if you've Killed Recently",
+	# Not in the game now: "15% increased Area of Effect of Area Skills if you've Killed Recently"
+]
+
+[passives.headsman]
+# Headsman of the Slayer. In 3.6.
+effects = [
+	"20% more Damage if you've Killed Recently",
+	"20% increased Area of Effect if you've Killed Recently",
+	"Cannot take Reflected Physical Damage",
+]
+
+[passives.headsman]
+# Headsman of the Slayer. From 3.7 to 3.12.
+effects = [
+	"10% more Damage if you've Killed Recently",
+	"Cannot take Reflected Physical Damage",
+	# Not in the game now: "20% more Damage against Unique Enemies"
+]
+
+[passives.headsman]
+# Headsman of the Slayer. From 3.13 to 3.14.
+effects = [
+	"10% more Damage if you've Killed Recently",
+	"Cannot take Reflected Physical Damage",
+	"20% more Damage with Hits and Ailments against Unique Enemies",
+]
+
+# In 2.6: Impact of the Slayer. These can't be written as an edit.
+#   Single-target Melee attacks deal Splash Damage to surrounding targets
+#   50% less Damage to surrounding targets
+#   20% increased Area of Effect of Area Skills
+
+[passives.impact]
+# Impact of the Slayer. In 3.6.
+effects = [
+	# Not in the game now: "Single-target Melee attacks deal Splash Damage to surrounding targets"
+	"20% increased Area of Effect",
+]
+
+[passives.impact]
+# Impact of the Slayer. From 3.7 to 3.9.
+effects = [
+	# Not in the game now: "50% increased Global Accuracy Rating"
+	# Not in the game now: "+2 to Melee Weapon and Unarmed Attack range"
+	"5% increased Area of Effect per Enemy killed recently, up to 50%",
+	"Deal up to 15% more Melee Damage to Enemies, based on proximity",
+]
+
+[passives.impact]
+# Impact of the Slayer. From 3.10 to 3.12.
+effects = [
+	# Not in the game now: "50% increased Global Accuracy Rating"
+	# Not in the game now: "+2 to Melee Strike Range"
+	"5% increased Area of Effect per Enemy killed recently, up to 50%",
+	"Deal up to 15% more Melee Damage to Enemies, based on proximity",
+]
+
+[passives.impact]
+# Impact of the Slayer. From 3.13 to 3.21.
+effects = [
+	# Not in the game now: "50% increased Global Accuracy Rating"
+	# Not in the game now: "+4 to Melee Strike Range"
+	"5% increased Area of Effect per Enemy killed recently, up to 50%",
+	"Deal up to 15% more Melee Damage to Enemies, based on proximity",
+]
+
+[passives.impact]
+# Impact of the Slayer. From 3.22 to 3.28.
+effects = [
+	# Not in the game now: "50% increased Global Accuracy Rating"
+	"+0.4 metres to Melee Strike Range",
+	"5% increased Area of Effect per Enemy killed recently, up to 50%",
+	"Deal up to 15% more Melee Damage to Enemies, based on proximity",
+]
+
+[passives.masterful_form]
+# Masterful Form of the Slayer. From 3.7 to 3.12.
+effects = [
+	"50% increased Endurance Charge Duration",
+	"50% increased Frenzy Charge Duration",
+	"Your Maximum Endurance Charges is equal to your Maximum Frenzy Charges",
+]
+
+[passives.overwhelm]
+# Overwhelm of the Slayer. In 2.6.
+effects = [
+	"Your Damaging Hits always Stun Enemies that are on Full Life",
+	"100% increased Stun Duration against Enemies that are on Full Life",
+	"100% increased Stun Duration against Enemies that are on Low Life",
+	"20% chance to double Stun Duration",
+]
+
+[passives.overwhelm]
+# Overwhelm of the Slayer. In 3.6.
+effects = [
+	"100% increased Stun Duration on Enemies",
+	"Cannot be Stunned",
+	"Your Damaging Hits always Stun Enemies that are on Full Life",
+	"20% chance to double Stun Duration",
+]
+
+[passives.overwhelm]
+# Overwhelm of the Slayer. From 3.8 to 3.12.
+effects = [
+	"Base Critical Strike Chance for Attacks with Weapons is 7.5%",
+	"+10% to Critical Strike Multiplier per Nearby Enemy, up to +100%",
+	# Not in the game now: "Nearby enemies have -30% to Critical Strike Multiplier"
+]
+
+# In 2.6: Two Handed Damage, Area of Effect of the Slayer. The game no longer has it: put its effects on another passive.
+#   10% increased Area of Effect of Area Skills
+#   14% increased Damage with Two Handed Weapons
+
+# In 3.6: Two Handed Damage, Area of Effect of the Slayer. The game no longer has it: put its effects on another passive.
+#   10% increased Area of Effect
+#   14% increased Damage with Two Handed Weapons
+
+# From 2.6 to 3.6: Two Handed Damage, Attack Speed of the Slayer. The game no longer has it: put its effects on another passive.
+#   5% increased Attack Speed
+#   14% increased Damage with Two Handed Weapons
+
+# From 2.6 to 3.6: Two Handed Damage, Attack Speed of the Slayer. The game no longer has it: put its effects on another passive.
+#   5% increased Attack Speed
+#   14% increased Damage with Two Handed Weapons
+
+# From 2.6 to 3.6: Two Handed Damage, Life Leech of the Slayer. The game no longer has it: put its effects on another passive.
+#   0.2% of Attack Damage Leeched as Life
+#   14% increased Damage with Two Handed Weapons
+
+# From 2.6 to 3.6: Two Handed Damage, Life Leech of the Slayer. The game no longer has it: put its effects on another passive.
+#   0.2% of Attack Damage Leeched as Life
+#   14% increased Damage with Two Handed Weapons
+
+# From 2.6 to 3.6: Two Handed Damage, Reduced Enemy Stun Threshold of the Slayer. The game no longer has it: put its effects on another passive.
+#   5% reduced Enemy Stun Threshold
+#   14% increased Damage with Two Handed Weapons

@@ -1,0 +1,235 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.asphyxias_wrath]
+# Before 3.0.0.
+base = "Two-Point Arrow Quiver"
+mods = [
+	"(8-12)% increased Attack Speed",
+	"+(30-40)% to Cold Resistance",
+	"(30-40)% increased Chill Duration on Enemies",
+	"Gain 20% of Physical Damage as Extra Cold Damage",
+	"(7-10)% chance to Freeze",
+	"40% reduced Area of Effect of Hex Skills",
+	"Hexes Transfer to all Enemies within 3 metres when Hexed Enemy dies",
+]
+
+[uniques.asphyxias_wrath]
+# Before 3.17.0.
+base = "Two-Point Arrow Quiver"
+mods = [
+	"Grants Level 5 Frostbite Skill",
+	"(8-12)% increased Attack Speed",
+	"+(30-40)% to Cold Resistance",
+	"(30-40)% increased Chill Duration on Enemies",
+	"Gain 20% of Physical Damage as Extra Cold Damage",
+	"(7-10)% chance to Freeze",
+	"Hexes Transfer to all Enemies within 3 metres when Hexed Enemy dies",
+]
+
+[uniques.blackgleam]
+# Before 1.2.0.
+base = "Cured Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+20 to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"(30-50)% of Physical Damage Converted to Fire Damage",
+]
+
+[uniques.blackgleam]
+# Before 2.0.0.
+base = "Fire Arrow Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+(80-100) to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"(30-50)% of Physical Damage Converted to Fire Damage",
+]
+
+[uniques.blackgleam]
+# Before 3.17.0.
+base = "Fire Arrow Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+(80-100) to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"50% of Physical Damage Converted to Fire Damage",
+	"5 to 10 Added Fire Damage with Bow Attacks",
+]
+
+[uniques.the_signal_fire]
+# Before 1.2.0.
+base = "Cured Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+20 to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"(30-50)% of Physical Damage Converted to Fire Damage",
+	"Gain (25-35)% of Physical Attack Damage as Extra Fire Damage",
+]
+
+[uniques.the_signal_fire]
+# Before 2.0.0.
+base = "Fire Arrow Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+(80-100) to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"(30-50)% of Physical Damage Converted to Fire Damage",
+	"Gain (25-35)% of Physical Attack Damage as Extra Fire Damage",
+]
+
+[uniques.the_signal_fire]
+# Before 3.17.0.
+base = "Fire Arrow Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+(80-100) to Evasion Rating",
+	"+(10-30) to maximum Mana",
+	"50% of Physical Damage Converted to Fire Damage",
+	"5 to 10 Added Fire Damage with Bow Attacks",
+	"Gain (25-35)% of Physical Attack Damage as Extra Fire Damage",
+]
+
+[uniques.craghead]
+# Before 3.17.0.
+mods = [
+	"(20-25)% reduced Enemy Stun Threshold",
+	"25% reduced Projectile Speed",
+	"(60-80)% increased Stun Duration on Enemies",
+	"6 to 10 Added Physical Damage with Bow Attacks",
+]
+
+[uniques.hyrris_bite]
+# Before 2.6.0.
+mods = [
+	"+(15-25) to Strength",
+	"+(35-45) to Dexterity",
+	"+(15-25) to Intelligence",
+	"(7-10)% increased Attack Speed",
+	"Gain (2-3) Life per Enemy Hit with Attacks",
+	"10% increased Area of Effect",
+]
+
+[uniques.maloneys_nightfall]
+# Before 2.6.0.
+base = "Blunt Arrow Quiver"
+mods = [
+	"(8-10)% increased Attack Speed",
+	"+(50-70) to maximum Life",
+	"+(12-16)% to Chaos Resistance",
+	"(5-7) to (8-10) Added Physical Damage with Bow Attacks",
+	"10% chance to create a Smoke Cloud when Hit",
+	"(20-40)% increased Damage with Hits and Ailments against Blinded Enemies",
+]
+
+[uniques.maloneys_nightfall]
+# Before 3.17.0.
+base = "Blunt Arrow Quiver"
+mods = [
+	"10% increased Attack Speed",
+	"+(50-70) to maximum Life",
+	"+(12-16)% to Chaos Resistance",
+	"(8-10) to (14-16) Added Physical Damage with Bow Attacks",
+	"25% chance to create a Smoke Cloud when Hit",
+	"(40-60)% increased Damage with Hits and Ailments against Blinded Enemies",
+]
+
+[uniques.rearguard]
+# Before 3.17.0.
+base = "Broadhead Arrow Quiver"
+mods = [
+	"(20-24)% Chance to Block Attack Damage",
+	"(12-15)% Chance to Block Spell Damage",
+	"+(400-450) to Armour",
+	"(20-30)% increased Projectile Speed",
+	"50% increased Stun and Block Recovery",
+	"(15-20)% increased Projectile Damage",
+]
+
+[uniques.rigwalds_quills]
+# Before 3.14.0.
+mods = [
+	"-10% to Fire Resistance",
+	"+(20-30)% to Lightning Resistance",
+	"Gain 7 Life per Enemy Hit with Attacks",
+	"20% reduced Projectile Speed",
+	"(30-50)% increased Projectile Damage",
+	# Not in the game now: "Projectiles Fork"
+]
+
+[uniques.saemus_gift]
+# Before 3.17.0.
+base = "Spike-Point Arrow Quiver"
+mods = [
+	"+(30-40) to Dexterity",
+	"(8-12)% increased Cast Speed",
+	"+(30-60) to maximum Life",
+	"+(20-40)% to Lightning Resistance",
+	"20% chance to Avoid being Stunned",
+	"1% increased Lightning Damage per 10 Intelligence",
+]
+
+[uniques.scorpions_call]
+# Before 3.17.0.
+base = "Broadhead Arrow Quiver"
+mods = [
+	"+(20-40) to Dexterity",
+	"Regenerate (150-200) Life per Second while in Blood Stance",
+	"(40-60)% increased Projectile Damage while in Blood Stance",
+	"+(700-1000) to Evasion Rating while in Sand Stance",
+	"(20-30)% increased Area of Effect while in Sand Stance",
+	"(25-30)% increased Attack Speed if you've changed Stance Recently",
+]
+
+[uniques.soul_strike]
+# Before 2.5.0.
+mods = [
+	"+30 to Dexterity",
+	"Adds (13-18) to (26-32) Chaos Damage to Attacks",
+	"(8-12)% increased Attack Speed",
+	"+(100-120) to maximum Energy Shield",
+	"150% faster start of Energy Shield Recharge",
+	"40% reduced Energy Shield Recharge Rate",
+]
+
+[uniques.voidfletcher]
+# Before 3.5.0.
+base = "Penetrating Arrow Quiver"
+mods = [
+	"Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill",
+	"Adds (30-40) to (80-100) Cold Damage to Attacks",
+	"+(80-120) to maximum Energy Shield",
+	"+(20-30)% to Cold Resistance",
+	"Gain (20-40) Mana per Enemy Killed",
+	"30% increased Projectile Speed",
+	"5 Maximum Void Charges\nGain a Void Charge every second",
+]
+
+[uniques.voidfletcher]
+# Before 3.17.0.
+base = "Penetrating Arrow Quiver"
+mods = [
+	"Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill",
+	"Adds (30-40) to (80-100) Cold Damage to Attacks",
+	"+(80-120) to maximum Energy Shield",
+	"+(20-30)% to Cold Resistance",
+	"Gain (20-40) Mana per Enemy Killed",
+	"30% increased Projectile Speed",
+	"5 Maximum Void Charges\nGain a Void Charge every 0.5 seconds",
+]
+
+[uniques.voidfletcher]
+# Before 3.29.0.
+base = "Primal Arrow Quiver"
+mods = [
+	"Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill",
+	"Adds (30-40) to (80-100) Cold Damage to Attacks",
+	"+(80-120) to maximum Energy Shield",
+	"+(20-30)% to Cold Resistance",
+	"Gain (20-40) Mana per Enemy Killed",
+	"30% increased Projectile Speed",
+	"5 Maximum Void Charges\nGain a Void Charge every 0.5 seconds",
+]

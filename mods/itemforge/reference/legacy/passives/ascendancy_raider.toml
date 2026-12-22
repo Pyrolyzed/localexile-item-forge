@@ -1,0 +1,287 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 2.6: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Onslaught Effect
+#   20% increased Attack Damage during Onslaught
+#   25% more chance to Evade Melee Attacks during Onslaught
+#   15% more chance to Evade Projectile Attacks during Onslaught
+
+# From 3.6 to 3.7: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Onslaught Effect
+#   20% increased Attack Damage during Onslaught
+#   25% more chance to Evade Melee Attacks during Onslaught
+#   25% more chance to Evade Projectile Attacks during Onslaught
+
+# From 3.8 to 3.12: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Onslaught Effect
+#   30% increased Attack Damage during Onslaught
+#   30% more chance to Evade Melee Attacks during Onslaught
+#   30% more chance to Evade Projectile Attacks during Onslaught
+
+# From 3.13 to 3.15: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Onslaught Effect
+#   35% more chance to Evade Melee Attacks during Onslaught
+#   35% more chance to Evade Projectile Attacks during Onslaught
+
+# From 3.16 to 3.19: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Onslaught Effect
+#   10% more chance to Evade Attacks during Onslaught
+
+# From 3.20 to 3.24: Avatar of the Chase of the Raider. The game no longer has it: put its effects on another passive.
+#   100% increased Effect of Onslaught on you
+#   10% more chance to Evade Attacks during Onslaught
+
+# From 2.6 to 3.7: Avatar of the Slaughter of the Raider. The game no longer has it: put its effects on another passive.
+#   2% increased Movement Speed per Frenzy Charge
+#   3% increased Attack Speed per Frenzy Charge
+#   3% increased Attack Damage per Frenzy Charge
+#   +1 to Maximum Frenzy Charges
+
+# From 3.8 to 3.12: Avatar of the Slaughter of the Raider. The game no longer has it: put its effects on another passive.
+#   8% increased Evasion Rating per Frenzy Charge
+#   3% increased Movement Speed per Frenzy Charge
+#   3% increased Attack Speed per Frenzy Charge
+#   8% increased Attack Damage per Frenzy Charge
+
+# From 3.13 to 3.24: Avatar of the Slaughter of the Raider. The game no longer has it: put its effects on another passive.
+#   10% increased Evasion Rating per Frenzy Charge
+#   4% increased Movement Speed per Frenzy Charge
+#   4% increased Attack Speed per Frenzy Charge
+#   10% increased Attack Damage per Frenzy Charge
+
+# In 2.6: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   40% increased Elemental Damage
+#   20% increased Movement Speed while Phasing
+#   Immune to Elemental Status Ailments while Phasing
+#   10% chance to Dodge Spell Damage while Phasing
+
+# From 3.6 to 3.7: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   40% increased Elemental Damage
+#   10% increased Movement Speed while Phasing
+#   Immune to Elemental Ailments while Phasing
+#   10% chance to Dodge Spell Hits while Phasing
+
+# In 3.8: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   10% increased Movement Speed while Phasing
+#   Immune to Elemental Ailments while Phasing
+#   10% chance to Dodge Spell Hits while Phasing
+#   Nearby Enemies have Fire, Cold and Lighting Exposure while you have Phasing, applying -15% to those Resistances
+#   Nearby Enemies have 15% less Accuracy Rating while you have Phasing
+
+# From 3.9 to 3.12: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   10% increased Movement Speed while Phasing
+#   Immune to Elemental Ailments while Phasing
+#   10% chance to Dodge Spell Hits while Phasing
+#   Nearby Enemies have Fire, Cold and Lightning Exposure while you have Phasing, applying -15% to those Resistances
+#   Nearby Enemies have 15% less Accuracy Rating while you have Phasing
+
+# From 3.13 to 3.14: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   Immune to Elemental Ailments while Phasing
+#   Nearby Enemies have Fire, Cold and Lightning Exposure while you have Phasing, applying -20% to those Resistances
+#   Nearby Enemies have 20% less Accuracy Rating while you have Phasing
+
+# In 3.15: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   50% chance to Avoid Elemental Ailments while Phasing
+#   Nearby Enemies have Fire, Cold and Lightning Exposure while you have Phasing, applying -20% to those Resistances
+#   Nearby Enemies have 20% less Accuracy Rating while you have Phasing
+
+# From 3.16 to 3.24: Avatar of the Veil of the Raider. The game no longer has it: put its effects on another passive.
+#   50% chance to Avoid Elemental Ailments while Phasing
+#   Nearby Enemies have Fire, Cold and Lightning Exposure while you have Phasing, applying -20% to those Resistances
+
+[passives.avatar_of_the_wilds]
+# Avatar of the Wilds of the Raider. From 3.25 to 3.27.
+effects = [
+	"Grants Level 20 Unbound Avatar Skill",
+	"Gain 1 Unbound Fury when you inflict an Elemental Ailment with a Hit on an Enemy, no more than once every 0.2 seconds for each type of Ailment\nCannot gain Unbound Fury while Unbound",
+	"Your Hits always inflict Freeze, Shock and Ignite while Unbound",
+	"80% more Elemental Damage while Unbound",
+]
+
+# From 3.15 to 3.24: Evasion, Elemental Damage of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   10% increased Elemental Damage
+
+# From 3.15 to 3.24: Evasion, Elemental Damage of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   10% increased Elemental Damage
+
+# From 2.6 to 3.7: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   18% increased Frenzy Charge Duration
+
+# From 3.8 to 3.12: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   20% increased Frenzy Charge Duration
+
+# From 3.13 to 3.24: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Frenzy Charge Duration
+
+# From 2.6 to 3.7: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   18% increased Frenzy Charge Duration
+
+# From 3.8 to 3.12: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   20% increased Frenzy Charge Duration
+
+# From 3.13 to 3.24: Evasion, Frenzy Charge Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Frenzy Charge Duration
+
+# In 2.6: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   4% increased Movement Speed
+
+# From 3.8 to 3.14: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   4% increased Movement Speed
+
+# From 3.6 to 3.7: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   3% increased Movement Speed
+
+# In 2.6: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   4% increased Movement Speed
+
+# From 3.8 to 3.14: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   4% increased Movement Speed
+
+# From 3.6 to 3.7: Evasion, Movement Speed of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   3% increased Movement Speed
+
+# From 2.6 to 3.7: Evasion, Onslaught Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   20% increased Onslaught duration
+
+# From 3.8 to 3.12: Evasion, Onslaught Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Onslaught Effect
+
+# From 2.6 to 3.7: Evasion, Onslaught Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   20% increased Onslaught duration
+
+# From 3.8 to 3.12: Evasion, Onslaught Duration of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Onslaught Effect
+
+# From 3.13 to 3.19: Evasion, Onslaught Effect of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Onslaught Effect
+
+# From 3.20 to 3.24: Evasion, Onslaught Effect of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Effect of Onslaught on you
+
+# From 3.13 to 3.19: Evasion, Onslaught Effect of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Onslaught Effect
+
+# From 3.20 to 3.24: Evasion, Onslaught Effect of the Raider. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating
+#   15% increased Effect of Onslaught on you
+
+[passives.AscendancySpecialEldritch5]
+# Fury of Nature of the Raider. From 3.19 to 3.26.
+effects = [
+	# Not in the game now: "Non-Damaging Elemental Ailments you inflict spread to nearby enemies in a radius of 20"
+	"Non-Damaging Elemental Ailments you inflict have 100% more Effect",
+]
+
+[passives.AscendancyRaider8]
+# Lesson of the Seasons of the Raider. From 3.25 to 3.26.
+effects = [
+	# Not in the game now: "-15 Fire, Cold and Lightning Damage taken from Spell Hits per Bark"
+	"Prevent +2% of Suppressed Spell Damage per Bark below maximum",
+	"Lose 1 Bark when Hit by Enemy Spell Damage",
+]
+
+[passives.AscendancyRaider8]
+# Lesson of the Seasons of the Raider. In 3.27.
+effects = [
+	# Not in the game now: "-15 Fire, Cold and Lightning Damage taken from Spell Hits per Bark"
+	"Prevent +3% of Suppressed Spell Damage per Bark below maximum",
+	"Lose 1 Bark when Hit by Enemy Spell Damage",
+]
+
+# In 2.6: Quartz Infusion of the Raider. The game no longer has it: put its effects on another passive.
+#   6% chance to Dodge Attacks
+#   You have Phasing while at maximum Frenzy Charges
+#   You have Phasing while you have Onslaught
+#   Gain Phasing for 3 seconds on Kill
+
+# From 3.6 to 3.7: Quartz Infusion of the Raider. The game no longer has it: put its effects on another passive.
+#   6% chance to Dodge Attack Hits
+#   You have Phasing while at maximum Frenzy Charges
+#   You have Phasing during Onslaught
+#   Gain Phasing for 4 seconds on Kill
+
+# From 3.8 to 3.12: Quartz Infusion of the Raider. The game no longer has it: put its effects on another passive.
+#   40% increased Elemental Damage
+#   10% chance to Dodge Attack Hits
+#   You have Phasing while at maximum Frenzy Charges
+#   You have Phasing during Onslaught
+#   Gain Phasing for 4 seconds on Kill
+
+# From 3.13 to 3.15: Quartz Infusion of the Raider. The game no longer has it: put its effects on another passive.
+#   15% chance to Dodge Attack Hits
+#   15% chance to Dodge Spell Hits
+#   Phasing
+
+# From 3.16 to 3.24: Quartz Infusion of the Raider. The game no longer has it: put its effects on another passive.
+#   +40% chance to Suppress Spell Damage
+#   Phasing
+
+# In 2.6: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   20% increased Attack Damage
+#   Gain Onslaught for 3 seconds on Kill
+
+# From 3.6 to 3.7: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   20% increased Attack Damage
+#   10% chance to gain Onslaught for 10 Seconds when you Hit a Rare
+#   or Unique Enemy
+#   Gain Onslaught for 10 seconds on Kill
+
+# From 3.8 to 3.9: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   20% increased Attack Damage
+#   +5% chance to Evade Attacks
+#   10% chance to gain Onslaught for 10 Seconds when you Hit a Rare
+#   or Unique Enemy
+#   Gain Onslaught for 10 seconds on Kill
+
+# From 3.10 to 3.12: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   20% increased Attack Damage
+#   +5% chance to Evade Attack Hits
+#   10% chance to gain Onslaught for 10 Seconds when you Hit a Rare
+#   or Unique Enemy
+#   Gain Onslaught for 10 seconds on Kill
+
+# From 3.13 to 3.14: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   50% increased Onslaught Effect
+#   Onslaught
+
+# From 3.15 to 3.24: Rapid Assault of the Raider. The game no longer has it: put its effects on another passive.
+#   Onslaught
+
+# From 2.6 to 3.7: Way of the Poacher of the Raider. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   20% chance to gain a Frenzy Charge on Kill
+#   20% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+
+# From 3.8 to 3.12: Way of the Poacher of the Raider. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Speed
+#   20% chance to gain a Frenzy Charge on Kill
+#   20% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+#   +1 to Maximum Frenzy Charges
+
+# From 3.13 to 3.24: Way of the Poacher of the Raider. The game no longer has it: put its effects on another passive.
+#   20% chance to gain a Frenzy Charge on Kill
+#   20% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+#   +1 to Maximum Frenzy Charges

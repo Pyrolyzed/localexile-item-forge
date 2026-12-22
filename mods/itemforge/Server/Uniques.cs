@@ -23,6 +23,9 @@ public sealed class Uniques
     static readonly HashSet<string> MadeInCode = new(StringComparer.Ordinal) { "Impossible Escape", "That Which Was Taken" };
 
     readonly ItemCatalog _items;
+    // As the game has them: what this mod changes about modifiers and base items comes after, and doesn't show in the reference.
+    readonly Dictionary<string, ModCatalog.Mod> _mods = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, string[]> _implicits = new(StringComparer.OrdinalIgnoreCase);
     readonly ModText _text;
     readonly UniqueCatalog _catalog;
     readonly Dictionary<string, List<ModCatalog.Mod>> _byStat = new(StringComparer.Ordinal);
@@ -44,6 +47,9 @@ public sealed class Uniques
     public Uniques(ItemCatalog items, UniqueCatalog catalog, IReadOnlyList<UniqueCatalog.Definition> stock, ModText text)
     {
         (_items, _catalog, _text) = (items, catalog, text);
+        foreach (var mod in items.Mods.All) _mods.TryAdd(mod.Id, mod);
+        foreach (var definition in stock)
+            if (items.Find(definition.BaseTypeId)?.Implicits is { } own) _implicits[definition.BaseTypeId] = [.. own.Select(m => m.Id)];
         foreach (var mod in items.Mods.All)
             foreach (string stat in mod.Stats.Select(s => s.Name).Distinct(StringComparer.Ordinal))
             {
@@ -81,6 +87,17 @@ public sealed class Uniques
         Stock = keys;
     }
 
+    /// <summary>The ids of the modifiers a unique can have, its implicits aside.</summary>
+    public static IEnumerable<string> ModifiersOf(UniqueCatalog.Definition definition) => definition.Mods
+        .Concat(definition.Variants?.SelectMany(v => v.Mods) ?? []).Concat(definition.RollGroups?.SelectMany(g => g.Options) ?? []);
+
+    /// <summary>Every modifier of a unique with the unique's name.</summary>
+    public IEnumerable<(string Mod, string On)> ModifiersOn() =>
+        Stock.Values.SelectMany(d => ModifiersOf(d).Concat(d.Implicits ?? []).Select(m => (m, d.Name)));
+
+    /// <summary>A modifier's row in the game's table.</summary>
+    public int? RowOf(string mod) => _mods.GetValueOrDefault(mod)?.Row;
+
     /// <summary>"Kaom's Heart" as kaoms_heart.</summary>
     public static string Snake(string name)
     {
@@ -105,6 +122,31 @@ public sealed class Uniques
 
     // ---- Writing ----
 
+    readonly Dictionary<UniqueCatalog.Definition, (ItemCatalog.BaseType? Type, Item? Made, int Level)> _asInGame = [];
+
+    /// <summary>Notes what <see cref="Write()"/> needs of the live catalogs, while nothing in them is changed.</summary>
+    public void Remember()
+    {
+        foreach (var definition in Stock.Values) _asInGame[definition] = Live(definition);
+    }
+
+    (ItemCatalog.BaseType? Type, Item? Made, int Level) Live(UniqueCatalog.Definition definition)
+    {
+        var type = _items.Find(definition.BaseTypeId);
+        var made = Make(definition);
+        return (type, made, made is null || type is null ? 0 : ItemModStats.LevelRequirement(made, type.DropLevel, _items.Mods));
+    }
+
+    /// <summary>The unique without the ranges of its own that <paramref name="changed"/> gives its modifiers other ones for, or
+    /// null when it has none: those would hide the changed ones.</summary>
+    /// <param name="stock">The game's one: ranges that differ from its were asked for and stay.</param>
+    public UniqueCatalog.Definition? WithoutRanges(UniqueCatalog.Definition definition, UniqueCatalog.Definition stock, IReadOnlyDictionary<int, Dictionary<string, object>> changed)
+    {
+        if (definition.Ranges is not { Length: > 0 } ranges) return null;
+        var left = ranges.Where(r => !(stock.Ranges?.Contains(r) == true && RowOf(r.Mod) is { } row && changed.TryGetValue(row, out var cells) && cells.ContainsKey($"Stat{r.Stat + 1}Min"))).ToArray();
+        return left.Length == ranges.Length ? null : definition with { Ranges = left };
+    }
+
     /// <summary>The reference files: name (by item class) and text.</summary>
     public Dictionary<string, string> Write()
     {
@@ -123,14 +165,13 @@ public sealed class Uniques
     public string Write(string key, UniqueCatalog.Definition definition)
     {
         var text = new StringBuilder($"[uniques.{key}]\n");
-        var type = _items.Find(definition.BaseTypeId);
-        var made = Make(definition);
+        var (type, made, level) = _asInGame.TryGetValue(definition, out var noted) ? noted : Live(definition);
         if (type is null || made is null) text.Append("# The server can't make this one, so it can't be edited.\n");
         text.Append($"title = {TomlReader.Quote(definition.CustomName ?? definition.Name)}\n");
         text.Append($"base = {TomlReader.Quote(type is null ? definition.BaseTypeId : BaseName(type))}\n");
         text.Append($"item_level = {definition.ItemLevel}\n");
         if (made is not null && type is not null && definition.Variants is null && definition.RollGroups is null)
-            text.Append($"level_requirement = {ItemModStats.LevelRequirement(made, type.DropLevel, _items.Mods)}\n");
+            text.Append($"level_requirement = {level}\n");
         if (definition.Influences != ItemInfluence.None)
             text.Append($"influence = [{string.Join(", ", definition.Influences.ToString().Split(", ").Select(i => $"\"{i}\""))}]\n");
         var tags = new List<string>();
@@ -164,11 +205,11 @@ public sealed class Uniques
         {
             if (StockFoulborn(definition) is not { Count: > 0 } pairs) return;
             var originals = Originals(definition, pairs);
-            var swaps = pairs.Select(p => _items.Mods.ById(p.Foulborn)).OfType<ModCatalog.Mod>().Distinct().ToList();
+            var swaps = pairs.Select(p => _mods.GetValueOrDefault(p.Foulborn)).OfType<ModCatalog.Mod>().Distinct().ToList();
             text.Append("foulborn = [\n");
             foreach (var (original, foulborn) in pairs)
             {
-                if (_items.Mods.ById(original) is not { } from || _items.Mods.ById(foulborn) is not { } to) continue;
+                if (_mods.GetValueOrDefault(original) is not { } from || _mods.GetValueOrDefault(foulborn) is not { } to) continue;
                 string words = string.Join("\n", _text.Word(originals[from])), swap = string.Join("\n", _text.Word(Ranges(to, null, false)));
                 bool unclear = originals.Any(o => o.Key != from && ModText.Same(Worded(o.Value), ModText.Read(words)));
                 bool unclearSwap = swaps.Any(o => o != to && ModText.Same(Worded(Ranges(o, null, false)), ModText.Read(swap)));
@@ -200,7 +241,7 @@ public sealed class Uniques
         string id = ids[at];
         bool fractured = ReferenceEquals(ids, definition.Mods) && at < definition.Fractured;
         int weight = weights is not null && at < weights.Length ? weights[at] : 1;
-        string Words(string mod) => _items.Mods.ById(mod) is { } row ? string.Join("\n", _text.Word(Ranges(row, definition, isImplicit))) : "";
+        string Words(string mod) => _mods.GetValueOrDefault(mod) is { } row ? string.Join("\n", _text.Word(Ranges(row, definition, isImplicit))) : "";
         string words = Words(id);
         bool alone = words.Length > 0 && !fractured && type is not null;
         if (alone)
@@ -225,14 +266,14 @@ public sealed class Uniques
     /// isn't on it stands for the one with the same stats.</summary>
     Dictionary<ModCatalog.Mod, List<StatRange>> Originals(UniqueCatalog.Definition definition, IEnumerable<(string Original, string Foulborn)> pairs)
     {
-        var listed = definition.Mods.Select(_items.Mods.ById).OfType<ModCatalog.Mod>().ToList();
-        return pairs.Select(p => _items.Mods.ById(p.Original)).OfType<ModCatalog.Mod>().Distinct().ToDictionary(m => m, m =>
+        var listed = definition.Mods.Select(id => _mods.GetValueOrDefault(id)).OfType<ModCatalog.Mod>().ToList();
+        return pairs.Select(p => _mods.GetValueOrDefault(p.Original)).OfType<ModCatalog.Mod>().Distinct().ToDictionary(m => m, m =>
             Ranges(listed.Contains(m) ? m : listed.FirstOrDefault(l => SameStats(l, m)) ?? m, definition, false));
     }
 
     static bool SameStats(ModCatalog.Mod a, ModCatalog.Mod b) => a.Stats.Count > 0 && a.Stats.Select(s => s.Name).SequenceEqual(b.Stats.Select(s => s.Name));
 
-    static List<StatRange> Ranges(ModCatalog.Mod mod, UniqueCatalog.Definition? definition, bool isImplicit) =>
+    internal static List<StatRange> Ranges(ModCatalog.Mod mod, UniqueCatalog.Definition? definition, bool isImplicit) =>
         [.. mod.Stats.Select((s, i) =>
         {
             var (min, max) = !mod.RangeOverridden(i) && definition?.Ranges?.FirstOrDefault(r => r.Mod == mod.Id && r.Stat == i
@@ -240,11 +281,11 @@ public sealed class Uniques
             return new StatRange(s.Name, min, max);
         })];
 
-    ModText.Line Worded(IReadOnlyList<StatRange> ranges) => ModText.Read(string.Join(' ', _text.Word(ranges)));
+    ModText.Line Worded(IReadOnlyList<StatRange> ranges) => _text.Worded(ranges);
 
     // ---- Reading ----
 
-    sealed record Wanted(string? Words, string? Id, bool Hidden, bool Fractured, int Line, int Weight = 1);
+    internal sealed record Wanted(string? Words, string? Id, bool Hidden, bool Fractured, int Line, int Weight = 1);
     sealed record Chosen(ModCatalog.Mod Mod, List<StatRange> Ranges, Wanted From);
 
     /// <summary>The unique an entry describes: the stock one with what the entry says changed. Every mistake goes to
@@ -419,11 +460,11 @@ public sealed class Uniques
                 throw new ForgeError("foulborn needs a list: [ { replaces = \"...\", with = \"...\" }, ]", v.Line);
             var pairs = StockFoulborn(stock);
             var originals = Originals(stock, pairs);
-            var swaps = pairs.Select(p => _items.Mods.ById(p.Foulborn)).OfType<ModCatalog.Mod>().Distinct().ToList();
+            var swaps = pairs.Select(p => _mods.GetValueOrDefault(p.Foulborn)).OfType<ModCatalog.Mod>().Distinct().ToList();
             var current = hasMods ? mods.Where(m => !m.From.Hidden).Select(m => (m.Mod, m.Ranges)).ToList()
-                : [.. stock.Mods.Select(_items.Mods.ById).OfType<ModCatalog.Mod>().Select(m => (Mod: m, Ranges: Ranges(m, stock, false)))];
+                : [.. stock.Mods.Select(id => _mods.GetValueOrDefault(id)).OfType<ModCatalog.Mod>().Select(m => (Mod: m, Ranges: Ranges(m, stock, false)))];
             var drawn = (hasPools ? pools.Select(p => p.Group) : stock.RollGroups ?? []).Where(g => g.Section == ModSection.Explicit)
-                .SelectMany(g => g.Options).Distinct().Select(_items.Mods.ById).OfType<ModCatalog.Mod>()
+                .SelectMany(g => g.Options).Distinct().Select(id => _mods.GetValueOrDefault(id)).OfType<ModCatalog.Mod>()
                 .Select(m => (Mod: m, Ranges: rolled.FirstOrDefault(r => r.Mod.Mod == m && !r.Implicit).Mod?.Ranges ?? Ranges(m, stock, false)));
             var candidates = originals.Select(o => (Mod: o.Key, Ranges: o.Value)).Concat(current).Concat(drawn).ToList();
             var result = new List<(string, string)>();
@@ -439,7 +480,7 @@ public sealed class Uniques
                 }
                 catch (ForgeError e) { errors.Add(e); }
             // The game lists a few pairs whose modifiers it doesn't have.
-            bool same = result.SequenceEqual(pairs.Where(p => _items.Mods.ById(p.Original) is not null && _items.Mods.ById(p.Foulborn) is not null))
+            bool same = result.SequenceEqual(pairs.Where(p => _mods.GetValueOrDefault(p.Original) is not null && _mods.GetValueOrDefault(p.Foulborn) is not null))
                 && rolled.Where(r => swaps.Contains(r.Mod.Mod)).All(r => r.Mod.Ranges.SequenceEqual(Ranges(r.Mod.Mod, null, false)));
             if (same) return;
             if (!ServerHooks.Patched) throw new ForgeError($"changing foulborn {ServerHooks.Missing}", v.Line);
@@ -472,7 +513,7 @@ public sealed class Uniques
             (wantedSockets, socketsLine) = (count, at);
             void Add(string stat, int value, string wrong)
             {
-                if (_items.Mods.All.FirstOrDefault(m => m.Stats.Count == 1 && m.Stats[0].Name.Equals(stat, StringComparison.OrdinalIgnoreCase)
+                if (_mods.Values.FirstOrDefault(m => m.Stats.Count == 1 && m.Stats[0].Name.Equals(stat, StringComparison.OrdinalIgnoreCase)
                     && m.RangeAt(0) == (value, value)) is { } mod) extra.Add((mod, ModSection.Hidden, at));
                 else errors.Add(new(wrong, at));
             }
@@ -570,14 +611,14 @@ public sealed class Uniques
     static string Unknown(string name) => name.ToLowerInvariant() switch
     {
         "links" => "is not supported: linked = true links every socket the base can have",
-        "str_requirement" or "dex_requirement" or "int_requirement" => "is not supported: the client takes attribute requirements from the base type",
+        "str_requirement" or "dex_requirement" or "int_requirement" => "belongs to its base: change it for every item of that base with [bases.its_base]",
         "radius" => "is not supported: a jewel's radius is one of its modifiers",
         "item_model" => "is not supported: the 3D model comes with item_art",
         "flavour_text" => "is spelled flavor_text here",
         _ => "is not something a unique has" + Near(name, Fields),
     };
 
-    static List<Wanted> WantedList(TomlValue value, string name)
+    internal static List<Wanted> WantedList(TomlValue value, string name)
     {
         var result = new List<Wanted>();
         if (value.Value is string single && single.Equals("none", StringComparison.OrdinalIgnoreCase)) return result;
@@ -586,7 +627,7 @@ public sealed class Uniques
         return result;
     }
 
-    static Wanted OneWanted(TomlValue item, string name)
+    internal static Wanted OneWanted(TomlValue item, string name)
     {
         switch (item.Value)
         {
@@ -614,8 +655,8 @@ public sealed class Uniques
 
     List<Chosen> Read(List<Wanted> wanted, UniqueCatalog.Definition stock, ItemCatalog.BaseType type, bool isImplicit, List<ForgeError> errors)
     {
-        var own = (isImplicit ? stock.Implicits ?? _items.Find(stock.BaseTypeId)?.Implicits?.Select(m => m.Id) ?? [] : stock.Mods)
-            .Select(_items.Mods.ById).OfType<ModCatalog.Mod>().ToList();
+        var own = (isImplicit ? stock.Implicits ?? _implicits.GetValueOrDefault(stock.BaseTypeId) ?? [] : stock.Mods)
+            .Select(id => _mods.GetValueOrDefault(id)).OfType<ModCatalog.Mod>().ToList();
         var used = new HashSet<string>(StringComparer.Ordinal);
         // Modifiers written as the game has them are taken first, so an edited line can't take another line's modifier.
         var result = new Chosen?[wanted.Count];
@@ -639,14 +680,14 @@ public sealed class Uniques
         if (wanted.Id is { } id)
         {
             if (unchangedOnly && own.All(m => m.Id != id)) return null;
-            if (_items.Mods.ById(id) is not { } named)
+            if (_mods.GetValueOrDefault(id) is not { } named)
             {
                 // The game lists a few modifiers the client's data lacks; the server skips them too.
                 throw new ForgeError($"there is no modifier with the id \"{id}\"", wanted.Line);
             }
             var ranges = Ranges(named, stock, isImplicit);
             if (wanted.Words is null) return new(named, ranges, wanted);
-            if (Fit(ranges, wanted.Words) is { } fitted) return new(named, fitted, wanted);
+            if (_text.Fit(ranges, wanted.Words) is { } fitted) return new(named, fitted, wanted);
             throw new ForgeError($"{id} can't read \"{OneLine(wanted.Words)}\"; it is \"{string.Join(" / ", _text.Word(ranges))}\"", wanted.Line);
         }
         var read = ModText.Read(wanted.Words!);
@@ -655,13 +696,13 @@ public sealed class Uniques
             if (ModText.Same(Worded(ranges), read)) return new(mod, ranges, wanted);
         if (unchangedOnly) return null;
         foreach (var (mod, ranges) in free)
-            if (Fit(ranges, wanted.Words!) is { } fitted) return new(mod, fitted, wanted);
+            if (_text.Fit(ranges, wanted.Words!) is { } fitted) return new(mod, fitted, wanted);
 
         // Any other modifier of the game (or of another mod) with the stats the words mean; its other stats are put at 0.
         bool local = type.Components.Contains("Weapon") || type.Components.Contains("Armour");
         (ModCatalog.Mod Mod, List<StatRange> Ranges)? best = null;
         (int, int, int, int, long, int) bestScore = default;
-        foreach (var reading in Readings(wanted.Words!, null))
+        foreach (var reading in _text.Readings(wanted.Words!, null))
         {
             var needed = reading.Where(r => r is not { Min: 0, Max: 0 }).ToList();
             if (needed.Count == 0 || needed.Any(r => !_byStat.ContainsKey(r.Stat))) continue;
@@ -689,46 +730,12 @@ public sealed class Uniques
         throw new ForgeError($"no modifier in the game reads \"{OneLine(wanted.Words!)}\"{Suggest(read)}", wanted.Line);
     }
 
-    static string OneLine(string text) => text.Replace("\r", "").Trim().Replace("\n", " / ");
-
-    /// <summary>A modifier's ranges with the words' numbers, or null when it can't read so.</summary>
-    List<StatRange>? Fit(List<StatRange> stock, string words)
-    {
-        var line = ModText.Read(words);
-        if (ModText.Same(Worded(stock), line)) return stock;
-        foreach (var reading in Readings(words, stat => stock.FirstOrDefault(s => s.Stat == stat) is { Stat: not null } s ? s : null))
-        {
-            if (!reading.Where(r => r is not { Min: 0, Max: 0 }).All(r => stock.Any(s => s.Stat == r.Stat))) continue;
-            var ranges = stock.Select(s => reading.FirstOrDefault(r => r.Stat == s.Stat) is { Stat: not null } r ? r : s).ToList();
-            if (ModText.Same(Worded(ranges), line)) return ranges;
-        }
-        return null;
-    }
+    internal static string OneLine(string text) => text.Replace("\r", "").Trim().Replace("\n", " / ");
 
     /// <summary>A modifier's other stats: 0 for one the item would show, its own value for one nothing describes (a
     /// hidden part of how it works).</summary>
     List<StatRange> Carried(ModCatalog.Mod mod, List<StatRange> reading) => [.. Ranges(mod, null, false).Select(s =>
         reading.FirstOrDefault(r => r.Stat == s.Stat) is { Stat: not null } r ? r : _text.Described(s.Stat) ? new(s.Stat, 0, 0) : s)];
-
-    /// <summary>Every way to read the words: each description takes one line or a few, and their stats are put together.</summary>
-    IEnumerable<List<StatRange>> Readings(string words, Func<string, StatRange?>? stock)
-    {
-        string[] lines = [.. words.Replace("\r", "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0)];
-        int left = 500;
-        return From(0);
-
-        IEnumerable<List<StatRange>> From(int at)
-        {
-            if (at == lines.Length) { yield return []; yield break; }
-            for (int take = 1; take <= Math.Min(ModText.LongestDescription, lines.Length - at); take++)
-                foreach (var first in _text.Parse(ModText.Read(string.Join(' ', lines, at, take)), stock))
-                    foreach (var rest in From(at + take))
-                    {
-                        if (left-- <= 0) yield break;
-                        if (!rest.Any(r => first.Any(f => f.Stat == r.Stat))) yield return [.. first, .. rest];
-                    }
-        }
-    }
 
     Dictionary<string, string>? _wordings;
 
@@ -737,7 +744,7 @@ public sealed class Uniques
         if (_wordings is null)
         {
             _wordings = new(StringComparer.Ordinal);
-            foreach (var mod in _items.Mods.All.Where(m => m.Domain is 1 or 2 or 10 or 11 && m.GenerationType is 1 or 2 or 3 or 5 or 10))
+            foreach (var mod in _mods.Values.Where(m => m.Domain is 1 or 2 or 10 or 11 && m.GenerationType is 1 or 2 or 3 or 5 or 10))
                 foreach (string words in _text.Word(Ranges(mod, null, false))) _wordings.TryAdd(ModText.Read(words).Key, words);
         }
         return Nearest(line.Key, _wordings.Keys) is { } key ? $" (did you mean \"{_wordings[key]}\"?)" : "";
@@ -761,7 +768,7 @@ public sealed class Uniques
 
     internal static string Text(TomlValue v, string name) => v.Value as string ?? throw new ForgeError($"{name} needs text in quotes", v.Line);
     static bool Flag(TomlValue v, string name) => v.Value as bool? ?? throw new ForgeError($"{name} is true or false", v.Line);
-    static int Whole(TomlValue v, string name, int min, int max) => v.Value is long n && n >= min && n <= max ? (int)n
+    internal static int Whole(TomlValue v, string name, int min, int max) => v.Value is long n && n >= min && n <= max ? (int)n
         : throw new ForgeError($"{name} is a whole number from {min} to {max}", v.Line);
 
     internal static IEnumerable<(string Name, int Line)> Words(TomlValue v, string name) => v.Value switch

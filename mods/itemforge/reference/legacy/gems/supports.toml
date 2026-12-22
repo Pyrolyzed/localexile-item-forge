@@ -1,0 +1,1306 @@
+# How gems were in past versions, from the data of Path of Building since 3.9 (see README.txt here). A list has a number for
+# each level. Only what differs from the game now is written, so an entry brings back those numbers and keeps the rest.
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[gems.added_chaos_damage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills have 170 to 255 added Chaos Damage
+stats = {
+	"global_minimum_added_chaos_damage" = [17, 21, 24, 27, 31, 35, 39, 44, 50, 56, 63, 70, 79, 88, 99, 110, 123, 137, 153, 170, 190, 211, 234, 260, 289, 321, 356, 395, 438, 485, 510, 537, 565, 595, 626, 658, 692, 728, 766, 805],
+	"global_maximum_added_chaos_damage" = [26, 32, 36, 41, 46, 52, 59, 67, 75, 84, 94, 106, 118, 132, 148, 165, 185, 206, 229, 255, 284, 316, 352, 391, 434, 482, 534, 592, 657, 728, 766, 806, 848, 892, 938, 987, 1038, 1092, 1149, 1208],
+}
+
+[gems.added_chaos_damage_support]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills have 170 to 255 added Chaos Damage
+stats = {
+	"global_minimum_added_chaos_damage" = [17, 21, 24, 27, 31, 35, 39, 44, 50, 56, 63, 70, 79, 88, 99, 110, 123, 137, 153, 170, 190, 211, 234, 260, 289, 321, 356, 395, 438, 485, 510, 537, 565, 595, 626, 658, 692, 728, 766, 805],
+	"global_maximum_added_chaos_damage" = [26, 32, 36, 41, 46, 52, 59, 67, 75, 84, 94, 106, 118, 132, 148, 165, 185, 206, 229, 255, 284, 316, 352, 391, 434, 482, 534, 592, 657, 728, 766, 806, 848, 892, 938, 987, 1038, 1092, 1149, 1208],
+}
+
+[gems.added_cold_damage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills have 169 to 254 added Cold Damage
+stats = {
+	"global_minimum_added_cold_damage" = [4, 5, 6, 8, 11, 14, 18, 23, 29, 35, 41, 49, 57, 67, 79, 92, 108, 125, 146, 169, 187, 206, 227, 250, 276, 304, 334, 367, 404, 444, 465, 487, 511, 535, 561, 587, 615, 644, 675, 707],
+	"global_maximum_added_cold_damage" = [6, 7, 9, 12, 16, 21, 27, 35, 44, 52, 62, 73, 86, 101, 118, 138, 161, 188, 219, 254, 280, 309, 341, 376, 414, 455, 501, 551, 606, 666, 698, 731, 766, 803, 841, 881, 923, 967, 1012, 1060],
+}
+
+[gems.added_cold_damage_support]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills have 169 to 254 added Cold Damage
+stats = {
+	"global_minimum_added_cold_damage" = [4, 5, 6, 8, 11, 14, 18, 23, 29, 35, 41, 49, 57, 67, 79, 92, 108, 125, 146, 169, 187, 206, 227, 250, 276, 304, 334, 367, 404, 444, 465, 487, 511, 535, 561, 587, 615, 644, 675, 707],
+	"global_maximum_added_cold_damage" = [6, 7, 9, 12, 16, 21, 27, 35, 44, 52, 62, 73, 86, 101, 118, 138, 161, 188, 219, 254, 280, 309, 341, 376, 414, 455, 501, 551, 606, 666, 698, 731, 766, 803, 841, 881, 923, 967, 1012, 1060],
+}
+
+[gems.added_fire_damage_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills gain 44% of Physical Damage as Extra Fire Damage
+stats = {
+	"physical_damage_%_to_add_as_fire" = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59],
+}
+
+[gems.added_lightning_damage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills have 21 to 402 added Lightning Damage
+stats = {
+	"global_minimum_added_lightning_damage" = [0, 1, 1, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 10, 11, 13, 16, 18, 21, 23, 26, 29, 32, 35, 38, 42, 47, 52, 57, 60, 63, 66, 69, 72, 76, 79, 83, 87, 92],
+	"global_maximum_added_lightning_damage" = [8, 10, 13, 18, 24, 31, 41, 52, 67, 80, 95, 112, 133, 156, 184, 216, 253, 295, 345, 402, 445, 492, 543, 600, 663, 731, 807, 889, 980, 1080, 1133, 1189, 1248, 1309, 1373, 1440, 1510, 1584, 1661, 1742],
+}
+
+[gems.added_lightning_damage_support]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills have 21 to 402 added Lightning Damage
+stats = {
+	"global_minimum_added_lightning_damage" = [0, 1, 1, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 10, 11, 13, 16, 18, 21, 23, 26, 29, 32, 35, 38, 42, 47, 52, 57, 60, 63, 66, 69, 72, 76, 79, 83, 87, 92],
+	"global_maximum_added_lightning_damage" = [8, 10, 13, 18, 24, 31, 41, 52, 67, 80, 95, 112, 133, 156, 184, 216, 253, 295, 345, 402, 445, 492, 543, 600, 663, 731, 807, 889, 980, 1080, 1133, 1189, 1248, 1309, 1373, 1440, 1510, 1584, 1661, 1742],
+}
+
+[gems.arcane_surge_support]
+# From 3.9 to 3.14.
+# At level 20: Arcane Surge grants 19% increased Cast Speed
+# At level 20: Arcane Surge grants 0% increased Mana Regeneration rate
+# At level 20: Supported Skills deal 19% more Spell Damage while you have Arcane Surge
+stats = {
+	"support_arcane_surge_cast_speed_+%" = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27],
+	"support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge" = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29],
+}
+# It also had: support_arcane_surge_spell_damage_+%_final = 10 to 20, support_arcane_surge_mana_regeneration_rate_per_minute_% = 30 to 60
+# It did not have: support_arcane_surge_mana_regeneration_rate_+%
+
+[gems.arcane_surge_support]
+# From 3.15 to 3.20.
+# At level 20: Arcane Surge grants 58% increased Mana Regeneration rate
+# At level 20: Supported Skills deal 19% more Spell Damage while you have Arcane Surge
+stats = {
+	"support_arcane_surge_mana_regeneration_rate_+%" = [30, 31, 33, 34, 36, 37, 39, 40, 42, 43, 45, 46, 48, 49, 51, 52, 54, 55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 70, 72, 73, 74, 75, 75, 76, 77, 78, 78, 79, 80, 81],
+	"support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge" = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29],
+}
+# It also had: support_arcane_surge_spell_damage_+%_final = 10 to 20
+# It did not have: support_arcane_surge_cast_speed_+%
+
+[gems.arcane_surge_support]
+# From 3.21 to 3.25.
+# At level 20: Arcane Surge grants 20% increased Cast Speed
+# At level 20: Arcane Surge grants 58% increased Mana Regeneration rate
+# At level 20: Supported Skills deal 25% more Spell Damage while you have Arcane Surge
+stats = {
+	"support_arcane_surge_cast_speed_+%" = [10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27, 27, 27],
+	"support_arcane_surge_mana_regeneration_rate_+%" = [30, 31, 33, 34, 36, 37, 39, 40, 42, 43, 45, 46, 48, 49, 51, 52, 54, 55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 70, 72, 73, 74, 75, 75, 76, 77, 78, 78, 79, 80, 81],
+	"support_arcane_surge_spell_damage_+%_final_while_you_have_arcane_surge" = [10, 10, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 19, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 28, 29, 30, 31, 31, 32, 33, 34, 35, 35, 36, 37, 38, 38, 39, 40],
+}
+
+[gems.arcanist_brand_second]
+# From 3.11 to 3.15.
+# At level 20: Supported Skills deal 46% less Damage
+stats = {
+	"support_brand_damage_+%_final" = [-55, -55, -54, -54, -53, -53, -52, -52, -51, -51, -50, -50, -49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -41, -40, -40, -40, -40, -39, -39, -39, -39, -38],
+}
+# It also had: trigger_brand_support_hit_ailment_damage_+%_final_vs_branded_enemy = 40 to 59
+# It did not have: trigger_brand_support_hit_damage_+%_final_vs_branded_enemy
+
+[gems.arcanist_brand_second]
+# In 3.16.
+# At level 20: Supported Skills deal 46% less Damage
+stats = {
+	"support_brand_damage_+%_final" = [-55, -55, -54, -54, -53, -53, -52, -52, -51, -51, -50, -50, -49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -41, -40, -40, -40, -40, -39, -39, -39, -39, -38],
+}
+
+[gems.archmage_support]
+# In 3.10.
+# At level 20: Supported Skills gain Base Mana Cost equal to 6% of Unreserved Maximum Mana
+stats = {
+	"manaweave_cost_equals_%_unreserved_mana" = 6,
+}
+# At 20% quality: Supported Skills have 10% increased Mana Cost
+quality_stats = { "base_mana_cost_-%" = -10, "spell_damage_+%" = 0 }
+# It also had: global_minimum_added_lightning_damage = 1 to 7, global_maximum_added_lightning_damage = 15 to 134, manaweave_added_lightning_damage_%_cost_if_payable = 70 to 127
+# It did not have: archmage_gain_lightning_damage_%_of_max_unreserved_mana
+
+[gems.archmage_support]
+# From 3.11 to 3.14.
+# At level 20: Supported Skills gain Base Mana Cost equal to 6% of Unreserved Maximum Mana
+stats = {
+	"manaweave_cost_equals_%_unreserved_mana" = 6,
+}
+# At 20% quality: Supported Skills have 10% increased Mana Cost
+quality_stats = { "base_mana_cost_-%" = -10, "spell_damage_+%" = 0 }
+# It also had: global_minimum_added_lightning_damage = 1 to 7, global_maximum_added_lightning_damage = 15 to 134, manaweave_added_lightning_damage_%_cost_if_payable = 70 to 108
+# It did not have: archmage_gain_lightning_damage_%_of_max_unreserved_mana
+
+[gems.archmage_support]
+# From 3.15 to 3.23.
+# At 20% quality: Supported Skills have 10% increased Mana Cost
+quality_stats = { "base_mana_cost_-%" = -10, "spell_damage_+%" = 0 }
+# It also had: global_minimum_added_lightning_damage = 1 to 7, global_maximum_added_lightning_damage = 15 to 134, manaweave_added_lightning_damage_%_cost_if_payable = 75
+# It did not have: archmage_gain_lightning_damage_%_of_max_unreserved_mana
+
+[gems.archmage_support]
+# From 3.24 to 3.25.
+# At level 20: Supported Skills gain Added Lightning Damage equal to 19% of Unreserved Maximum Mana
+stats = {
+	"archmage_gain_lightning_damage_%_of_max_unreserved_mana" = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27],
+}
+
+[gems.archmage_support]
+# From 3.26 to 3.28.
+# At level 20: Supported Skills gain Added Lightning Damage equal to 16% of Unreserved Maximum Mana
+stats = {
+	"archmage_gain_lightning_damage_%_of_max_unreserved_mana" = [10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 21, 21, 21],
+}
+
+[gems.arrow_nova_support]
+# In 3.9.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 26% less Projectile Damage
+stats = {
+	"support_rain_projectile_damage_+%_final" = [-40, -39, -39, -38, -37, -36, -36, -35, -34, -33, -33, -32, -31, -30, -30, -29, -28, -27, -27, -26, -25, -25, -24, -23, -22, -22, -21, -20, -19, -19, -18, -17, -16, -16, -15, -14, -13, -13, -12, -11],
+}
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "projectile_damage_+%" = 0 }
+# It did not have: skill_is_rain_skill
+
+[gems.arrow_nova_support]
+# From 3.10 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 26% less Projectile Damage
+stats = {
+	"support_rain_projectile_damage_+%_final" = [-40, -39, -39, -38, -37, -36, -36, -35, -34, -33, -33, -32, -31, -30, -30, -29, -28, -27, -27, -26, -25, -25, -24, -23, -22, -22, -21, -20, -19, -19, -18, -17, -16, -16, -15, -14, -13, -13, -12, -11],
+}
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "projectile_damage_+%" = 0 }
+
+[gems.arrow_nova_support]
+# From 3.15 to 3.18.
+# At level 20: Supported Skills deal 26% less Projectile Damage
+stats = {
+	"support_rain_projectile_damage_+%_final" = [-40, -39, -39, -38, -37, -36, -36, -35, -34, -33, -33, -32, -31, -30, -30, -29, -28, -27, -27, -26, -25, -25, -24, -23, -22, -22, -21, -20, -19, -19, -18, -17, -16, -16, -15, -14, -13, -13, -12, -11],
+}
+
+[gems.awakened_cast_on_critical_strike_support_second]
+# From 3.9 to 3.14.
+# At level 5: Supported Skills deal 42% more Spell Damage
+stats = {
+	"support_cast_on_crit_spell_damage_+%_final" = [40, 41, 41, 42, 42, 43, 43, 43, 43, 44, 44, 44, 44, 45, 45, 45, 45, 46, 46, 46],
+}
+# It also had: base_cooldown_speed_+% = 10 to 22
+# It did not have: base_spell_cooldown_speed_+%
+
+[gems.awakened_cast_on_critical_strike_support_second]
+# In 3.15.
+# At level 5: Supported Skills deal 32% more Spell Damage
+stats = {
+	"support_cast_on_crit_spell_damage_+%_final" = [30, 31, 31, 32, 32, 33, 33, 33, 33, 34, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36],
+}
+# It also had: base_cooldown_speed_+% = 10 to 22
+# It did not have: base_spell_cooldown_speed_+%
+
+[gems.awakened_cast_on_critical_strike_support_second]
+# In 3.16.
+# At level 5: Supported Skills deal 32% more Spell Damage
+stats = {
+	"support_cast_on_crit_spell_damage_+%_final" = [30, 31, 31, 32, 32, 33, 33, 33, 33, 34, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36],
+}
+
+[gems.awakened_cast_while_channelling_support_second]
+# From 3.9 to 3.14.
+# At level 5: Supported Triggered Spells deal 12% more Damage
+stats = {
+	"support_cast_while_channelling_triggered_skill_damage_+%_final" = [10, 11, 11, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16],
+}
+
+[gems.awakened_hextouch_support_second]
+# From 3.13 to 3.14.
+# At level 5: Hexes applied by Supported Curse Skills have 14% chance to affect Hexproof Enemies
+stats = {
+	"chance_to_ignore_hexproof_%" = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24],
+}
+# At 20% quality: 10% increased Effect of Supported Curses
+# At 20% quality: Hexes applied by Supported Curse Skills have 10% chance to affect Hexproof Enemies
+quality_stats = { "curse_effect_+%" = 10, "chance_to_ignore_hexproof_%" = 10, "base_curse_duration_+%" = 0 }
+# It also had: number_of_additional_curses_allowed = 0 to 1
+# It did not have: hextouch_support_curse_duration_+%_final, supported_curse_skill_gem_level_+, support_hextouch_curse_effect_+%_final
+
+[gems.awakened_hextouch_support_second]
+# In 3.15.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10, "base_curse_duration_+%" = 0 }
+# It also had: base_curse_duration_+% = -10 to -2
+# It did not have: hextouch_support_curse_duration_+%_final, supported_curse_skill_gem_level_+, support_hextouch_curse_effect_+%_final
+
+[gems.awakened_hextouch_support_second]
+# From 3.16 to 3.19.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10, "base_curse_duration_+%" = 0 }
+# It also had: base_curse_duration_+% = -10 to -2
+# It did not have: hextouch_support_curse_duration_+%_final, support_hextouch_curse_effect_+%_final
+
+[gems.awakened_spell_echo_support]
+# In 3.25.
+cost_multiplier = 150
+# At level 5: Supported Skills deal 10% less Damage
+stats = {
+	"support_echo_damage_+%_final" = -10,
+}
+
+[gems.awakened_unleash_support]
+# In 3.25.
+cost_multiplier = 150
+# At level 5: Supported Skills deal 38% less Damage when Reoccurring
+stats = {
+	"support_spell_rapid_fire_repeat_use_damage_+%_final" = [-40, -40, -39, -39, -38, -38, -37, -37, -37, -37, -36, -36, -36, -36, -35, -35, -35, -35, -34, -34],
+}
+
+[gems.ballista_totem_support]
+# From 3.25 to 3.28.
+# At level 20: Supported Skills deal 24% less Damage
+stats = {
+	"support_totem_damage_+%_final" = [-32, -32, -31, -31, -30, -30, -29, -29, -29, -28, -28, -27, -27, -27, -26, -26, -25, -25, -24, -24, -24, -23, -23, -22, -22, -21, -21, -21, -20, -20, -20, -19, -19, -19, -19, -19, -18, -18, -18, -18],
+}
+
+[gems.bane_second]
+# From 3.9 to 3.19.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10 }
+# It did not have: support_bane_curse_effect_+%_final
+
+[gems.bane_second]
+# From 3.20 to 3.22.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10 }
+
+[gems.barrage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 150
+# At level 20: Supported Skills fire 3 additional Projectiles
+# At level 20: Supported Skills deal 62% less Damage
+# At level 20: Supported Skills have 5% more Attack Time per Projectile
+# At level 20: Supported Skills have 5% more Trap and Mine Throwing Time per Projectile
+stats = {
+	"number_of_additional_projectiles" = 3,
+	"support_barrage_damage_+%_final" = [-68, -68, -67, -67, -67, -66, -66, -66, -65, -65, -65, -65, -64, -64, -64, -63, -63, -63, -62, -62, -62, -61, -61, -61, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -57, -57, -57, -56, -56, -56],
+	"support_barrage_attack_time_+%_per_projectile_fired" = 5,
+	"support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired" = 5,
+}
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+quality_stats = { "attack_speed_+%" = 10, "projectile_damage_+%" = 0 }
+
+[gems.barrage_support]
+# From 3.15 to 3.17.
+cost_multiplier = 150
+# At level 20: Supported Skills fire 3 additional Projectiles
+# At level 20: Supported Skills deal 62% less Damage
+# At level 20: Supported Skills have 5% more Attack Time per Projectile
+# At level 20: Supported Skills have 5% more Trap and Mine Throwing Time per Projectile
+stats = {
+	"number_of_additional_projectiles" = 3,
+	"support_barrage_damage_+%_final" = [-68, -68, -67, -67, -67, -66, -66, -66, -65, -65, -65, -65, -64, -64, -64, -63, -63, -63, -62, -62, -62, -61, -61, -61, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -57, -57, -57, -56, -56, -56],
+	"support_barrage_attack_time_+%_per_projectile_fired" = 5,
+	"support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired" = 5,
+}
+
+[gems.barrage_support]
+# From 3.18 to 3.28.
+cost_multiplier = 150
+# At level 20: Supported Skills deal 62% less Damage
+# At level 20: Supported Skills fire 3 additional Projectiles
+# At level 20: Supported Skills have 5% more Attack Time per Projectile
+# At level 20: Supported Skills have 5% more Trap and Mine Throwing Time per Projectile
+stats = {
+	"support_barrage_damage_+%_final" = [-68, -68, -67, -67, -67, -66, -66, -66, -65, -65, -65, -65, -64, -64, -64, -63, -63, -63, -62, -62, -62, -61, -61, -61, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -57, -57, -57, -56, -56, -56],
+	"number_of_additional_projectiles" = 3,
+	"support_barrage_attack_time_+%_per_projectile_fired" = 5,
+	"support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired" = 5,
+}
+
+[gems.behead_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills have +0.2 metres to Melee Strike Range
+quality_stats = { "melee_range_+" = 2, "damage_vs_enemies_on_low_life_+%" = 0 }
+
+[gems.blasphemy_support]
+# From 3.9 to 3.19.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10, "curse_area_of_effect_+%" = 0 }
+# It did not have: support_blasphemy_curse_effect_+%_final
+
+[gems.blastchain_mine_support]
+# From 3.25 to 3.28.
+cost_multiplier = 50
+# At level 20: Supported Skills deal 53% less Damage
+stats = {
+	"support_gem_mine_damage_+%_final" = [-59, -59, -59, -58, -58, -58, -57, -57, -57, -56, -56, -56, -55, -55, -55, -54, -54, -54, -53, -53, -53, -52, -52, -52, -51, -51, -51, -50, -50, -50, -49, -49, -49, -48, -48, -48, -47, -47, -47, -46],
+}
+
+[gems.blind_support]
+# From 3.9 to 3.22.
+# At 20% quality: Supported Skills have 20% increased Blinding duration
+quality_stats = { "blind_duration_+%" = 20, "blind_effect_+%" = 0 }
+
+[gems.bloodlust_support]
+# From 3.9 to 3.14.
+cost_multiplier = 125
+# At level 20: Supported Skills deal 59% more Melee Physical Damage against Bleeding enemies
+stats = {
+	"support_bloodlust_melee_physical_damage_+%_final_vs_bleeding_enemies" = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 69, 70, 70, 71, 71, 72, 72, 73, 73, 74],
+}
+
+[gems.bloodthirst_support]
+# In 3.14.
+cost_multiplier = 130
+# At level 20: Supported Attacks deal 19% more Damage
+stats = {
+	"support_blood_thirst_damage_+%_final" = [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27],
+}
+
+[gems.bonechill_support]
+# From 3.9 to 3.14.
+cost_multiplier = 120
+# At 20% quality: Supported Skills have 20% increased Chill Duration on Enemies
+quality_stats = { "chill_duration_+%" = 20, "cold_damage_+%" = 0 }
+# It also had: support_chills_also_grant_cold_damage_taken_per_minute_+% = 10 to 29, support_chilling_areas_also_grant_cold_damage_taken_per_minute_+% = 10 to 29
+# It did not have: support_bonechill_cold_damage_+%_final
+
+[gems.bonechill_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills have 20% increased Chill Duration on Enemies
+quality_stats = { "chill_duration_+%" = 20, "cold_damage_+%" = 0 }
+
+[gems.brutality_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills deal 59% more Physical Damage
+stats = {
+	"support_brutality_physical_damage_+%_final" = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 69, 70, 70, 71, 71, 72, 72, 73, 73, 74],
+}
+
+[gems.cast_on_critical_strike_support_second]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills deal 39% more Spell Damage
+stats = {
+	"support_cast_on_crit_spell_damage_+%_final" = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54],
+}
+
+[gems.cast_on_critical_strike_support_second]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills deal 29% more Spell Damage
+stats = {
+	"support_cast_on_crit_spell_damage_+%_final" = [20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36, 36, 37],
+}
+
+[gems.cast_on_death_support]
+# From 3.9 to 3.15.
+# At level 20: 304% more Damage while Dead
+stats = {
+	"cast_on_death_damage_+%_final_while_dead" = [0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 472, 480, 488, 496, 504, 512, 520, 528, 536, 544],
+}
+# It did not have: no_cost
+
+[gems.cast_on_death_support]
+# From 3.16 to 3.18.
+# At level 20: 304% more Damage while Dead
+stats = {
+	"cast_on_death_damage_+%_final_while_dead" = [0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 472, 480, 488, 496, 504, 512, 520, 528, 536, 544],
+}
+
+[gems.cast_on_melee_kill_support]
+# From 3.9 to 3.10.
+cost_multiplier = 140
+cooldown = 0.15
+
+[gems.cast_on_melee_kill_support]
+# From 3.11 to 3.15.
+cost_multiplier = 140
+
+[gems.cast_while_channelling_support]
+# From 3.9 to 3.15.
+cost_multiplier = 140
+# At level 20: Trigger a Supported Spell every 0.35 seconds while Channelling Supported Skills
+stats = {
+	"cast_while_channelling_time_ms" = [450, 440, 440, 430, 430, 420, 420, 410, 410, 400, 400, 390, 390, 380, 380, 370, 370, 360, 360, 350, 350, 340, 340, 330, 330, 320, 320, 310, 310, 300, 300, 300, 300, 290, 290, 290, 290, 280, 280, 280],
+}
+
+[gems.cast_while_channelling_support]
+# From 3.16 to 3.28.
+# At level 20: Trigger a Supported Spell every 0.35 seconds while Channelling Supported Skills
+stats = {
+	"cast_while_channelling_time_ms" = [450, 440, 440, 430, 430, 420, 420, 410, 410, 400, 400, 390, 390, 380, 380, 370, 370, 360, 360, 350, 350, 340, 340, 330, 330, 320, 320, 310, 310, 300, 300, 300, 300, 290, 290, 290, 290, 280, 280, 280],
+}
+
+[gems.cast_while_channelling_support_second]
+# From 3.9 to 3.14.
+# At level 20: Supported Triggered Spells deal 9% more Damage
+stats = {
+	"support_cast_while_channelling_triggered_skill_damage_+%_final" = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17],
+}
+
+[gems.cast_while_channelling_support_second]
+# From 3.17 to 3.28.
+# At level 20: Supported Triggered Spells deal 30% less Damage
+stats = {
+	"support_cast_while_channelling_triggered_skill_damage_+%_final" = -30,
+}
+
+[gems.chain_support]
+# From 3.9 to 3.14.
+cost_multiplier = 150
+# At 20% quality: Supported Skills have 20% increased Projectile Speed
+quality_stats = { "base_projectile_speed_+%" = 20, "chaining_range_+%" = 0 }
+
+[gems.chain_support]
+# From 3.15 to 3.27.
+cost_multiplier = 150
+
+[gems.chance_to_bleed_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# It also had: attack_minimum_added_physical_damage_with_weapons = 1 to 44, attack_maximum_added_physical_damage_with_weapons = 2 to 66
+
+[gems.chance_to_bleed_support]
+# From 3.15 to 3.24.
+# At level 20: Supported Attacks deal 19% more Damage with Bleeding
+stats = {
+	"support_chance_to_bleed_bleeding_damage_+%_final" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34],
+}
+# It also had: attack_minimum_added_physical_damage_with_weapons = 1 to 44, attack_maximum_added_physical_damage_with_weapons = 2 to 66
+
+[gems.charged_mines_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills have 10% increased Mine Throwing Speed per Frenzy Charge
+# At level 20: Supported Skills have 25% increased Critical Strike Chance per
+# At level 20: Power Charge when used by Mines
+stats = {
+	"mine_throwing_speed_+%_per_frenzy_charge" = 10,
+	"mine_critical_strike_chance_+%_per_power_charge" = 25,
+}
+
+[gems.charged_mines_support]
+# From 3.15 to 3.28.
+cost_multiplier = 120
+# At level 20: Supported Skills have 10% increased Mine Throwing Speed per Frenzy Charge
+# At level 20: Supported Skills have 25% increased Critical Strike Chance per
+# At level 20: Power Charge when used by Mines
+stats = {
+	"mine_throwing_speed_+%_per_frenzy_charge" = 10,
+	"mine_critical_strike_chance_+%_per_power_charge" = 25,
+}
+
+[gems.cold_penetration_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills Penetrate 37% Cold Resistance
+stats = {
+	"base_reduce_enemy_cold_resistance_%" = [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51, 51, 52],
+}
+
+[gems.cold_to_fire_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# At 20% quality: Supported Skills deal 10% increased Cold Damage
+# At 20% quality: Supported Skills deal 10% increased Fire Damage
+quality_stats = { "fire_damage_+%" = 10 }
+
+[gems.cold_to_fire_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Cold Damage
+# At 20% quality: Supported Skills deal 10% increased Fire Damage
+quality_stats = { "fire_damage_+%" = 10 }
+
+[gems.concentrated_effect_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills deal 54% more Area Damage
+stats = {
+	"support_area_concentrate_area_damage_+%_final" = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 64, 65, 65, 66, 66, 67, 67, 68, 68, 69],
+}
+
+[gems.controlled_destruction_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills deal 44% more Spell Damage
+stats = {
+	"support_controlled_destruction_spell_damage_+%_final" = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59],
+}
+# It also had: critical_strike_chance_+% = -100
+# It did not have: support_controlled_destruction_critical_strike_chance_+%_final
+
+[gems.corrupting_cry_support]
+# From 3.22 to 3.26.
+# At level 20: Corrupted Blood inflicted by Supported Warcries deals 601.5 base Physical Damage per second
+stats = {
+	"support_corrupting_cry_corrupted_blood_base_physical_damage_to_deal_per_minute" = [2752, 3420, 3942, 4536, 5211, 5976, 6843, 7824, 8936, 10193, 11613, 13218, 15030, 17074, 19380, 21979, 24907, 28204, 31915, 36091, 40788, 46069, 52003, 58670, 66158, 74563, 83997, 94582, 106454, 119766, 127015, 134689, 142812, 151412, 160514, 170149, 180345, 191135, 202554, 214637],
+}
+
+[gems.critical_strike_affliction_support]
+# From 3.15 to 3.18.
+# At level 20: Supported Skills have +83% Damage over Time Multiplier for Ailments from Critical Strikes
+stats = {
+	"critical_ailment_dot_multiplier_+" = [55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 70, 71, 73, 74, 76, 77, 79, 80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 99, 100, 100, 101, 102, 103, 103, 104, 105, 106],
+}
+
+[gems.cruelty_support]
+# In 3.14.
+cost_multiplier = 130
+# At level 20: 20% increased Effect of Cruelty granted by Supported Skills
+# At level 20: Supported Skills deal 29% more Damage with Hits
+stats = {
+	"cruelty_effect_+%" = [10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27, 27, 27],
+	"support_cruelty_hit_damage_+%_final" = [20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 35, 35, 35, 36, 36, 36, 36, 37, 37],
+}
+
+[gems.culling_strike_support]
+# From 3.9 to 3.14.
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+# At 20% quality: Supported Skills have 10% increased Cast Speed
+quality_stats = { "attack_speed_+%" = 10, "base_cast_speed_+%" = 10, "recover_%_maximum_life_on_cull" = 0 }
+
+[gems.culling_strike_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Damage
+quality_stats = { "damage_+%" = 10, "recover_%_maximum_life_on_cull" = 0 }
+
+[gems.cursed_ground_support]
+# From 3.20 to 3.22.
+# At 20% quality: Supported Skills have 10% increased Skill Effect Duration
+quality_stats = { "skill_effect_duration_+%" = 10, "curse_area_of_effect_+%" = 0 }
+
+[gems.deadly_ailments_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills deal 64% more Damage with Ailments
+# At level 20: Supported Skills deal 10% less Damage with Hits
+stats = {
+	"support_better_ailments_ailment_damage_+%_final" = [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 74, 75, 75, 76, 76, 77, 77, 78, 78, 79],
+	"support_better_ailments_hit_damage_+%_final" = -10,
+}
+
+[gems.decay_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Supported Skills inflict Decay on Hit, dealing 843 Chaos Damage per second for 8 seconds
+stats = {
+	"deal_chaos_damage_per_second_for_10_seconds_on_hit" = [120, 137, 156, 177, 201, 228, 258, 292, 329, 371, 419, 471, 530, 596, 632, 670, 710, 752, 796, 843, 945, 1059, 1186, 1328, 1485, 1660, 1855, 2073, 2314, 2583, 2728, 2881, 3043, 3213, 3393, 3582, 3781, 3992, 4213, 4447],
+}
+
+[gems.decay_support]
+# From 3.15 to 3.24.
+# At level 20: Supported Skills inflict Decay on Hit, dealing 843 Chaos Damage per second for 8 seconds
+stats = {
+	"deal_chaos_damage_per_second_for_10_seconds_on_hit" = [120, 137, 156, 177, 201, 228, 258, 292, 329, 371, 419, 471, 530, 596, 632, 670, 710, 752, 796, 843, 945, 1059, 1186, 1328, 1485, 1660, 1855, 2073, 2314, 2583, 2728, 2881, 3043, 3213, 3393, 3582, 3781, 3992, 4213, 4447],
+}
+
+[gems.decay_support]
+# In 3.25.
+# At level 20: Supported Skills inflict Decay on Hit, dealing 1034 Chaos Damage per second for 8 seconds
+stats = {
+	"deal_chaos_damage_per_second_for_10_seconds_on_hit" = [163, 185, 209, 236, 266, 300, 337, 378, 425, 476, 533, 596, 667, 745, 787, 831, 878, 927, 979, 1034, 1152, 1282, 1427, 1587, 1764, 1960, 2176, 2416, 2680, 2973, 3130, 3295, 3469, 3652, 3844, 4045, 4257, 4479, 4713, 4959],
+}
+
+[gems.devour_support]
+# In 3.22.
+# At 20% quality: Supported Skills deal 40% increased Damage with Hits against Enemies that are on Low Life
+quality_stats = { "damage_vs_enemies_on_low_life_+%" = 40, "damage_+%_if_you_have_consumed_a_corpse_recently" = 0 }
+
+[gems.efficacy_support]
+# From 3.9 to 3.12.
+# At level 20: Supported Skills have 16% increased Skill Effect Duration
+stats = {
+	"skill_effect_duration_+%" = [10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 21, 21, 21],
+}
+# It also had: support_efficacy_spell_damage_+%_final = 10 to 20
+
+[gems.efficacy_support]
+# From 3.13 to 3.14.
+# At level 20: Supported Skills deal 24% more Damage over Time
+# At level 20: Supported Skills have 16% increased Skill Effect Duration
+stats = {
+	"support_efficacy_damage_over_time_+%_final" = [10, 11, 12, 12, 13, 14, 15, 15, 16, 17, 18, 18, 19, 19, 20, 21, 22, 23, 23, 24, 25, 25, 26, 27, 28, 28, 29, 30, 30, 31, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35],
+	"skill_effect_duration_+%" = [10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 21, 21, 21],
+}
+# It also had: support_efficacy_spell_damage_+%_final = 10 to 20
+
+[gems.elemental_focus_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills deal 49% more Elemental Damage
+stats = {
+	"support_gem_elemental_damage_+%_final" = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 59, 60, 60, 61, 61, 62, 62, 63, 63, 64],
+}
+
+[gems.energy_leech_support]
+# From 3.25 to 3.26.
+# At level 20: Supported Skills deal 14% more Damage while on Full Energy Shield
+stats = {
+	"support_energy_shield_leech_damage_+%_on_full_energy_shield_final" = [10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18],
+}
+# At 20% quality: Supported Skills deal 10% increased Damage while Leeching Energy Shield
+quality_stats = { "damage_+%_while_es_leeching" = 10 }
+# It also had: support_energy_shield_leech_damage_+%_while_leeching_energy_shield_final = 15 to 24
+
+[gems.faster_projectiles_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+# At 20% quality: Supported Skills have 10% increased Cast Speed
+quality_stats = { "attack_speed_+%" = 10, "base_cast_speed_+%" = 10, "base_projectile_speed_+%" = 0 }
+
+[gems.fire_penetration_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills Penetrate 37% Fire Resistance
+stats = {
+	"base_reduce_enemy_fire_resistance_%" = [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51, 51, 52],
+}
+
+[gems.flamewood_support]
+# In 3.22.
+quality_stats = { "dummy_stat_display_nothing" = 10, "totem_life_+%" = 0 }
+
+[gems.focused_channelling_support]
+# In 3.26.
+# At level 20: Supported Skills deal 24% more Damage per second Channelled, up to a maximum of 60%
+stats = {
+	"support_focus_channel_damage_+%_final_per_second_channelling_up_to_60%" = [15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34],
+}
+
+[gems.fortify_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills deal 34% more Melee Damage
+# At level 20: Supported Skills deal 34% more Damage with Ailments caused by Melee Hits
+stats = {
+	"support_fortify_melee_damage_+%_final" = [20, 20, 21, 22, 23, 23, 24, 25, 26, 26, 27, 28, 29, 29, 30, 31, 32, 32, 33, 34, 35, 35, 36, 37, 38, 38, 39, 40, 41, 41, 42, 43, 44, 44, 45, 46, 47, 47, 48, 49],
+	"support_fortify_ailment_damage_+%_final_from_melee_hits" = [20, 20, 21, 22, 23, 23, 24, 25, 26, 26, 27, 28, 29, 29, 30, 31, 32, 32, 33, 34, 35, 35, 36, 37, 38, 38, 39, 40, 41, 41, 42, 43, 44, 44, 45, 46, 47, 47, 48, 49],
+}
+# At 20% quality: Supported Skills deal 10% increased Attack Damage
+quality_stats = { "attack_damage_+%" = 10, "fortify_duration_+%" = 0 }
+# It also had: fortify_duration_+% = 15 to 34
+
+[gems.fortify_support]
+# In 3.15.
+# At 20% quality: Supported Skills deal 10% increased Attack Damage
+quality_stats = { "attack_damage_+%" = 10, "fortify_duration_+%" = 0 }
+# It also had: fortify_duration_+% = 15 to 34
+
+[gems.fortify_support]
+# From 3.16 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Attack Damage
+quality_stats = { "attack_damage_+%" = 10, "fortify_duration_+%" = 0 }
+
+[gems.frigid_bond_support]
+# In 3.22.
+# At level 20: Supported Skills deal 3566.4 Base Cold Damage per second
+# At level 20: Damage and Chill Linger for a Base Duration of +2 seconds
+stats = {
+	"base_cold_damage_to_deal_per_minute" = [21353, 24884, 28951, 33633, 39018, 45207, 52315, 60472, 69829, 80554, 92840, 106907, 123005, 141416, 151588, 162464, 174089, 186514, 199793, 213983, 245344, 281133, 321958, 368511, 421577, 482046, 550925, 629361, 718650, 820263, 876204, 935868, 999498, 1067354, 1139710, 1216860, 1299117, 1386813, 1480301, 1579958],
+	"support_damaging_links_base_duration_ms" = 2000,
+}
+# At 20% quality: 10% increased Effect of Chill inflicted with Supported Skills
+quality_stats = { "chill_effect_+%" = 10, "support_damaging_links_base_duration_ms" = 0 }
+
+[gems.frigid_bond_support]
+# From 3.23 to 3.28.
+# At level 20: Supported Skills deal 3566.4 Base Cold Damage per second
+# At level 20: Damage and Chill Linger for a Base Duration of +2 seconds
+stats = {
+	"base_cold_damage_to_deal_per_minute" = [21353, 24884, 28951, 33633, 39018, 45207, 52315, 60472, 69829, 80554, 92840, 106907, 123005, 141416, 151588, 162464, 174089, 186514, 199793, 213983, 245344, 281133, 321958, 368511, 421577, 482046, 550925, 629361, 718650, 820263, 876204, 935868, 999498, 1067354, 1139710, 1216860, 1299117, 1386813, 1480301, 1579958],
+	"support_damaging_links_base_duration_ms" = 2000,
+}
+
+[gems.greater_multiple_projectiles_support]
+# From 3.9 to 3.14.
+cost_multiplier = 165
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+# At 20% quality: Supported Skills have 10% increased Cast Speed
+quality_stats = { "attack_speed_+%" = 10, "base_cast_speed_+%" = 10, "projectile_damage_+%" = 0 }
+
+[gems.greater_unleash_support]
+# In 3.28.
+# At level 3: Supported Skills deal 31% less Damage when Reoccurring
+stats = {
+	"support_spell_rapid_fire_repeat_use_damage_+%_final" = [-35, -33, -31, -29, -28, -27, -26, -25, -24, -23, -22, -21, -20, -19, -18],
+}
+
+[gems.greater_volley_support]
+# From 3.9 to 3.14.
+cost_multiplier = 165
+
+[gems.hex_bloom_support]
+# From 3.20 to 3.22.
+# At 20% quality: Supported Skills have 10% increased Curse Duration
+quality_stats = { "base_curse_duration_+%" = 10, "hex_transfer_on_death_range_+%" = 0 }
+
+[gems.hextouch_support_second]
+# From 3.13 to 3.19.
+# At 20% quality: 10% increased Effect of Supported Curses
+quality_stats = { "curse_effect_+%" = 10, "base_curse_duration_+%" = 0 }
+# It also had: base_curse_duration_+% = -50 to -12
+# It did not have: hextouch_support_curse_duration_+%_final, support_hextouch_curse_effect_+%_final
+
+[gems.high_impact_mine_support]
+# From 3.25 to 3.28.
+cost_multiplier = 50
+# At level 20: Supported Skills deal 50% less Damage
+stats = {
+	"support_remote_mine_2_damage_+%_final" = [-56, -56, -56, -55, -55, -55, -54, -54, -54, -53, -53, -53, -52, -52, -52, -51, -51, -51, -50, -50, -50, -49, -49, -49, -48, -48, -48, -47, -47, -47, -46, -46, -46, -45, -45, -45, -44, -44, -44, -43],
+}
+
+[gems.ignite_proliferation_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills deal 39% more Damage with Ignite
+stats = {
+	"support_ignite_prolif_ignite_damage_+%_final" = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54],
+}
+
+[gems.impale_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Attacks have 40% chance to Impale Enemies on Hit
+# At level 20: Supported Attacks have 49% increased Impale Effect
+stats = {
+	"attacks_impale_on_hit_%_chance" = 40,
+	"impale_debuff_effect_+%" = [20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 51, 52, 54, 55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 70, 72, 73, 75, 76, 78, 80],
+}
+# It also had: impale_support_physical_damage_+%_final = 5 to 15, impale_phys_reduction_%_penalty = 30
+
+[gems.increased_area_of_effect_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+
+[gems.increased_critical_damage_support]
+# From 3.9 to 3.14.
+# At level 20: Supported Skills have +103% to Critical Strike Multiplier
+stats = {
+	"base_critical_strike_multiplier_+" = [75, 76, 78, 79, 81, 82, 84, 85, 87, 88, 90, 91, 93, 94, 96, 97, 99, 100, 102, 103, 105, 106, 108, 109, 111, 112, 114, 115, 117, 118, 119, 120, 120, 121, 122, 123, 124, 124, 125, 126],
+}
+# At 20% quality: Supported Skills have +15% to Critical Strike Multiplier
+quality_stats = { "base_critical_strike_multiplier_+" = 15 }
+
+[gems.increased_critical_strikes_support]
+# From 3.9 to 3.14.
+cost_multiplier = 115
+# At level 20: Supported Skills have 88% increased Critical Strike Chance
+# At level 20: Supported Skills have +1.9% to Critical Strike Chance
+stats = {
+	"critical_strike_chance_+%" = [50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118],
+	"additional_base_critical_strike_chance" = [100, 100, 110, 110, 120, 120, 130, 130, 140, 140, 150, 150, 160, 160, 170, 170, 180, 180, 190, 190, 200, 200, 210, 210, 220, 220, 230, 230, 240, 240, 240, 250, 250, 250, 250, 260, 260, 260, 260, 270],
+}
+
+[gems.infernal_legion_support]
+# From 3.25 to 3.28.
+# At level 20: Minions from Supported Skills deal 2092.6 Fire Damage per second to Enemies near them
+stats = {
+	"support_minion_instability_minion_base_fire_area_damage_per_minute" = [927, 1151, 1563, 2289, 3278, 4615, 6411, 8811, 12004, 15063, 18834, 23472, 29168, 36152, 44703, 55158, 67924, 83494, 102464, 125553, 143654, 164267, 187730, 214428, 244796, 279326, 318575, 363174, 413836, 471369, 502992, 536684, 572577, 610813, 651542, 694923, 741126, 790333, 842733, 898532],
+}
+
+[gems.infused_channelling_support]
+# In 3.25.
+# At level 20: While Channelling a Supported Skill, take 8% less Damage from Hits
+stats = {
+	"support_storm_barrier_damage_taken_when_hit_+%_final_while_channelling" = -8,
+}
+
+[gems.intensify_support]
+# In 3.25.
+cost_multiplier = 140
+stats = {
+	"support_spell_boost_area_damage_+%_final_per_charge" = [10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18],
+}
+
+[gems.life_gain_on_hit_support]
+# From 3.9 to 3.14.
+cost_multiplier = 150
+
+[gems.life_leech_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+
+[gems.lifetap_support]
+# In 3.14.
+cost_multiplier = 200
+# At level 20: Supported Skills deal 29% more Damage while you have Lifetap
+# At level 20: Gain Lifetap after Spending a total of 205 Life on Upfront
+# At level 20: Costs and Effects of a Supported Skill
+stats = {
+	"support_lifetap_damage_+%_final_while_buffed" = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 39, 40, 40, 41, 41, 42, 42, 43, 43, 44],
+	"support_lifetap_spent_life_threshold" = [17, 20, 23, 28, 33, 38, 43, 48, 53, 56, 67, 77, 89, 101, 117, 133, 141, 169, 197, 205, 210, 226, 239, 252, 262, 270, 275, 290, 305, 318, 335, 351, 368, 386, 405, 423, 443, 463, 484, 504],
+}
+# At 20% quality: Supported Skills deal 10% increased Damage
+quality_stats = { "damage_+%" = 10, "support_base_lifetap_buff_duration" = 0 }
+
+[gems.lifetap_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Damage
+quality_stats = { "damage_+%" = 10, "support_base_lifetap_buff_duration" = 0 }
+
+[gems.lightning_penetration_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills Penetrate 37% Lightning Resistance
+stats = {
+	"base_reduce_enemy_lightning_resistance_%" = [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51, 51, 52],
+}
+
+[gems.maim_support]
+# From 3.9 to 3.14.
+cost_multiplier = 115
+# At level 20: Enemies Maimed by Supported Skills take 14% increased Physical Damage
+# At level 20: Supported Skills deal 30% more Physical Damage
+stats = {
+	"support_maimed_enemies_physical_damage_taken_+%" = [10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18],
+	"support_maim_chance_physical_damage_+%_final" = [15, 16, 17, 18, 18, 19, 20, 21, 21, 22, 23, 24, 24, 25, 26, 27, 27, 28, 29, 30, 30, 31, 32, 33, 33, 34, 35, 36, 36, 37, 37, 38, 38, 39, 39, 39, 39, 40, 40, 41],
+}
+# At 20% quality: Supported Skills deal 10% increased Physical Damage
+quality_stats = { "physical_damage_+%" = 10, "maim_effect_+%" = 0 }
+
+[gems.maim_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Physical Damage
+quality_stats = { "physical_damage_+%" = 10, "maim_effect_+%" = 0 }
+
+[gems.melee_physical_damage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# It did not have: support_melee_physical_damage_attack_speed_+%_final
+
+[gems.melee_splash_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 41% less Splash Damage to surrounding targets
+stats = {
+	"support_melee_splash_damage_+%_final_for_splash" = [-50, -50, -49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31],
+}
+
+[gems.melee_splash_support]
+# From 3.15 to 3.20.
+# At level 20: Supported Skills deal 41% less Splash Damage to surrounding targets
+stats = {
+	"support_melee_splash_damage_+%_final_for_splash" = [-50, -50, -49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31],
+}
+
+[gems.minefield_support]
+# In 3.9.
+cost_multiplier = 120
+# At level 20: Supported Skills have 60% less Mine Throwing Speed
+# At level 20: Supported Skills can have up to 4 additional Remote Mines placed at a time
+stats = {
+	"support_minefield_mine_throwing_speed_+%_final" = [-65, -65, -65, -64, -64, -64, -64, -63, -63, -63, -63, -62, -62, -62, -62, -61, -61, -61, -61, -60, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -58, -57, -57, -57, -57, -56, -56, -56, -56, -55],
+	"number_of_additional_remote_mines_allowed" = 4,
+}
+# At 20% quality: Supported Skills have 10% increased Mine Throwing Speed
+quality_stats = { "mine_laying_speed_+%" = 10 }
+# It did not have: multi_trap_and_mine_support_flags
+
+[gems.minefield_support]
+# From 3.10 to 3.14.
+cost_multiplier = 120
+# At level 20: Supported Skills have 60% less Mine Throwing Speed
+# At level 20: Supported Skills can have up to 4 additional Remote Mines placed at a time
+stats = {
+	"support_minefield_mine_throwing_speed_+%_final" = [-65, -65, -65, -64, -64, -64, -64, -63, -63, -63, -63, -62, -62, -62, -62, -61, -61, -61, -61, -60, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -58, -57, -57, -57, -57, -56, -56, -56, -56, -55],
+	"number_of_additional_remote_mines_allowed" = 4,
+}
+# At 20% quality: Supported Skills have 10% increased Mine Throwing Speed
+quality_stats = { "mine_laying_speed_+%" = 10 }
+
+[gems.minefield_support]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills have 60% less Mine Throwing Speed
+# At level 20: Supported Skills can have up to 4 additional Remote Mines placed at a time
+stats = {
+	"support_minefield_mine_throwing_speed_+%_final" = [-65, -65, -65, -64, -64, -64, -64, -63, -63, -63, -63, -62, -62, -62, -62, -61, -61, -61, -61, -60, -60, -60, -60, -59, -59, -59, -59, -58, -58, -58, -58, -57, -57, -57, -57, -56, -56, -56, -56, -55],
+	"number_of_additional_remote_mines_allowed" = 4,
+}
+# At 20% quality: Supported Skills have 10% increased Mine Throwing Speed
+quality_stats = { "mine_laying_speed_+%" = 10 }
+
+[gems.minefield_support]
+# From 3.17 to 3.22.
+# At 20% quality: Supported Skills have 10% increased Mine Throwing Speed
+quality_stats = { "mine_laying_speed_+%" = 10 }
+
+[gems.minion_damage_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At level 20: Minions from Supported Skills deal 49% more Damage
+stats = {
+	"support_minion_damage_+%_final" = [25, 26, 28, 29, 30, 31, 33, 34, 35, 36, 38, 39, 40, 41, 43, 44, 45, 46, 48, 49, 50, 52, 53, 54, 55, 57, 58, 59, 60, 62, 63, 64, 65, 67, 68, 69, 70, 72, 73, 74],
+}
+# It did not have: support_minion_damage_minion_life_+%_final
+
+[gems.minion_life_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+# At 20% quality: Supported Skills have 15% increased Minion maximum Life
+quality_stats = { "minion_maximum_life_+%" = 15 }
+
+[gems.minion_life_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills have 15% increased Minion maximum Life
+quality_stats = { "minion_maximum_life_+%" = 15 }
+
+[gems.minion_speed_support]
+# From 3.9 to 3.14.
+cost_multiplier = 130
+
+[gems.multiple_projectiles_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At 20% quality: Supported Skills have 10% increased Attack Speed
+# At 20% quality: Supported Skills have 10% increased Cast Speed
+quality_stats = { "attack_speed_+%" = 10, "base_cast_speed_+%" = 10, "projectile_damage_+%" = 0 }
+
+[gems.multistrike_support]
+# From 3.9 to 3.14.
+cost_multiplier = 160
+# At level 20: Supported Skills deal 10% less Attack Damage
+stats = {
+	"support_multiple_attack_damage_+%_final" = [-20, -19, -19, -18, -18, -17, -17, -16, -16, -15, -15, -14, -14, -13, -13, -12, -12, -11, -11, -10, -10, -9, -9, -8, -8, -7, -7, -6, -6, -5, -5, -4, -4, -3, -3, -2, -2, -1, -1, 0],
+}
+# At 20% quality: Supported Skills deal 10% increased Melee Physical Damage
+quality_stats = { "melee_physical_damage_+%" = 10, "melee_damage_+%" = 0 }
+
+[gems.multistrike_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Melee Physical Damage
+quality_stats = { "melee_physical_damage_+%" = 10, "melee_damage_+%" = 0 }
+
+[gems.overcharge_support]
+# From 3.19 to 3.22.
+# At 20% quality: Supported Skills have 30% increased Shock Duration on Enemies
+quality_stats = { "shock_duration_+%" = 30 }
+
+[gems.overexertion_support]
+# From 3.25 to 3.27.
+# At level 20: Supported Attacks deal 18% more Damage for each Warcry Exerting them
+# At level 20: Supported Attacks deal 10% more Damage if Exerted
+stats = {
+	"support_overexertion_damage_+%_final_per_warcry_exerting_action" = [12, 12, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22],
+	"support_overexertion_damage_+%_final_if_exerted" = 10,
+}
+
+[gems.physical_to_lightning_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# At 20% quality: Supported Skills deal 10% increased Physical Damage
+# At 20% quality: Supported Skills deal 10% increased Lightning Damage
+quality_stats = { "lightning_damage_+%" = 10 }
+
+[gems.physical_to_lightning_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Physical Damage
+# At 20% quality: Supported Skills deal 10% increased Lightning Damage
+quality_stats = { "lightning_damage_+%" = 10 }
+
+[gems.pierce_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+
+[gems.pinpoint_support]
+# In 3.25.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 16% less Projectile Damage
+stats = {
+	"support_greater_projectile_intensity_projectile_damage_+%_final" = [-25, -25, -24, -24, -23, -23, -22, -22, -21, -21, -20, -20, -19, -19, -18, -18, -17, -17, -16, -16, -15, -15, -14, -14, -13, -13, -12, -12, -11, -11, -10, -10, -10, -10, -9, -9, -9, -9, -8, -8],
+}
+# It did not have: minimum_number_of_projectiles_to_fire_is_1
+
+[gems.point_blank_support]
+# From 3.9 to 3.14.
+cost_multiplier = 120
+
+[gems.pulverise_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 59% more Melee Area Damage
+stats = {
+	"support_pulverise_melee_area_damage_+%_final" = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79],
+}
+# At 20% quality: Supported Skills deal 10% increased Area Damage
+quality_stats = { "area_damage_+%" = 10, "base_skill_area_of_effect_+%" = 0 }
+
+[gems.pulverise_support]
+# From 3.15 to 3.22.
+# At 20% quality: Supported Skills deal 10% increased Area Damage
+quality_stats = { "area_damage_+%" = 10, "base_skill_area_of_effect_+%" = 0 }
+
+[gems.returning_projectiles_support]
+# From 3.22 to 3.25.
+# At level 20: Projectiles from Supported Skills deal 61% less Damage with Hits and Ailments while Returning
+stats = {
+	"support_return_returning_projectiles_damage_+%_final" = [-70, -70, -69, -69, -68, -68, -67, -67, -66, -66, -65, -65, -64, -64, -63, -63, -62, -62, -61, -61, -60, -60, -59, -59, -58, -58, -57, -57, -56, -56, -56, -55, -55, -55, -55, -54, -54, -54, -54, -53],
+}
+
+[gems.ruthless_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# At level 20: Ruthless Blows with Supported Skills deal 132% more Melee Damage
+stats = {
+	"support_ruthless_big_hit_damage_+%_final" = [75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129, 132, 135, 138, 141, 144, 147, 150, 153, 156, 159, 162, 165, 168, 171, 174, 177, 180, 183, 186, 189, 192],
+}
+# It also had: support_ruthless_blow_bleeding_damage_from_melee_hits_+%_final = 75 to 132
+# It did not have: support_ruthless_blow_ailment_damage_from_melee_hits_+%_final
+
+[gems.sacrifice_support]
+# From 3.22 to 3.25.
+stats = {
+	"support_sacrifice_gain_%_of_sacrificed_life_as_added_chaos_damage" = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59],
+}
+
+[gems.sadism_support]
+# From 3.22 to 3.26.
+# At level 20: Damaging Ailments inflicted with Supported Skills deal damage 79% faster
+# At level 20: 80% less Duration of Ailments inflicted with Supported Skills
+stats = {
+	"damaging_ailments_deal_damage_+%_faster" = [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 89, 90, 90, 91, 91, 92, 92, 93, 93, 94],
+	"support_faster_ailments_ailment_duration_+%_final" = -80,
+}
+
+[gems.shockwave_support_second]
+# From 3.9 to 3.10.
+attack_damage = [160, 162.6, 165.2, 167.8, 170.4, 173.1, 175.7, 178.3, 180.9, 183.5, 186.1, 188.7, 191.3, 193.9, 196.6, 199.2, 201.8, 204.4, 207, 209.6, 212.2, 214.8, 217.4, 220.1, 222.7, 225.3, 227.9, 230.5, 233.1, 235.7, 235.7, 238.3, 240.9, 243.6, 246.2, 248.8, 251.4, 254, 256.6, 259.2]
+added_effectiveness = [160, 162.6, 165.2, 167.8, 170.4, 173.1, 175.7, 178.3, 180.9, 183.5, 186.1, 188.7, 191.3, 193.9, 196.6, 199.2, 201.8, 204.4, 207, 209.6, 212.2, 214.8, 217.4, 220.1, 222.7, 225.3, 227.9, 230.5, 233.1, 235.7, 235.7, 238.3, 240.9, 243.6, 246.2, 248.8, 251.4, 254, 256.6, 259.2]
+# It also had: active_skill_base_radius_+ = 0 to 3
+
+[gems.shockwave_support_second]
+# From 3.11 to 3.24.
+attack_damage = [160, 165.3, 170.5, 175.8, 181.1, 186.3, 191.6, 196.8, 202.1, 207.4, 212.6, 217.9, 223.2, 228.4, 233.7, 238.9, 244.2, 249.5, 254.7, 260, 265.3, 270.5, 275.8, 281.1, 286.3, 291.6, 296.8, 302.1, 307.4, 312.6, 315.3, 317.9, 320.5, 323.2, 325.8, 328.4, 331.1, 333.7, 336.3, 336.4]
+added_effectiveness = [160, 165, 171, 176, 181, 186, 192, 197, 202, 207, 213, 218, 223, 228, 234, 239, 244, 249, 255, 260, 265, 271, 276, 281, 286, 292, 297, 302, 307, 313, 315, 318, 321, 323, 326, 328, 331, 334, 336, 339]
+# It also had: active_skill_base_radius_+ = 0 to 3
+
+[gems.slower_projectiles_support]
+# From 3.9 to 3.10.
+cost_multiplier = 140
+# At level 20: Supported Skills have 49% less Projectile Speed
+# At level 20: Supported Skills deal 29% more Projectile Damage
+stats = {
+	"support_slower_projectiles_projectile_speed_+%_final" = [-30, -31, -32, -33, -34, -35, -36, -37, -38, -39, -40, -41, -42, -43, -44, -45, -46, -47, -48, -49, -50, -51, -52, -53, -54, -55, -56, -57, -58, -59, -59, -60, -60, -61, -61, -62, -62, -63, -63, -64],
+	"support_slower_projectiles_damage_+%_final" = [20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36, 36, 37],
+}
+
+[gems.slower_projectiles_support]
+# From 3.11 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 29% more Projectile Damage
+stats = {
+	"support_slower_projectiles_damage_+%_final" = [20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 34, 35, 35, 35, 35, 36, 36, 36, 36, 37],
+}
+
+[gems.spell_cascade_support]
+# From 3.9 to 3.14.
+cost_multiplier = 140
+# At level 20: Supported Skills deal 21% less Damage
+stats = {
+	"support_spell_cascade_damage_+%_final" = [-40, -39, -38, -37, -36, -35, -34, -33, -32, -31, -30, -29, -28, -27, -26, -25, -24, -23, -22, -21, -20, -19, -18, -17, -16, -15, -14, -13, -12, -11, -11, -10, -10, -9, -9, -8, -8, -7, -7, -6],
+}
+
+[gems.spell_echo_support]
+# In 3.25.
+cost_multiplier = 150
+# At level 20: Supported Skills deal 10% less Damage
+stats = {
+	"support_echo_damage_+%_final" = -10,
+}
+
+[gems.spell_totem_support]
+# From 3.9 to 3.11.
+# At level 20: Supported Skills deal 26% less Damage
+# At level 20: Supported Skills have 30% less Cast Speed
+stats = {
+	"support_totem_damage_+%_final" = [-35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -30, -30, -29, -29, -28, -28, -27, -27, -26, -26, -25, -25, -24, -24, -23, -23, -22, -22, -21, -21, -21, -20, -20, -20, -20, -19, -19, -19, -19, -18],
+	"support_spell_totem_cast_speed_+%_final" = -30,
+}
+# At 20% quality: Supported Skills have 20% increased Totem Placement speed
+quality_stats = { "summon_totem_cast_speed_+%" = 20 }
+
+[gems.spell_totem_support]
+# In 3.12.
+# At level 20: Supported Skills deal 26% less Damage
+# At level 20: Supported Skills have 30% less Cast Speed
+stats = {
+	"support_totem_damage_+%_final" = [-35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -30, -30, -29, -29, -28, -28, -27, -27, -26, -26, -25, -25, -24, -24, -23, -23, -22, -22, -21, -21, -21, -20, -20, -20, -20, -19, -19, -19, -19, -18],
+	"support_spell_totem_cast_speed_+%_final" = -30,
+}
+# At 20% quality: Supported Skills have 20% increased Totem Placement speed
+quality_stats = { "summon_totem_cast_speed_+%" = 20 }
+# It did not have: totem_support_gem_level
+
+[gems.spell_totem_support]
+# From 3.13 to 3.14.
+# At level 20: Supported Skills deal 26% less Damage
+# At level 20: Supported Skills have 30% less Cast Speed
+stats = {
+	"support_totem_damage_+%_final" = [-35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -30, -30, -29, -29, -28, -28, -27, -27, -26, -26, -25, -25, -24, -24, -23, -23, -22, -22, -21, -21, -21, -20, -20, -20, -20, -19, -19, -19, -19, -18],
+	"support_spell_totem_cast_speed_+%_final" = -30,
+}
+# At 20% quality: Supported Skills have 20% increased Totem Placement speed
+quality_stats = { "summon_totem_cast_speed_+%" = 20 }
+
+[gems.spell_totem_support]
+# From 3.15 to 3.16.
+# At level 20: Supported Skills deal 24% less Damage
+stats = {
+	"support_totem_damage_+%_final" = [-28, -28, -28, -28, -27, -27, -27, -27, -26, -26, -26, -26, -25, -25, -25, -25, -24, -24, -24, -24, -23, -23, -23, -23, -22, -22, -22, -22, -21, -21, -21, -21, -21, -21, -21, -20, -20, -20, -20, -20],
+}
+# At 20% quality: Supported Skills have 20% increased Totem Placement speed
+quality_stats = { "summon_totem_cast_speed_+%" = 20 }
+
+[gems.spell_totem_support]
+# From 3.17 to 3.22.
+# At level 20: Supported Skills deal 40% less Damage
+stats = {
+	"support_totem_damage_+%_final" = [-49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -30, -30],
+}
+# At 20% quality: Supported Skills have 20% increased Totem Placement speed
+quality_stats = { "summon_totem_cast_speed_+%" = 20 }
+
+[gems.spell_totem_support]
+# From 3.23 to 3.28.
+# At level 20: Supported Skills deal 40% less Damage
+stats = {
+	"support_totem_damage_+%_final" = [-49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -30, -30],
+}
+
+[gems.spellslinger_second]
+# From 3.10 to 3.11.
+cooldown = 0.5
+# At level 20: Supported Skills have Added Spell Damage equal to +100% of Damage of Equipped Wand
+# At level 20: If two Wands are Equipped, each contributes half as much Added Damage
+# At level 20: Supported Skills have +19% increased Cooldown Recovery Rate
+stats = {
+	"gain_%_of_base_wand_damage_as_added_spell_damage" = [50, 53, 55, 58, 61, 63, 66, 68, 71, 74, 76, 79, 82, 84, 87, 89, 92, 95, 97, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+	"base_cooldown_speed_+%" = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34],
+}
+# At 20% quality: Supported Skills deal 20% increased Spell Damage
+quality_stats = { "spell_damage_+%" = 20, "gain_%_of_base_wand_damage_as_added_spell_damage" = 0 }
+# It did not have: support_spellslinger_damage_+%_final
+
+[gems.spellslinger_second]
+# From 3.12 to 3.16.
+# At level 20: Supported Skills have Added Spell Damage equal to +100% of Damage of Equipped Wand
+# At level 20: If two Wands are Equipped, each contributes half as much Added Damage
+stats = {
+	"gain_%_of_base_wand_damage_as_added_spell_damage" = [50, 53, 55, 58, 61, 63, 66, 68, 71, 74, 76, 79, 82, 84, 87, 89, 92, 95, 97, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+}
+# At 20% quality: Supported Skills deal 20% increased Spell Damage
+quality_stats = { "spell_damage_+%" = 20, "gain_%_of_base_wand_damage_as_added_spell_damage" = 0 }
+# It did not have: support_spellslinger_damage_+%_final
+
+[gems.spellslinger_second]
+# From 3.17 to 3.18.
+# At level 20: Supported Skills have Added Spell Damage equal to +100% of Damage of Equipped Wand
+# At level 20: If two Wands are Equipped, each contributes half as much Added Damage
+# At level 20: Supported Skills deal 31% less Damage with Hits and Ailments
+stats = {
+	"gain_%_of_base_wand_damage_as_added_spell_damage" = [50, 53, 55, 58, 61, 63, 66, 68, 71, 74, 76, 79, 82, 84, 87, 89, 92, 95, 97, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+	"support_spellslinger_damage_+%_final" = [-37, -37, -37, -36, -36, -36, -35, -35, -35, -34, -34, -34, -33, -33, -33, -32, -32, -32, -31, -31, -31, -30, -30, -30, -29, -29, -29, -28, -28, -28, -27, -27, -27, -26, -26, -26, -25, -25, -25, -24],
+}
+# At 20% quality: Supported Skills deal 20% increased Spell Damage
+quality_stats = { "spell_damage_+%" = 20, "gain_%_of_base_wand_damage_as_added_spell_damage" = 0 }
+
+[gems.spellslinger_second]
+# From 3.19 to 3.22.
+# At level 20: Supported Skills deal 31% less Damage with Hits and Ailments
+stats = {
+	"support_spellslinger_damage_+%_final" = [-37, -37, -37, -36, -36, -36, -35, -35, -35, -34, -34, -34, -33, -33, -33, -32, -32, -32, -31, -31, -31, -30, -30, -30, -29, -29, -29, -28, -28, -28, -27, -27, -27, -26, -26, -26, -25, -25, -25, -24],
+}
+# At 20% quality: Supported Skills deal 20% increased Spell Damage
+quality_stats = { "spell_damage_+%" = 20, "gain_%_of_base_wand_damage_as_added_spell_damage" = 0 }
+
+[gems.spellslinger_second]
+# From 3.23 to 3.26.
+# At level 20: Supported Skills deal 31% less Damage with Hits and Ailments
+stats = {
+	"support_spellslinger_damage_+%_final" = [-37, -37, -37, -36, -36, -36, -35, -35, -35, -34, -34, -34, -33, -33, -33, -32, -32, -32, -31, -31, -31, -30, -30, -30, -29, -29, -29, -28, -28, -28, -27, -27, -27, -26, -26, -26, -25, -25, -25, -24],
+}
+
+[gems.stun_support]
+# From 3.9 to 3.22.
+# At 20% quality: Supported Skills have 30% increased Stun Duration on Enemies
+quality_stats = { "base_stun_duration_+%" = 30, "chance_to_double_stun_duration_%" = 0 }
+
+[gems.trap_support]
+# From 3.9 to 3.14.
+cost_multiplier = 110
+# At 20% quality: Supported Skills have 10% increased Trap Throwing Speed
+quality_stats = { "trap_throwing_speed_+%" = 10, "trap_damage_+%" = 0 }
+# It also had: trap_damage_+% = 0 to 38
+# It did not have: support_trap_damage_+%_final, support_makes_skill_trap_pvp_damage_+%_final
+
+[gems.trap_support]
+# From 3.15 to 3.16.
+# At 20% quality: Supported Skills have 10% increased Trap Throwing Speed
+quality_stats = { "trap_throwing_speed_+%" = 10, "trap_damage_+%" = 0 }
+# It also had: trap_damage_+% = 0 to 38
+# It did not have: support_trap_damage_+%_final
+
+[gems.trap_support]
+# From 3.17 to 3.22.
+# At 20% quality: Supported Skills have 10% increased Trap Throwing Speed
+quality_stats = { "trap_throwing_speed_+%" = 10, "trap_damage_+%" = 0 }
+
+[gems.trauma_support]
+# From 3.22 to 3.24.
+# At level 20: Supported Skills have 11 to 24 Added Attack Physical Damage per Trauma
+stats = {
+	"attack_minimum_added_physical_damage_with_weapons_per_trauma" = [3, 3, 4, 4, 4, 5, 5, 5, 7, 7, 7, 8, 8, 8, 9, 9, 9, 11, 11, 11, 12, 12, 12, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16],
+	"attack_maximum_added_physical_damage_with_weapons_per_trauma" = [4, 5, 7, 8, 9, 9, 11, 12, 14, 14, 15, 16, 18, 18, 19, 20, 22, 22, 23, 24, 26, 26, 27, 28, 30, 30, 31, 32, 34, 34, 35, 35, 35, 36, 36, 38, 38, 38, 39, 39],
+}
+
+[gems.trauma_support]
+# From 3.25 to 3.26.
+# At level 20: Supported Skills have 10 to 17 Added Attack Physical Damage per Trauma
+stats = {
+	"attack_minimum_added_physical_damage_with_weapons_per_trauma" = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 9, 9, 10, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15],
+	"attack_maximum_added_physical_damage_with_weapons_per_trauma" = [3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 10, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 18, 19, 20, 21, 21, 22, 22, 22, 23, 23, 24, 24, 24, 24, 25, 25, 25, 26, 26],
+}
+
+[gems.trinity_support]
+# From 3.13 to 3.14.
+# At level 20: Supported Skills deal 5% more Elemental Damage per 5 of lowest Resonance
+# At level 20: Supported Skills penetrate 20% Elemental Resistances while each Resonance is at least 25
+stats = {
+	"elemental_damage_+%_final_per_5_lowest_resonance" = [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+	"damage_penetrates_%_elemental_resistances_while_all_resonance_is_25" = [10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 24, 25, 25, 25, 25, 26, 26, 26, 26, 27, 27],
+}
+
+[gems.unleash_support]
+# In 3.25.
+cost_multiplier = 150
+# At level 20: Supported Skills deal 41% less Damage when Reoccurring
+stats = {
+	"support_spell_rapid_fire_repeat_use_damage_+%_final" = [-50, -50, -49, -49, -48, -48, -47, -47, -46, -46, -45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31],
+}
+
+[gems.unleash_support]
+# From 3.26 to 3.28.
+# At level 20: Supported Skills deal 36% less Damage when Reoccurring
+stats = {
+	"support_spell_rapid_fire_repeat_use_damage_+%_final" = [-45, -45, -44, -44, -43, -43, -42, -42, -41, -41, -40, -40, -39, -39, -38, -38, -37, -37, -36, -36, -35, -35, -34, -34, -33, -33, -32, -32, -31, -31, -31, -30, -30, -30, -30, -29, -29, -29, -29, -28],
+}
+
+[gems.urgent_orders_support]
+# From 3.11 to 3.18.
+cost_multiplier = 130
+# At level 20: Supported Skills have 49% increased Warcry Speed
+stats = {
+	"warcry_speed_+%" = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 59, 60, 60, 61, 61, 62, 62, 63, 63, 64],
+}
+# It also had: base_cooldown_modifier_ms = 2000
+
+[gems.urgent_orders_support]
+# From 3.19 to 3.24.
+cost_multiplier = 130
+# It also had: base_cooldown_modifier_ms = 2000
+
+[gems.void_manipulation_support]
+# From 3.9 to 3.14.
+cost_multiplier = 120
+# At level 20: Supported Skills deal 39% more Chaos Damage
+stats = {
+	"support_void_manipulation_chaos_damage_+%_final" = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54],
+}
+# It also had: elemental_damage_+% = -25
+# It did not have: deal_no_elemental_damage

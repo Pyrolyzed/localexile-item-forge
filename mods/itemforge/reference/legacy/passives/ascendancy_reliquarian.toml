@@ -1,0 +1,99 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 3.28: Astral Projector of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Nova Spells Cast at the targeted location instead of around you
+#   Spell Skills have 25% increased Area of Effect
+
+# In 3.28: Astramentis of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   +60 to all Attributes
+
+# In 3.28: Beltimber Blade of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   80% increased Evasion Rating while moving
+#   Skills fire 2 additional Projectiles if you've used a Movement Skill Recently
+
+# In 3.28: Cadigan's Authority of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   +3 to maximum number of Summoned Totems
+#   You cannot have more than 2 Summoned Totems of the same type
+
+# In 3.28: Cybil's Paw of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Gain 20 Life per Enemy Hit with Spells
+#   8% increased Spell Damage per 5% Chance to Block Attack Damage
+
+# In 3.28: Grace of the Goddess of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   +2 to maximum number of Sacred Wisps
+#   +2 to number of Sacred Wisps Summoned
+
+# In 3.28: Jack, the Axe of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Grants Level 30 Thirst for Blood Skill
+
+# In 3.28: Kiloava's Bluster of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   25% chance to Avoid Elemental Ailments
+#   40% chance for Elemental Resistances to count as being 90% against Enemy Hits
+
+# In 3.28: Kitava's Feast of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Melee Strike Skills deal Splash Damage to surrounding targets
+#   Recover 5% of Life on Kill
+#   Enemies Killed by your Hits are destroyed
+
+# In 3.28: Maata's Teaching of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Minions' Base Attack Critical Strike Chance is equal to the Critical
+#   Strike Chance of your Main Hand Weapon
+
+# In 3.28: Maw of Conquest of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Unaffected by Poison
+#   40% of Damage taken Recouped as Life
+
+# In 3.28: Mystic Refractor of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Spells fire 2 additional Projectiles
+#   Projectiles cannot continue after colliding with targets
+
+# In 3.28: Prospero's Protection of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Armour from Equipped Shield is doubled
+#   +10% Chance to Block Attack Damage
+#   Gain no Armour from Equipped Body Armour
+
+# In 3.28: Replica Heartbreaker of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   60% chance to Impale on Spell Hit
+
+# In 3.28: Tear of Purity of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Grants Level 30 Purity of Elements Skill
+#   Purity of Elements has 100% increased Mana Reservation Efficiency
+
+# In 3.28: Terminus Est of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   10% increased Movement Speed
+#   Gain a Frenzy Charge on Critical Strike
+
+# In 3.28: The Brass Dome of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   +3% to all maximum Elemental Resistances
+#   Strength provides no bonus to Maximum Life
+#   Removes all Energy Shield
+#   Armour from Equipped Body Armour is doubled
+#   Take no Extra Damage from Critical Strikes
+
+# In 3.28: The Burden of Shadows of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Spells deal added Chaos Damage equal to 5% of your maximum Life
+#   Skills Cost Life instead of 50% of Mana Cost
+
+# In 3.28: The Burden of Truth of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   33% of Non-Chaos Damage taken bypasses Energy Shield
+#   33% of Chaos Damage taken does not bypass Energy Shield
+#   Gain 10% of Maximum Life as Extra Maximum Energy Shield
+
+# In 3.28: Veruso's Ambition of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Grants Level 20 Ravenous Skill
+#   Enemies display their Monster Category
+#   +23% to Chaos Resistance
+#   20% increased Movement Speed
+
+# In 3.28: Victario's Influence of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   40% increased Area of Effect of Aura Skills
+#   15% increased Reservation Efficiency of Skills
+#   +2 to Level of all Aura Skill Gems
+
+# In 3.28: Warped Timepiece of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   Debuffs on you expire 100% faster
+
+# In 3.28: Widowhail of the Reliquarian. The game no longer has it: put its effects on another passive.
+#   75% increased bonuses gained from Equipped Quiver

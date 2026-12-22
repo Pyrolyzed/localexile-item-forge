@@ -1,0 +1,151 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.actum]
+# Before 3.26.0.
+mods = [
+	"Has no Sockets",
+	"(200-250)% increased Physical Damage",
+	"You have no Intelligence",
+	"Critical Strike Chance is (20-30)% for Hits with this Weapon",
+]
+
+[uniques.dyadus]
+# Before 2.6.0.
+mods = [
+	"Adds (170-190) to (200-220) Fire Damage in Main Hand",
+	"Adds (170-190) to (200-220) Cold Damage in Off Hand",
+	"(10-15)% increased Attack Speed",
+	"25% chance to Ignite when in Main Hand",
+	"100% increased Chill Duration on Enemies when in Off Hand",
+	"40% increased Damage with Ignite inflicted on Chilled Enemies",
+]
+
+[uniques.the_screaming_eagle]
+# Before 2.0.0.
+mods = [
+	"Socketed Gems are supported by Level 2 Chance to Flee",
+	"Adds (8-12) to (18-22) Physical Damage",
+	"+(10-15) to maximum Life",
+	"Gain (5-7) Life per Enemy Killed",
+	"10% increased Movement Speed",
+]
+
+[uniques.the_gryphon]
+# Before 2.0.0.
+mods = [
+	"Socketed Gems are supported by Level 2 Chance to Flee",
+	"(170-190)% increased Physical Damage",
+	"Adds (8-12) to (18-22) Physical Damage",
+	"+(10-15) to maximum Life",
+	"Gain (5-7) Life per Enemy Killed",
+	"10% increased Movement Speed",
+	"15% increased Movement Speed if you've Killed Recently",
+]
+
+[uniques.jack_the_axe]
+# Before 3.13.0.
+mods = [
+	"(90-110)% increased Physical Damage",
+	"Adds (11-14) to (18-23) Physical Damage",
+	"(10-15)% increased Attack Speed",
+	"2% of Physical Attack Damage Leeched as Life",
+	"25% chance to cause Bleeding on Hit",
+	"50% reduced total Recovery per second from Life Leech",
+]
+
+[uniques.moonbenders_wing]
+# Before 3.11.0.
+mods = [
+	# Not in the game now: "Grants Level 1 Lightning Warp Skill"
+	"(70-90)% increased Physical Damage",
+	"Adds (5-9) to (13-17) Physical Damage",
+	"(30-50)% increased Critical Strike Chance",
+	"25% of Physical Damage Converted to Cold Damage",
+	"25% of Physical Damage Converted to Lightning Damage",
+]
+
+[uniques.relentless_fury]
+# Before 2.6.0.
+mods = [
+	"(60-80)% increased Physical Damage",
+	"Adds (3-5) to (7-10) Physical Damage",
+	"0.6% of Physical Attack Damage Leeched as Life",
+	"Culling Strike",
+	"You gain Onslaught for 3 seconds on Culling Strike",
+	"100% chance to Avoid being Chilled during Onslaught",
+]
+
+[uniques.rigwalds_savagery]
+# Before 3.11.0.
+mods = [
+	"Adds (50-70) to (135-165) Physical Damage",
+	"40% increased Physical Attack Damage while Dual Wielding",
+	"(10-15)% increased Attack Speed",
+	"35% increased Attack Speed with Swords",
+	"25% chance to cause Bleeding on Hit",
+]
+
+[uniques.rigwalds_savagery]
+# Before 3.25.0.
+mods = [
+	"Adds (50-70) to (135-165) Physical Damage",
+	"40% increased Physical Attack Damage while Dual Wielding",
+	"(10-15)% increased Attack Speed",
+	"+25 to Maximum Rage while wielding a Sword",
+]
+
+[uniques.soul_taker]
+# Before 1.0.0.
+mods = [
+	"(160-200)% increased Physical Damage",
+	"Adds 10 to 20 Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(20-25)% to Cold Resistance",
+	"Your Physical Damage can Chill",
+	"Insufficient Mana doesn't prevent your Melee Attacks",
+]
+
+[uniques.soul_taker]
+# Before 3.20.0.
+mods = [
+	"(100-140)% increased Physical Damage",
+	"Adds 10 to 20 Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(20-25)% to Cold Resistance",
+	"Your Physical Damage can Chill",
+	"Insufficient Mana doesn't prevent your Melee Attacks",
+]
+
+[uniques.soul_taker]
+# Before 3.26.0.
+mods = [
+	"(140-180)% increased Physical Damage",
+	"Adds 30 to 40 Physical Damage",
+	"(20-25)% increased Attack Speed",
+	"+(20-25)% to Cold Resistance",
+	"Your Physical Damage can Chill",
+	"Insufficient Mana doesn't prevent your Melee Attacks",
+]
+
+[uniques.soul_taker]
+# Before 3.28.0.
+mods = [
+	"(140-180)% increased Physical Damage",
+	"Adds 30 to 40 Physical Damage",
+	"(25-35)% increased Attack Speed",
+	"+(20-25)% to Cold Resistance",
+	"Your Physical Damage can Chill",
+	"Insufficient Mana doesn't prevent your Melee Attacks",
+]
+
+[uniques.the_grey_wind]
+# Before 3.29.0.
+mods = [
+	"(30-50)% increased Fire Damage",
+	"Attacks with this Weapon have Added Fire Damage equal to (8-12)% of Player's Maximum Life",
+	"Each Rage also grants +2% to Fire Damage Over Time Multiplier",
+	"Nearby Enemies have Fire Exposure while at maximum Rage",
+	"+(-5-5) to Maximum Rage",
+]

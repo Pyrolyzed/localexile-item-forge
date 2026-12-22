@@ -1,0 +1,1240 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.ahns_heritage]
+# Before 3.0.0.
+mods = [
+	"(50-100)% increased Armour",
+	"+(60-80) to maximum Life",
+	"-1 to Maximum Endurance Charges",
+	"-10% to maximum Chance to Block Attack Damage",
+	"+6% Chance to Block",
+	"+3% to all maximum Resistances while you have no Endurance Charges",
+	"You have Onslaught while at maximum Endurance Charges",
+]
+
+[uniques.ahns_heritage]
+# Before 3.10.0.
+mods = [
+	"(50-100)% increased Armour",
+	"+(60-80) to maximum Life",
+	"-1 to Maximum Endurance Charges",
+	"-10% to maximum Chance to Block Attack Damage",
+	"+6% Chance to Block",
+	"+3% to all maximum Resistances while you have no Endurance Charges",
+	"You have Onslaught while at maximum Endurance Charges",
+]
+
+[uniques.the_anticipation]
+# Before 3.0.0.
+mods = [
+	"(120-160)% increased Armour",
+	"+(50-70) to maximum Life",
+	"+6% Chance to Block",
+	"+1000 Armour if you've Blocked Recently",
+	"Permanently Intimidate Enemies on Block",
+]
+
+[uniques.the_anticipation]
+# Before 3.21.0.
+mods = [
+	"(120-160)% increased Armour",
+	"+(50-70) to maximum Life",
+	"+6% Chance to Block",
+	"+1000 Armour if you've Blocked Recently",
+	"Permanently Intimidate Enemies on Block",
+]
+
+[uniques.the_surrender]
+# Before 3.0.0.
+mods = [
+	# Not in the game now: "Grants Level 30 Crushing Fist Skill"
+	"(130-170)% increased Armour",
+	"+(65-80) to maximum Life",
+	"Recover 250 Life when you Block",
+	"+6% Chance to Block",
+	"+1500 Armour if you've Blocked Recently",
+]
+
+[uniques.the_surrender]
+# Before 3.21.0.
+mods = [
+	# Not in the game now: "Grants Level 30 Crushing Fist Skill"
+	"(130-170)% increased Armour",
+	"+(65-80) to maximum Life",
+	"Recover 250 Life when you Block",
+	"+6% Chance to Block",
+	"+1500 Armour if you've Blocked Recently",
+]
+
+[uniques.chernobogs_pillar]
+# Before 2.0.0.
+mods = [
+	"Adds 10 to 25 Fire Damage to Spells and Attacks",
+	"(120-150)% increased Armour",
+	"+(35-50)% to Fire Resistance",
+	"25% of Physical Damage Converted to Fire Damage",
+	"10% chance to Curse Non-Cursed Enemies with Enfeeble on Hit",
+]
+
+[uniques.chernobogs_pillar]
+# Before 2.6.0.
+mods = [
+	"Adds (7-10) to (15-25) Fire Damage to Spells and Attacks",
+	"(120-150)% increased Armour",
+	"+(35-50)% to Fire Resistance",
+	"25% of Physical Damage Converted to Fire Damage",
+	"10% chance to Curse Non-Cursed Enemies with Enfeeble on Hit",
+]
+
+[uniques.lioneyes_remorse]
+# Before 2.6.0.
+mods = [
+	"(200-250)% increased Armour",
+	"20% increased Stun and Block Recovery",
+	"+(80-100) to maximum Life",
+	"5% reduced Movement Speed",
+	"-25 Physical Damage taken from Projectile Attacks",
+	"+5% Chance to Block",
+]
+
+[uniques.lioneyes_remorse]
+# Before 3.0.0.
+mods = [
+	"(200-250)% increased Armour",
+	"20% increased Stun and Block Recovery",
+	"+(160-180) to maximum Life",
+	"5% reduced Movement Speed",
+	"-25 Physical Damage taken from Projectile Attacks",
+	"+5% Chance to Block",
+]
+
+[uniques.lioneyes_remorse]
+# Before 3.16.0.
+mods = [
+	"(200-250)% increased Armour",
+	"20% increased Stun and Block Recovery",
+	"+(160-180) to maximum Life",
+	"5% reduced Movement Speed",
+	"-25 Physical Damage taken from Projectile Attacks",
+	"+5% Chance to Block",
+]
+
+[uniques.lioneyes_remorse]
+# Before 3.29.0.
+mods = [
+	"(180-220)% increased Armour",
+	"20% increased Stun and Block Recovery",
+	"+(160-180) to maximum Life",
+	"5% reduced Movement Speed",
+	"-25 Physical Damage taken from Projectile Attacks",
+	"+5% Chance to Block",
+]
+
+[uniques.magna_eclipsis]
+# Before 3.16.0.
+mods = [
+	"+2 to Level of Socketed Gems",
+	"Triggers Level 20 Elemental Aegis when Equipped",
+	"(200-250)% increased Armour",
+	"+(60-80) to maximum Life",
+	"+(80-100) to Evasion Rating and Energy Shield",
+]
+
+[uniques.redblade_banner]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Warcry Gems",
+	"+(20-60) to maximum Life",
+	"20% increased Taunt Duration",
+	"Gain +10 Life when you Taunt an Enemy",
+	"20% increased Endurance Charge Duration",
+	"+5% Chance to Block",
+]
+
+[uniques.redblade_banner]
+# Before 3.0.0.
+mods = [
+	"(80-100)% increased Armour",
+	"+(50-60) to maximum Life",
+	"20% increased Taunt Duration",
+	"+5% Chance to Block",
+	"50% increased Warcry Cooldown Recovery Rate",
+	"2% of Attack Damage Leeched as Life against Taunted Enemies",
+]
+
+[uniques.redblade_banner]
+# Before 3.11.0.
+mods = [
+	"(80-100)% increased Armour",
+	"+(50-60) to maximum Life",
+	"20% increased Taunt Duration",
+	"+5% Chance to Block",
+	"50% increased Warcry Cooldown Recovery Rate",
+	"2% of Attack Damage Leeched as Life against Taunted Enemies",
+]
+
+[uniques.titucius_span]
+# Before 2.6.0.
+mods = [
+	"(60-80)% increased Armour",
+	"+(30-50) to maximum Life",
+	"-10 Physical Damage taken from Projectile Attacks",
+	"200% increased Armour against Projectiles",
+	"+25% chance to Block Projectile Attack Damage",
+]
+
+[uniques.titucius_span]
+# Before 3.0.0.
+mods = [
+	"(60-80)% increased Armour",
+	"+(30-50) to maximum Life",
+	"-(80-50) Physical Damage taken from Projectile Attacks",
+	"200% increased Armour against Projectiles",
+	"+25% chance to Block Projectile Attack Damage",
+]
+
+[uniques.trolltimber_spire]
+# Before 2.6.0.
+mods = [
+	"+(40-60) to maximum Life",
+	"15% increased Area of Effect for Skills used by Totems",
+	"1% of Damage Leeched as Life for Skills used by Totems",
+	"You and your Totems Regenerate 0.5% of Life per second for each Summoned Totem",
+]
+
+[uniques.tukohamas_fortress]
+# Before 3.0.0.
+mods = [
+	"40% increased Totem Damage",
+	"+(80-100) to maximum Life",
+	"+1 to maximum number of Summoned Totems",
+	"+300 Armour per Summoned Totem",
+	"Blood Magic",
+]
+
+[uniques.tukohamas_fortress]
+# Before 3.29.0.
+mods = [
+	"40% increased Totem Damage",
+	"+(80-100) to maximum Life",
+	"+1 to maximum number of Summoned Totems",
+	"+300 Armour per Summoned Totem",
+	"Blood Magic",
+]
+
+[uniques.replica_tukohamas_fortress]
+# Before 3.29.0.
+mods = [
+	"+(80-100) to maximum Life",
+	"You can Cast an additional Brand",
+	"20% increased Critical Strike Chance per Brand",
+	"40% increased Brand Damage",
+	"Blood Magic",
+]
+
+[uniques.atziris_mirror]
+# Before 2.0.0.
+mods = [
+	"+(40-60) to Intelligence",
+	"(80-100)% increased Evasion Rating",
+	"+(20-30)% to all Elemental Resistances",
+	"Hex Reflection",
+]
+
+[uniques.atziris_mirror]
+# Before 3.0.0.
+mods = [
+	"+(40-60) to Intelligence",
+	"(80-100)% increased Evasion Rating",
+	"+(20-30)% to all Elemental Resistances",
+	"50% reduced Duration of Curses on you",
+	"Hex Reflection",
+]
+
+[uniques.chalice_of_horrors]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.chalice_of_horrors]
+# Before 3.0.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+(50-70) to maximum Energy Shield",
+	"+(40-50) to maximum Life",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.chalice_of_horrors]
+# Before 3.17.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+(50-70) to maximum Energy Shield",
+	"+(40-50) to maximum Life",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.chalice_of_horrors]
+# Before 3.19.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+(50-70) to maximum Energy Shield",
+	"+(40-50) to maximum Life",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"1% of Damage Leeched as Life against Cursed Enemies",
+]
+
+[uniques.thirst_for_horrors]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"1% of Damage Leeched as Life against Cursed Enemies",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.thirst_for_horrors]
+# Before 3.0.0.
+mods = [
+	"+1 to Level of Socketed Curse Gems",
+	"(30-50)% increased Evasion Rating",
+	"+(50-70) to maximum Energy Shield",
+	"+(40-50) to maximum Life",
+	"+5% Chance to Block",
+	"10% Chance to Cause Monster to Flee on Block",
+	"1% of Damage Leeched as Life against Cursed Enemies",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.crest_of_perandus]
+# Before 1.3.0.
+mods = [
+	"+(60-80) to maximum Life",
+	"Regenerate (5-7.5) Life per second",
+	"+30% to Lightning Resistance",
+	"0.6% of Physical Attack Damage Leeched as Life",
+	"+10% Chance to Block",
+]
+
+[uniques.kaltenhalt]
+# Before 1.0.0.
+mods = [
+	"(60-100)% increased Evasion Rating",
+	"+5% to maximum Cold Resistance",
+	"+50% to Cold Resistance",
+	"Reflects (5-10) Cold Damage to Melee Attackers",
+	"+5% Chance to Block",
+]
+
+[uniques.kaltenhalt]
+# Before 2.6.0.
+mods = [
+	"(60-100)% increased Evasion Rating",
+	"+5% to maximum Cold Resistance",
+	"+50% to Cold Resistance",
+	"Reflects (25-50) Cold Damage to Melee Attackers",
+	"+5% Chance to Block",
+]
+
+[uniques.kaltensoul]
+# Before 2.6.0.
+mods = [
+	"(60-100)% increased Evasion Rating",
+	"+5% to maximum Cold Resistance",
+	"+50% to Cold Resistance",
+	"Reflects (25-50) Cold Damage to Melee Attackers",
+	"+5% Chance to Block",
+	"20% of Fire Damage from Hits taken as Cold Damage",
+]
+
+[uniques.mutewind_pennant]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Warcry Gems",
+	"(20-30)% increased Chaos Damage",
+	"+(20-40)% to Cold Resistance",
+	"10% increased Area of Effect",
+	"You gain Onslaught for 2 seconds on Killing Taunted Enemies",
+]
+
+[uniques.mutewind_pennant]
+# Before 3.0.0.
+mods = [
+	"(80-100)% increased Evasion Rating",
+	"+(20-40)% to Cold Resistance",
+	"10% increased Area of Effect",
+	"Gain Onslaught for 4 seconds when you Warcry",
+	"25% increased Warcry Buff Effect",
+]
+
+[uniques.mutewind_pennant]
+# Before 3.11.0.
+mods = [
+	"(80-100)% increased Evasion Rating",
+	"+(20-40)% to Cold Resistance",
+	"10% increased Area of Effect",
+	"Gain Onslaught for 4 seconds when you Warcry",
+	"25% increased Warcry Buff Effect",
+]
+
+[uniques.thousand_teeth_temu]
+# Before 2.6.0.
+mods = [
+	"(100-120)% increased Evasion Rating",
+	"+(70-90) to maximum Life",
+	"0.4% of Physical Attack Damage Leeched as Life",
+	"+5% Chance to Block",
+	"Reflects 1 to 1000 Physical Damage to Attackers on Block",
+]
+
+[uniques.thousand_teeth_temu]
+# Before 3.0.0.
+mods = [
+	"(100-120)% increased Evasion Rating",
+	"+(70-90) to maximum Life",
+	"0.4% of Physical Attack Damage Leeched as Life",
+	"+5% Chance to Block",
+	"Reflects 1 to 1000 Physical Damage to Attackers on Block",
+	"10% of Damage you Reflect to Enemies when Hit is leeched as Life",
+]
+
+[uniques.thousand_teeth_temu]
+# Before 3.19.0.
+mods = [
+	"(100-120)% increased Evasion Rating",
+	"+(70-90) to maximum Life",
+	"0.4% of Physical Attack Damage Leeched as Life",
+	"+5% Chance to Block",
+	"Reflects 1 to 1000 Physical Damage to Attackers on Block",
+	"10% of Damage you Reflect to Enemies when Hit is leeched as Life",
+]
+
+[uniques.apeps_slumber]
+# Before 3.14.0.
+base = "Ancient Spirit Shield"
+mods = [
+	"Adds (20-22) to (30-37) Chaos Damage",
+	"+(80-100) to maximum Energy Shield",
+	"+25% chance to be Poisoned",
+	"+3% to all maximum Resistances while Poisoned",
+	"Regenerate 50 Energy Shield per Second per Poison on you, up to 400 per second",
+	"Poisons on you expire 50% slower",
+]
+
+[uniques.bitterbind_point]
+# Fire and Cold Damage (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (3-12) to (5-16) Fire Damage",
+	"Adds (3-12) to (5-16) Cold Damage",
+]
+
+[uniques.bitterbind_point]
+# Cold and Lightning Damage (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (3-12) to (5-16) Cold Damage",
+	"Adds 1 to (7-24) Lightning Damage",
+]
+
+[uniques.bitterbind_point]
+# Fire and Lightning Damage (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (3-12) to (5-16) Fire Damage",
+	"Adds 1 to (7-24) Lightning Damage",
+]
+
+[uniques.bitterbind_point]
+# Energy Shield and Life (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"(20-40)% increased Energy Shield",
+	"+(10-28) to maximum Life",
+]
+
+[uniques.bitterbind_point]
+# Armour during Soul Gain Prevention (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"+(500-3000) to Armour during Soul Gain Prevention",
+]
+
+[uniques.bitterbind_point]
+# Level of Socketed Support Gems (before 3.14).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"+(1-2) to Level of Socketed Support Gems",
+]
+
+[uniques.bitterbind_point]
+# Fire and Cold Damage (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (14-16) to (20-22) Fire Damage",
+	"Adds (14-16) to (20-22) Cold Damage",
+]
+
+[uniques.bitterbind_point]
+# Cold and Lightning Damage (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (14-16) to (20-22) Cold Damage",
+	"Adds (14-16) to (20-22) Lightning Damage",
+]
+
+[uniques.bitterbind_point]
+# Fire and Lightning Damage (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"Adds (14-16) to (20-22) Fire Damage",
+	"Adds (14-16) to (20-22) Lightning Damage",
+]
+
+[uniques.bitterbind_point]
+# Energy Shield and Life (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"(24-28)% increased Energy Shield",
+	"+(19-22) to maximum Life",
+]
+
+[uniques.bitterbind_point]
+# Armour during Soul Gain Prevention (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"+(3201-4000) to Armour during Soul Gain Prevention",
+]
+
+[uniques.bitterbind_point]
+# Level of Socketed Support Gems (before 3.26).
+mods = [
+	"(30-50)% increased Spell Damage",
+	"(180-220)% increased Energy Shield",
+	"Raised Spectres have (50-100)% increased maximum Life",
+	"Gain Arcane Surge when you deal a Critical Strike",
+	"Your Raised Spectres also gain Arcane Surge when you do",
+	"(40-50)% increased Spell Critical Strike Chance per Raised Spectre",
+	"+2 to Level of Socketed Support Gems",
+	"+(5-8)% to Quality of Socketed Support Gems",
+]
+
+[uniques.brinerot_flag]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Warcry Gems",
+	"(8-12)% increased Attack Speed",
+	"+(70-90) to maximum Energy Shield",
+	"(20-40)% increased Mana Regeneration Rate",
+	"Gain 3 Mana per Taunted Enemy Hit",
+]
+
+[uniques.brinerot_flag]
+# Before 3.0.0.
+mods = [
+	"+3 to Level of Socketed Warcry Gems",
+	"(8-12)% increased Cast Speed",
+	"+(70-90) to maximum Energy Shield",
+	"(20-40)% increased Mana Regeneration Rate",
+	"Gain 2 Power Charges when you Warcry",
+]
+
+[uniques.brinerot_flag]
+# Before 3.11.0.
+mods = [
+	"+3 to Level of Socketed Warcry Gems",
+	"(8-12)% increased Cast Speed",
+	"+(70-90) to maximum Energy Shield",
+	"(20-40)% increased Mana Regeneration Rate",
+	"Gain 2 Power Charges when you Warcry",
+]
+
+[uniques.eshs_mirror]
+# Before 3.21.0.
+base = "Thorium Spirit Shield"
+mods = [
+	"+(20-30) to Intelligence",
+	"(80-100)% increased Energy Shield",
+	"+(70-100) to maximum Life",
+	"+(35-40)% to Lightning Resistance",
+	"Adds 1 to 10 Lightning Damage for each Shocked Enemy you've Killed Recently",
+	"Shock Reflection",
+]
+
+[uniques.eshs_visage]
+# Before 3.0.0.
+mods = [
+	"(240-260)% increased Energy Shield",
+	"+(40-70) to maximum Life",
+	"+(30-40)% to Lightning Resistance",
+	"+(17-29)% to Chaos Resistance",
+	"Chaos Damage taken does not bypass Energy Shield while not on Low Life",
+	"Reflect Shocks applied to you to all Nearby Enemies",
+]
+
+[uniques.eshs_visage]
+# Before 3.16.0.
+mods = [
+	"(240-260)% increased Energy Shield",
+	"+(40-70) to maximum Life",
+	"+(30-40)% to Lightning Resistance",
+	"+(17-29)% to Chaos Resistance",
+	"Chaos Damage taken does not bypass Energy Shield while not on Low Life",
+	"Reflect Shocks applied to you to all Nearby Enemies",
+]
+
+[uniques.kongmings_stratagem]
+# Before 3.0.0.
+base = "Ivory Spirit Shield"
+mods = [
+	# Not in the game now: "Traps from Socketed Skills create a Smoke Cloud when triggered"
+	"+(20-30) to Intelligence",
+	"(80-120)% increased Energy Shield",
+	"30% increased Fire Damage with Hits and Ailments against Blinded Enemies",
+	"30% reduced Spell Damage taken from Blinded Enemies",
+	"No Chance to Block",
+]
+
+[uniques.kongmings_stratagem]
+# Before 3.1.0.
+base = "Ivory Spirit Shield"
+mods = [
+	# Not in the game now: "Traps from Socketed Skills create a Smoke Cloud when triggered"
+	"+(20-30) to Intelligence",
+	"(80-120)% increased Energy Shield",
+	"30% increased Fire Damage with Hits and Ailments against Blinded Enemies",
+	"30% reduced Spell Damage taken from Blinded Enemies",
+	"No Chance to Block",
+]
+
+[uniques.kongmings_stratagem]
+# Before 3.11.0.
+base = "Ivory Spirit Shield"
+mods = [
+	"Trigger Level 20 Fog of War when your Trap is triggered",
+	"+(20-30) to Intelligence",
+	"(250-300)% increased Energy Shield",
+	"30% increased Fire Damage with Hits and Ailments against Blinded Enemies",
+	"30% reduced Spell Damage taken from Blinded Enemies",
+	"No Chance to Block",
+]
+
+[uniques.kongmings_stratagem]
+# Before 3.19.0.
+base = "Ivory Spirit Shield"
+mods = [
+	"Trigger Level 20 Fog of War when your Trap is triggered",
+	"+(20-30) to Intelligence",
+	"(250-300)% increased Energy Shield",
+	"(30-50)% increased Fire Damage with Hits and Ailments against Blinded Enemies",
+	"30% reduced Spell Damage taken from Blinded Enemies",
+	"No Chance to Block",
+]
+
+[uniques.light_of_lunaris]
+# Before 3.0.0.
+mods = [
+	"(60-80)% increased Spell Critical Strike Chance",
+	"(100-140)% increased Energy Shield",
+	"+(3-5)% Chance to Block",
+	"+1% to Critical Strike Multiplier per 1% Chance to Block Attack Damage",
+	"+25% to Critical Strike Multiplier if you've dealt a Non-Critical Strike Recently",
+]
+
+[uniques.light_of_lunaris]
+# Before 3.5.0.
+mods = [
+	"(60-80)% increased Spell Critical Strike Chance",
+	"(100-140)% increased Energy Shield",
+	"+(3-5)% Chance to Block",
+	"+1% to Critical Strike Multiplier per 1% Chance to Block Attack Damage",
+	"+25% to Critical Strike Multiplier if you've dealt a Non-Critical Strike Recently",
+]
+
+[uniques.malachais_loop]
+# Before 2.6.0.
+mods = [
+	"(160-200)% increased Energy Shield",
+	"+2 to Maximum Power Charges",
+	"20% chance to gain a Power Charge on Hit",
+	"6% increased Spell Damage per Power Charge",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Shocks you when you reach Maximum Power Charges",
+]
+
+[uniques.malachais_loop]
+# Before 3.0.0.
+mods = [
+	"(210-250)% increased Energy Shield",
+	"+2 to Maximum Power Charges",
+	"20% chance to gain a Power Charge on Hit",
+	"6% increased Spell Damage per Power Charge",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Shocks you when you reach Maximum Power Charges",
+]
+
+[uniques.malachais_loop]
+# Before 3.11.0.
+mods = [
+	"(210-250)% increased Energy Shield",
+	"+2 to Maximum Power Charges",
+	"20% chance to gain a Power Charge on Hit",
+	"6% increased Spell Damage per Power Charge",
+	"Lose all Power Charges on reaching Maximum Power Charges",
+	"Shocks you when you reach Maximum Power Charges",
+]
+
+[uniques.manastorm]
+# Before 3.19.0.
+base = "Fossilised Spirit Shield"
+mods = [
+	"(80-120)% increased Energy Shield",
+	"+(50-70) to maximum Mana",
+	"(30-50)% increased Mana Regeneration Rate",
+	"When you Cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage\nequal to 25% of Sacrificed Mana for 4 seconds",
+]
+
+[uniques.manastorm]
+# Before 3.24.0.
+mods = [
+	"(80-120)% increased Energy Shield",
+	"+(50-70) to maximum Mana",
+	"(30-50)% increased Mana Regeneration Rate",
+	"When you Cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage\nequal to 25% of Sacrificed Mana for 4 seconds",
+]
+
+[uniques.matua_tupuna]
+# Before 3.0.0.
+mods = [
+	"+2 to Level of Socketed Minion Gems",
+	"(40-80)% increased Energy Shield",
+	"+(15-25) to maximum Mana",
+	"10% increased effect of Non-Curse Auras from your Skills on your Minions",
+	"Spreads Tar when you take a Critical Strike",
+	"10% increased effect of Non-Curse Auras from your Skills",
+]
+
+[uniques.matua_tupuna]
+# Before 3.19.0.
+mods = [
+	"+2 to Level of Socketed Minion Gems",
+	"(40-80)% increased Energy Shield",
+	"+(15-25) to maximum Mana",
+	"10% increased effect of Non-Curse Auras from your Skills on your Minions",
+	"Spreads Tar when you take a Critical Strike",
+	"10% increased effect of Non-Curse Auras from your Skills",
+]
+
+[uniques.rathpith_globe]
+# Before 3.4.0.
+mods = [
+	"(40-60)% increased Spell Damage",
+	"(120-160)% increased Energy Shield",
+	"10% increased maximum Life",
+	"+25% to Lightning Resistance",
+	"+(12-18)% Chance to Block Spell Damage",
+]
+
+[uniques.rathpith_globe]
+# Before 3.7.0.
+mods = [
+	"(40-60)% increased Spell Damage",
+	"(120-160)% increased Energy Shield",
+	"10% increased maximum Life",
+	"+25% to Lightning Resistance",
+	"+(10-15)% Chance to Block Spell Damage",
+]
+
+[uniques.rathpith_globe]
+# Before 3.29.0.
+mods = [
+	"(120-160)% increased Energy Shield",
+	"10% increased maximum Life",
+	"+(10-15)% Chance to Block Spell Damage",
+	"Sacrifice 10% of your Life when you Use or Trigger a Spell Skill",
+	"5% increased Spell Critical Strike Chance per 100 Player Maximum Life",
+	"5% increased Spell Damage per 100 Player Maximum Life",
+]
+
+[uniques.sentaris_answer]
+# Before 3.4.0.
+mods = [
+	"7% Chance to Block Spell Damage",
+	"+(20-30) to Intelligence",
+	"(4-8)% increased Quantity of Items found",
+	"+5% Chance to Block",
+	"Curse Enemies with Punishment when you Block their Melee Damage, ignoring Curse Limit",
+	"Curse Enemies with Temporal Chains when you Block their Projectile Attack Damage, ignoring Curse Limit",
+	"Curse Enemies with Elemental Weakness when you Block their Spell Damage, ignoring Curse Limit",
+]
+
+[uniques.sentaris_answer]
+# Before 3.25.0.
+mods = [
+	"10% Chance to Block Spell Damage",
+	"+(20-30) to Intelligence",
+	"(4-8)% increased Quantity of Items found",
+	"+5% Chance to Block",
+	"Curse Enemies with Punishment when you Block their Melee Damage, ignoring Curse Limit",
+	"Curse Enemies with Temporal Chains when you Block their Projectile Attack Damage, ignoring Curse Limit",
+	"Curse Enemies with Elemental Weakness when you Block their Spell Damage, ignoring Curse Limit",
+]
+
+[uniques.daressos_courage]
+# Before 2.6.0.
+mods = [
+	"+36% Chance to Block Spell Damage while on Low Life",
+	"20% increased Global Physical Damage",
+	"(100-120)% increased Armour and Evasion",
+	"+(10-20)% to Fire Resistance",
+	"+(10-20)% to Cold Resistance",
+	"+(10-20)% to Lightning Resistance",
+	"+(3-6)% Chance to Block",
+]
+
+[uniques.daressos_courage]
+# Before 3.4.0.
+mods = [
+	"+36% Chance to Block Spell Damage while on Low Life",
+	"20% increased Global Physical Damage",
+	"(100-120)% increased Armour and Evasion",
+	"+(10-20)% to all Elemental Resistances",
+	"+(3-6)% Chance to Block",
+	"+20% Chance to Block Attack Damage if you have Blocked Spell Damage Recently",
+	"+20% chance to Block Spell Damage if you have Blocked Attack Damage Recently",
+]
+
+[uniques.daressos_courage]
+# Before 3.19.0.
+mods = [
+	"+30% Chance to Block Spell Damage while on Low Life",
+	"20% increased Global Physical Damage",
+	"(100-120)% increased Armour and Evasion",
+	"+(10-20)% to all Elemental Resistances",
+	"+(3-6)% Chance to Block",
+	"+20% Chance to Block Attack Damage if you have Blocked Spell Damage Recently",
+	"+20% chance to Block Spell Damage if you have Blocked Attack Damage Recently",
+]
+
+[uniques.the_deep_ones_hide]
+# Before 2.6.0.
+mods = [
+	"Adds 4 to 8 Physical Damage to Attacks",
+	"Adds 4 to 8 Cold Damage to Attacks",
+	"(90-130)% increased Armour and Evasion",
+	"+(30-50)% to Fire Resistance",
+	"Curse Enemies with Vulnerability on Block",
+]
+
+[uniques.the_ghastly_theatre]
+# Before 3.16.0.
+mods = [
+	"+2 to Level of Socketed Support Gems",
+	"Triggers Level 20 Physical Aegis when Equipped",
+	"(300-400)% increased Armour and Evasion",
+	"(30-50)% chance to Avoid Bleeding",
+	"(8-15)% increased Attack and Cast Speed while Physical Aegis is depleted",
+	"(50-70)% increased Critical Strike Chance while Physical Aegis is depleted",
+	"Nearby Enemies are Blinded while Physical Aegis is not depleted",
+]
+
+[uniques.the_squire]
+# Before 3.29.0.
+mods = [
+	"Has 3 Sockets",
+	"All Sockets are White",
+	"+(5-8)% to Quality of Socketed Support Gems",
+	"Socketed Support Gems can also Support Skills from your Main Hand",
+	"(100-150)% increased Armour and Evasion",
+	"+(3-5)% Chance to Block",
+]
+
+[uniques.wheel_of_the_stormsail]
+# Before 3.16.0.
+mods = [
+	"+(5-10) to Armour",
+	"(30-40)% increased Rarity of Items found",
+	"100% increased Duration of Curses on you",
+	"+5% Chance to Block",
+	"Curse Skills have 25% increased Skill Effect Duration",
+]
+
+[uniques.wheel_of_the_stormsail]
+# Before 3.19.0.
+mods = [
+	"+(5-10) to Armour",
+	"(30-40)% increased Rarity of Items found",
+	"100% increased Duration of Curses on you",
+	"+5% Chance to Block",
+	"Curse Skills have 100% increased Skill Effect Duration",
+]
+
+[uniques.aegis_aurora]
+# Before 1.1.0.
+mods = [
+	"(80-100)% increased Armour and Energy Shield",
+	"+10% to all Elemental Resistances",
+	"+5% to maximum Cold Resistance",
+	"+6% Chance to Block",
+	"Recover Energy Shield equal to 4% of Armour when you Block",
+	"(10-20)% increased Elemental Damage with Attack Skills",
+]
+
+[uniques.aegis_aurora]
+# Before 3.5.0.
+mods = [
+	"(80-100)% increased Armour and Energy Shield",
+	"+10% to all Elemental Resistances",
+	"+5% to maximum Cold Resistance",
+	"+6% Chance to Block",
+	"Recover Energy Shield equal to 2% of Armour when you Block",
+	"(10-20)% increased Elemental Damage with Attack Skills",
+]
+
+[uniques.broken_faith]
+# Before 2.6.0.
+mods = [
+	"0.4% of Chaos Damage Leeched as Life",
+	"Gain (5-10)% of Physical Damage as Extra Chaos Damage",
+	"-10% Chance to Block",
+	"(20-30)% increased Damage while you have no Energy Shield",
+	"30% chance to gain Unholy Might on Block for 3 seconds",
+	"Create Profane Ground instead of Consecrated Ground",
+]
+
+[uniques.broken_faith]
+# Before 3.11.0.
+mods = [
+	"0.4% of Chaos Damage Leeched as Life",
+	"Gain (5-10)% of Physical Damage as Extra Chaos Damage",
+	"+5% Chance to Block",
+	"100% increased Global Armour while you have no Energy Shield",
+	"Gain Unholy Might on Block for 10 seconds",
+	"Create Profane Ground instead of Consecrated Ground",
+]
+
+[uniques.emperors_vigilance]
+# Before 3.19.0.
+mods = [
+	"(16-22)% Chance to Block Spell Damage",
+	"(300-400)% increased Armour and Energy Shield",
+	"(10-15)% increased maximum Life",
+	"Cannot Block while you have no Energy Shield",
+	"Damage taken from Blocked Hits cannot bypass Energy Shield\nDamage taken from Unblocked hits always bypasses Energy Shield",
+	"Glancing Blows",
+]
+
+[uniques.prism_guardian]
+# Before 1.1.0.
+mods = [
+	"+1 to Level of Socketed Aura Gems",
+	"Socketed Gems Cost and Reserve Life instead of Mana",
+	"Socketed Gems have 30% increased Reservation Efficiency",
+	"+(20-30) to Dexterity",
+	"+25% to all Elemental Resistances",
+]
+
+[uniques.prism_guardian]
+# Before 2.0.0.
+mods = [
+	"+1 to Level of Socketed Aura Gems",
+	"Socketed Gems Cost and Reserve Life instead of Mana",
+	"Socketed Gems have 30% increased Reservation Efficiency",
+	"+(20-30) to Dexterity",
+	"+25% to all Elemental Resistances",
+]
+
+[uniques.rise_of_the_phoenix]
+# Before 1.1.0.
+mods = [
+	"(80-100)% increased Armour and Energy Shield",
+	"Regenerate 6 Life per second",
+	"+8% to maximum Fire Resistance",
+	"+(20-25)% to Fire Resistance",
+	"+25% to Fire Resistance while on Low Life",
+	"10% increased Movement Speed when on Low Life",
+	"100% chance to Avoid being Ignited while on Low Life",
+]
+
+[uniques.rise_of_the_phoenix]
+# Before 3.1.0.
+mods = [
+	"(80-100)% increased Armour and Energy Shield",
+	"Regenerate 6 Life per second",
+	"+8% to maximum Fire Resistance",
+	"+(20-25)% to Fire Resistance",
+	"+25% to Fire Resistance while on Low Life",
+	"10% increased Movement Speed when on Low Life",
+	"100% chance to Avoid being Ignited while on Low Life",
+]
+
+[uniques.rise_of_the_phoenix]
+# Before 3.19.0.
+mods = [
+	"(80-100)% increased Armour and Energy Shield",
+	"+(40-60) to maximum Life",
+	"Regenerate (15-20) Life per second",
+	"+5% to maximum Fire Resistance",
+	"+(20-25)% to Fire Resistance",
+	"+25% to Fire Resistance while on Low Life",
+	"10% increased Movement Speed when on Low Life",
+	"100% chance to Avoid being Ignited while on Low Life",
+]
+
+[uniques.saffells_frame]
+# Before 1.1.0.
+mods = [
+	"(21-24)% Chance to Block Spell Damage",
+	"(20-30)% increased Spell Damage",
+	"+10% to all Elemental Resistances",
+	"+5% to all maximum Resistances",
+	"Cannot Block Attack Damage",
+]
+
+[uniques.saffells_frame]
+# Before 3.4.0.
+mods = [
+	"(21-24)% Chance to Block Spell Damage",
+	"(20-30)% increased Spell Damage",
+	"+10% to all Elemental Resistances",
+	"+4% to all maximum Resistances",
+	"Cannot Block Attack Damage",
+]
+
+[uniques.saffells_frame]
+# Before 3.19.0.
+mods = [
+	"(15-20)% Chance to Block Spell Damage",
+	"(20-30)% increased Spell Damage",
+	"+10% to all Elemental Resistances",
+	"+4% to all maximum Resistances",
+	"Cannot Block Attack Damage",
+]
+
+[uniques.springleaf]
+# Before 1.1.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 6% of Life per second while on Low Life",
+]
+
+[uniques.springleaf]
+# Before 2.0.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 6% of Life per second while on Low Life",
+]
+
+[uniques.springleaf]
+# Before 2.6.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 1% of Life per second",
+	"Regenerate 5% of Life per second while on Low Life",
+]
+
+[uniques.springleaf]
+# Before 3.19.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 3% of Life per second",
+	"Regenerate 3% of Life per second while on Low Life",
+]
+
+[uniques.the_oak]
+# Before 1.1.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+(100-150) to maximum Life",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 6% of Life per second while on Low Life",
+]
+
+[uniques.the_oak]
+# Before 2.0.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+(100-150) to maximum Life",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 6% of Life per second while on Low Life",
+]
+
+[uniques.the_oak]
+# Before 2.6.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+(100-150) to maximum Life",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 1% of Life per second",
+	"Regenerate 5% of Life per second while on Low Life",
+]
+
+[uniques.the_oak]
+# Before 3.19.0.
+mods = [
+	"(80-120)% increased Armour and Energy Shield",
+	"+(100-150) to maximum Life",
+	"50% reduced Freeze Duration on you",
+	"Regenerate 3% of Life per second",
+	"Regenerate 3% of Life per second while on Low Life",
+]
+
+[uniques.victarios_charity]
+# Before 2.6.0.
+mods = [
+	"+(50-70) to maximum Life",
+	"+(20-30)% to Lightning Resistance",
+	"+11% to Chaos Resistance",
+	"10% increased Area of Effect of Aura Skills",
+	"10% chance to grant a Power Charge to nearby Allies on Kill",
+	"5% chance to grant a Frenzy Charge to nearby Allies on Hit",
+]
+
+[uniques.glitterdisc]
+# Before 3.0.0.
+mods = [
+	"(120-140)% increased Evasion and Energy Shield",
+	"+(20-30) to maximum Energy Shield",
+	"+(30-50) to maximum Life",
+	"10% increased Rarity of Items found",
+	"25% chance to Avoid Fire Damage from Hits",
+]
+
+[uniques.jaws_of_agony]
+# Before 2.0.0.
+mods = [
+	"Grants Level 20 Bear Trap Skill",
+	"(18-28)% increased Trap Damage",
+	"(15-25)% increased Global Physical Damage",
+	"+(60-80) to maximum Life",
+	"-(18-14) Physical Damage taken from Attack Hits",
+	"15% chance to gain a Power Charge when you Throw a Trap",
+]
+
+[uniques.jaws_of_agony]
+# Before 3.0.0.
+mods = [
+	"Grants Level 20 Bear Trap Skill",
+	"(18-28)% increased Trap Damage",
+	"(15-25)% increased Global Physical Damage",
+	"+(60-80) to maximum Life",
+	"-(18-14) Physical Damage taken from Attack Hits",
+	"25% chance to gain a Power Charge when you Throw a Trap",
+]
+
+[uniques.jaws_of_agony]
+# Before 3.8.0.
+mods = [
+	"Grants Level 20 Bear Trap Skill",
+	"(18-28)% increased Trap Damage",
+	"(15-25)% increased Global Physical Damage",
+	"+(60-80) to maximum Life",
+	"-(18-14) Physical Damage taken from Attack Hits",
+	"25% chance to gain a Power Charge when you Throw a Trap",
+]
+
+[uniques.lepers_alms]
+# Before 3.5.0.
+mods = [
+	"(130-150)% increased Evasion and Energy Shield",
+	"+(60-80) to maximum Life",
+	"40% increased Duration of Ailments on Enemies",
+	"+(3-4)% Chance to Block",
+	"Shared Suffering",
+]
+
+[uniques.maligaros_lens]
+# Before 3.0.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-20)% increased maximum Life",
+	"-50% to all Elemental Resistances",
+	"10% increased Area of Effect",
+	"Nearby allies Recover 2% of your Maximum Life when you Die",
+]
+
+[uniques.maligaros_lens]
+# Before 3.11.0.
+mods = [
+	"(10-15)% increased Attack Speed",
+	"(10-20)% increased maximum Life",
+	"-50% to all Elemental Resistances",
+	"10% increased Area of Effect",
+	"Nearby allies Recover 2% of your Maximum Life when you Die",
+]

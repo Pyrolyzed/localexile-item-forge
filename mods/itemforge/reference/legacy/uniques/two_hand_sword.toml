@@ -1,0 +1,327 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.the_dancing_dervish]
+# Before 2.6.0.
+mods = [
+	"(160-190)% increased Physical Damage",
+	"(25-30)% increased Attack Speed",
+	"5% increased Movement Speed",
+	# Not in the game now: "Triggers Level 15 Manifest Dancing Dervishes on Rampage"
+	# Not in the game now: "Manifested Dancing Dervishes disables both weapon slots"
+	# Not in the game now: "Manifested Dancing Dervishes die when Rampage ends"
+	"Melee Hits count as Rampage Kills\nRampage",
+]
+
+[uniques.the_dancing_dervish]
+# Before 3.11.0.
+mods = [
+	"(160-190)% increased Physical Damage",
+	"(25-30)% increased Attack Speed",
+	"5% increased Movement Speed",
+	# Not in the game now: "Triggers Level 15 Manifest Dancing Dervishes on Rampage"
+	# Not in the game now: "Manifested Dancing Dervishes disables both weapon slots"
+	# Not in the game now: "Manifested Dancing Dervishes die when Rampage ends"
+	"Melee Hits count as Rampage Kills\nRampage",
+]
+
+[uniques.the_dancing_dervish]
+# Before 3.17.0.
+mods = [
+	"(130-160)% increased Physical Damage",
+	"(25-30)% increased Attack Speed",
+	"5% increased Movement Speed",
+	# Not in the game now: "Triggers Level 15 Manifest Dancing Dervishes on Rampage"
+	# Not in the game now: "Manifested Dancing Dervishes disables both weapon slots"
+	# Not in the game now: "Manifested Dancing Dervishes die when Rampage ends"
+	"Melee Hits count as Rampage Kills\nRampage",
+]
+
+[uniques.the_dancing_duo]
+# Before 3.11.0.
+mods = [
+	"(160-190)% increased Physical Damage",
+	"(25-30)% increased Attack Speed",
+	"5% increased Movement Speed",
+	# Not in the game now: "Triggers Level 15 Manifest Dancing Dervishes on Rampage"
+	# Not in the game now: "Manifested Dancing Dervishes disables both weapon slots"
+	# Not in the game now: "Manifested Dancing Dervishes die when Rampage ends"
+	"Melee Hits count as Rampage Kills\nRampage",
+]
+
+[uniques.doomsower]
+# Before 2.6.0.
+mods = [
+	"Socketed Melee Gems have 15% increased Area of Effect",
+	# Not in the game now: "Socketed Red Gems get 10% Physical Damage as Extra Fire Damage"
+	"(50-70)% increased Physical Damage",
+	"Adds (50-75) to (85-110) Physical Damage",
+	"(6-12)% increased Attack Speed",
+]
+
+[uniques.doomsower]
+# Before 3.0.0.
+mods = [
+	"Socketed Melee Gems have 15% increased Area of Effect",
+	# Not in the game now: "Socketed Red Gems get 10% Physical Damage as Extra Fire Damage"
+	"(50-70)% increased Physical Damage",
+	"Adds (50-75) to (85-110) Physical Damage",
+	"(6-12)% increased Attack Speed",
+]
+
+[uniques.doomsower]
+# Before 3.8.0.
+mods = [
+	"Socketed Melee Gems have 15% increased Area of Effect",
+	# Not in the game now: "Socketed Red Gems get 10% Physical Damage as Extra Fire Damage"
+	"(50-70)% increased Physical Damage",
+	"Adds (65-75) to (100-110) Physical Damage",
+	"(6-12)% increased Attack Speed",
+]
+
+[uniques.doomsower]
+# Before 3.11.0.
+mods = [
+	"Socketed Melee Gems have 15% increased Area of Effect",
+	"(50-70)% increased Physical Damage",
+	"Adds (65-75) to (100-110) Physical Damage",
+	"(6-12)% increased Attack Speed",
+	"Attack Skills gain 5% of Physical Damage as Extra Fire Damage per Socketed Red Gem",
+	"You have Vaal Pact while all Socketed Gems are Red",
+]
+
+[uniques.edge_of_madness]
+# Before 2.6.0.
+mods = [
+	"+1 to Level of Socketed Skill Gems",
+	"(60-80)% increased Physical Damage",
+	"Adds (60-68) to (90-102) Chaos Damage",
+	"Gain 1 Life on Kill per Level",
+	"1% increased Elemental Damage per Level",
+	"1% increased Chaos Damage per Level",
+]
+
+[uniques.edge_of_madness]
+# Before 3.11.1.
+mods = [
+	"+1 to Level of Socketed Skill Gems",
+	"(40-60)% increased Physical Damage",
+	"Adds (60-68) to (90-102) Chaos Damage",
+	"Adds 1 to 2 Physical Damage to Attacks per Level",
+]
+
+[uniques.kondos_pride]
+# Before 2.6.0.
+mods = [
+	"(270-320)% increased Physical Damage",
+	"0.6% of Physical Attack Damage Leeched as Life",
+	"50% increased Melee Damage against Bleeding Enemies",
+	"Cannot Leech Life from Critical Strikes",
+	"30% chance to Blind Enemies on Critical Strike",
+	"50% chance to cause Bleeding on Critical Strike",
+]
+
+[uniques.kondos_pride]
+# Before 3.11.0.
+mods = [
+	"(270-320)% increased Physical Damage",
+	"0.6% of Physical Attack Damage Leeched as Life",
+	"50% increased Melee Damage against Bleeding Enemies",
+	"Cannot Leech Life from Critical Strikes",
+	"30% chance to Blind Enemies on Critical Strike",
+	"50% chance to cause Bleeding on Critical Strike",
+]
+
+[uniques.oros_sacrifice]
+# Before 1.3.0.
+mods = [
+	"No Physical Damage",
+	"Adds (425-475) to (550-600) Fire Damage",
+	"(10-15)% increased Attack Speed",
+	"20% chance to Ignite",
+	"20% increased Physical Damage taken",
+	"20% increased Fire Damage taken",
+	"Culling Strike against Burning Enemies",
+	"Gain a Frenzy Charge if an Attack Ignites an Enemy",
+]
+
+[uniques.replica_oros_sacrifice]
+# Before 3.23.0.
+mods = [
+	"No Physical Damage",
+	"Adds (385-440) to (490-545) Cold Damage",
+	"(10-15)% increased Attack Speed",
+	"1% of Damage against Frozen Enemies Leeched as Life",
+	"20% chance to Freeze",
+	"10% increased Physical Damage taken",
+	"10% increased Cold Damage taken",
+	"Gain an Endurance Charge if an Attack Freezes an Enemy",
+]
+
+[uniques.queens_decree]
+# Before 2.6.0.
+mods = [
+	"25% increased Strength Requirement",
+	"Minions have (10-15)% increased maximum Life",
+	"(150-200)% increased Skeleton Duration",
+	"Minions deal (10-15)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.queens_decree]
+# Before 3.8.0.
+mods = [
+	"25% increased Strength Requirement",
+	"Minions have (10-15)% increased maximum Life",
+	"(150-200)% increased Skeleton Duration",
+	"Minions deal (10-15)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.queens_decree]
+# Before 3.26.0.
+mods = [
+	"25% increased Strength Requirement",
+	"Minions have (30-40)% increased maximum Life",
+	"(150-200)% increased Skeleton Duration",
+	"Minions deal (30-40)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.queens_escape]
+# Before 2.6.0.
+mods = [
+	"25% increased Strength Requirement",
+	"25% increased Strength Requirement",
+	"Minions have (10-15)% increased maximum Life",
+	"Minions have (80-100)% increased Movement Speed",
+	"(150-200)% increased Skeleton Duration",
+	"Minions deal (10-15)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.queens_escape]
+# Before 3.8.0.
+mods = [
+	"25% increased Strength Requirement",
+	"25% increased Strength Requirement",
+	"Minions have (10-15)% increased maximum Life",
+	"Minions have (80-100)% increased Movement Speed",
+	"(150-200)% increased Skeleton Duration",
+	"Minions deal (10-15)% increased Damage",
+	"+1 to maximum number of Raised Zombies",
+	"+1 to maximum number of Spectres",
+	"+1 to maximum number of Skeletons",
+]
+
+[uniques.rigwalds_charge]
+# Before 1.0.0.
+mods = [
+	"(120-150)% increased Physical Damage",
+	"10% increased Attack Speed",
+	"10% increased Movement Speed",
+	"+(150-200) to Accuracy Rating",
+]
+
+[uniques.rigwalds_charge]
+# Before 2.6.0.
+mods = [
+	"(120-150)% increased Physical Damage",
+	"20% increased Attack Speed",
+	"10% increased Movement Speed",
+	"+(150-200) to Accuracy Rating",
+]
+
+[uniques.rigwalds_charge]
+# Before 3.7.0.
+mods = [
+	"(120-150)% increased Physical Damage",
+	"20% increased Attack Speed",
+	"10% increased Movement Speed",
+	"+(150-200) to Accuracy Rating",
+]
+
+[uniques.rigwalds_charge]
+# Before 3.19.0.
+mods = [
+	"(120-150)% increased Physical Damage",
+	"20% increased Attack Speed",
+	"10% increased Movement Speed",
+	"+(300-350) to Accuracy Rating",
+]
+
+[uniques.starforge]
+# Before 3.11.0.
+mods = [
+	"(400-500)% increased Physical Damage",
+	"(5-8)% increased Attack Speed",
+	"+(90-100) to maximum Life",
+	"Your Physical Damage can Shock",
+	"20% increased Area of Effect for Attacks",
+	"Deal no Elemental Damage",
+]
+
+[uniques.starforge]
+# Before 3.20.0.
+mods = [
+	"(200-300)% increased Physical Damage",
+	"(5-8)% increased Attack Speed",
+	"+(90-100) to maximum Life",
+	"Your Physical Damage can Shock",
+	"20% increased Area of Effect for Attacks",
+	"Deal no Elemental Damage",
+]
+
+[uniques.terminus_est]
+# Before 2.6.0.
+mods = [
+	"(120-180)% increased Physical Damage",
+	"20% increased Attack Speed",
+	"Gain 10 Mana per Enemy Killed",
+	"10% increased Movement Speed",
+	"Gain a Frenzy Charge on Critical Strike",
+]
+
+[uniques.terminus_est]
+# Before 3.11.0.
+mods = [
+	"(220-260)% increased Physical Damage",
+	"20% increased Attack Speed",
+	"(50-75)% increased Critical Strike Chance",
+	"Gain 10 Mana per Enemy Killed",
+	"10% increased Movement Speed",
+	"Gain a Frenzy Charge on Critical Strike",
+]
+
+[uniques.voidforge]
+# Before 3.11.0.
+mods = [
+	"(50-100)% increased Physical Damage",
+	"(5-8)% increased Attack Speed",
+	"+(90-100) to maximum Life",
+	"Your Elemental Damage can Shock",
+	"Gain 300% of Weapon Physical Damage as Extra Damage of a random Element",
+	"20% increased Area of Effect for Attacks",
+	"Deal no Non-Elemental Damage",
+]
+
+[uniques.voidforge]
+# Before 3.20.0.
+mods = [
+	"(30-60)% increased Physical Damage",
+	"(5-8)% increased Attack Speed",
+	"+(90-100) to maximum Life",
+	"Your Elemental Damage can Shock",
+	"Gain 300% of Weapon Physical Damage as Extra Damage of a random Element",
+	"20% increased Area of Effect for Attacks",
+	"Deal no Non-Elemental Damage",
+]

@@ -1,0 +1,241 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.arcane_blessing]
+# Arcane Blessing of the Hierophant. From 3.6 to 3.12.
+effects = [
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+	"Immune to Elemental Ailments while you have Arcane Surge",
+]
+
+[passives.arcane_blessing]
+# Arcane Blessing of the Hierophant. From 3.13 to 3.20.
+effects = [
+	"50% increased Effect of Arcane Surge on you",
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+]
+
+[passives.arcane_blessing]
+# Arcane Blessing of the Hierophant. From 3.21 to 3.27.
+effects = [
+	# Not in the game now: "Arcane Surge grants 20% more Spell Damage to you"
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+]
+
+[passives.conviction_of_power]
+# Conviction of Power of the Hierophant. In 2.6.
+effects = [
+	"25% chance to gain an Endurance Charge when you gain a Power Charge",
+	"15% chance to Gain a Power Charge if you or your Totems kill an Enemy",
+]
+
+[passives.conviction_of_power]
+# Conviction of Power of the Hierophant. From 3.6 to 3.12.
+effects = [
+	"25% chance to gain an Endurance Charge when you gain a Power Charge",
+	"50% chance to gain a Power Charge when you Summon a Totem",
+	"15% chance to gain a Power Charge if you or your Totems kill an Enemy",
+	"5% reduced Elemental Damage taken while you have an Endurance Charge",
+	"Damage Penetrates 5% Elemental Resistances while you have a Power Charge",
+]
+
+[passives.divine_guidance]
+# Divine Guidance of the Hierophant. In 2.6.
+effects = [
+	"+150 to maximum Mana",
+	# Not in the game now: "When Hit, 10% of Damage is taken from Mana before Life"
+]
+
+[passives.divine_guidance]
+# Divine Guidance of the Hierophant. From 3.6 to 3.7.
+effects = [
+	"+150 to maximum Mana",
+	"10% of Damage is taken from Mana before Life",
+]
+
+# In 2.6: Illuminated Devotion of the Hierophant. These can't be written as an edit.
+#   Skills from your Helmet Penetrate 20% Elemental Resistances
+#   Skills from your Gloves have 40% increased Area of Effect
+#   Skills from your Boots Leech 2% of Damage as Life
+
+[passives.illuminated_devotion]
+# Illuminated Devotion of the Hierophant. From 3.6 to 3.12.
+effects = [
+	"25% increased Area of Effect while you have Arcane Surge",
+	"0.5% of Spell Damage Leeched as Life while you have Arcane Surge",
+	"40% increased Spell Damage while you have Arcane Surge",
+]
+
+[passives.illuminated_devotion]
+# Illuminated Devotion of the Hierophant. From 3.13 to 3.14.
+effects = [
+	"30% increased Area of Effect while you have Arcane Surge",
+	"Immune to Elemental Ailments while you have Arcane Surge",
+	"0.5% of Spell Damage Leeched as Life while you have Arcane Surge",
+]
+
+[passives.AscendancyHeirophant13]
+# Mana Regeneration, Arcane Surge Effect of the Hierophant. From 3.13 to 3.20.
+effects = [
+	"20% increased Mana Regeneration Rate",
+	"10% increased Effect of Arcane Surge on you",
+]
+
+[passives.AscendancyHeirophant1]
+# Mana Regeneration, Arcane Surge Effect of the Hierophant. From 3.13 to 3.20.
+effects = [
+	"20% increased Mana Regeneration Rate",
+	"10% increased Effect of Arcane Surge on you",
+]
+
+# In 2.6: Mana Regeneration, Area Damage of the Hierophant. The game no longer has it: put its effects on another passive.
+#   20% increased Mana Regeneration Rate
+#   10% increased Area Damage
+
+[passives.AscendancyHeirophant15]
+# Mana Regeneration, Brand Damage of the Hierophant. From 3.6 to 3.10.
+effects = [
+	"20% increased Mana Regeneration Rate",
+	# Not in the game now: "14% increased Damage with Brand Skills"
+]
+
+[passives.AscendancyHeirophant5]
+# Mana Regeneration, Mana of the Hierophant. From 2.6 to 3.12.
+effects = [
+	"10% increased maximum Mana",
+	"20% increased Mana Regeneration Rate",
+]
+
+[passives.AscendancyHeirophant4_]
+# Mana Regeneration, Mana of the Hierophant. From 2.6 to 3.12.
+effects = [
+	"10% increased maximum Mana",
+	"20% increased Mana Regeneration Rate",
+]
+
+# From 2.6 to 3.12: Mana Regeneration, Power and Endurance Charge Duration of the Hierophant. The game no longer has it: put its effects on another passive.
+#   20% increased Mana Regeneration Rate
+#   20% increased Endurance Charge Duration
+#   20% increased Power Charge Duration
+
+# From 3.6 to 3.12: Mana Regeneration, Spell Damage of the Hierophant. The game no longer has it: put its effects on another passive.
+#   10% increased Spell Damage
+#   20% increased Mana Regeneration Rate
+
+# From 3.6 to 3.12: Mana Regeneration, Spell Damage of the Hierophant. The game no longer has it: put its effects on another passive.
+#   10% increased Spell Damage
+#   20% increased Mana Regeneration Rate
+
+[passives.pursuit_of_faith]
+# Pursuit of Faith of the Hierophant. In 2.6.
+effects = [
+	"4% increased Damage per Enemy Killed by you or your Totems Recently",
+	"8% increased Attack and Cast Speed while you have a Totem",
+]
+
+[passives.pursuit_of_faith]
+# Pursuit of Faith of the Hierophant. From 3.6 to 3.12.
+effects = [
+	"100% increased Totem Duration",
+	"+1 to maximum number of Summoned Totems",
+	"6% increased Damage per Enemy Killed by you or your Totems Recently",
+	"10% increased Attack and Cast Speed while you have a Totem",
+]
+
+# In 2.6: Ritual of Awakening of the Hierophant. These can't be written as an edit.
+#   Can have up to 2 additional Totems summoned at a time
+#   8% less Totem Damage per Totem
+
+[passives.ritual_of_awakening]
+# Ritual of Awakening of the Hierophant. From 3.6 to 3.7.
+effects = [
+	"50% increased Totem Placement speed",
+	# Not in the game now: "3% more Damage per Totem"
+	# Not in the game now: "You Regenerate 0.5% of Mana per second per Totem"
+	# Not in the game now: "Skills that would Summon a Totem Summon two Totems instead"
+	# Not in the game now: "You and your Totems Regenerate 1% of Life per second per Totem"
+]
+
+[passives.ritual_of_awakening]
+# Ritual of Awakening of the Hierophant. In 3.8.
+effects = [
+	"50% increased Totem Placement speed",
+	# Not in the game now: "3% more Damage per Totem"
+	# Not in the game now: "Regenerate 0.5% of Mana per second for each Totem"
+	# Not in the game now: "Skills that would Summon a Totem Summon two Totems instead"
+	# Not in the game now: "You and your Totems Regenerate 1% of Life per second per Totem"
+]
+
+[passives.ritual_of_awakening]
+# Ritual of Awakening of the Hierophant. From 3.9 to 3.12.
+effects = [
+	"50% increased Totem Placement speed",
+	"3% more Damage per Summoned Totem",
+	"Regenerate 0.5% of Mana per second for each Summoned Totem",
+	# Not in the game now: "Skills that would Summon a Totem Summon two Totems instead"
+	"You and your Totems Regenerate 1% of Life per second for each Summoned Totem",
+]
+
+[passives.ritual_of_awakening]
+# Ritual of Awakening of the Hierophant. From 3.13 to 3.28.
+effects = [
+	"5% more Damage per Summoned Totem",
+	"Regenerate 0.5% of Mana per second for each Summoned Totem",
+	"You and your Totems Regenerate 1% of Life per second for each Summoned Totem",
+]
+
+[passives.sanctuary_of_thought]
+# Sanctuary of Thought of the Hierophant. In 2.6.
+effects = [
+	"50% reduced Mana Cost of Skills",
+	"50% reduced Mana Cost of Skills while on Full Energy Shield",
+	"Gain 25% of Maximum Mana as Extra Maximum Energy Shield",
+]
+
+[passives.sanctuary_of_thought]
+# Sanctuary of Thought of the Hierophant. From 3.6 to 3.7.
+effects = [
+	"50% reduced Mana Cost of Skills",
+	"50% reduced Mana Cost of Skills while on Full Energy Shield",
+	"Gain 30% of Maximum Mana as Extra Maximum Energy Shield",
+	"10% less Mana Reservation of Skills",
+]
+
+[passives.sanctuary_of_thought]
+# Sanctuary of Thought of the Hierophant. From 3.8 to 3.15.
+effects = [
+	"Gain 20% of Maximum Mana as Extra Maximum Energy Shield",
+	"1% increased Area of Effect per 50 Unreserved Maximum Mana, up to 100%",
+	"50% less Mana Cost of Skills",
+	"10% less Mana Reservation of Skills",
+]
+
+[passives.sanctuary_of_thought]
+# Sanctuary of Thought of the Hierophant. From 3.16 to 3.25.
+effects = [
+	"Gain 20% of Maximum Mana as Extra Maximum Energy Shield",
+	"25% increased Mana Reservation Efficiency of Skills",
+	"1% increased Area of Effect per 50 Unreserved Maximum Mana, up to 100%",
+	"50% less Mana Cost of Skills",
+]
+
+# In 3.18: Searing Purity of the Hierophant. The game no longer has it: put its effects on another passive.
+#   45% of Chaos Damage taken as Fire Damage
+#   45% of Chaos Damage taken as Lightning Damage
+
+[passives.sign_of_purpose]
+# Sign of Purpose of the Hierophant. From 3.6 to 3.10.
+effects = [
+	"You can Cast an additional Brand",
+	"Enemies take 10% increased Damage for each of your Brands Attached to them",
+	# Not in the game now: "Brand Recall has 30% increased Cooldown Recovery Speed"
+	"14% increased Brand Attachment range",
+]
+
+[passives.sign_of_purpose]
+# Sign of Purpose of the Hierophant. In 3.11.
+effects = [
+	"Brands have 100% more Activation Frequency if 75% of Attached Duration expired",
+	# Not in the game now: "Brand Recall has 100% increased Cooldown Recovery Speed"
+]

@@ -1,0 +1,176 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 2.6: Armour, Attack Damage of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Damage
+#   15% increased Armour
+
+# In 2.6: Armour, Attack Damage of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Damage
+#   15% increased Armour
+
+[passives.AscendancyJuggernaut3]
+# Armour, Attack Speed of the Juggernaut. From 2.6 to 3.24.
+effects = [
+	"6% increased Attack Speed",
+	"15% increased Armour",
+]
+
+[passives.AscendancyJuggernaut1]
+# Armour, Endurance Charge Duration of the Juggernaut. From 3.6 to 3.12.
+effects = [
+	"15% increased Armour",
+	"18% increased Endurance Charge Duration",
+]
+
+[passives.AscendancyJuggernaut2]
+# Armour, Endurance Charge Duration of the Juggernaut. From 3.6 to 3.12.
+effects = [
+	"15% increased Armour",
+	"18% increased Endurance Charge Duration",
+]
+
+# From 3.13 to 3.18: Armour, Life Regeneration of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   15% increased Armour
+#   Regenerate 0.5% of Life per second
+
+# In 2.6: Armour, Life Regeneration of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   15% increased Armour
+#   0.4% of Life Regenerated per second
+
+# From 2.6 to 3.12: Armour, Stun Duration of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   15% increased Armour
+#   20% increased Stun Duration on Enemies
+
+# From 3.19 to 3.24: Armour, Stun Threshold of the Juggernaut. The game no longer has it: put its effects on another passive.
+#   15% increased Armour
+#   20% increased Stun Threshold
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. In 2.6.
+effects = [
+	"Cannot be Stunned",
+	# Not in the game now: "Armour received from Body Armour is doubled"
+]
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. From 3.6 to 3.7.
+effects = [
+	# Not in the game now: "2% of Life Regenerated per second"
+	"5% reduced Damage taken",
+	# Not in the game now: "Armour received from Body Armour is doubled"
+	# Not in the game now: "1.5% of Total Physical Damage prevented from Hits in the past 10 seconds is Regenerated as Life per second"
+]
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. From 3.8 to 3.15.
+effects = [
+	"Regenerate 2% of Life per second",
+	"5% reduced Damage taken",
+	# Not in the game now: "Armour received from Body Armour is doubled"
+	# Not in the game now: "1.5% of Total Physical Damage prevented from Hits in the past 10 seconds is Regenerated as Life per second"
+]
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. From 3.16 to 3.18.
+effects = [
+	"Regenerate 2% of Life per second",
+	"5% reduced Damage taken",
+	# Not in the game now: "Armour received from Body Armour is doubled"
+	"1.5% of Physical Damage prevented from Hits in the past\n10 seconds is Regenerated as Life per second",
+]
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. From 3.19 to 3.20.
+effects = [
+	# Not in the game now: "Armour received from Body Armour is doubled"
+	"8% of Armour applies to Fire, Cold and Lightning Damage taken from Hits",
+]
+
+[passives.unbreakable]
+# Unbreakable of the Juggernaut. From 3.21 to 3.24.
+effects = [
+	"Armour from Equipped Body Armour is doubled",
+	"8% of Armour applies to Fire, Cold and Lightning Damage taken from Hits",
+]
+
+[passives.undeniable]
+# Undeniable of the Juggernaut. In 2.6.
+effects = [
+	"+1000 to Accuracy Rating",
+	# Not in the game now: "1% increased Attack Speed per 200 Accuracy Rating"
+]
+
+[passives.undeniable]
+# Undeniable of the Juggernaut. From 3.6 to 3.12.
+effects = [
+	"+1000 to Accuracy Rating",
+	# Not in the game now: "1% increased Attack Speed per 200 Accuracy Rating"
+	"30% increased Accuracy Rating if you've dealt a Critical Strike in the past 8 seconds",
+	"30% increased Damage if you've dealt a Critical Strike in the past 8 seconds",
+	"Gain Accuracy Rating equal to your Strength",
+]
+
+[passives.unflinching]
+# Unflinching of the Juggernaut. In 2.6.
+effects = [
+	"20% chance to gain an Endurance Charge when you are Hit",
+	"+1 to Maximum Endurance Charges",
+]
+
+[passives.unflinching]
+# Unflinching of the Juggernaut. From 3.6 to 3.9.
+effects = [
+	"30% chance to gain an Endurance Charge when you are Hit",
+	# Not in the game now: "25% chance that if you would gain Endurance Charges, you instead gain up to your maximum number of Endurance Charges"
+	# Not in the game now: "Gain an Endurance Charge every second if you've been Hit Recently"
+	"+1 to Maximum Endurance Charges",
+]
+
+[passives.unflinching]
+# Unflinching of the Juggernaut. From 3.10 to 3.13.
+effects = [
+	"30% chance to gain an Endurance Charge when you are Hit",
+	# Not in the game now: "25% chance that if you would gain Endurance Charges, you instead gain up to your maximum number of Endurance Charges"
+	"Gain 1 Endurance Charge every second if you've been Hit Recently",
+	"+1 to Maximum Endurance Charges",
+]
+
+[passives.unrelenting]
+# Unrelenting of the Juggernaut. In 2.6.
+effects = [
+	"6% increased Damage per Endurance Charge",
+	"8% reduced Elemental Damage taken while at Maximum Endurance Charges",
+	# Not in the game now: "25% chance that if you would gain Endurance Charges, you instead gain up to your maximum number of Endurance Charges"
+]
+
+[passives.unrelenting]
+# Unrelenting of the Juggernaut. From 3.6 to 3.24.
+effects = [
+	"1% additional Physical Damage Reduction per Endurance Charge",
+	"8% reduced Elemental Damage taken while at Maximum Endurance Charges",
+	"+4% to Chaos Resistance per Endurance Charge",
+]
+
+[passives.unstoppable]
+# Unstoppable of the Juggernaut. In 2.6.
+effects = [
+	"10% increased Movement Speed",
+	# Not in the game now: "You cannot be slowed to below base speed"
+	"Movement Speed cannot be modified to below base value",
+]
+
+# In 2.6: Unyielding of the Juggernaut. These can't be written as an edit.
+#   30% increased Damage while you have Fortify
+#   1.5% of Maximum Life Regenerated per second while you have Fortify
+#   25% increased effect of Fortify on You
+
+[passives.unyielding]
+# Unyielding of the Juggernaut. In 3.6.
+effects = [
+	"5% increased Damage per Endurance Charge",
+	"5% increased Area of Effect per Endurance Charge",
+	"25% chance to gain an Endurance Charge when you Stun an Enemy",
+	"10% increased Stun Duration on Enemies per Endurance Charge",
+]

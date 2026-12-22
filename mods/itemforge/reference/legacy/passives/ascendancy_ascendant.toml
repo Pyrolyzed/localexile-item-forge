@@ -1,0 +1,682 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AscendancyAscendant46]
+# Assassin of the Ascendant. In 2.6.
+effects = [
+	"+1% to Critical Strike Chance",
+	"+40% to Critical Strike Multiplier against Enemies that are on Full Life",
+	"10% chance to gain a Power Charge on Hit against Enemies that are on Full Life",
+	"Your Critical Strikes with Attacks Maim Enemies",
+]
+
+[passives.AscendancyAscendant46]
+# Assassin of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"+1% to Critical Strike Chance",
+	"10% chance to gain a Power Charge on Critical Strike",
+	"40% chance to Poison on Hit",
+	"10% increased Movement Speed if you've Killed Recently",
+	"Damage from your Critical Strikes cannot be Reflected",
+]
+
+[passives.AscendancyAscendant46]
+# Assassin of the Ascendant. From 3.8 to 3.12.
+effects = [
+	"+0.75% to Critical Strike Chance",
+	"10% chance to gain a Power Charge on Critical Strike",
+	"40% chance to Poison on Hit",
+	"10% chance to gain Elusive on Kill",
+	"Damage from your Critical Strikes cannot be Reflected",
+]
+
+[passives.AscendancyAscendant46]
+# Assassin of the Ascendant. From 3.13 to 3.27.
+effects = [
+	"+0.75% to Critical Strike Chance",
+	"10% chance to gain a Power Charge on Critical Strike",
+	"10% chance to gain Elusive on Critical Strike",
+	"Damage from your Critical Strikes cannot be Reflected",
+]
+
+[passives.AscendancyAscendant32]
+# Berserker of the Ascendant. In 2.6.
+effects = [
+	"5% increased Damage taken",
+	# Not in the game now: "25% increased Attack and Cast Speed if you've taken a Savage"
+	# Not in the game now: "Hit Recently"
+	"10% more Damage",
+	"1% of Damage Leeched as Life if you've Killed Recently",
+]
+
+[passives.AscendancyAscendant32]
+# Berserker of the Ascendant. In 3.6.
+effects = [
+	"5% increased Damage taken",
+	"10% more Damage",
+	"2% of Attack Damage Leeched as Life and Mana if you've Killed Recently",
+	"Gain 1 Rage when you Kill an Enemy",
+	"Cannot be Stunned while you have at least 25 Rage",
+]
+
+[passives.AscendancyAscendant32]
+# Berserker of the Ascendant. From 3.7 to 3.24.
+effects = [
+	"5% increased Damage taken",
+	"15% more Damage",
+	"Gain 1 Rage on Hit with Attacks, no more than once every 0.3 seconds",
+	"2% of Attack Damage Leeched as Life and Mana if you've Killed Recently",
+	"Cannot be Stunned while you have at least 25 Rage",
+]
+
+[passives.AscendancyAscendant42]
+# Champion of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "10% chance to Fortify on Melee hit"
+	"20% chance to Taunt on Hit",
+	# Not in the game now: "You and nearby Allies have 15% increased damage while you have Fortify"
+	"4% reduced Damage taken from Taunted Enemies",
+]
+
+[passives.AscendancyAscendant42]
+# Champion of the Ascendant. In 3.6.
+effects = [
+	# Not in the game now: "10% chance to Fortify on Melee hit"
+	"Enemies Taunted by you take 10% increased Damage",
+	"25% chance to Taunt on Hit",
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+	# Not in the game now: "You and nearby Allies have 8% increased Movement Speed"
+]
+
+[passives.AscendancyAscendant42]
+# Champion of the Ascendant. From 3.7 to 3.12.
+effects = [
+	# Not in the game now: "10% chance to Fortify on Melee hit"
+	"Enemies Taunted by you take 10% increased Damage",
+	"25% chance to Taunt on Hit",
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+	"20% chance to Impale Enemies on Hit with Attacks",
+	# Not in the game now: "You and nearby Allies have 8% increased Movement Speed"
+]
+
+[passives.AscendancyAscendant42]
+# Champion of the Ascendant. From 3.13 to 3.15.
+effects = [
+	# Not in the game now: "50% chance to Fortify on Melee hit"
+	"Enemies Taunted by you take 10% increased Damage",
+	"100% chance to Taunt on Hit",
+	"15% increased effect of Non-Curse Auras from your Skills",
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+]
+
+[passives.AscendancyAscendant33_]
+# Chieftain of the Ascendant. In 2.6.
+effects = [
+	"15% chance to Ignite",
+	"30% increased Damage while you have a Totem",
+	# Not in the game now: "Regenerate 2% of your maximum Life per second while you have a Totem"
+	"Gain 15% of Physical Damage as Extra Fire Damage if you or your Totems have Killed Recently",
+]
+
+[passives.AscendancyAscendant33_]
+# Chieftain of the Ascendant. In 3.6.
+effects = [
+	# Not in the game now: "2% of Life Regenerated per second"
+	"10% increased Strength",
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	"10% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+]
+
+[passives.AscendancyAscendant33_]
+# Chieftain of the Ascendant. In 3.7.
+effects = [
+	"40% increased Fire Damage",
+	# Not in the game now: "2% of Life Regenerated per second"
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	"20% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+	"10% increased Strength",
+]
+
+[passives.AscendancyAscendant33_]
+# Chieftain of the Ascendant. From 3.8 to 3.21.
+effects = [
+	"40% increased Fire Damage",
+	"Regenerate 2% of Life per second",
+	"1% of Damage dealt by your Totems is Leeched to you as Life",
+	"20% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+	"10% increased Strength",
+]
+
+[passives.AscendancyAscendant33_]
+# Chieftain of the Ascendant. From 3.22 to 3.24.
+effects = [
+	"20% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit",
+	"Totems Taunt Enemies around them for 2 seconds when Summoned",
+	"Unaffected by Ignite",
+	"10% increased Strength",
+]
+
+[passives.AscendancyAscendant35]
+# Deadeye of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "30% chance of Projectiles Piercing"
+	"Attacks have 15% chance to cause Bleeding",
+	# Not in the game now: "Projectiles gain Damage as they travel further, dealing up"
+	# Not in the game now: "to 30% increased Damage to targets"
+	"Skills fire an additional Projectile",
+]
+
+[passives.AscendancyAscendant35]
+# Deadeye of the Ascendant. In 3.6.
+effects = [
+	# Not in the game now: "100% increased Global Accuracy Rating"
+	"Projectiles Pierce 2 additional Targets",
+	"Moving while Bleeding doesn't cause you to take extra Damage",
+	"Projectiles gain Damage as they travel farther, dealing up\nto 50% increased Damage with Hits to targets",
+	"Skills fire an additional Projectile",
+]
+
+[passives.AscendancyAscendant35]
+# Deadeye of the Ascendant. From 3.7 to 3.12.
+effects = [
+	# Not in the game now: "50% increased Global Accuracy Rating"
+	"Projectiles Pierce 2 additional Targets",
+	"Moving while Bleeding doesn't cause you to take extra Damage",
+	"Projectiles gain Damage as they travel farther, dealing up\nto 50% increased Damage with Hits to targets",
+	"Skills fire an additional Projectile",
+]
+
+[passives.AscendancyAscendant35]
+# Deadeye of the Ascendant. From 3.13 to 3.24.
+effects = [
+	"25% increased Effect of your Marks",
+	"Projectiles gain Damage as they travel farther, dealing up\nto 50% increased Damage with Hits to targets",
+	"Skills fire an additional Projectile",
+	"You and nearby Allies have Tailwind",
+]
+
+[passives.AscendancyAscendant38]
+# Elementalist of the Ascendant. In 2.6.
+effects = [
+	"4% reduced Elemental Damage taken",
+	"Damage Penetrates 5% of Enemy Elemental Resistances",
+	"Gain Elemental Conflux for 4 seconds when you Kill a Rare or Unique Enemy",
+	# Not in the game now: "30% increased Damage of each Damage Type for which you"
+	# Not in the game now: "have a matching Golem"
+]
+
+[passives.AscendancyAscendant38]
+# Elementalist of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"Damage Penetrates 10% of Enemy Elemental Resistances",
+	"Cannot take Reflected Elemental Damage",
+	# Not in the game now: "40% increased Effect of Heralds on you"
+	"Shocks from your Hits always increase Damage taken by at least 10%",
+	# Not in the game now: "Can Summon up to 1 additional Golem at a time"
+]
+
+[passives.AscendancyAscendant38]
+# Elementalist of the Ascendant. From 3.8 to 3.9.
+effects = [
+	"Damage Penetrates 10% of Enemy Elemental Resistances",
+	"Cannot take Reflected Elemental Damage",
+	# Not in the game now: "40% increased Effect of Heralds on you"
+	"Shocks from your Hits always increase Damage taken by at least 10%",
+	# Not in the game now: "+1 to maximum number of Golems"
+]
+
+[passives.AscendancyAscendant38]
+# Elementalist of the Ascendant. From 3.10 to 3.12.
+effects = [
+	"Damage Penetrates 10% of Enemy Elemental Resistances",
+	"Cannot take Reflected Elemental Damage",
+	"40% increased Effect of Herald Buffs on you",
+	"Shocks from your Hits always increase Damage taken by at least 10%",
+	# Not in the game now: "+1 to maximum number of Golems"
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "30% of Block Chance applied to Spells"
+	# Not in the game now: "3% additional Block Chance"
+	"Attacks have 15% chance to cause Bleeding",
+	"30% increased Damage if you've killed a Bleeding Enemy Recently",
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. In 3.6.
+effects = [
+	"15% Chance to Block Spell Damage",
+	"+3% to maximum Chance to Block Attack Damage",
+	"Attacks have 25% chance to cause Bleeding",
+	"10% chance to Blind with Hits against Bleeding Enemies",
+	# Not in the game now: "15% more Damage with Bleeding"
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. From 3.7 to 3.12.
+effects = [
+	"15% Chance to Block Attack Damage",
+	"15% Chance to Block Spell Damage",
+	"+3% to maximum Chance to Block Attack Damage",
+	"10% chance to Blind Enemies on Hit with Attacks",
+	# Not in the game now: "25% more Damage with Bleeding"
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. In 3.13.
+effects = [
+	"15% Chance to Block Attack Damage",
+	"15% Chance to Block Spell Damage",
+	"+3% to maximum Chance to Block Attack Damage",
+	"25% chance to Blind Enemies on Hit with Attacks",
+	# Not in the game now: "25% more Damage with Bleeding"
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. From 3.14 to 3.15.
+effects = [
+	"15% Chance to Block Attack Damage",
+	"15% Chance to Block Spell Damage",
+	"+3% to maximum Chance to Block Attack Damage",
+	"25% chance to Blind Enemies on Hit with Attacks",
+	"25% more Physical Damage over Time",
+]
+
+[passives.AscendancyAscendant41]
+# Gladiator of the Ascendant. From 3.16 to 3.24.
+effects = [
+	"+5% to maximum Chance to Block Attack Damage",
+	"+10% Chance to Block Attack Damage",
+	"25% chance to Blind Enemies on Hit with Attacks",
+	"20% more Physical Damage over Time",
+	# Not in the game now: "Hits ignore Enemy Monster Physical Damage Reduction if you've Blocked in the past 20 seconds"
+]
+
+[passives.AscendancyAscendant45]
+# Guardian of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "3% additional Block Chance"
+	# Not in the game now: "Every 5 seconds, remove Curses and Elemental Status Ailments from you"
+	# Not in the game now: "You and Allies have 12% increased Attack and Cast Speed while affected"
+	# Not in the game now: "by Auras you Cast"
+	"You and Nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+]
+
+[passives.AscendancyAscendant45]
+# Guardian of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"25% reduced Effect of Curses on you",
+	"Auras from your Skills grant +1% Physical Damage Reduction to you and Allies",
+	"10% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "Every 5 seconds, 20% of Maximum Life Regenerated over one second"
+	"You and Nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+]
+
+[passives.AscendancyAscendant45]
+# Guardian of the Ascendant. From 3.8 to 3.12.
+effects = [
+	"25% reduced Effect of Curses on you",
+	"Auras from your Skills grant +1% Physical Damage Reduction to you and Allies",
+	# Not in the game now: "Every 5 seconds, Regenerate 20% of Life over one second"
+	"You and nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+	"While there are at least five nearby Allies, you and nearby Allies have Onslaught",
+]
+
+[passives.AscendancyAscendant45]
+# Guardian of the Ascendant. From 3.13 to 3.21.
+effects = [
+	"25% reduced Effect of Curses on you",
+	"Auras from your Skills grant +1% Physical Damage Reduction to you and Allies",
+	"Every 4 seconds, Regenerate 20% of Life over one second",
+	"You and nearby Party Members Share Power, Frenzy and Endurance Charges with each other",
+	"While there are at least five nearby Allies, you and nearby Allies have Onslaught",
+]
+
+[passives.AscendancyAscendant45]
+# Guardian of the Ascendant. From 3.22 to 3.25.
+effects = [
+	"Every 4 seconds, Regenerate 50% of Life over one second",
+	"Auras from your Skills grant 3% increased Recovery Rate of Life,\nMana and Energy Shield to you and Allies",
+	"If you've Attacked Recently, you and nearby Allies have +10% Chance to Block Attack Damage",
+	"If you've Cast a Spell Recently, you and nearby Allies have +10% Chance to Block Spell Damage",
+]
+
+[passives.AscendancyAscendant44]
+# Hierophant of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "Skills in your Helm can have up to 1 additional Totem Summoned at a time"
+	"25% increased maximum Mana",
+	"Gain 10% of Maximum Mana as Extra Maximum Energy Shield",
+	# Not in the game now: "20% chance to gain a Power Charge when you place a Totem"
+]
+
+[passives.AscendancyAscendant44]
+# Hierophant of the Ascendant. From 3.6 to 3.12.
+effects = [
+	"25% increased maximum Mana",
+	"+1 to maximum number of Summoned Totems",
+	"8% of Damage is taken from Mana before Life",
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+	"20% increased Spell Damage while you have Arcane Surge",
+]
+
+[passives.AscendancyAscendant44]
+# Hierophant of the Ascendant. From 3.13 to 3.20.
+effects = [
+	"25% increased maximum Mana",
+	"+1 to maximum number of Summoned Totems",
+	"8% of Damage is taken from Mana before Life",
+	"25% increased Effect of Arcane Surge on you",
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+]
+
+[passives.AscendancyAscendant44]
+# Hierophant of the Ascendant. From 3.21 to 3.27.
+effects = [
+	"25% increased maximum Mana",
+	"+1 to maximum number of Summoned Totems",
+	"8% of Damage is taken from Mana before Life",
+	# Not in the game now: "Arcane Surge grants 10% more Spell Damage to you"
+	"Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+]
+
+[passives.AscendancyAscendant43]
+# Inquisitor of the Ascendant. In 2.6.
+effects = [
+	"20% increased Elemental Damage",
+	"Take 8% reduced Elemental Damage while on Consecrated Ground",
+	# Not in the game now: "120% increased Critical Strike Chance against Enemies affected"
+	# Not in the game now: "by Elemental Status Ailments"
+	"20% chance to create Consecrated Ground on Kill, lasting 8 seconds",
+]
+
+[passives.AscendancyAscendant43]
+# Inquisitor of the Ascendant. From 3.6 to 3.12.
+effects = [
+	"+30% to Critical Strike Multiplier against Enemies that are affected\nby Elemental Ailments",
+	"Damage Penetrates 6% of Enemy Elemental Resistances",
+	"10% chance to create Consecrated Ground when you Hit a Rare or Unique Enemy, lasting 8 seconds",
+	"Immune to Elemental Ailments while on Consecrated Ground",
+	"Nearby Enemies take 10% increased Elemental Damage",
+]
+
+[passives.AscendancyAscendant43]
+# Inquisitor of the Ascendant. From 3.13 to 3.14.
+effects = [
+	"Damage Penetrates 8% of Enemy Elemental Resistances",
+	"10% chance to create Consecrated Ground when you Hit a Rare or Unique Enemy, lasting 8 seconds",
+	"Immune to Elemental Ailments while on Consecrated Ground",
+	"Nearby Enemies take 10% increased Elemental Damage",
+]
+
+[passives.AscendancyAscendant31]
+# Juggernaut of the Ascendant. In 2.6.
+effects = [
+	"30% increased Armour",
+	"Cannot be Chilled",
+	"10% chance to gain an Endurance Charge when you are Hit",
+	"You cannot be Stunned while at maximum Endurance Charges",
+]
+
+[passives.AscendancyAscendant31]
+# Juggernaut of the Ascendant. From 3.6 to 3.9.
+effects = [
+	"+1000 to Accuracy Rating",
+	"Cannot be Chilled",
+	"Cannot be Stunned",
+	"5% increased Damage per Endurance Charge",
+	# Not in the game now: "Gain an Endurance Charge every second if you've been Hit Recently"
+]
+
+[passives.AscendancyAscendant39]
+# Necromancer of the Ascendant. In 2.6.
+effects = [
+	"You and your Minions have 4% Physical Damage Reduction",
+	# Not in the game now: "15% increased effect of Offering spells"
+	# Not in the game now: "You and Allies deal 15% increased Damage while affected by Auras you Cast"
+	# Not in the game now: "2% increased Attack and Cast Speed for each corpse consumed recently"
+]
+
+[passives.AscendancyAscendant39]
+# Necromancer of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"Your Offering Skills also affect you",
+	"Your Offerings have 50% reduced Effect on you",
+	"20% increased Skill Effect Duration",
+	"Minions deal 30% increased Damage",
+	"Auras from your Skills grant 3% increased Attack and Cast Speed to you and Allies",
+]
+
+[passives.AscendancyAscendant39]
+# Necromancer of the Ascendant. From 3.8 to 3.11.
+effects = [
+	"Your Offering Skills also affect you",
+	"Your Offerings have 25% reduced Effect on you",
+	"Minions deal 30% increased Damage",
+	"Auras from your Skills grant 2% increased Attack and Cast\nSpeed to you and Allies",
+	"If you've Consumed a corpse Recently, you and your Minions have 30% increased Area of Effect",
+]
+
+[passives.AscendancyAscendant37]
+# Occultist of the Ascendant. In 2.6.
+effects = [
+	"20% increased maximum Energy Shield",
+	# Not in the game now: "1% of Energy Shield Regenerated per second"
+	"Enemies you Curse have -15% to Chaos Resistance",
+	"20% increased Damage if you've Killed a Cursed Enemy Recently",
+]
+
+[passives.AscendancyAscendant37]
+# Occultist of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"You can apply an additional Curse",
+	"10% increased Effect of your Curses",
+	# Not in the game now: "1.5% of Energy Shield Regenerated per second"
+	"Cannot Be Stunned while you have Energy Shield",
+]
+
+[passives.AscendancyAscendant36]
+# Pathfinder of the Ascendant. In 2.6.
+effects = [
+	"50% increased Flask Charges gained",
+	# Not in the game now: "25% increased Damage while using a Flask"
+	# Not in the game now: "50% chance to avoid Freeze, Shock, Ignite and Bleed while using a Flask"
+	# Not in the game now: "4% reduced Elemental Damage taken while using a Flask"
+]
+
+[passives.AscendancyAscendant36]
+# Pathfinder of the Ascendant. From 3.6 to 3.8.
+effects = [
+	"10% increased Movement Speed during any Flask Effect",
+	"10% increased Attack Speed during any Flask Effect",
+	"Flasks gain 3 Charges every 3 seconds",
+	"Damage Penetrates 6% of Enemy Elemental Resistances",
+	# Not in the game now: "15% chance for your Flasks to not consume Charges"
+]
+
+[passives.AscendancyAscendant36]
+# Pathfinder of the Ascendant. From 3.9 to 3.12.
+effects = [
+	"10% increased Movement Speed during any Flask Effect",
+	"10% increased Attack Speed during any Flask Effect",
+	"Flasks gain 3 Charges every 3 seconds",
+	"Damage Penetrates 6% of Enemy Elemental Resistances",
+	"15% chance for Flasks you use to not consume Charges",
+]
+
+[passives.AscendancyAscendant36]
+# Pathfinder of the Ascendant. From 3.13 to 3.20.
+effects = [
+	"10% increased Movement Speed during any Flask Effect",
+	"10% increased Attack Speed during any Flask Effect",
+	"Flasks gain 3 Charges every 3 seconds",
+	"15% chance for Flasks you use to not consume Charges",
+	"Recover 4% of Life when you use a Flask",
+]
+
+# In 2.6: Raider of the Ascendant. The game no longer has it: put its effects on another passive.
+#   25% chance to Avoid Elemental Status Ailments
+#   4% chance to Dodge Attacks
+#   10% chance to gain a Frenzy Charge on Kill
+#   You have Onslaught while on full Frenzy Charges
+
+# From 3.6 to 3.12: Raider of the Ascendant. The game no longer has it: put its effects on another passive.
+#   20% increased Attack Damage
+#   10% increased Movement Speed
+#   4% chance to Dodge Attack Hits
+#   You have Onslaught while on full Frenzy Charges
+#   10% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+
+# In 3.13: Raider of the Ascendant. The game no longer has it: put its effects on another passive.
+#   10% increased Movement Speed
+#   10% chance to Dodge Attack Hits
+#   Phasing
+#   You have Onslaught while on full Frenzy Charges
+#   10% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+
+# From 3.14 to 3.15: Raider of the Ascendant. The game no longer has it: put its effects on another passive.
+#   10% increased Movement Speed
+#   10% chance to Dodge Attack Hits
+#   You have Onslaught while on full Frenzy Charges
+#   10% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+#   Phasing
+
+# From 3.16 to 3.24: Raider of the Ascendant. The game no longer has it: put its effects on another passive.
+#   +20% chance to Suppress Spell Damage
+#   10% increased Movement Speed
+#   You have Onslaught while on full Frenzy Charges
+#   10% chance to gain a Frenzy Charge when you Hit a Rare or Unique Enemy
+#   Phasing
+
+[passives.AscendancyAscendant48]
+# Saboteur of the Ascendant. In 2.6.
+effects = [
+	# Not in the game now: "20% increased Cooldown Recovery Speed for throwing Traps"
+	# Not in the game now: "20% chance to create a Smoke Cloud when you place a Mine or throw a Trap"
+	"5% increased Damage for each Trap and Mine you have",
+	"Damage Penetrates 6% Elemental Resistances if you Detonated Mines Recently",
+]
+
+[passives.AscendancyAscendant48]
+# Saboteur of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"30% increased Area of Effect",
+	"Damage Penetrates 6% of Enemy Elemental Resistances",
+	# Not in the game now: "1% Life Regenerated per Second for each of your Mines Detonated Recently, up to 20%"
+	# Not in the game now: "1% Life Regenerated per Second for each of your Traps Triggered Recently, up to 20%"
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.AscendancyAscendant48]
+# Saboteur of the Ascendant. From 3.8 to 3.12.
+effects = [
+	"30% increased Area of Effect",
+	"Damage Penetrates 8% of Enemy Elemental Resistances",
+	"Regenerate 1% of Life per second for each Mine Detonated Recently, up to 10% per second",
+	"Regenerate 1% of Life per Second for each Trap Triggered Recently, up to 10% per second",
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.AscendancyAscendant48]
+# Saboteur of the Ascendant. From 3.13 to 3.20.
+effects = [
+	"30% increased Area of Effect",
+	"Damage Penetrates 8% of Enemy Elemental Resistances",
+	"Regenerate 2% of Life per second for each Mine Detonated Recently, up to 10% per second",
+	"Regenerate 2% of Life per Second for each Trap Triggered Recently, up to 10% per second",
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.AscendancyAscendant48]
+# Saboteur of the Ascendant. From 3.21 to 3.25.
+effects = [
+	"30% increased Area of Effect",
+	"15% increased Cooldown Recovery Rate",
+	"Hits have 15% chance to deal 50% more Area Damage",
+	"25% chance to Blind Enemies on Hit",
+]
+
+[passives.AscendancyAscendant40]
+# Slayer of the Ascendant. In 2.6.
+effects = [
+	"Culling Strike",
+	# Not in the game now: "30% increased Damage against Rare and Unique Enemies"
+	"10% of Overkill Damage is Leeched as Life",
+	"Your Damaging Hits always Stun Enemies that are on Full Life",
+]
+
+[passives.AscendancyAscendant40]
+# Slayer of the Ascendant. From 3.6 to 3.12.
+effects = [
+	"50% reduced Maximum Recovery per Life Leech",
+	"Culling Strike",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+	"30% increased Area of Effect if you've Killed Recently",
+	"Cannot take Reflected Physical Damage",
+]
+
+[passives.AscendancyAscendant40]
+# Slayer of the Ascendant. From 3.13 to 3.14.
+effects = [
+	"Culling Strike",
+	# Not in the game now: "Life Leech effects are not removed at Full Life"
+	"30% increased Area of Effect if you've Killed Recently",
+	"Cannot take Reflected Physical Damage",
+]
+
+[passives.AscendancyAscendant47]
+# Trickster of the Ascendant. In 2.6.
+effects = [
+	"30% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently",
+	# Not in the game now: "20% more chance to Evade while on full Energy Shield"
+	"20% increased Damage while not on full Energy Shield",
+	"100% increased Mana Regeneration if you've used a Movement Skill Recently",
+]
+
+[passives.AscendancyAscendant47]
+# Trickster of the Ascendant. From 3.6 to 3.7.
+effects = [
+	"15% chance to gain a Frenzy Charge and a Power Charge on Kill",
+	"50% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently",
+	"15% chance to gain 50% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+	"Cannot be Stunned if you haven't been Hit Recently",
+	# Not in the game now: "15 Mana Regenerated per second if you've used a Movement Skill Recently"
+]
+
+[passives.AscendancyAscendant47]
+# Trickster of the Ascendant. From 3.8 to 3.12.
+effects = [
+	"15% chance to gain a Frenzy Charge and a Power Charge on Kill",
+	"50% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently",
+	"15% chance to gain 50% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+	"Cannot be Stunned if you haven't been Hit Recently",
+	"Regenerate 15 Mana per second if you've used a Movement Skill Recently",
+]
+
+[passives.AscendancyAscendant47]
+# Trickster of the Ascendant. From 3.13 to 3.15.
+effects = [
+	"20% chance to gain a Frenzy Charge and a Power Charge on Kill",
+	"70% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently",
+	"20% chance to gain 50% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+	"Cannot be Stunned if you haven't been Hit Recently",
+]
+
+[passives.AscendancyAscendant47]
+# Trickster of the Ascendant. From 3.16 to 3.18.
+effects = [
+	"10% reduced Damage taken from Damage Over Time",
+	"20% chance to gain a Frenzy Charge and a Power Charge on Kill",
+	"50% increased Recovery Rate of Life, Mana and Energy Shield if you've Killed an Enemy affected by your Damage Over Time Recently",
+	"20% chance to gain 50% of Non-Chaos Damage with Hits as Extra Chaos Damage",
+]
+
+# In 3.18: Unleashed Potential of the Ascendant. The game no longer has it: put its effects on another passive.
+#   400% increased Endurance, Frenzy and Power Charge Duration
+#   25% chance to gain a Power, Frenzy or Endurance Charge on Kill
+#   +1 to Maximum Endurance Charges
+#   +1 to Maximum Frenzy Charges
+#   +1 to Maximum Power Charges

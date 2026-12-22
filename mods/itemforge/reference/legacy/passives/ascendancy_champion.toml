@@ -1,0 +1,290 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.AscendancyChampion4]
+# Armour and Evasion, Attack Damage while Fortified of the Champion. In 3.15.
+effects = [
+	"15% increased Evasion Rating and Armour",
+	# Not in the game now: "10% increased Attack Damage while you have Fortify"
+]
+
+[passives.AscendancyChampion3]
+# Armour and Evasion, Attack Damage while Fortified of the Champion. In 3.15.
+effects = [
+	"15% increased Evasion Rating and Armour",
+	# Not in the game now: "10% increased Attack Damage while you have Fortify"
+]
+
+# From 3.7 to 3.12: Armour and Evasion, Attack Damage of the Champion. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Damage
+#   15% increased Evasion Rating and Armour
+
+# From 3.7 to 3.12: Armour and Evasion, Attack Damage of the Champion. The game no longer has it: put its effects on another passive.
+#   10% increased Attack Damage
+#   15% increased Evasion Rating and Armour
+
+# In 2.6: Armour and Evasion, Attack Speed of the Champion. The game no longer has it: put its effects on another passive.
+#   5% increased Attack Speed
+#   15% increased Evasion Rating and Armour
+
+[passives.AscendancyChampion5]
+# Armour and Evasion, Aura Effect of the Champion. In 2.6.
+effects = [
+	"15% increased Evasion Rating and Armour",
+	# Not in the game now: "5% increased effect of Non-Curse Auras you Cast"
+]
+
+# From 3.13 to 3.14: Armour and Evasion, Fortify Effect of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   5% increased Effect of Fortify on you
+
+# From 3.13 to 3.14: Armour and Evasion, Fortify Effect of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   5% increased Effect of Fortify on you
+
+# From 3.6 to 3.12: Armour and Evasion, Impale Effect of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   8% increased Impale Effect
+
+# In 2.6: Armour and Evasion, Melee Damage with Fortify of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   14% increased Melee Damage while you have Fortify
+
+# In 2.6: Armour and Evasion, Melee Damage with Fortify of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   14% increased Melee Damage while you have Fortify
+
+# In 3.6: Armour and Evasion, Melee Damage of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   14% increased Melee Damage
+#   14% increased Damage with Ailments from Attack Skills while wielding a Melee Weapon
+
+# In 3.6: Armour and Evasion, Melee Damage of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   14% increased Melee Damage
+#   14% increased Damage with Ailments from Attack Skills while wielding a Melee Weapon
+
+# In 3.6: Armour and Evasion, Melee Damage of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   14% increased Melee Damage
+#   14% increased Damage with Ailments from Attack Skills while wielding a Melee Weapon
+
+# From 2.6 to 3.25: Armour and Evasion, Taunt Duration of the Champion. The game no longer has it: put its effects on another passive.
+#   15% increased Evasion Rating and Armour
+#   20% increased Taunt Duration
+
+# In 2.6: Conqueror of the Champion. The game no longer has it: put its effects on another passive.
+#   25% chance to Taunt on Hit
+#   6% reduced Damage taken if you've Taunted an Enemy Recently
+#   1% of Life Regenerated per second if you've Taunted an Enemy Recently
+
+# From 3.6 to 3.7: Conqueror of the Champion. The game no longer has it: put its effects on another passive.
+#   100% chance to Taunt on Hit
+#   6% reduced Damage taken if you've Taunted an Enemy Recently
+#   2% of Life Regenerated per second if you've Taunted an Enemy Recently
+#   Enemies Taunted by you deal 10% less Damage with Hits and
+#   Ailments against other targets
+
+# From 3.8 to 3.12: Conqueror of the Champion. The game no longer has it: put its effects on another passive.
+#   100% chance to Taunt on Hit
+#   6% reduced Damage taken if you've Taunted an Enemy Recently
+#   Regenerate 2% of Life per second if you've Taunted an Enemy Recently
+#   Enemies Taunted by you deal 10% less Damage with Hits and
+#   Ailments against other targets
+
+# From 3.13 to 3.25: Conqueror of the Champion. The game no longer has it: put its effects on another passive.
+#   100% chance to Taunt on Hit
+#   10% reduced Damage taken if you've Taunted an Enemy Recently
+#   Enemies Taunted by you deal 20% less Damage with Hits and
+#   Ailments against other targets
+
+[passives.first_to_strike_last_to_fall]
+# First to Strike, Last to Fall of the Champion. In 2.6.
+effects = [
+	"40% increased Damage when not on Low Life",
+	"200% increased Armour and Evasion Rating when on Low Life",
+	# Not in the game now: "Elemental Status Ailments are removed when you reach Low Life"
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+]
+
+[passives.first_to_strike_last_to_fall]
+# First to Strike, Last to Fall of the Champion. In 3.6.
+effects = [
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+	# Not in the game now: "Gain Adrenaline for 20 seconds when you reach Low Life if you"
+	# Not in the game now: "do not have Adrenaline"
+	"Remove all Ailments and Burning when you gain Adrenaline",
+]
+
+[passives.first_to_strike_last_to_fall]
+# First to Strike, Last to Fall of the Champion. In 3.7.
+effects = [
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+	# Not in the game now: "Gain Adrenaline for 20 seconds when you reach Low Life if you"
+	# Not in the game now: "do not have Adrenaline"
+	# Not in the game now: "Recover 25% of maximum Life when you gain Adrenaline"
+	"Remove all Ailments and Burning when you gain Adrenaline",
+]
+
+[passives.first_to_strike_last_to_fall]
+# First to Strike, Last to Fall of the Champion. From 3.8 to 3.19.
+effects = [
+	"Your Hits permanently Intimidate Enemies that are on Full Life",
+	# Not in the game now: "Gain Adrenaline for 20 seconds when you reach Low Life if you"
+	# Not in the game now: "do not have Adrenaline"
+	"Recover 25% of Life when you gain Adrenaline",
+	"Remove all Ailments and Burning when you gain Adrenaline",
+]
+
+# From 2.6 to 3.13: Fortitude of the Champion. These can't be written as an edit.
+#   You have Fortify
+
+# From 3.14 to 3.15: Fortitude of the Champion. These can't be written as an edit.
+#   Fortify
+
+[passives.fortitude]
+# Fortitude of the Champion. From 3.16 to 3.24.
+effects = [
+	"You have 20 Fortification",
+]
+
+[passives.fortitude]
+# Fortitude of the Champion. In 3.25.
+effects = [
+	"You have 15 Fortification",
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. In 2.6.
+effects = [
+	"You and nearby Allies deal 35% increased Damage",
+	# Not in the game now: "You and nearby Allies have 8% increased Movement Speed"
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. In 3.6.
+effects = [
+	"15% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "Banner Skills Reserve no Mana"
+	# Not in the game now: "When you create a Banner, it gains 20% of the Stages of your placed Banner"
+	# Not in the game now: "When you place a Banner, you and nearby Allies recover 0.5% of Life for"
+	# Not in the game now: "each Stage the Banner has"
+	# Not in the game now: "You and nearby Allies have 12% increased Movement Speed"
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. In 3.7.
+effects = [
+	"15% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "Banner Skills Reserve no Mana"
+	# Not in the game now: "When you create a Banner, it gains 40% of the Stages of your placed Banner"
+	# Not in the game now: "You and Allies affected by your placed Banners Regenerate 0.1% of"
+	# Not in the game now: "maximum Life per second for each Stage"
+	# Not in the game now: "You and nearby Allies have 12% increased Movement Speed"
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. From 3.8 to 3.12.
+effects = [
+	"15% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "You and Allies affected by your placed Banners Regenerate 0.1% of"
+	# Not in the game now: " Life per second for each Stage"
+	# Not in the game now: "Banner Skills Reserve no Mana"
+	# Not in the game now: "When you create a Banner, it gains 40% of the Stages of your placed Banner"
+	# Not in the game now: "You and nearby Allies have 12% increased Movement Speed"
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. In 3.13.
+effects = [
+	"30% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "You and Allies affected by your placed Banners Regenerate 0.1% of"
+	# Not in the game now: "Life per second for each Stage"
+	# Not in the game now: "Banner Skills Reserve no Mana"
+	# Not in the game now: "When you create a Banner, it gains 40% of the Stages of your placed Banner"
+]
+
+[passives.inspirational]
+# Inspirational of the Champion. From 3.14 to 3.24.
+effects = [
+	"30% increased effect of Non-Curse Auras from your Skills",
+	# Not in the game now: "You and Allies affected by your placed Banners Regenerate 0.1% of"
+	# Not in the game now: "Life per second for each Stage"
+	"Banner Skills have no Reservation",
+	# Not in the game now: "When you create a Banner, it gains 40% of the Stages of your placed Banner"
+]
+
+[passives.master_of_metal]
+# Master of Metal of the Champion. In 3.6.
+effects = [
+	"20% chance to Impale Enemies on Hit with Attacks",
+	"Impales you inflict last 2 additional Hits",
+	"If you've Impaled an Enemy Recently, you\nand nearby Allies have +1000 to Armour",
+	# Not in the game now: "You and nearby Allies deal 4 to 8 added Physical Damage for"
+	# Not in the game now: "each Impale on Enemy"
+]
+
+[passives.master_of_metal]
+# Master of Metal of the Champion. From 3.7 to 3.12.
+effects = [
+	"20% chance to Impale Enemies on Hit with Attacks",
+	"Impales you inflict last 2 additional Hits",
+	"If you've Impaled an Enemy Recently, you\nand nearby Allies have +1000 to Armour",
+	# Not in the game now: "You and nearby Allies deal 6 to 12 added Physical Damage for"
+	# Not in the game now: "each Impale on Enemy"
+]
+
+# In 2.6: Unstoppable Hero of the Champion. These can't be written as an edit.
+#   10% increased Attack Speed while you have Fortify
+#   30% increased Armour and Evasion while you have Fortify
+#   30% increased Melee Damage while you have Fortify
+
+# In 3.6: Unstoppable Hero of the Champion. These can't be written as an edit.
+#   10% increased Attack Speed while you have Fortify
+#   30% increased Melee Damage while you have Fortify
+#   +1000 to Armour and Evasion Rating while you have Fortify
+#   Cannot be Stunned while you have Fortify
+
+# From 3.7 to 3.12: Unstoppable Hero of the Champion. These can't be written as an edit.
+#   10% increased Attack Speed while you have Fortify
+#   +1000 to Armour and Evasion Rating while you have Fortify
+#   30% increased Attack Damage while you have Fortify
+#   Cannot be Stunned while you have Fortify
+
+# From 3.13 to 3.15: Unstoppable Hero of the Champion. These can't be written as an edit.
+#   20% increased Attack Speed while you have Fortify
+#   +500 to Armour and Evasion Rating while you have Fortify
+#   Cannot be Stunned while you have Fortify
+
+[passives.unstoppable_hero]
+# Unstoppable Hero of the Champion. From 3.16 to 3.24.
+effects = [
+	"20% increased Attack Speed while Fortified",
+	"+500 to Armour and Evasion Rating while Fortified",
+	"Cannot be Stunned while Fortified",
+]
+
+[passives.unstoppable_hero]
+# Unstoppable Hero of the Champion. In 3.25.
+effects = [
+	"Nearby Allies count as having Fortification equal to yours",
+]
+
+[passives.worthy_causes]
+# Worthy Causes of the Champion. In 3.26.
+effects = [
+	"Having a placed Banner does not prevent you gaining Valour",
+	"Banner Skills have 50% increased Duration",
+]
+
+# In 2.6: Worthy Foe of the Champion. These can't be written as an edit.
+#   Enemies you Taunt take 20% increased Damage
+#   Enemies you Taunt deal 10% less Damage against other targets
+
+[passives.worthy_foe]
+# Worthy Foe of the Champion. From 3.6 to 3.25.
+effects = [
+	"Enemies Taunted by you take 20% increased Damage",
+	"Enemies Taunted by you cannot Evade Attacks",
+]

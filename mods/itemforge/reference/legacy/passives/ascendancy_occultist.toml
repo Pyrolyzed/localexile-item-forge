@@ -1,0 +1,247 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 3.6: Energy Shield, Chaos Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Energy Shield
+#   +5% to Non-Ailment Chaos Damage over Time Multiplier
+
+# In 3.7: Energy Shield, Chaos Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   6% increased maximum Energy Shield
+#   +5% to Non-Ailment Chaos Damage over Time Multiplier
+
+# From 3.8 to 3.12: Energy Shield, Chaos Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   +5% to Chaos Damage over Time Multiplier
+#   6% increased maximum Energy Shield
+
+# In 2.6: Energy Shield, Chaos Damage of the Occultist. The game no longer has it: put its effects on another passive.
+#   10% increased Chaos Damage
+#   8% increased maximum Energy Shield
+
+# In 3.6: Energy Shield, Cold Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Energy Shield
+#   +5% to Cold Damage over Time Multiplier
+
+# In 3.7: Energy Shield, Cold Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   6% increased maximum Energy Shield
+#   +5% to Cold Damage over Time Multiplier
+
+# From 3.8 to 3.12: Energy Shield, Cold Damage over Time Multiplier of the Occultist. The game no longer has it: put its effects on another passive.
+#   +5% to Cold Damage over Time Multiplier
+#   6% increased maximum Energy Shield
+
+[passives.AscendancyOccultist3]
+# Energy Shield, Cold and Chaos Damage of the Occultist. In 3.6.
+effects = [
+	"10% increased Cold Damage",
+	"10% increased Chaos Damage",
+	"8% increased maximum Energy Shield",
+]
+
+# In 2.6: Energy Shield, Critical Strike Chance of the Occultist. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Energy Shield
+#   20% increased Critical Strike Chance
+
+# In 2.6: Energy Shield, Curse Duration of the Occultist. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Energy Shield
+#   15% increased Curse Duration
+
+# In 2.6: Energy Shield, Curse Duration of the Occultist. The game no longer has it: put its effects on another passive.
+#   8% increased maximum Energy Shield
+#   15% increased Curse Duration
+
+[passives.AscendancyOccultist2]
+# Energy Shield, Curse Effect of the Occultist. In 3.6.
+effects = [
+	"8% increased maximum Energy Shield",
+	"5% increased Effect of your Curses",
+]
+
+[passives.AscendancyOccultist1]
+# Energy Shield, Curse Effect of the Occultist. In 3.6.
+effects = [
+	"8% increased maximum Energy Shield",
+	"5% increased Effect of your Curses",
+]
+
+[passives.AscendancyOccultist5]
+# Energy Shield, Energy Shield Recharge Rate of the Occultist. From 2.6 to 3.6.
+effects = [
+	"8% increased maximum Energy Shield",
+	"15% increased Energy Shield Recharge Rate",
+]
+
+[passives.AscendancyOccultist6]
+# Energy Shield, Energy Shield Recharge Rate of the Occultist. From 2.6 to 3.6.
+effects = [
+	"8% increased maximum Energy Shield",
+	"15% increased Energy Shield Recharge Rate",
+]
+
+[passives.AscendancyOccultist4]
+# Energy Shield, Power Charge Duration of the Occultist. In 3.6.
+effects = [
+	"8% increased maximum Energy Shield",
+	"18% increased Power Charge Duration",
+]
+
+[passives.AscendancyOccultist4]
+# Energy Shield, Power Charge Duration of the Occultist. From 3.7 to 3.12.
+effects = [
+	"6% increased maximum Energy Shield",
+	"18% increased Power Charge Duration",
+]
+
+[passives.forbidden_power]
+# Forbidden Power of the Occultist. In 2.6.
+effects = [
+	"10% chance to gain a Power Charge on Critical Strike",
+	"+1 to Maximum Power Charges",
+]
+
+[passives.forbidden_power]
+# Forbidden Power of the Occultist. From 3.6 to 3.12.
+effects = [
+	"5% increased Area of Effect per Power Charge",
+	"5% increased Spell Damage per Power Charge",
+	"Gain a Power Charge after Spending a total of 200 Mana",
+	"+1 to Maximum Power Charges",
+]
+
+[passives.frigid_wake]
+# Frigid Wake of the Occultist. From 3.6 to 3.7.
+effects = [
+	"Cannot be Chilled",
+	"Cannot be Frozen",
+	"+20% to Cold Damage over Time Multiplier",
+	# Not in the game now: "Every 4 seconds, 33% chance to Freeze nearby Chilled Unique Enemies for 0.6 seconds"
+	# Not in the game now: "Every 4 seconds, Freeze nearby Chilled Non-Unique Enemies for 0.6 seconds"
+	# Not in the game now: "Nearby Chilled Enemies deal 10% reduced Damage with Hits"
+]
+
+[passives.frigid_wake]
+# Frigid Wake of the Occultist. From 3.8 to 3.12.
+effects = [
+	"+20% to Cold Damage over Time Multiplier",
+	"Cannot be Chilled",
+	"Cannot be Frozen",
+	# Not in the game now: "Every 4 seconds, 33% chance to Freeze nearby Chilled Unique Enemies for 0.6 seconds"
+	# Not in the game now: "Every 4 seconds, Freeze nearby Chilled Non-Unique Enemies for 0.6 seconds"
+	# Not in the game now: "Nearby Chilled Enemies deal 10% reduced Damage with Hits"
+]
+
+# In 2.6: Malediction of the Occultist. The game no longer has it: put its effects on another passive.
+#   Enemies can have 1 additional Curse
+#   When you Kill an Enemy, for each Curse on that Enemy, gain 4%
+#   of Non-Chaos Damage as extra Chaos Damage for 4 seconds
+
+# From 3.6 to 3.12: Malediction of the Occultist. The game no longer has it: put its effects on another passive.
+#   You can apply an additional Curse
+#   15% increased Effect of your Curses
+#   When you Kill an Enemy, for each Curse on that Enemy, gain 8%
+#   of Non-Chaos Damage as extra Chaos Damage for 4 seconds
+#   Enemies you Curse have Malediction
+
+# From 3.13 to 3.19: Malediction of the Occultist. The game no longer has it: put its effects on another passive.
+#   You can apply an additional Curse
+#   15% increased Effect of your Curses
+#   Enemies you Curse have Malediction
+
+[passives.profane_bloom]
+# Profane Bloom of the Occultist. In 2.6.
+effects = [
+	# Not in the game now: "Cursed Enemies you Kill have a 20% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage"
+	"Enemies you Curse take 10% increased Damage",
+]
+
+[passives.profane_bloom]
+# Profane Bloom of the Occultist. From 3.6 to 3.11.
+effects = [
+	# Not in the game now: "Your Curses can apply to Hexproof Enemies"
+	"Cursed Enemies you or your Minions Kill have a 25% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[passives.profane_bloom]
+# Profane Bloom of the Occultist. In 3.12.
+effects = [
+	"Your Hexes can affect Hexproof Enemies",
+	"Cursed Enemies you or your Minions Kill have a 25% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+[passives.profane_bloom]
+# Profane Bloom of the Occultist. From 3.13 to 3.19.
+effects = [
+	"Your Hexes can affect Hexproof Enemies",
+	"Cursed Enemies you or your Minions Kill have a 40% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage",
+]
+
+# In 2.6: Vile Bastion of the Occultist. These can't be written as an edit.
+#   0.5% of Energy Shield Regenerated per second for each
+#   Enemy you've Killed Recently
+#   Cannot Be Stunned while on Full Energy Shield
+
+[passives.vile_bastion]
+# Vile Bastion of the Occultist. In 3.6.
+effects = [
+	"+150 to maximum Energy Shield",
+	# Not in the game now: "1% of Energy Shield Regenerated per second for each"
+	# Not in the game now: "Enemy you or your Minions have Killed Recently, up to 30%"
+	"Cannot Be Stunned while you have Energy Shield",
+]
+
+[passives.vile_bastion]
+# Vile Bastion of the Occultist. In 3.7.
+effects = [
+	# Not in the game now: "1% of Energy Shield Regenerated per second for each"
+	# Not in the game now: "Enemy you or your Minions have Killed Recently, up to 10%"
+	"Cannot Be Stunned while you have Energy Shield",
+]
+
+[passives.vile_bastion]
+# Vile Bastion of the Occultist. From 3.8 to 3.12.
+effects = [
+	"Regenerate 40 Energy Shield per second",
+	"Regenerate 1% of Energy Shield per second for each\nEnemy you or your Minions have Killed Recently, up to 10% per second",
+	"Cannot Be Stunned while you have Energy Shield",
+]
+
+[passives.vile_bastion]
+# Vile Bastion of the Occultist. From 3.13 to 3.25.
+effects = [
+	"Regenerate 40 Energy Shield per second",
+	"Regenerate 2% of Energy Shield per second for each\nEnemy you or your Minions have Killed Recently, up to 10% per second",
+	"Cannot Be Stunned while you have Energy Shield",
+]
+
+[passives.void_beacon]
+# Void Beacon of the Occultist. In 2.6.
+effects = [
+	"Nearby Enemies have -20% to Chaos Resistance",
+	"Nearby Enemies have 25% reduced Life Regeneration rate",
+]
+
+[passives.wicked_ward]
+# Wicked Ward of the Occultist. From 2.6 to 3.6.
+effects = [
+	"+100 to maximum Energy Shield",
+	# Not in the game now: "Energy Shield Recharge is not interrupted by Damage if Recharge"
+	# Not in the game now: "began Recently"
+]
+
+[passives.withering_presence]
+# Withering Presence of the Occultist. From 3.6 to 3.7.
+effects = [
+	"+60% to Chaos Resistance",
+	"+20% to Non-Ailment Chaos Damage over Time Multiplier",
+	"Every second, inflict Withered on nearby Enemies for 15 seconds",
+	# Not in the game now: "Nearby Hindered Enemies deal 15% reduced Damage over Time"
+]
+
+[passives.withering_presence]
+# Withering Presence of the Occultist. From 3.8 to 3.12.
+effects = [
+	"+20% to Chaos Damage over Time Multiplier",
+	"+60% to Chaos Resistance",
+	"Every second, inflict Withered on nearby Enemies for 15 seconds",
+	# Not in the game now: "Nearby Hindered Enemies deal 15% reduced Damage over Time"
+]

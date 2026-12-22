@@ -1,0 +1,44 @@
+# Gems the game's makers showed with other numbers than they came out with. An entry works as it is: copy one into a .toml
+# file in the edits folder. The numbers of level 20 (2 for Kinetic Instability) were shown; those of the other levels are
+# those of the game now, moved by as much.
+
+[gems.kinetic_rain]
+# As shown for 3.27, before release. It came out with 25% damage, 10 projectiles, no more attack speed and a cost of 10.
+# The tooltip had 154% attack damage and 143% added effectiveness; a list by players has 143% for both.
+# https://www.poe-vault.com/guides/keepers-of-the-flame-league-skill-gems and
+# https://www.pathofexile.com/forum/view-thread/3870201
+cost = "9 Mana"
+attack_speed = 110
+attack_damage = "(123.2-154)"
+added_effectiveness = "(114.4-143)"
+# 11 more with the 2 of 20% quality is the 13 shown.
+stats = { "base_number_of_projectiles" = 11 }
+
+[gems.kinetic_rain_second]
+# The anomalies of Kinetic Rain, as shown for 3.27: 162% at level 20. They came out with 150%.
+attack_damage = "(142.6-162)"
+added_effectiveness = "(142.6-162)"
+
+[gems.kinetic_instability_support_second]
+# The anomalies of Kinetic Instability, as shown for 3.27: 145.9% at level 2 and up to 30 at once. They came out with
+# 132.9% and 20. The next entry is the other half of the gem.
+# https://www.poe-vault.com/guides/keepers-of-the-flame-league-skill-gems
+attack_damage = "(145-163)"
+added_effectiveness = "(144-162)"
+stats = { "kinetic_instability_maximum_number_of_instability_orbs_allowed" = 30 }
+
+[gems.kinetic_instability_support]
+# As shown for 3.27 only 21% of kills (at level 2) left an anomaly. It came out with every kill doing so.
+stats = { "support_kinetic_instability_chance_to_create_instability_on_kill_%" = 21 }
+
+[gems.bladestorm_of_uncertainty]
+# As shown for 3.23, before release: 108% more damage with bleeding at level 20, but only in blood stance. It came out with
+# 88% in any stance. Its attack damage, 180% then, has grown since.
+# https://maxroll.gg/poe/news/transfigured-gems-from-the-reveal
+stats = { "active_skill_bleeding_damage_+%_final" = "(70-108)" }
+
+[gems.conflagration]
+# As shown for 3.27, before release. This one came out stronger: 3022.8 damage per second instead of 2625.9, a cost of 13
+# instead of 10, and explosions with more damage with ailments too.
+# https://www.poe-vault.com/guides/keepers-of-the-flame-league-skill-gems
+cost = "10 Mana"

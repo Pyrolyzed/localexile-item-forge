@@ -1,0 +1,281 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.7 to 3.12: Blitz of the Berserker. The game no longer has it: put its effects on another passive.
+#   2% more Attack Speed per Blitz Charge
+#   10% reduced Critical Strike Chance per Blitz Charge
+#   Gain a Blitz Charge on Critical Strike
+#   +20 to Maximum Blitz Charges
+
+# From 3.13 to 3.25: Blitz of the Berserker. The game no longer has it: put its effects on another passive.
+#   2% more Attack Speed per Blitz Charge
+#   8% reduced Critical Strike Chance per Blitz Charge
+#   Gain a Blitz Charge on Critical Strike
+#   +20 to Maximum Blitz Charges
+
+# From 2.6 to 3.6: Cloaked in Savagery of the Berserker. The game no longer has it: put its effects on another passive.
+#   100% of Damage Leeched as Life if you've taken a Savage Hit Recently
+#   50% increased Damage if you've taken a Savage Hit Recently
+#   25% increased Attack Speed if you've taken a Savage Hit Recently
+
+[passives.crave_the_slaughter]
+# Crave the Slaughter of the Berserker. In 2.6.
+effects = [
+	"25% increased Attack Speed if you've been Hit Recently",
+	"15% increased Movement Speed if you haven't been Hit Recently",
+]
+
+[passives.crave_the_slaughter]
+# Crave the Slaughter of the Berserker. In 3.6.
+effects = [
+	"Gain 1 Rage when you Kill an Enemy",
+	"10% chance to gain 1 Rage when you Hit a Rare or Unique Enemy",
+]
+
+[passives.crave_the_slaughter]
+# Crave the Slaughter of the Berserker. In 3.7.
+effects = [
+	"Gain 1 Rage on Hit with Attacks, no more than once every 0.3 seconds",
+	# Not in the game now: "1% chance to deal Double Damage per 4 Rage"
+]
+
+[passives.crave_the_slaughter]
+# Crave the Slaughter of the Berserker. From 3.8 to 3.12.
+effects = [
+	"Gain 1 Rage on Hit with Attacks, no more than once every 0.3 seconds",
+]
+
+[passives.crave_the_slaughter]
+# Crave the Slaughter of the Berserker. From 3.13 to 3.24.
+effects = [
+	"Gain 1 Rage on Hit with Attacks, no more than once every 0.3 seconds",
+	"+10 to Maximum Rage",
+]
+
+[passives.defy_pain]
+# Defy Pain of the Berserker. From 3.14 to 3.25.
+effects = [
+	"Gain Defiance for 10 seconds on losing Life to an Enemy Hit, no more than once every 0.3 seconds",
+	"25% increased Armour per Defiance",
+	"50% increased Maximum total Life Recovery per second from Leech while you have Defiance",
+	"At 10 Defiance, take Reflected Physical Damage equal to maximum Life, then lose all Defiance",
+]
+
+# In 3.7: Flawless Savagery of the Berserker. The game no longer has it: put its effects on another passive.
+#   80% increased Critical Strike Chance for Attacks
+#   Adds 20 to 30 Physical Damage to Attacks if you've
+#   dealt a Critical Strike Recently
+#   +30% to Critical Strike Multiplier
+
+# From 3.8 to 3.13: Flawless Savagery of the Berserker. The game no longer has it: put its effects on another passive.
+#   50% increased Critical Strike Chance for Attacks
+#   Adds 20 to 30 Physical Damage to Attacks if you've
+#   dealt a Critical Strike Recently
+#   +25% to Critical Strike Multiplier
+
+# From 3.14 to 3.25: Flawless Savagery of the Berserker. The game no longer has it: put its effects on another passive.
+#   Adds 20 to 30 Physical Damage if you've dealt a Critical Strike Recently
+#   +25% to Critical Strike Multiplier
+#   50% increased Critical Strike Chance
+
+# In 2.6: Pain Reaver of the Berserker. The game no longer has it: put its effects on another passive.
+#   1% of Damage Leeched as Life
+#   1% of Damage Leeched as Mana
+#   2% of Damage Leeched as Life and Mana if you've Killed Recently
+
+# In 3.6: Pain Reaver of the Berserker. The game no longer has it: put its effects on another passive.
+#   1% of Attack Damage Leeched as Life
+#   1% of Attack Damage Leeched as Mana
+#   2% of Attack Damage Leeched as Life and Mana if you've Killed Recently
+
+# From 3.7 to 3.12: Pain Reaver of the Berserker. The game no longer has it: put its effects on another passive.
+#   2% of Attack Damage Leeched as Life
+#   2% of Attack Damage Leeched as Mana
+#   25% increased Attack Speed if you've been Hit Recently
+#   50% increased Maximum total Recovery per second from Life Leech if you've taken a Savage Hit Recently
+
+# In 3.13: Pain Reaver of the Berserker. The game no longer has it: put its effects on another passive.
+#   2% of Attack Damage Leeched as Life
+#   2% of Attack Damage Leeched as Mana
+#   30% increased Attack Speed if you've been Hit Recently
+#   50% increased Maximum total Recovery per second from Life Leech if you've taken a Savage Hit Recently
+
+# In 2.6: Physical Attack Damage, Armour of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   14% increased Armour
+
+# From 3.6 to 3.13: Physical Attack Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   6% increased Attack Speed
+
+# In 2.6: Physical Attack Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   6% increased Attack Speed
+
+# From 3.6 to 3.13: Physical Attack Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   6% increased Attack Speed
+
+# In 2.6: Physical Attack Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   6% increased Attack Speed
+
+# From 3.6 to 3.13: Physical Attack Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   6% increased Attack Speed
+
+# From 3.7 to 3.13: Physical Attack Damage, Critical Strike Chance of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   15% increased Critical Strike Chance
+
+# From 3.7 to 3.13: Physical Attack Damage, Critical Strike Chance of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   15% increased Critical Strike Chance
+
+# In 2.6: Physical Attack Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   10% increased Life Leeched per second
+
+# In 3.6: Physical Attack Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   10% increased total Recovery per second from Life Leech
+
+# In 2.6: Physical Attack Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   10% increased Life Leeched per second
+
+# From 3.6 to 3.12: Physical Attack Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   10% increased total Recovery per second from Life Leech
+
+# In 3.13: Physical Attack Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   30% increased total Recovery per second from Life Leech
+
+# In 2.6: Physical Attack Damage, Warcry Duration of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Physical Damage with Attacks
+#   20% increased Warcry Duration
+
+# From 3.6 to 3.10: Physical Attack Damage, Warcry Duration of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   20% increased Warcry Duration
+
+# From 3.11 to 3.13: Physical Attack Damage, Warcry Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   12% increased Attack Physical Damage
+#   20% increased Warcry Speed
+
+# From 3.14 to 3.24: Physical Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   6% increased Attack Speed
+#   10% increased Physical Damage
+
+# From 3.14 to 3.24: Physical Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   6% increased Attack Speed
+#   10% increased Physical Damage
+
+# From 3.14 to 3.24: Physical Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   6% increased Attack Speed
+#   10% increased Physical Damage
+
+# In 3.25: Physical Damage, Attack Speed of the Berserker. The game no longer has it: put its effects on another passive.
+#   5% increased Attack Speed
+#   10% increased Physical Damage
+
+# From 3.14 to 3.25: Physical Damage, Critical Strike Chance of the Berserker. The game no longer has it: put its effects on another passive.
+#   15% increased Critical Strike Chance
+#   10% increased Physical Damage
+
+# From 3.14 to 3.25: Physical Damage, Critical Strike Chance of the Berserker. The game no longer has it: put its effects on another passive.
+#   15% increased Critical Strike Chance
+#   10% increased Physical Damage
+
+# In 3.14: Physical Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   30% increased Recovery per second from Life Leech
+#   10% increased Physical Damage
+
+# From 3.15 to 3.25: Physical Damage, Life Leeched per Second of the Berserker. The game no longer has it: put its effects on another passive.
+#   30% increased total Recovery per second from Life Leech
+#   10% increased Physical Damage
+
+[passives.rite_of_ruin]
+# Rite of Ruin of the Berserker. In 2.6.
+effects = [
+	"6% reduced Damage taken if you've Killed Recently",
+	# Not in the game now: "Cannot be Stunned if you've Killed Recently"
+	"25% increased Attack Speed if you haven't Killed Recently",
+]
+
+[passives.rite_of_ruin]
+# Rite of Ruin of the Berserker. In 3.6.
+effects = [
+	# Not in the game now: "Effects granted for having Rage are Doubled"
+	"Cannot be Stunned while you have at least 25 Rage",
+]
+
+[passives.rite_of_ruin]
+# Rite of Ruin of the Berserker. In 3.7.
+effects = [
+	# Not in the game now: "Lose 0.1% of maximum Life per second per Rage while you are not losing Rage"
+	# Not in the game now: "Effects granted for having Rage are Tripled"
+	"Cannot be Stunned while you have at least 25 Rage",
+]
+
+[passives.rite_of_ruin]
+# Rite of Ruin of the Berserker. From 3.8 to 3.24.
+effects = [
+	"Lose 0.1% of Life per second per Rage while you are not losing Rage",
+	"Inherent effects from having Rage are Tripled",
+	"Cannot be Stunned while you have at least 25 Rage",
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. In 2.6.
+effects = [
+	"Recover 25% of Life and Mana when you use a Warcry",
+	"100% increased Warcry Duration",
+	# Not in the game now: "100% increased Warcry Cooldown Recovery Speed"
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. In 3.6.
+effects = [
+	"Recover 25% of Life and Mana when you use a Warcry",
+	"100% increased Warcry Duration",
+	# Not in the game now: "100% increased Warcry Cooldown Recovery Speed"
+	"Gain 5 Rage when you use a Warcry",
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. In 3.7.
+effects = [
+	"Recover 25% of Life and Mana when you use a Warcry",
+	"100% increased Warcry Duration",
+	# Not in the game now: "100% increased Warcry Cooldown Recovery Speed"
+	"If you've Warcried Recently, you and nearby allies\nhave 10% increased Attack Speed",
+	"If you've Warcried Recently, you and nearby allies deal 30% increased Damage",
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. From 3.8 to 3.10.
+effects = [
+	"Recover 25% of Life and Mana when you use a Warcry",
+	"100% increased Warcry Duration",
+	# Not in the game now: "100% increased Warcry Cooldown Recovery Speed"
+	"If you've Warcried Recently, you and nearby allies\nhave 20% increased Attack Speed",
+	"15% chance to deal Double Damage if you've Warcried in the past 8 seconds",
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. From 3.11 to 3.16.
+effects = [
+	"Warcries grant 10 Rage per 5 Power if you have less than 25 Rage",
+	# Not in the game now: "Warcries Sacrifice 10 Rage if you have at least 25 Rage"
+	# Not in the game now: "Exerted Attacks deal 50% more Damage if a Warcry Sacrificed Rage Recently"
+]
+
+[passives.war_bringer]
+# War Bringer of the Berserker. From 3.17 to 3.24.
+effects = [
+	"Warcries grant 10 Rage per 5 Power if you have less than 25 Rage",
+	"Warcries Sacrifice 10 Rage if you have at least 25 Rage\nExerted Attacks deal 50% more Attack Damage if a Warcry Sacrificed Rage Recently",
+]

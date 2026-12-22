@@ -1,0 +1,264 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# In 2.6: Acrobatics. These can't be written as an edit.
+#   30% Chance to Dodge Attacks. 50% less Armour and Energy Shield, 30% less Chance to Block Spells and Attacks
+
+# From 3.6 to 3.15: Acrobatics. These can't be written as an edit.
+#   30% Chance to Dodge Attack Hits. 50% less Armour, 30% less Energy Shield, 30% less Chance to Block Spell and Attack Damage
+
+# In 2.6: Ancestral Bond. These can't be written as an edit.
+#   You can't deal Damage with Skills yourself
+#   Can have up to 1 additional Totem summoned at a time
+
+[passives.arrow_dancing]
+# Arrow Dancing. From 2.6 to 3.18.
+effects = [
+	# Not in the game now: "40% more chance to Evade Projectile Attacks"
+	"20% less chance to Evade Melee Attacks",
+]
+
+# From 2.6 to 3.13: Blood Magic. These can't be written as an edit.
+#   Removes all mana. Spend Life instead of Mana for Skills
+
+[passives.blood_magic]
+# Blood Magic. From 3.14 to 3.16.
+effects = [
+	"Removes all mana",
+	"Skills Cost Life instead of Mana",
+	"Skills Reserve Life instead of Mana",
+	# Not in the game now: "Spend Life instead of Mana for effects of Skills"
+]
+
+[passives.call_to_arms]
+# Call to Arms. From 3.11 to 3.23.
+effects = [
+	"Using Warcries is Instant",
+	# Not in the game now: "Warcries share their Cooldown"
+]
+
+# From 3.6 to 3.24: Crimson Dance. These can't be written as an edit.
+#   You can inflict Bleeding on an Enemy up to 8 times
+#   Your Bleeding does not deal extra Damage while the Enemy is moving
+#   50% less Damage with Bleeding
+
+# From 3.12 to 3.19: Doomsday. The game no longer has it: put its effects on another passive.
+#   Your Hex Curse Spells create a Hexed Area for 1 second if you Cast them yourself
+#   Enemies in the Hexed Area are Hexed, and the Hex does not expire while in the Hexed Area
+#   Hexes applied this way do not gain Doom over time
+#   Hexes in the Hexed Area gain up to maximum Doom when the Hexed Area ends
+
+[passives.eldritch_battery]
+# Eldritch Battery. In 2.6.
+effects = [
+	"Spend Energy Shield before Mana for Skill Costs",
+	"Energy Shield protects Mana instead of Life",
+]
+
+[passives.eldritch_battery]
+# Eldritch Battery. From 3.6 to 3.13.
+effects = [
+	"Spend Energy Shield before Mana for Skill Costs",
+	"Energy Shield protects Mana instead of Life",
+	"50% less Energy Shield Recharge Rate",
+]
+
+# From 2.6 to 3.15: Elemental Equilibrium. These can't be written as an edit.
+#   Enemies you hit with Elemental Damage temporarily get +25% Resistance to those Elements and -50% Resistance to other Elements
+
+# In 2.6: Elemental Overload. These can't be written as an edit.
+#   40% more Elemental Damage if you've Crit in the past 8 seconds
+#   No Critical Strike Multiplier
+
+# From 3.6 to 3.7: Elemental Overload. These can't be written as an edit.
+#   40% more Elemental Damage if you've Crit in the past 8 seconds
+#   No Critical Strike Multiplier
+#   No Damage Multiplier for Ailments from Critical Strikes
+
+# From 3.8 to 3.10: Elemental Overload. These can't be written as an edit.
+#   40% more Elemental Damage if you've dealt a Crit in the past 8 seconds
+#   No Critical Strike Multiplier
+#   Ailments never count as being from Critical Strikes
+
+[passives.elemental_overload]
+# Elemental Overload. From 3.11 to 3.15.
+effects = [
+	# Not in the game now: "40% more Elemental Damage if you've dealt a Crit in the past 8 seconds"
+	"Your Critical Strikes do not deal extra Damage",
+	# Not in the game now: "Ailments never count as being from Critical Strikes"
+]
+
+# From 3.11 to 3.13: Eternal Youth. These can't be written as an edit.
+#   50% less Life Regeneration Rate
+#   50% less maximum Total Recovery per Second from Life Leech
+#   Energy Shield Recharge instead applies to Life
+
+# In 2.6: Ghost Reaver. These can't be written as an edit.
+#   Life Leech is applied to Energy Shield instead
+
+[passives.ghost_reaver]
+# Ghost Reaver. From 3.6 to 3.13.
+effects = [
+	"Leech Energy Shield instead of Life",
+	# Not in the game now: "Maximum total Recovery per second from Energy Shield Leech is doubled"
+	"50% less Energy Shield Recharge Rate",
+]
+
+[passives.ghost_reaver]
+# Ghost Reaver. From 3.14 to 3.15.
+effects = [
+	"Leech Energy Shield instead of Life",
+	# Not in the game now: "Maximum total Energy Shield Recovery per second from Leech is doubled"
+	"50% less Energy Shield Recharge Rate",
+]
+
+[passives.glancing_blows]
+# Glancing Blows. In 3.11.
+effects = [
+	# Not in the game now: "Chance to Block Attack Damage is doubled"
+	# Not in the game now: "Chance to Block Spell Damage is doubled"
+	"You take 50% of Damage from Blocked Hits",
+]
+
+# From 3.10 to 3.14: Hollow Palm Technique. These can't be written as an edit.
+#   You count as Dual Wielding while you are Unencumbered
+#   60% more Attack Speed while you are Unencumbered
+#   14 to 20 Added Attack Physical Damage per 10 Dexterity while you are Unencumbered
+
+# From 3.11 to 3.15: Imbalanced Guard. These can't be written as an edit.
+#   100% chance to Defend with Double Armour
+#   Maximum Damage Reduction for any Damage Type is 50%
+
+# From 2.6 to 3.11: Iron Grip. These can't be written as an edit.
+#   The increase to Physical Damage from Strength applies to Projectile Attacks as well as Melee Attacks
+
+# In 2.6: Mind Over Matter. These can't be written as an edit.
+#   When Hit, 30% of Damage is taken from Mana before Life
+
+[passives.mind_over_matter]
+# Mind Over Matter. From 3.6 to 3.18.
+effects = [
+	"30% of Damage is taken from Mana before Life",
+]
+
+# From 2.6 to 3.9: Minion Instability. These can't be written as an edit.
+#   Minions explode when reduced to Low Life, dealing 33% of their maximum Life as Fire Damage to surrounding Enemies
+
+# From 3.6 to 3.7: Perfect Agony. These can't be written as an edit.
+#   Modifiers to Critical Strike Multiplier also apply to Damage Multiplier for Ailments from Critical Strikes at 30% of their value
+#   30% less Damage with Hits
+
+# From 3.8 to 3.24: Perfect Agony. These can't be written as an edit.
+#   Modifiers to Critical Strike Multiplier also apply to Damage over Time Multiplier for Ailments from Critical Strikes at 50% of their value
+#   30% less Damage with Hits
+
+# In 2.6: Point Blank. These can't be written as an edit.
+#   Projectile Attacks deal up to 50% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther
+
+# From 3.6 to 3.8: Point Blank. These can't be written as an edit.
+#   Projectile Attack Hits deal up to 50% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther
+
+[passives.runebinder]
+# Runebinder. From 3.6 to 3.10.
+effects = [
+	"-1 to maximum number of Summoned Totems.",
+	# Not in the game now: "You can have an additional Brand Attached to an Enemy"
+]
+
+# From 3.11 to 3.13: Supreme Ego. These can't be written as an edit.
+#   You can only have one Permanent Aura on you from your Skills
+#   Auras from your Skills do not affect Allies
+#   Auras from your Skills have 50% more Effect on you
+#   50% more Mana Reserved
+
+# From 3.14 to 3.16: Supreme Ego. These can't be written as an edit.
+#   You can only have one Permanent Aura on you from your Skills
+#   Auras from your Skills do not affect Allies
+#   Auras from your Skills have 50% more Effect on you
+#   50% more Reservation of Skills
+
+[passives.supreme_ego]
+# Supreme Ego. In 3.17.
+effects = [
+	# Not in the game now: "Auras from your Skills can only affect you"
+	# Not in the game now: "Aura Skills have 1% more Aura Effect per 2% of maximum Mana they Reserve"
+	"40% more Mana Reservation of Skills",
+]
+
+# From 3.11 to 3.26: The Agnostic. These can't be written as an edit.
+#   Maximum Energy Shield is 0
+#   While not on Full Life, Sacrifice 20% of Mana per Second to Recover that much Life
+
+# From 3.11 to 3.12: The Impaler. These can't be written as an edit.
+#   When your Hits Impale Enemies, also Impale other Enemies near them
+#   Inflict 4 additional Impales on Enemies you Impale
+#   Enemies cannot be Impaled for 4 seconds after you Impale them
+
+# From 3.13 to 3.24: The Impaler. These can't be written as an edit.
+#   When your Hits Impale Enemies, also Impale other Enemies near them
+#   Inflict 4 additional Impales on Enemies you Impale
+#   For 4 seconds after you Impale Enemies, they cannot be Impaled again, and Impales cannot be Called from them
+
+# In 2.6: Vaal Pact. These can't be written as an edit.
+#   Life Leech applies instantly. Life Regeneration has no effect.
+
+# From 3.6 to 3.7: Vaal Pact. These can't be written as an edit.
+#   Life Leeched per Second is doubled.
+#   Maximum total Recovery per second from Life Leech is doubled.
+#   Life Regeneration has no effect.
+
+# From 3.8 to 3.13: Vaal Pact. These can't be written as an edit.
+#   Life Leeched per Second is doubled
+#   Maximum total Recovery per second from Life Leech is doubled
+#   Life Regeneration has no effect
+
+[passives.vaal_pact]
+# Vaal Pact. From 3.14 to 3.20.
+effects = [
+	"Total Recovery per second from Life Leech is doubled",
+	"Maximum total Life Recovery per second from Leech is doubled",
+	# Not in the game now: "Life Regeneration has no effect"
+]
+
+[passives.vaal_pact]
+# Vaal Pact. From 3.21 to 3.24.
+effects = [
+	"Total Recovery per second from Life Leech is doubled",
+	"Maximum total Life Recovery per second from Leech is doubled",
+	"You have no Life Regeneration",
+]
+
+[passives.versatile_combatant]
+# Versatile Combatant. From 3.16 to 3.24.
+effects = [
+	"-25% to maximum Chance to Block Attack Damage",
+	"-25% to maximum Chance to Block Spell Damage",
+	# Not in the game now: "+2% Chance to Block Spell Damage for each 1% Overcapped Chance to Block Attack Damage"
+]
+
+# In 3.24: Warlord's Call. The game no longer has it: put its effects on another passive.
+#   Warcries no longer Exert Attacks
+#   Warcries also grant their buffs to nearby allies
+
+# From 3.7 to 3.13: Wicked Ward. These can't be written as an edit.
+#   Energy Shield Recharge is not interrupted by Damage if
+#   Recharge began Recently
+#   50% less Energy Shield Regeneration Rate
+#   50% less Maximum total Recovery per Second from Energy Shield Leech
+
+# From 3.14 to 3.15: Wicked Ward. These can't be written as an edit.
+#   Energy Shield Recharge is not interrupted by Damage if
+#   Recharge began Recently
+#   50% less Energy Shield Regeneration Rate
+#   50% less Maximum total Energy Shield Recovery per Second from Leech
+
+# From 3.11 to 3.15: Wind Dancer. These can't be written as an edit.
+#   20% less Damage taken if you haven't been Hit Recently
+#   40% less Evasion Rating if you haven't been Hit Recently
+#   20% more Evasion Rating if you've been Hit Recently
+
+# From 3.16 to 3.18: Wind Dancer. These can't be written as an edit.
+#   20% less Attack Damage taken if you haven't been Hit by an Attack Recently
+#   40% more Evasion Rating if you have been Hit by an Attack Recently
+#   20% more Attack Damage taken if you have been Hit by an Attack Recently

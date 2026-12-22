@@ -1,0 +1,1092 @@
+# How the choices of masteries were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.16 to 3.20: Accuracy Mastery. No mastery offers it now: its effects can go on a choice that is offered.
+#   40% increased Accuracy Rating against Unique Enemies
+
+# From 3.21 to 3.26: Accuracy Mastery. No mastery offers it now: its effects can go on a choice that is offered.
+#   Minions' Accuracy Rating is equal to yours
+
+# From 3.21 to 3.22: Accuracy Mastery. These can't be written as an edit.
+#   50% increased Accuracy Rating at Close Range
+
+[masteries.Accuracy2]
+# Accuracy Mastery. From 3.16 to 3.20.
+effects = [
+	"Precision has 100% increased Mana Reservation Efficiency",
+]
+
+[masteries.Accuracy1]
+# Accuracy Mastery. From 3.16 to 3.20.
+effects = [
+	"30% increased Accuracy Rating if you haven't Killed Recently",
+]
+
+# From 3.21 to 3.22: Accuracy Mastery. These can't be written as an edit.
+#   40% increased Accuracy Rating against Unique Enemies
+
+[masteries.Armour4]
+# Armour Mastery. From 3.16 to 3.20.
+effects = [
+	"50% increased Stun Threshold",
+]
+
+[masteries.Armour6]
+# Armour Mastery. From 3.16 to 3.20.
+effects = [
+	"100% increased Armour from Equipped Shield",
+]
+
+[masteries.Armour1]
+# Armour Mastery. From 3.16 to 3.20.
+effects = [
+	"+600 to Armour while affected by a Guard Skill Buff",
+]
+
+[masteries.Armour5]
+# Armour Mastery. From 3.16 to 3.20.
+effects = [
+	"Determination has 25% increased Mana Reservation Efficiency",
+]
+
+[masteries.ArmourEnergyShield3]
+# Armour and Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Increases and Reductions to Armour also apply to Energy Shield Recharge rate at 20% of their value",
+]
+
+[masteries.ArmourEnergyShield3]
+# Armour and Energy Shield Mastery. From 3.21 to 3.24.
+effects = [
+	"10% of Armour also applies to Chaos Damage taken from Hits",
+]
+
+[masteries.ArmourEnergyShield4]
+# Armour and Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"20% reduced Effect of Curses on you",
+]
+
+[masteries.ArmourEnergyShield2]
+# Armour and Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Defend with 120% of Armour while not on Low Energy Shield",
+]
+
+# From 3.16 to 3.20: Armour and Energy Shield Mastery. These can't be written as an edit.
+#   +1 to Armour per 1 Maximum Energy Shield on Helmet
+
+[masteries.ArmourEnergyShield6]
+# Armour and Energy Shield Mastery. From 3.21 to 3.24.
+effects = [
+	"10% of Physical Damage from Hits taken as Chaos Damage",
+]
+
+[masteries.ArmourEvasion3]
+# Armour and Evasion Mastery. From 3.16 to 3.20.
+effects = [
+	"Defiance Banner has 100% increased Mana Reservation Efficiency",
+]
+
+# From 3.16 to 3.20: Armour and Evasion Mastery. These can't be written as an edit.
+#   +1 to Evasion Rating per 1 Armour on Gloves
+
+[masteries.ArmourEvasion1]
+# Armour and Evasion Mastery. From 3.16 to 3.20.
+effects = [
+	"Gain 5% of Evasion Rating as Extra Armour",
+]
+
+[masteries.Attack5]
+# Attack Mastery. From 3.16 to 3.20.
+effects = [
+	"1% increased Attack Damage per 16 Strength",
+]
+
+[masteries.Attack6]
+# Attack Mastery. From 3.16 to 3.20.
+effects = [
+	"Ruthless Hits Intimidate Enemies for 4 seconds",
+]
+
+[masteries.Attack6]
+# Attack Mastery. From 3.21 to 3.24.
+effects = [
+	"Nearby Enemies are Intimidated while you have Rage",
+]
+
+# From 3.16 to 3.21: Attack Mastery. These can't be written as an edit.
+#   +3 to Melee Strike Range
+
+[masteries.Attack3]
+# Attack Mastery. From 3.16 to 3.20.
+effects = [
+	"50% increased Mana Reservation Efficiency of Stance Skills",
+]
+
+[masteries.Attack2]
+# Attack Mastery. From 3.16 to 3.19.
+effects = [
+	"Strike Skills which target additional Enemies can do so from 30% further away",
+]
+
+# In 3.20: Attack Mastery. These can't be written as an edit.
+#   Strike Skills target 1 additional nearby Enemy
+
+[masteries.Attack4]
+# Attack Mastery. From 3.16 to 3.20.
+effects = [
+	"40% increased Melee Damage with Hits at Close Range",
+]
+
+# From 3.16 to 3.24: Axe Mastery. These can't be written as an edit.
+#   Attacks with Axes or Swords grant 1 Rage on Hit, no more than once every second
+
+# From 3.16 to 3.19: Axe Mastery. These can't be written as an edit.
+#   40% increased Onslaught Effect
+
+# In 3.16: Axe Mastery. These can't be written as an edit.
+#   Enemies you hit are destroyed on Kill
+
+# In 3.25: Banner Mastery. These can't be written as an edit.
+#   Banners also cause Enemies to take 8% increased Damage
+
+# In 3.25: Banner Mastery. These can't be written as an edit.
+#   Banners also Maim Enemies
+
+[masteries.Bleeding3]
+# Bleeding Mastery. From 3.16 to 3.24.
+effects = [
+	"60% increased Bleeding Duration",
+]
+
+[masteries.Bleeding2]
+# Bleeding Mastery. From 3.16 to 3.24.
+effects = [
+	"60% increased Damage with Bleeding inflicted on Poisoned Enemies",
+]
+
+[masteries.Blind4]
+# Blind Mastery. From 3.16 to 3.19.
+effects = [
+	"Cannot be Blinded",
+]
+
+[masteries.Blind1]
+# Blind Mastery. From 3.16 to 3.18.
+effects = [
+	"30% increased Blind Effect",
+]
+
+[masteries.Block4]
+# Block Mastery. From 3.16 to 3.24.
+effects = [
+	"3% increased Spell Damage per 5% Chance to Block Spell Damage",
+]
+
+# From 3.16 to 3.24: Block Mastery. No mastery offers it now: its effects can go on a choice that is offered.
+#   3% increased Attack Damage per 5% Chance to Block Attack Damage
+
+[masteries.Bow4]
+# Bow Mastery. In 3.16.
+effects = [
+	"50% increased Mirage Archer Duration",
+]
+
+[masteries.Bow5]
+# Bow Mastery. In 3.16.
+effects = [
+	"8% increased Movement Speed while Phasing",
+	"20% chance to gain Phasing for 4 seconds on Kill",
+]
+
+[masteries.Bow5]
+# Bow Mastery. From 3.17 to 3.28.
+effects = [
+	"+100 to Accuracy Rating per Green Socket on Equipped Bow",
+]
+
+[masteries.Bow6]
+# Bow Mastery. In 3.16.
+effects = [
+	"35% increased Damage while you are wielding a Bow and have a Totem",
+]
+
+[masteries.Bow1]
+# Bow Mastery. In 3.16.
+effects = [
+	"Blink Arrow and Mirror Arrow have 60% increased Cooldown Recovery Rate",
+]
+
+[masteries.Caster6]
+# Caster Mastery. From 3.16 to 3.20.
+effects = [
+	"1% increased Spell Damage per 16 Intelligence",
+]
+
+[masteries.Caster2]
+# Caster Mastery. From 3.16 to 3.20.
+effects = [
+	"Spells cause you to gain Mana equal to their Upfront Cost every fifth time you Pay it",
+]
+
+[masteries.Caster2]
+# Caster Mastery. From 3.21 to 3.25.
+effects = [
+	"25% more Spell Damage if you've been Stunned while Casting Recently",
+]
+
+[masteries.Caster1]
+# Caster Mastery. From 3.16 to 3.25.
+effects = [
+	"Final Repeat of Spells has 30% increased Area of Effect",
+]
+
+# From 3.16 to 3.19: Caster Mastery. These can't be written as an edit.
+#   Cannot be Chilled or Frozen while Casting a Spell
+
+[masteries.Caster3]
+# Caster Mastery. In 3.20.
+effects = [
+	"100% chance to Avoid being Chilled or Frozen while Casting a Spell",
+]
+
+[masteries.Chaos3]
+# Chaos Mastery. From 3.16 to 3.20.
+effects = [
+	"20% increased Effect of Withered",
+]
+
+[masteries.Chaos4]
+# Chaos Mastery. From 3.16 to 3.20.
+effects = [
+	"0.5% of Chaos Damage Leeched as Energy Shield",
+]
+
+[masteries.Chaos5]
+# Chaos Mastery. From 3.16 to 3.20.
+effects = [
+	"+17% to Chaos Resistance",
+]
+
+[masteries.Chaos1]
+# Chaos Mastery. From 3.16 to 3.20.
+effects = [
+	"+1% to Chaos Damage over Time Multiplier per 4% Chaos Resistance",
+]
+
+[masteries.Chaos6]
+# Chaos Mastery. From 3.16 to 3.20.
+effects = [
+	"40% of Physical Damage Converted to Chaos Damage",
+]
+
+[masteries.Claw5]
+# Claw Mastery. From 3.16 to 3.20.
+effects = [
+	"Enemies Poisoned by you cannot deal Critical Strikes",
+]
+
+[masteries.Claw4]
+# Claw Mastery. From 3.16 to 3.20.
+effects = [
+	"6% chance to gain a Frenzy Charge and a Power Charge on Kill",
+]
+
+# From 3.21 to 3.27: Claw Mastery. These can't be written as an edit.
+#   10% of Leech is Instant per Equipped Claw
+
+[masteries.Claw2]
+# Claw Mastery. From 3.16 to 3.20.
+effects = [
+	"20% chance to Blind Enemies on Critical Strike",
+]
+
+# From 3.16 to 3.19: Claw Mastery. These can't be written as an edit.
+#   +10 Life gained for each Enemy hit by your Attacks
+#   +5 Mana gained for each Enemy hit by your Attacks
+
+[masteries.Claw3]
+# Claw Mastery. In 3.20.
+effects = [
+	"Gain 10 Life per Enemy Hit with Attacks",
+	"Gain 5 Mana per Enemy Hit with Attacks",
+]
+
+[masteries.Claw1]
+# Claw Mastery. From 3.16 to 3.20.
+effects = [
+	"1% of Attack Damage Leeched as Life",
+	"1% of Attack Damage Leeched as Mana",
+]
+
+[masteries.Cold1]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"Enemies Become Chilled as they Unfreeze, causing 30% reduced Action Speed",
+]
+
+[masteries.Cold2]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"40% of Physical Damage Converted to Cold Damage",
+]
+
+[masteries.Cold5]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"Cold Exposure you inflict applies an extra -5% to Cold Resistance",
+]
+
+[masteries.Cold6]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"Curses on Enemies in your Chilling Areas have 15% increased Effect",
+]
+
+[masteries.Cold4]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"25% chance to gain a Frenzy Charge when you Shatter an Enemy",
+]
+
+[masteries.Cold4]
+# Cold Mastery. From 3.21 to 3.25.
+effects = [
+	"+1% to maximum Cold Resistance",
+]
+
+[masteries.Cold3]
+# Cold Mastery. From 3.16 to 3.20.
+effects = [
+	"60% increased Freeze Duration on Enemies",
+]
+
+[masteries.Cold3]
+# Cold Mastery. From 3.21 to 3.25.
+effects = [
+	"Enemies near targets you Shatter have 20% chance to be Covered in Frost for 5 seconds",
+]
+
+# From 3.16 to 3.23: Critical Mastery. These can't be written as an edit.
+#   150% increased Critical Strike Chance against Enemies on Full Life
+
+[masteries.Curse6]
+# Curse Mastery. From 3.16 to 3.19.
+effects = [
+	"30% increased Mana Reservation Efficiency of Curse Aura Skills",
+]
+
+# From 3.16 to 3.19: Curse Mastery. These can't be written as an edit.
+#   20% chance for Hexes you Cast which can gain Doom to be applied with Maximum Doom
+
+[masteries.Dagger3]
+# Dagger Mastery. From 3.16 to 3.18.
+effects = [
+	"+8% chance to Suppress Spell Damage for each Dagger you're Wielding",
+]
+
+[masteries.Dagger5]
+# Dagger Mastery. From 3.16 to 3.20.
+effects = [
+	"15% more Maximum Physical Attack Damage with Daggers",
+]
+
+[masteries.DualWield1]
+# Dual Wielding Mastery. From 3.16 to 3.24.
+effects = [
+	"+15% Chance to Block Spell Damage while Dual Wielding",
+	"Dual Wielding does not inherently grant chance to Block Attack Damage",
+]
+
+[masteries.Elemental2]
+# Elemental Mastery. From 3.16 to 3.27.
+effects = [
+	"60% reduced Reflected Elemental Damage taken",
+]
+
+# In 3.28: Elemental Mastery. These can't be written as an edit.
+#   60% of Elemental Damage from your Hits cannot be Reflected
+
+[masteries.Elemental4]
+# Elemental Mastery. From 3.16 to 3.20.
+effects = [
+	"40% increased Effect of Non-Damaging Ailments",
+]
+
+[masteries.Elemental4]
+# Elemental Mastery. From 3.21 to 3.25.
+effects = [
+	"Hits have 25% chance to treat Enemy Monster Elemental Resistance values as inverted",
+]
+
+[masteries.Elemental6]
+# Elemental Mastery. From 3.16 to 3.20.
+effects = [
+	"1% of Elemental Damage Leeched as Energy Shield",
+]
+
+[masteries.Elemental5]
+# Elemental Mastery. From 3.16 to 3.20.
+effects = [
+	"+15% to all Elemental Resistances",
+]
+
+[masteries.Elemental3]
+# Elemental Mastery. From 3.16 to 3.20.
+effects = [
+	"Gain 10% of Physical Damage as Extra Damage of a random Element",
+]
+
+[masteries.EnergyShield3]
+# Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Stun Threshold is based on 50% of your Energy Shield instead of Life",
+]
+
+[masteries.EnergyShield3]
+# Energy Shield Mastery. From 3.21 to 3.23.
+effects = [
+	"Stun Threshold is based on 60% of your Energy Shield instead of Life",
+]
+
+[masteries.EnergyShield5]
+# Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Gain 3% of Maximum Mana as Extra Maximum Energy Shield",
+]
+
+[masteries.EnergyShield2]
+# Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Cannot be Frozen if Energy Shield Recharge has started Recently",
+]
+
+[masteries.EnergyShield6]
+# Energy Shield Mastery. From 3.16 to 3.20.
+effects = [
+	"Discipline has 25% increased Mana Reservation Efficiency",
+]
+
+# From 3.16 to 3.20: Evasion Mastery. These can't be written as an edit.
+#   100% increased Evasion Rating from your Body Armour
+
+[masteries.Evasion5]
+# Evasion Mastery. From 3.16 to 3.20.
+effects = [
+	"Grace has 25% increased Mana Reservation Efficiency",
+]
+
+[masteries.EvasionEnergyShield5]
+# Evasion and Energy Shield Mastery. From 3.21 to 3.27.
+effects = [
+	# Not in the game now: "1% increased Evasion Rating per 5 Intelligence"
+	"Dexterity provides no inherent bonus to Evasion Rating",
+]
+
+# From 3.16 to 3.20: Evasion and Energy Shield Mastery. These can't be written as an edit.
+#   +1 to Energy Shield per 8 Evasion on Boots
+
+# From 3.16 to 3.17: Evasion and Energy Shield Mastery. These can't be written as an edit.
+#   30% of Chaos Damage does not bypass Energy Shield
+
+[masteries.EvasionEnergyShield3]
+# Evasion and Energy Shield Mastery. From 3.18 to 3.20.
+effects = [
+	"30% of Chaos Damage taken does not bypass Energy Shield",
+]
+
+# From 3.21 to 3.22: Evasion and Energy Shield Mastery. These can't be written as an edit.
+#   20% increased Maximum Energy Shield if both Equipped Rings have Evasion Modifiers
+#   40% increased Energy Shield Recharge Rate if Equipped Amulet has an Evasion Modifier
+
+[masteries.EvasionEnergyShield3]
+# Evasion and Energy Shield Mastery. From 3.23 to 3.26.
+effects = [
+	# Not in the game now: "20% increased Maximum Energy Shield if both Equipped Rings have an Explicit Evasion Modifier"
+	"40% increased Energy Shield Recharge Rate if Equipped Amulet has an Explicit Evasion Modifier",
+]
+
+[masteries.Fire3]
+# Fire Mastery. From 3.16 to 3.20.
+effects = [
+	"40% of Physical Damage Converted to Fire Damage",
+]
+
+[masteries.Fire6]
+# Fire Mastery. From 3.16 to 3.20.
+effects = [
+	"+20% to Fire Damage over Time Multiplier",
+	"-30% to Fire Resistance",
+]
+
+[masteries.Fire4]
+# Fire Mastery. From 3.16 to 3.20.
+effects = [
+	"20% chance to cover Enemies in Ash when they Hit you",
+]
+
+[masteries.Fire4]
+# Fire Mastery. From 3.21 to 3.27.
+effects = [
+	"50% chance to refresh Ignite Duration on Critical Strike",
+]
+
+[masteries.Fire5]
+# Fire Mastery. From 3.16 to 3.20.
+effects = [
+	"1% increased Fire Damage per 20 Strength",
+]
+
+[masteries.Fire2]
+# Fire Mastery. From 3.16 to 3.20.
+effects = [
+	"Recover 2% of Life when you Ignite a non-Ignited Enemy",
+]
+
+[masteries.Flask6]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Remove a random non-Elemental Ailment when you use a Life Flask",
+]
+
+[masteries.Flask3]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Life Flasks gain 1 Charge every 3 seconds",
+	"Mana Flasks gain 1 Charge every 3 seconds",
+]
+
+[masteries.Flask5]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Remove a random Elemental Ailment when you use a Mana Flask",
+]
+
+[masteries.Flask1]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Recover 10% of Life when you use a Life Flask while on Low Life",
+]
+
+[masteries.Flask4]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Flasks applied to you have 10% increased Effect",
+]
+
+[masteries.Flask2]
+# Flask Mastery. From 3.16 to 3.20.
+effects = [
+	"Utility Flasks gain 1 Charge every 3 seconds",
+]
+
+[masteries.Fortify4]
+# Fortify Mastery. From 3.16 to 3.20.
+effects = [
+	"10% reduced Damage over Time Taken while you have at least 20 Fortification",
+]
+
+[masteries.Fortify3]
+# Fortify Mastery. From 3.16 to 3.20.
+effects = [
+	"100% increased Fortification Duration",
+]
+
+[masteries.Fortify1]
+# Fortify Mastery. From 3.16 to 3.20.
+effects = [
+	"Melee Hits Fortify",
+	"-3 to maximum Fortification",
+]
+
+[masteries.Fortify2]
+# Fortify Mastery. From 3.16 to 3.20.
+effects = [
+	"+3 to maximum Fortification",
+]
+
+[masteries.Impale1]
+# Impale Mastery. From 3.16 to 3.20.
+effects = [
+	"Dread Banner has 100% increased Mana Reservation Efficiency",
+]
+
+[masteries.Impale2]
+# Impale Mastery. From 3.16 to 3.24.
+effects = [
+	"Impale Damage dealt to Enemies Impaled by you Overwhelms 20% Physical Damage Reduction",
+]
+
+[masteries.Leech2]
+# Leech Mastery. From 3.16 to 3.20.
+effects = [
+	"30% increased Maximum total Mana Recovery per second from Leech",
+]
+
+[masteries.Leech3]
+# Leech Mastery. From 3.16 to 3.20.
+effects = [
+	"30% increased Maximum total Energy Shield Recovery per second from Leech",
+]
+
+[masteries.Leech4]
+# Leech Mastery. From 3.16 to 3.20.
+effects = [
+	"30% increased Damage while Leeching",
+]
+
+[masteries.Leech1]
+# Leech Mastery. From 3.16 to 3.20.
+effects = [
+	"20% increased Maximum total Life Recovery per second from Leech",
+]
+
+[masteries.Leech1]
+# Leech Mastery. From 3.21 to 3.25.
+effects = [
+	"10% of Leech is Instant",
+]
+
+[masteries.Life5]
+# Life Mastery. From 3.16 to 3.19.
+effects = [
+	"50% increased Life Recovery from Flasks used when on Low Life",
+]
+
+[masteries.Life5]
+# Life Mastery. In 3.20.
+effects = [
+	"Nearby Enemies have 50% reduced Life Regeneration Rate",
+]
+
+[masteries.Life4]
+# Life Mastery. From 3.16 to 3.20.
+effects = [
+	"15% reduced Life Cost of Skills",
+]
+
+[masteries.Life2]
+# Life Mastery. From 3.16 to 3.20.
+effects = [
+	"Regenerate 2% of Life per second while moving",
+]
+
+[masteries.Life6]
+# Life Mastery. From 3.16 to 3.20.
+effects = [
+	"Vitality has 100% increased Mana Reservation Efficiency",
+]
+
+[masteries.Life6]
+# Life Mastery. From 3.21 to 3.24.
+effects = [
+	"Skills Cost Life instead of 30% of Mana Cost",
+]
+
+[masteries.Life3]
+# Life Mastery. From 3.16 to 3.24.
+effects = [
+	"+50 to maximum Life",
+]
+
+[masteries.Life1]
+# Life Mastery. From 3.16 to 3.20.
+effects = [
+	"10% increased maximum Life",
+	"10% reduced Life Recovery rate",
+]
+
+[masteries.Lightning6]
+# Lightning Mastery. From 3.16 to 3.20.
+effects = [
+	"Increases and reductions to Maximum Mana also apply to Shock Effect at 30% of their value",
+]
+
+[masteries.Lightning4]
+# Lightning Mastery. From 3.16 to 3.18.
+effects = [
+	"80% increased Critical Strike Chance against Shocked Enemies",
+]
+
+# From 3.19 to 3.21: Lightning Mastery. These can't be written as an edit.
+#   Shocks you inflict spread to other Enemies within a Radius of 10
+
+# From 3.16 to 3.18: Lightning Mastery. These can't be written as an edit.
+#   Your Shocks can increase Damage taken by up to a maximum of 60%
+
+[masteries.Lightning5]
+# Lightning Mastery. From 3.16 to 3.20.
+effects = [
+	"Non-Projectile Chaining Lightning Skills Chain +1 times",
+]
+
+[masteries.Lightning2]
+# Lightning Mastery. From 3.16 to 3.20.
+effects = [
+	"Lightning Damage with Non-Critical Strikes is Lucky",
+]
+
+[masteries.Link3]
+# Link Mastery. From 3.16 to 3.20.
+effects = [
+	"Your Linked Targets take 5% reduced Damage",
+]
+
+[masteries.Link2]
+# Link Mastery. From 3.16 to 3.20.
+effects = [
+	"20% increased Damage per Linked target",
+]
+
+[masteries.Link4]
+# Link Mastery. From 3.16 to 3.20.
+effects = [
+	"Enemies near your Linked targets have Fire, Cold and Lightning Exposure",
+]
+
+# From 3.16 to 3.20: Link Mastery. These can't be written as an edit.
+#   Enemies inflict Elemental Ailments on you instead of Linked targets
+
+[masteries.Link1]
+# Link Mastery. From 3.21 to 3.25.
+effects = [
+	"Elemental Ailments are inflicted on you instead of Linked targets",
+]
+
+[masteries.Mana1]
+# Mana Mastery. From 3.16 to 3.20.
+effects = [
+	"Regenerate 5 Mana per second while you have Arcane Surge",
+]
+
+[masteries.Mana4]
+# Mana Mastery. From 3.16 to 3.28.
+effects = [
+	"10% reduced Mana Cost of Skills",
+]
+
+[masteries.Mana6]
+# Mana Mastery. From 3.16 to 3.20.
+effects = [
+	"Clarity has 100% increased Mana Reservation Efficiency",
+]
+
+[masteries.Mark1]
+# Mark Mastery. From 3.16 to 3.20.
+effects = [
+	"25% increased Effect of your Marks",
+]
+
+# From 3.21 to 3.22: Mark Mastery. These can't be written as an edit.
+#   50% increased Accuracy Rating against Marked Enemy
+
+[masteries.Mark3]
+# Mark Mastery. From 3.16 to 3.20.
+effects = [
+	"10% increased Movement Speed if you've cast a Mark Spell Recently",
+]
+
+[masteries.Mark4]
+# Mark Mastery. From 3.16 to 3.20.
+effects = [
+	"Life Flasks gain a Charge when you hit your Marked Enemy, no more than once every 0.5 seconds",
+]
+
+[masteries.Mark5]
+# Mark Mastery. From 3.17 to 3.20.
+effects = [
+	"10% chance to gain a Frenzy Charge when you Hit your Marked Enemy",
+]
+
+[masteries.Mine4]
+# Mine Mastery. From 3.16 to 3.20.
+effects = [
+	"Summoned Skitterbots have 100% increased Cooldown Recovery",
+]
+
+[masteries.Mine4]
+# Mine Mastery. From 3.21 to 3.23.
+effects = [
+	"You gain 5% increased Area of Effect for each Mine",
+]
+
+[masteries.MinionOffence5]
+# Minion Offence Mastery. From 3.16 to 3.26.
+effects = [
+	"Minions have +250 to Accuracy Rating",
+]
+
+[masteries.MinionOffence4]
+# Minion Offence Mastery. From 3.16 to 3.18.
+effects = [
+	"Minions have 100% increased Critical Strike Chance",
+]
+
+[masteries.MinionOffence1]
+# Minion Offence Mastery. From 3.16 to 3.24.
+effects = [
+	"Minions Attacks Overwhelm 20% Physical Damage Reduction",
+]
+
+[masteries.Physical3]
+# Physical Mastery. From 3.16 to 3.20.
+effects = [
+	"60% reduced Reflected Physical Damage taken",
+]
+
+[masteries.Physical2]
+# Physical Mastery. From 3.16 to 3.20.
+effects = [
+	"20% chance to Impale Enemies on Hit",
+]
+
+[masteries.Physical4]
+# Physical Mastery. From 3.16 to 3.20.
+effects = [
+	"Overwhelm 15% Physical Damage Reduction",
+]
+
+# From 3.21 to 3.24: Physical Mastery. These can't be written as an edit.
+#   Hits have 40% chance to ignore Enemy Monster Physical Damage Reduction
+
+[masteries.Physical6]
+# Physical Mastery. From 3.16 to 3.20.
+effects = [
+	"Skills that leave Lingering Blades have 20% chance to leave two Lingering Blades instead of one",
+	"Skills that leave Lingering Blades have +10 to Maximum Lingering Blades",
+]
+
+[masteries.Physical1]
+# Physical Mastery. From 3.16 to 3.20.
+effects = [
+	"War Banner has 100% increased Mana Reservation Efficiency",
+]
+
+[masteries.Physical1]
+# Physical Mastery. From 3.21 to 3.27.
+effects = [
+	"60% reduced Reflected Physical Damage taken",
+]
+
+# In 3.28: Physical Mastery. These can't be written as an edit.
+#   60% of Physical Damage from your Hits cannot be Reflected
+
+[masteries.Poison4]
+# Poison Mastery. From 3.16 to 3.20.
+effects = [
+	"20% increased Poison Duration",
+]
+
+# From 3.16 to 3.19: Projectile Mastery. These can't be written as an edit.
+#   Projectiles deal 20% increased Damage for each time they have Chained
+
+# From 3.16 to 3.19: Projectile Mastery. These can't be written as an edit.
+#   Projectiles deal 20% increased Damage for each Enemy Pierced
+
+[masteries.Reservation3]
+# Reservation Mastery. From 3.16 to 3.18.
+effects = [
+	"30% increased Life Reservation Efficiency of Skills",
+]
+
+[masteries.Reservation2]
+# Reservation Mastery. From 3.16 to 3.18.
+effects = [
+	"15% increased Mana Reservation Efficiency of Skills",
+]
+
+[masteries.Reservation5]
+# Reservation Mastery. From 3.16 to 3.18.
+effects = [
+	"Auras from your Skills have 15% increased Effect on you",
+]
+
+[masteries.Resistance2]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"You cannot be Maimed",
+	"You cannot be Hindered",
+]
+
+[masteries.Resistance3]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"You cannot be Impaled",
+]
+
+[masteries.Resistance1]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"Corrupted Blood cannot be inflicted on you",
+]
+
+[masteries.Resistance1]
+# Resistance and Ailment Protection Mastery. From 3.21 to 3.27.
+effects = [
+	"65% reduced Effect of Withered on you",
+]
+
+# In 3.28: Resistance and Ailment Protection Mastery. These can't be written as an edit.
+#   50% of Damage from your Hits cannot be Reflected
+
+[masteries.Resistance6]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"+12% to all Elemental Resistances",
+	"+7% to Chaos Resistance",
+]
+
+[masteries.Resistance4]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"20% chance to Avoid being Stunned",
+]
+
+[masteries.Resistance5]
+# Resistance and Ailment Protection Mastery. From 3.16 to 3.20.
+effects = [
+	"20% reduced Effect of Curses on you",
+]
+
+[masteries.Retaliation5]
+# Retaliation Mastery. From 3.25 to 3.28.
+effects = [
+	"40% reduced Cost of Retaliation Skills",
+]
+
+# From 3.16 to 3.24: Shield Mastery. These can't be written as an edit.
+#   Counterattacks have a 50% chance to Debilitate on Hit for 1 second
+
+[masteries.Suppression4]
+# Spell Suppression Mastery. From 3.16 to 3.20.
+effects = [
+	"You take 50% reduced Extra Damage from Suppressed Critical Strikes",
+]
+
+# From 3.16 to 3.20: Spell Suppression Mastery. These can't be written as an edit.
+#   Debilitate Enemies for 1 second when you Suppress their Spell Damage
+
+# From 3.16 to 3.18: Spell Suppression Mastery. These can't be written as an edit.
+#   +10% chance to Suppress Spell Damage if your Boots, Helmet and Gloves have Evasion
+
+# From 3.19 to 3.20: Spell Suppression Mastery. These can't be written as an edit.
+#   +12% chance to Suppress Spell Damage if your Boots, Helmet and Gloves have Evasion
+
+[masteries.Suppression3]
+# Spell Suppression Mastery. From 3.16 to 3.20.
+effects = [
+	"Critical Strike Chance is increased by chance to Suppress Spell Damage",
+]
+
+[masteries.Suppression1]
+# Spell Suppression Mastery. From 3.16 to 3.18.
+effects = [
+	"Prevent +2% of Suppressed Spell Damage",
+]
+
+[masteries.Staff4]
+# Staff Mastery. From 3.16 to 3.25.
+effects = [
+	"20% chance to double Stun Duration",
+]
+
+[masteries.Staff4]
+# Staff Mastery. From 3.26 to 3.28.
+effects = [
+	"3% increased maximum Life per Red Socket on equipped Staff",
+	"5% increased maximum Mana per Blue Socket on equipped Staff",
+]
+
+# From 3.16 to 3.21: Sword Mastery. These can't be written as an edit.
+#   +3 to Melee Strike Range with Swords
+
+[masteries.Totem6]
+# Totem Mastery. From 3.16 to 3.19.
+effects = [
+	"50% increased Totem Placement range",
+]
+
+[masteries.Totem6]
+# Totem Mastery. From 3.20 to 3.24.
+effects = [
+	"Buffs from Active Ancestor Totems Linger for 3 seconds",
+]
+
+# From 3.16 to 3.25: Totem Mastery. These can't be written as an edit.
+#   Skills that would Summon a Totem have 30% chance to Summon two Totems instead
+
+# From 3.16 to 3.28: Totem Mastery. These can't be written as an edit.
+#   60% increased Global Critical Strike Chance if you've Summoned a Totem Recently
+
+[masteries.Totem4]
+# Totem Mastery. In 3.16.
+effects = [
+	"Totems Taunt Enemies around them for 1 seconds when Summoned",
+]
+
+[masteries.Totem4]
+# Totem Mastery. From 3.17 to 3.21.
+effects = [
+	"Totems Taunt Enemies around them for 1 second when Summoned",
+]
+
+[masteries.Trap2]
+# Trap Mastery. From 3.16 to 3.20.
+effects = [
+	"Summon Skitterbots has 50% increased Mana Reservation Efficiency",
+]
+
+[masteries.TwoHand3]
+# Two Hand Mastery. From 3.16 to 3.28.
+effects = [
+	"10% increased Armour per Red Socket on Main Hand Weapon",
+	"10% increased Evasion Rating per Green Socket on Main Hand Weapon",
+]
+
+[masteries.Wand2]
+# Wand Mastery. From 3.16 to 3.25.
+effects = [
+	"Unnerve Enemies for 4 seconds on Hit with Wands",
+]
+
+# From 3.16 to 3.28: Wand Mastery. These can't be written as an edit.
+#   Increases and Reductions to Spell Damage also apply to Attacks while wielding a Wand
+
+[masteries.Warcry4]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"20% increased Damage for each time you've Warcried Recently",
+]
+
+[masteries.Warcry6]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"Warcries have a minimum of 10 Power",
+]
+
+[masteries.Warcry1]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"Exerted Attacks deal 25% increased Damage",
+	"Warcries cannot Exert Travel Skills",
+]
+
+[masteries.Warcry2]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"Remove an Ailment when you Warcry",
+]
+
+[masteries.Warcry3]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"Recover 15% of Life when you use a Warcry",
+]
+
+[masteries.Warcry5]
+# Warcry Mastery. From 3.16 to 3.20.
+effects = [
+	"Warcries Debilitate Enemies for 1 second",
+]

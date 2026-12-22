@@ -1,0 +1,21 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+# From 3.27 to 3.28:  Lightning Damage of the Breachlord. The game no longer has it: put its effects on another passive.
+#   25% increased Lightning Damage
+
+[passives.cryogenesis]
+# Cryogenesis of the Breachlord. In 3.28.
+effects = [
+	"You gain Added Cold Damage instead of Added Damage of other types if Dexterity exceeds both other Attributes",
+	# Not in the game now: "You gain Added Lighting Damage instead of Added Damage of other types if Intelligence exceeds both other Attributes"
+	"Elemental Hit's Added Damage cannot be replaced this way",
+]
+
+# In 3.27: Otherworldly Appendages of the Breachlord. The game no longer has it: put its effects on another passive.
+#   Take 15% less Lightning Damage with at least one Eshgraft grafted to you
+#   Take 15% less Cold Damage with at least one Tulgraft grafted to you
+#   Take 15% less Physical Damage with at least one Uulgraft grafted to you
+#   Take 15% less Fire Damage with at least one Xophgraft grafted to you
+#   Nearby Enemies take 100% increased Damage from Graft Skills

@@ -1,18 +1,18 @@
 diff --git a/Modules/Core/Content/Breach/BreachGenesisTree.cs b/Modules/Core/Content/Breach/BreachGenesisTree.cs
-index ba369c7..4c166e0 100644
+index a1afa90..42f3ce1 100644
 --- a/Modules/Core/Content/Breach/BreachGenesisTree.cs
 +++ b/Modules/Core/Content/Breach/BreachGenesisTree.cs
-@@ -154,7 +154,7 @@ public static partial class BreachGenesisTree
+@@ -186,7 +186,7 @@ public static partial class BreachGenesisTree
      {
          var uniques = UniquesFor(player);
-         var pool = BreachSpecialUniqueNames
+         var pool = names
 -            .Where(name => GameDataCatalog.FoulbornMods.ContainsKey(UniqueCatalog.NameKey(name)) && uniques.Find(name) is not null)
 +            .Where(name => MutatedUniqueCatalog.HasFoulborn(name) && uniques.Find(name) is not null)
              .Select(name => (Name: name, Weight: DropsFor(player).UniqueWeight(name))).ToList();
          if (pool.Count == 0) return null;
          if (pool.All(p => p.Weight <= 0)) pool = [.. pool.Select(p => (p.Name, Weight: 1.0))];
 diff --git a/src/GameServer.Gateway/Item/MutatedUniqueCatalog.cs b/src/GameServer.Gateway/Item/MutatedUniqueCatalog.cs
-index ed9e708..79d7624 100644
+index 109d9fd..79dc91c 100644
 --- a/src/GameServer.Gateway/Item/MutatedUniqueCatalog.cs
 +++ b/src/GameServer.Gateway/Item/MutatedUniqueCatalog.cs
 @@ -1,3 +1,4 @@
@@ -20,7 +20,7 @@ index ed9e708..79d7624 100644
  using GameServer.Core;
  using GameServer.Core.Protocol.Instance;
  
-@@ -18,12 +19,14 @@ public static class MutatedUniqueCatalog
+@@ -14,12 +15,14 @@ public static class MutatedUniqueCatalog
  
      /// <summary>The uniques that have a Foulborn version: those world.db's unique_item_foulborn_mods names (keys of
      /// <see cref="GameDataCatalog.FoulbornMods"/>, by <see cref="UniqueCatalog.NameKey"/>).</summary>
@@ -37,7 +37,7 @@ index ed9e708..79d7624 100644
              ? [.. pairs.Select(p => mods.ById(p.Foulborn)).OfType<ModCatalog.Mod>().Distinct()]
              : [];
  
-@@ -35,7 +38,7 @@ public static class MutatedUniqueCatalog
+@@ -31,7 +34,7 @@ public static class MutatedUniqueCatalog
      public static Item? Mutate(Item uniqueItem, string uniqueName, int count, ModCatalog mods, Random random)
      {
          if (count <= 0 || uniqueItem.Rarity != ItemRarity.Unique
@@ -46,14 +46,14 @@ index ed9e708..79d7624 100644
          var explicits = new List<(int Index, ModCatalog.Mod Mod)>();
          for (int i = 0; i < uniqueItem.Mods.Count; i++)
              if (uniqueItem.Mods[i].Section == ModSection.Explicit && mods.ByHash(uniqueItem.Mods[i].Hash) is { } mod)
-@@ -60,7 +63,52 @@ public static class MutatedUniqueCatalog
+@@ -55,7 +58,52 @@ public static class MutatedUniqueCatalog
          if (slots.Count == 0) return null;
          var nextMods = uniqueItem.Mods.ToList();
          foreach (var (index, options) in slots.OrderBy(_ => random.Next()).Take(count))
--            nextMods[index] = options[random.Next(options.Length)].Roll(ModSection.Explicit, random);
+-            nextMods[index] = UniqueCatalog.RollOwn(options[random.Next(options.Length)], ModSection.Explicit, random, null);
 +        {
 +            var chosen = options[random.Next(options.Length)];
-+            nextMods[index] = chosen.Roll(ModSection.Explicit, random, stat => RangeOf(uniqueName, chosen, stat));
++            nextMods[index] = UniqueCatalog.RollOwn(chosen, ModSection.Explicit, random, stat => RangeOf(uniqueName, chosen, stat));
 +        }
          return uniqueItem with { Mods = nextMods, Foulborn = true };
      }
@@ -100,16 +100,3 @@ index ed9e708..79d7624 100644
 +        public void Dispose() => Interlocked.Exchange(ref _undo, null)?.Invoke();
 +    }
  }
-diff --git a/src/GameServer.Gateway/Item/UniqueCatalog.Encounters.cs b/src/GameServer.Gateway/Item/UniqueCatalog.Encounters.cs
-index 8f58227..519e655 100644
---- a/src/GameServer.Gateway/Item/UniqueCatalog.Encounters.cs
-+++ b/src/GameServer.Gateway/Item/UniqueCatalog.Encounters.cs
-@@ -38,7 +38,7 @@ public sealed partial class UniqueCatalog
-                 var chosen = options[pick];
-                 options.RemoveAt(pick);
-                 if (items.Mods.ById(chosen.Id) is not { } mod) return false;
--                mods.Add(mod.Roll(pool.Section, random));
-+                mods.Add(mod.Roll(pool.Section, random, stat => RollOf(definition, mod, pool.Section, stat)));
-             }
-         }
-         return true;

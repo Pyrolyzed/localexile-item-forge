@@ -1,0 +1,10 @@
+# How keystones, notables and ascendancies were in past versions, from the skill trees in Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[passives.prolonged_servitude]
+# Prolonged Servitude of the Catarina. In 3.27.
+effects = [
+	"Minions deal 15% more Damage while they are on Low Life",
+	"Minions cannot be Killed, but die 6 seconds after being reduced to 1 Life",
+]

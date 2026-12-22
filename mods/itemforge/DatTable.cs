@@ -31,8 +31,41 @@ public sealed record DatTable(string Name, int RowLength, IReadOnlyDictionary<st
         Of("GrantedEffectQualityStats", 80, ("StatsKeys", 16, Kind.Rows), ("StatsValuesPermille", 32, Kind.Wholes)),
         Of("ActiveSkills", 257, ("DisplayedName", 8, Kind.Text), ("Description", 16, Kind.Text), ("ActiveSkillTypes", 64, Kind.Rows)),
         Of("GemEffects", 132, ("Name", 8, Kind.Text), ("SupportText", 80, Kind.Text), ("GemTags", 96, Kind.Rows)),
-        Of("BaseItemTypes", 374, ("Name", 32, Kind.Text)),
+        Of("BaseItemTypes", 374, ("Id", 0, Kind.Text), ("Name", 32, Kind.Text), ("DropLevel", 48, Kind.Whole), ("Implicit_ModsKeys", 68, Kind.Rows)),
     ];
+
+    /// <summary>The columns Item Forge changes for modifiers. A stat's range is there twice: Ruthless can have its own.</summary>
+    public static readonly DatTable Mods = Of("Mods", 654, [("Id", 0, Kind.Text), ("Level", 26, Kind.Whole), ("Name", 98, Kind.Text),
+        ("SpawnWeight_TagsKeys", 158, Kind.Rows), ("SpawnWeight_Values", 174, Kind.Wholes),
+        ("GenerationWeight_TagsKeys", 334, Kind.Rows), ("GenerationWeight_Values", 350, Kind.Wholes),
+        ("MaxLevel", 407, Kind.Whole),
+        .. new[] { 126, 134, 142, 150, 278, 383, 456, 496 }.SelectMany((at, i) => new[]
+        {
+            ($"Stat{i + 1}Min", at, Kind.Whole), ($"Stat{i + 1}Max", at + 4, Kind.Whole),
+            ($"Stat{i + 1}MinHardmode", 525 + 8 * i, Kind.Whole), ($"Stat{i + 1}MaxHardmode", 529 + 8 * i, Kind.Whole),
+        })]);
+
+    public static readonly DatTable WeaponTypes = Of("WeaponTypes", 40, ("Critical", 16, Kind.Whole), ("Speed", 20, Kind.Whole),
+        ("DamageMin", 24, Kind.Whole), ("DamageMax", 28, Kind.Whole), ("RangeMax", 32, Kind.Whole));
+
+    /// <summary>The columns Item Forge changes for base items and scarabs, besides those in BaseItemTypes.</summary>
+    public static readonly DatTable[] Bases =
+    [
+        WeaponTypes,
+        Of("ArmourTypes", 60, ("ArmourMin", 16, Kind.Whole), ("ArmourMax", 20, Kind.Whole), ("EvasionMin", 24, Kind.Whole), ("EvasionMax", 28, Kind.Whole),
+            ("EnergyShieldMin", 32, Kind.Whole), ("EnergyShieldMax", 36, Kind.Whole), ("WardMin", 44, Kind.Whole), ("WardMax", 48, Kind.Whole)),
+        Of("ShieldTypes", 20, ("Block", 16, Kind.Whole)),
+        Of("ComponentAttributeRequirements", 20, ("ReqStr", 8, Kind.Whole), ("ReqDex", 12, Kind.Whole), ("ReqInt", 16, Kind.Whole)),
+        // The second of a pair is the Ruthless one.
+        Of("ComponentCharges", 24, ("MaxCharges", 8, Kind.Whole), ("PerCharge", 12, Kind.Whole), ("MaxCharges2", 16, Kind.Whole), ("PerCharge2", 20, Kind.Whole)),
+        Of("Flasks", 92, ("LifePerUse", 28, Kind.Whole), ("ManaPerUse", 32, Kind.Whole), ("RecoveryTime", 36, Kind.Whole), ("BuffStatValues", 56, Kind.Wholes),
+            ("RecoveryTime2", 72, Kind.Whole), ("BuffStatValues2", 76, Kind.Wholes)),
+        Of("Tinctures", 24, ("DebuffInterval", 16, Kind.Whole), ("Cooldown", 20, Kind.Whole)),
+        Of("MapFragmentMods", 87, ("MinAreaLevel", 58, Kind.Whole), ("MapFragmentLimit", 66, Kind.Whole)),
+    ];
+
+    /// <summary>The client's own texts: what it says about an attribute is one.</summary>
+    public static readonly DatTable ClientStrings = Of("ClientStrings", 52, ("Id", 0, Kind.Text), ("Text", 8, Kind.Text));
 
     /// <summary>The columns Item Forge changes for passives.</summary>
     public static readonly DatTable Passives = Of("PassiveSkills", 354, ("Id", 0, Kind.Text), ("Icon_DDSFile", 8, Kind.Text), ("Stats", 16, Kind.Rows),

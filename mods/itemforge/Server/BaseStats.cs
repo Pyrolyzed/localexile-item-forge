@@ -55,6 +55,17 @@ public sealed class BaseStats
         }
     }
 
+    /// <summary>What the effects and stats of a part give a character.</summary>
+    public (uint Key, int Value)[] StatsOf(TomlTable from, List<ForgeError> errors)
+    {
+        var wanted = StatReader.Read(_text, [], 1, 1, 1, _statRows, "effects", "stats", (name, read) =>
+        {
+            if (!from.Items.TryGetValue(name, out var value)) return;
+            try { read(value); } catch (ForgeError e) { errors.Add(e); }
+        }, errors);
+        return [.. wanted.Where(w => w.Value[0] != 0).Select(w => ((uint)_statRows[w.Key] + 1, (int)w.Value[0]))];
+    }
+
     /// <summary>The reference file: name and text.</summary>
     public Dictionary<string, string> Write()
     {
@@ -106,13 +117,8 @@ public sealed class BaseStats
                         : $": it has effects and stats{(classRow is null && ascendancies is null ? ", and [player.<class or ascendancy>]" : "")}{Uniques.Near(name, Fields)}"), value.Line));
                 else if (value.Value is TomlTable && !Fields.Contains(name, StringComparer.OrdinalIgnoreCase) && classRow is not null | ascendancies is not null)
                     errors.Add(new($"[{key}.{name}]: a class or ascendancy has no parts of its own", value.Line));
-            var wanted = StatReader.Read(_text, [], 1, 1, 1, _statRows, "effects", "stats", (name, read) =>
-            {
-                if (!from.Items.TryGetValue(name, out var value)) return;
-                try { read(value); } catch (ForgeError e) { errors.Add(e); }
-            }, errors);
+            var stats = StatsOf(from, errors);
             if (errors.Count > before) return null;
-            (uint, int)[] stats = [.. wanted.Where(w => w.Value[0] != 0).Select(w => ((uint)_statRows[w.Key] + 1, (int)w.Value[0]))];
             return stats.Length == 0 ? null : new(key, classRow, ascendancies, stats);
         }
     }

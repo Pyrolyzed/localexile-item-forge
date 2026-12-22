@@ -1,0 +1,12 @@
+# How uniques were in past versions of the game, from the lists of Path of Building (see README.txt here).
+# An entry works as it is: copy one into a .toml file in the edits folder. Take one version of a thing, not two.
+# What the game can't do any more is only a comment. Numbers were balanced for their own time.
+
+[uniques.reefbane]
+# Before 2.6.0.
+mods = [
+	"(30-40)% increased Cast Speed",
+	"Thaumaturgical Lure",
+	"(30-40)% increased Quantity of Fish Caught",
+	"Glows while in an Area containing a Unique Fish",
+]
