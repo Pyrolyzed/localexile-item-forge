@@ -16,7 +16,7 @@ public sealed record ForgedRows(string Key, SortedDictionary<(string Table, int 
 /// from the client's own tables, for each level by itself; nothing is computed, so an entry says what the game has. What
 /// an edit doesn't change is not in its <see cref="ForgedRows"/>.
 /// </summary>
-public sealed class Gems
+public sealed partial class Gems
 {
     const string Levels = "GrantedEffectsPerLevel", Sets = "GrantedEffectStatSets", SetLevels = "GrantedEffectStatSetsPerLevel",
         Effects = "GrantedEffects", Quality = "GrantedEffectQualityStats", Skills = "ActiveSkills", Variants = "GemEffects";
@@ -41,6 +41,9 @@ public sealed class Gems
 
     public static readonly string[] Fields =
         ["name", "description", "cost", .. NumberFields.Select(n => n.Name), "tags", "skill_types", "effects", "quality_effects", "stats", "quality_stats"];
+
+    /// <summary>What a skill only items give has of them.</summary>
+    static readonly string[] ItemSkillFields = [.. Fields.Except(["level_requirement", "tags", "quality_effects", "quality_stats"])];
 
     /// <summary>Types that only tell which supports and bonuses fit. The server or the client goes by the others, or may, to play a
     /// skill: on or off, they can stop it, or a monster's version of it, from working.</summary>
@@ -78,6 +81,9 @@ public sealed class Gems
         public bool WeaponShot { get; init; }
         /// <summary>The ActiveSkills row with the skill's types; a support has none.</summary>
         public int? SkillRow { get; init; }
+        /// <summary>For a skill only items give; null for a gem.</summary>
+        public Carried? Item { get; init; }
+        public string What => Item is null ? "gem" : "skill";
     }
 
     readonly Dictionary<string, Gem> _gems = new(StringComparer.OrdinalIgnoreCase);
@@ -106,7 +112,8 @@ public sealed class Gems
     ];
 
     /// <param name="read">A client description file's text by its name, or null when it isn't there.</param>
-    public Gems(Func<string, string?> read)
+    /// <param name="on">The uniques each modifier is on, to tell where an item's skill comes from.</param>
+    public Gems(Func<string, string?> read, IEnumerable<(string Mod, string On)>? on = null)
     {
         _read = read;
         _statIds = [.. ClientTables.Table("Stats").Select(r => r.Text("Id") ?? "")];
@@ -156,6 +163,7 @@ public sealed class Gems
         // A second skill that is no gem of its own (what Infernal Cry makes corpses do).
         foreach (var (effect, name, gem) in seconds)
             if (!known.Contains(effect) && taken.Add(effect)) Add(effect, name, gem, null, null);
+        AddItemSkills(on ?? [], taken, levelRows, setRows, wordings, weaponShots);
 
         void Add(int effect, string name, ClientRow gem, ClientRow? variant, (string, int, string)? nameAt)
         {
@@ -202,8 +210,9 @@ public sealed class Gems
         static bool Named(string name) => !name.StartsWith('[') && name.Any(char.IsLetter);
         static Dictionary<int, int[]> Rows(ClientTable table, string key, string level) => table.Where(r => !r.IsNull(key)).GroupBy(r => r.Int(key))
             .ToDictionary(g => g.Key, g => g.OrderBy(r => r.Int(level)).Select(r => r.Index).ToArray());
-        static bool Straight(ClientTable table, int[] rows, string level) => rows.Select((r, i) => table[r].Int(level) == i + 1).All(x => x);
     }
+
+    static bool Straight(ClientTable table, int[] rows, string level) => rows.Select((r, i) => table[r].Int(level) == i + 1).All(x => x);
 
     static string Lf(string text) => text.Replace("\r", "").Trim();
 
@@ -264,13 +273,15 @@ public sealed class Gems
     }
 
     /// <summary>A gem's stats as the tables have them, for the tests: its effect, its levels and the row of a stat.</summary>
-    public (int Effect, int[] GemLevels, int Levels, List<(string Stat, decimal[] Values)> Stats, Func<string, int> Row) StatsAt(string key) => _gems[key] is var gem
+    public (int Effect, int[] GemLevels, int Levels, List<(string Stat, decimal[] Values)> Stats, Func<string, int> Row) StatsAt(string key) => Of(key) is var gem
         ? (gem.Effect, [.. gem.SetRows.Select(r => _setLevels[r].Int("GemLevel"))], gem.LevelRows.Length, StatsOf(gem), s => _statRows[s]) : default;
 
-    public int TopOf(string key) => _gems[key].Top;
+    public int TopOf(string key) => Of(key).Top;
+
+    Gem Of(string key) => _gems.GetValueOrDefault(key) ?? _itemSkills[key];
 
     /// <summary>The words a gem's stats are shown with, for the tools.</summary>
-    public ModText WordsOf(string key) => Wording(_gems[key].Wording);
+    public ModText WordsOf(string key) => Wording(Of(key).Wording);
 
     List<(string Stat, decimal[] Values)> QualityOf(Gem gem)
     {
@@ -319,15 +330,16 @@ public sealed class Gems
     // ---- Writing ----
 
     /// <summary>The reference files: name and text.</summary>
-    public Dictionary<string, string> Write()
+    public Dictionary<string, string> Write() => Files(_gems.Values, "a gem", "\"(1-20)\" goes up evenly from the first level to the last one a gem has by itself, and on above it. Where the\n"
+        + "# game has uneven steps, # stands for a number and values has it for each level. quality_effects is for 20% quality.\n");
+
+    Dictionary<string, string> Files(IEnumerable<Gem> gems, string what, string notes)
     {
         var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var group in _gems.Values.GroupBy(g => g.File))
+        foreach (var group in gems.GroupBy(g => g.File))
         {
-            var text = new StringBuilder("# Written by Item Forge: changes here are lost. To change a gem, copy its [header] and the lines to\n"
-                + "# change into a .toml file in the edits folder. Lines left out stay as the game has them.\n"
-                + "# \"(1-20)\" goes up evenly from the first level to the last one a gem has by itself, and on above it. Where the\n"
-                + "# game has uneven steps, # stands for a number and values has it for each level. quality_effects is for 20% quality.\n");
+            var text = new StringBuilder($"# Written by Item Forge: changes here are lost. To change {what}, copy its [header] and the lines to\n"
+                + "# change into a .toml file in the edits folder. Lines left out stay as the game has them.\n# " + notes);
             foreach (var gem in group.OrderBy(g => g.Key, StringComparer.Ordinal)) text.Append('\n').Append(Write(gem));
             files[group.Key + ".toml"] = text.ToString();
         }
@@ -336,20 +348,20 @@ public sealed class Gems
 
     string Write(Gem gem)
     {
-        var text = new StringBuilder($"[gems.{gem.Key}]\n").Append(gem.About);
+        var text = new StringBuilder($"[{(gem.Item is null ? "gems" : ItemSkills)}.{gem.Key}]\n").Append(gem.About);
         if (gem.NameAt.Count > 0) text.Append($"name = {TomlReader.Quote(gem.Name)}\n");
         if (gem.Description is { } about) text.Append($"description = {TomlReader.Quote(about.Text)}\n");
         var costs = CostsOf(gem);
         if (costs.Count == 1) text.Append($"cost = {Cost(costs.First())}\n");
         else if (costs.Count > 1) text.Append($"cost = [{string.Join(", ", costs.Select(Cost))}]\n");
-        foreach (var field in NumberFields)
+        foreach (var field in NumberFieldsOf(gem))
         {
             decimal[] raw = Raw(Cells(gem, field));
             if (Untold(field, gem, raw)) continue;
             text.Append($"{field.Name} = {Value([.. raw.Select(v => v * field.Times + field.Plus)], raw, v => (v - field.Plus) / field.Times)}\n");
         }
         if (gem.TagRows.Length > 0) Names("tags", _variants[gem.TagRows[0]].Ints("GemTags"), _tags);
-        if (gem.SkillRow is { } skill) Names("skill_types", _skills[skill].Ints("ActiveSkillTypes"), _types);
+        if (gem.SkillRow is { } skill && gem.Item?.NamedBy is null) Names("skill_types", _skills[skill].Ints("ActiveSkillTypes"), _types);
         Lines("effects", "stats", StatsOf(gem), gem.Top, 1);
         Lines("quality_effects", "quality_stats", QualityOf(gem), 1, QualityUnit);
         return text.ToString();
@@ -393,12 +405,20 @@ public sealed class Gems
     {
         if (!_gems.TryGetValue(key, out var gem))
         {
-            errors.Add(new($"there is no gem \"{key}\"{Uniques.Near(key, _gems.Keys)}", line));
+            errors.Add(new($"there is no gem \"{key}\"" + (_itemSkills.TryGetValue(key, out var item) ? $": only items give that skill, [{ItemSkills}.{item.Key}]" : Uniques.Near(key, _gems.Keys)), line));
             return null;
         }
+        return Read(gem, entry, line, errors);
+    }
+
+    static IEnumerable<NumberField> NumberFieldsOf(Gem gem) => gem.Item is null ? NumberFields : NumberFields.Where(f => ItemSkillFields.Contains(f.Name));
+
+    ForgedRows? Read(Gem gem, TomlTable entry, int line, List<ForgeError> errors)
+    {
         int before = errors.Count;
+        string[] known = gem.Item is null ? Fields : ItemSkillFields;
         foreach (var (name, value) in entry.Items)
-            if (!Fields.Contains(name, StringComparer.OrdinalIgnoreCase)) errors.Add(new($"\"{name}\" {Unknown(name)}", value.Line));
+            if (!known.Contains(name, StringComparer.OrdinalIgnoreCase)) errors.Add(new($"\"{name}\" {Unknown(name, gem)}", value.Line));
         var made = new ForgedRows(gem.Key, []);
         void Put(string table, int row, string column, object value)
         {
@@ -407,7 +427,7 @@ public sealed class Gems
         }
         void Field(string name, Action<TomlValue> read)
         {
-            if (!entry.Items.TryGetValue(name, out var value)) return;
+            if (!entry.Items.TryGetValue(name, out var value) || !known.Contains(name)) return;
             try { read(value); } catch (ForgeError e) { errors.Add(e); }
         }
 
@@ -415,13 +435,13 @@ public sealed class Gems
         {
             string name = Uniques.Text(v, "name").Trim();
             if (name.Length == 0) throw new ForgeError("name is empty", v.Line);
-            if (gem.NameAt.Count == 0) throw new ForgeError("this part of a gem has no name to change", v.Line);
+            if (gem.NameAt.Count == 0) throw new ForgeError(NotOwn("name") ?? (gem.Item is null ? "this part of a gem has no name to change" : "this skill has no name to change"), v.Line);
             if (name != gem.Name) foreach (var (table, row, column) in gem.NameAt) Put(table, row, column, name);
         });
         Field("description", v =>
         {
             string words = Lf(Uniques.Text(v, "description"));
-            if (gem.Description is not { } about) throw new ForgeError("this gem has no description in the game to change", v.Line);
+            if (gem.Description is not { } about) throw new ForgeError(NotOwn("description") ?? $"this {gem.What} has no description in the game to change", v.Line);
             if (words != about.Text) Put(about.Table, about.Row, about.Column, words);
         });
         Field("cost", v =>
@@ -468,6 +488,7 @@ public sealed class Gems
         });
         Field("skill_types", v =>
         {
+            if (NotOwn("skill_types") is { } not) throw new ForgeError(not, v.Line);
             if (gem.SkillRow is not { } at)
                 throw new ForgeError(gem.Support ? "a support has no skill_types: which skills it supports goes by theirs" : "this gem has no skill_types to change", v.Line);
             int[] had = [.. _skills[at].Ints("ActiveSkillTypes").Distinct()];
@@ -487,7 +508,7 @@ public sealed class Gems
         });
 
         decimal[]? requirement = null;
-        foreach (var field in NumberFields)
+        foreach (var field in NumberFieldsOf(gem))
             Field(field.Name, v =>
             {
                 var cells = Cells(gem, field);
@@ -531,6 +552,8 @@ public sealed class Gems
             Put(Quality, at, "StatsValuesPermille", kept.Select(q => (long)Math.Round(q.Value[0] / QualityUnit)).ToArray());
         }
         return made;
+
+        string? NotOwn(string field) => gem.Item?.NamedBy is { } other ? $"{field} is the same as that of {other} in the game: change it there" : null;
 
         Dictionary<string, decimal[]> Words(string shownAs, string restAs, List<(string Stat, decimal[] Values)> stock, int levels, int top, decimal unit) =>
             StatReader.Read(Wording(gem.Wording), stock, levels, top, unit, _statRows, shownAs, restAs, Field, errors);
@@ -675,10 +698,12 @@ public sealed class Gems
         }
     }
 
-    static string Unknown(string name) => name.ToLowerInvariant() switch
+    static string Unknown(string name, Gem gem) => name.ToLowerInvariant() switch
     {
+        "level_requirement" when gem.Item is not null => "can't change: the item's own level counts",
+        "tags" or "quality_effects" or "quality_stats" when gem.Item is not null => "is only for gems: a skill of an item has none",
         "str_requirement" or "dex_requirement" or "int_requirement" => "can't change: the game takes attributes from level_requirement and the gem's own share of each",
         "item_art" => "can't change for gems yet",
-        _ => "is not something a gem has" + Uniques.Near(name, Fields),
+        _ => $"is not something a {gem.What} has" + Uniques.Near(name, gem.Item is null ? Fields : ItemSkillFields),
     };
 }

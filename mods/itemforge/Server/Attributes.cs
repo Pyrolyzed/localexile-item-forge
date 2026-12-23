@@ -82,23 +82,40 @@ public sealed class Attributes
     public Dictionary<string, string> Write()
     {
         var text = new StringBuilder("""
-            # Written by Item Forge: changes here are lost. What a point of each attribute gives a character. To change one, copy
-            # its [header] and the lines to change into a .toml file in the edits folder. Lines left out stay as the game has them.
+            # Written by Item Forge: changes here are lost. What the attributes give a character. To change one, copy its [header]
+            # and the lines to change into a .toml file in the edits folder. Lines left out stay as the game has them.
             #
-            # "1 per 2" is 1 for every full 2 points; 3 alone is 3 for every point; 0 is nothing. More of them, for example
+            # A line says how much of its bonus so many points give:
             #
-            #   [[attributes.strength.bonus]]
-            #   per = 50
-            #   effects = ["1% increased Attack Speed", "Regenerate 5 Life per second"]
+            #   "1 per 2"   1 for every full 2 points: 101 points give 50
+            #   3           3 for every point, the same as "3 per 1"
+            #   "0.5 per 1" half of one for every point; the total is rounded down
+            #   0           nothing
             #
-            # gives these effects once for every full 50 Strength. They can't raise attributes.
+            # Whether that is a flat amount or a percentage goes by the line's name and can't change: life, accuracy and mana are
+            # flat, melee_physical_damage, evasion and energy_shield are percentages (increased). The comment after each line
+            # says what the game's own numbers give.
+            #
+            # For anything else, the other kind of a bonus included, add bonuses of your own. They are written as on items and
+            # come on top of the lines above, once for every full "per" points:
+            #
+            #   [[attributes.intelligence.bonus]]
+            #   per = 10
+            #   effects = ["+2 to maximum Energy Shield"]
+            #
+            #   [[attributes.intelligence.bonus]]
+            #   per = 20
+            #   effects = ["1% increased maximum Mana"]
+            #
+            # With 200 Intelligence these give +40 to maximum Energy Shield and 10% increased maximum Mana. An attribute can have
+            # any number of them. They can't raise attributes.
 
             """);
         foreach (var attribute in All)
         {
             text.Append($"\n[attributes.{attribute.Key}]\n");
             foreach (var bonus in attribute.Bonuses)
-                text.Append($"{bonus.Field} = \"{Steps.Show(bonus.Stock.Gain)} per {bonus.Stock.Per}\"{(bonus.Rounds ? "  # points short of a full step count as one" : "")}\n");
+                text.Append($"{bonus.Field} = \"{Steps.Show(bonus.Stock.Gain)} per {bonus.Stock.Per}\"  # {string.Format(bonus.Shown, Steps.Show(bonus.Stock.Gain))} for every {(bonus.Stock.Per == 1 ? "point of" : bonus.Stock.Per.ToString())} {attribute.Name}{(bonus.Rounds ? "; points short of a full step count as one" : "")}\n");
         }
         return new() { ["attributes.toml"] = text.ToString() };
     }

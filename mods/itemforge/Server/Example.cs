@@ -11,7 +11,9 @@ public static class ExampleFile
         ## Put your changes in your own file in this folder with a name that ends in .toml (any name, any number of files).
         ##
         ## - Every unique with its current values is in ../reference/uniques, one file for each kind of item, and every gem
-        ##   in ../reference/gems, every passive in ../reference/passives, every mastery choice in ../reference/masteries.
+        ##   in ../reference/gems,
+        ##   every skill only items give in ../reference/item_skills, every passive in ../reference/passives, every mastery
+        ##   choice in ../reference/masteries.
         ##   Base items, modifiers, map_modifiers, scarabs and attributes have a folder each too. ../reference/legacy has how
         ##   uniques, gems, passives and masteries were in past versions of the game.
         ##   Copy the [header] and only the lines to change: a line left out stays as the game has it.
@@ -214,6 +216,23 @@ public static class ExampleFile
         ## Supports: % of the skill's cost.
         #cost_multiplier = 110
 
+        ## ==== SKILLS OF ITEMS =======================================================================================
+
+        ## Skills only items give: Starfall, Penance Mark, aspects, aegises, harbingers, the enchantments of gloves and so on.
+        ## ../reference/item_skills has them all with the items they are on and the level those give. They are written as gems
+        ## are, without level_requirement, tags and quality. Where the game has one level only, give one number. The header can
+        ## also be the skill's id ([item_skills.TriggeredStarfall]). A change counts for every item with the skill.
+        #[item_skills.penance_mark]
+        #cost = "10 Mana"
+        #effects = [
+        #    "Can be Attached for a total Duration of 6 seconds",
+        #    "Cursed Enemies spawn 4 Shackled Phantasms when Hit, no more than once per second.",
+        #]
+        #[item_skills.starfall]
+        #cooldown = 0.1
+        #attack_damage = 120
+        #effects = ["Trigger this Skill on Melee Critical Strike", "Fires +40 Projectiles"]
+
         ## ==== PASSIVES ==============================================================================================
 
         ## Small passives, notables and keystones of the skill tree, the ascendancies and bloodlines, cluster jewels and the
@@ -272,6 +291,7 @@ public static class ExampleFile
         ## ==== ATTRIBUTES ============================================================================================
 
         ## What the attributes give. "1 per 2" is 1 for every full 2 points, 3 alone is 3 for each point, 0 is nothing.
+        ## life, accuracy and mana are flat amounts; melee_physical_damage, evasion and energy_shield are percentages.
         #[attributes.strength]
         #life = "1 per 1"
         #melee_physical_damage = "1 per 5"

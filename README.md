@@ -27,6 +27,11 @@ effects = ["+50% to Fire Resistance", "+7% to maximum Fire Resistance"]
 max_prefixes = 4
 max_suffixes = 4
 
+[item_skills.starfall]
+attack_damage = 120
+cooldown = 0.1
+effects = ["Trigger this Skill on Melee Critical Strike", "Fires +40 Projectiles"]
+
 [attributes.strength]
 life = "1 per 1"
 ```
@@ -41,6 +46,7 @@ life = "1 per 1"
 | Scarabs | Effects, how many a map takes, the map level they need, how often monsters drop them |
 | Attributes | What a point of Strength, Dexterity or Intelligence gives, and bonuses of your own for every so many points |
 | Gems | Costs, damage, effects and other numbers at every level, quality, name, description, tags, skill types (which supports fit) |
+| Item skills | The same numbers for skills only items give: Starfall, Penance Mark, aspects, aegises, harbingers, glove enchantments... |
 | Passives | Small passives, notables and keystones of the skill tree, ascendancies, cluster jewels and Atlas tree |
 | Masteries | What each choice of a mastery does |
 | Base stats | Stats every character has of its own, for all classes or for one class or ascendancy |
@@ -146,6 +152,13 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 - `skill_types` can't add or remove Projectile or Pact, nor a few others on some bow and wand skills. Types such as Channel or
   Trapped can stop a skill from working: the server log warns you, and LocalExile needs a restart after you undo one.
   Monsters and mercenaries that use the same skill change too.
+- A skill an item shares with a gem changes with the gem, in `[gems]`. Death Aura and Blinding Aura are there too.
+  The other skills items give are in `[item_skills]`. Skills only passives give can't be changed, nor supports only items give and
+  the skills those bring (Doom Blast).
+- LocalExile plays some triggered item skills with an area or timing of its own (the bursts of Shield Shatter, Penance Mark's one
+  second between phantasms). Those can't be changed, whatever the skill's text says: damage, cooldown and projectiles usually can.
+  Unseen Strike, Summon Void Spawn and Feast of Flesh also keep their own timers, so a cooldown does nothing for them.
+- The chance to trigger an item's skill is in some cases the item modifier's, not the skill's: change it in `[uniques]` or `[modifiers]`.
 - Drops, shops, vendor recipes, divination cards and crafting still go by the game's own gem tags.
 - Which choices a mastery offers, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
 - Changed names and flavour texts of uniques and gems, gem tags and skill types, and changed mastery tooltips, only show in English.

@@ -220,8 +220,12 @@ public sealed class ItemForgeMod : IMod, IDisposable
         if (_client.TextStamp(Gems.TextFiles) is var texts && texts != _gemTexts)
         {
             _gemTexts = texts;
-            _gems = Gems.TextFiles.Any(f => _client.Text(f) is null) ? null : new(_client.Text);
-            if (_gems is not null) _toWrite["gems"] = () => WriteReference("gems", _gems.Write(), _gems.Keys.Count);
+            _gems = Gems.TextFiles.Any(f => _client.Text(f) is null) ? null : new(_client.Text, uniques.ModifiersOn());
+            if (_gems is not null) _toWrite["gems"] = () =>
+            {
+                WriteReference("gems", _gems.Write(), _gems.Keys.Count);
+                WriteReference(Gems.ItemSkills, _gems.WriteItemSkills(), _gems.ItemSkillKeys.Count, "skills of items");
+            };
         }
         if (_client.TextStamp(ModTexts.TextFiles) is var modifierTexts && modifierTexts != _modifierTexts)
         {
@@ -237,7 +241,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
 
         var (ready, edited, grants, attributes, itemTypes, mistakes) = ReadEdits(new(uniques, _gems, _passives, _masteries, _baseStats, _attributes, _modifiers, _bases, _scarabs, _itemTypes), Edits, EditFiles());
         List<ForgedRows> Of(params string[] kinds) => [.. edited.Where(e => kinds.Contains(e.Kind)).Select(e => e.Rows)];
-        List<ForgedRows> gems = Of("gems"), passives = Of("passives", "masteries"), things = Of("modifiers", "map_modifiers", "bases", "scarabs");
+        List<ForgedRows> itemSkills = Of(Gems.ItemSkills), gems = [.. Of("gems"), .. itemSkills], passives = Of("passives", "masteries"), things = Of("modifiers", "map_modifiers", "bases", "scarabs");
         // Some uniques have ranges of their own for a modifier.
         var thingTables = Tables(things);
         if (thingTables.TryGetValue(DatTable.Mods.Name, out var rolled))
@@ -306,7 +310,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         }
         _serverBaseStats?.Apply(grants);
         int choiceCount = passives.Count(p => p.Changes.Keys.Any(k => k.Table == DatTable.Masteries.Name));
-        _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count} gem(s), {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s)"
+        _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count - itemSkills.Count} gem(s), {itemSkills.Count} skill(s) of items, {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s)"
             + $", {Of("modifiers", "map_modifiers").Count} modifier(s), {Of("bases").Count} base item(s), {Of("scarabs").Count} scarab(s), {attributes.Count} attribute(s), {itemTypes.Count} type(s) of items "
             + $"and {grants.Count} part(s) of [player] changed, {mistakes.Count} mistake(s)");
         foreach (string mistake in mistakes) _mod.Log($"Item Forge: {mistake}");
@@ -371,7 +375,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
 
     static readonly Dictionary<string, string> Sections = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["uniques"] = "a unique", ["gems"] = "a gem", ["passives"] = "a passive", ["masteries"] = "a mastery's choice", ["modifiers"] = "an item's modifier",
+        ["uniques"] = "a unique", ["gems"] = "a gem", [Gems.ItemSkills] = "a skill only items give", ["passives"] = "a passive", ["masteries"] = "a mastery's choice", ["modifiers"] = "an item's modifier",
         ["map_modifiers"] = "a map's modifier", ["bases"] = "a base item", ["item_types"] = "a type of items", ["scarabs"] = "a scarab", ["attributes"] = "an attribute", ["player"] = "the characters' own stats",
     };
 
@@ -395,6 +399,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         ReadRows? Reader(string kind) => kind switch
         {
             "gems" => readers.Gems is { } gems ? Safe(gems.Read) : null,
+            Gems.ItemSkills => readers.Gems is { } skills ? Safe(skills.ReadItemSkill) : null,
             "passives" => readers.Passives is { } passives ? Safe(passives.Read) : null,
             "masteries" => readers.Masteries is { } masteries ? Safe(masteries.Read) : null,
             Modifiers.ForItems or Modifiers.ForMaps => readers.Modifiers is { } modifiers ? Safe((key, fields, line, errors) => modifiers.Read(kind, key, fields, line, errors)) : null,
