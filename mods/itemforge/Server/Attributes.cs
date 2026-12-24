@@ -71,7 +71,8 @@ public sealed class Attributes
     public sealed record More(int Attribute, int Per, (uint Key, int Value)[] Stats);
 
     /// <summary>One changed attribute: the server's formulas, the extra bonuses and what the client says about it.</summary>
-    public sealed record Changed(string Key, IReadOnlyDictionary<string, string> Formulas, IReadOnlyList<More> More, string TextId, string Text);
+    /// <param name="Rates">The game's own bonuses that give something else now.</param>
+    public sealed record Changed(string Key, IReadOnlyDictionary<string, Rate> Rates, IReadOnlyDictionary<string, string> Formulas, IReadOnlyList<More> More, string TextId, string Text);
 
     readonly BaseStats _stats;
 
@@ -155,7 +156,7 @@ public sealed class Attributes
         if (formulas.Count + more.Count == 0) return null;
         var lines = attribute.Bonuses.Where(b => rates[b.Field].Gain != 0)
             .Select(b => $"{rates[b.Field].Per} {attribute.Name} = {string.Format(b.Shown, Steps.Show(rates[b.Field].Gain))}").Concat(shown).ToList();
-        return new(attribute.Key, formulas, more, attribute.TextId, lines.Count == 0 ? $"{attribute.Name} gives no bonuses" : string.Join("\n", lines));
+        return new(attribute.Key, attribute.Bonuses.Where(b => rates[b.Field] != b.Stock).ToDictionary(b => b.Field, b => rates[b.Field]), formulas, more, attribute.TextId, lines.Count == 0 ? $"{attribute.Name} gives no bonuses" : string.Join("\n", lines));
     }
 
     static Rate ReadRate(TomlValue value, string name)

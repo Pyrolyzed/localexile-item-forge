@@ -44,6 +44,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
     string? _modifierTexts;
     /// <summary>The reference files still to be written, by kind: it takes seconds, so not while the server starts.</summary>
     readonly SortedDictionary<string, Action> _toWrite = new(StringComparer.Ordinal);
+    Action? _tell;
     bool _legacy;
     Timer? _timer;
     volatile bool _stopped;
@@ -160,6 +161,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             bool game = uniques != _uniquesSeen || mods != _modsSeen;
             if (!game && files == _filesSeen)
             {
+                Tell();
                 _serverGems.Look();
                 _serverPassives.Look();
                 _serverItems.Look();
@@ -350,6 +352,9 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _passivesApplied = now;
         }
         _serverBaseStats?.Apply(grants);
+        var gemLevels = tables.GetValueOrDefault("GrantedEffectsPerLevel") ?? [];
+        _tell = () => TellEvryBuild(grants, attributes, gemLevels);
+        Tell();
         int choiceCount = passives.Count(p => p.Changes.Keys.Any(k => k.Table == DatTable.Masteries.Name));
         _mod.Log($"Item Forge: {ready.Count} unique(s), {gems.Count - itemSkills.Count} gem(s), {itemSkills.Count} skill(s) of items, {passives.Count - choiceCount} passive(s), {choiceCount} mastery choice(s)"
             + $", {Of("modifiers", "map_modifiers").Count} modifier(s), {Of("bases").Count} base item(s), {Of("scarabs").Count} scarab(s), {attributes.Count} attribute(s), {itemTypes.Count} type(s) of items "
@@ -393,6 +398,38 @@ public sealed class ItemForgeMod : IMod, IDisposable
         var table = ClientTables.Table(DatTable.Passives.Name);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         WriteIfChanged(path, JsonSerializer.Serialize(nodes.OrderBy(n => n.Key).ToDictionary(n => table[n.Key].Text("Id")!, n => n.Value), Json));
+    }
+
+    /// <summary>Writes evryBuild's file, and again until it worked. Everything is applied by then, so what goes wrong is no
+    /// mistake in the edits.</summary>
+    void Tell()
+    {
+        if (_tell is null) return;
+        try { _tell(); _tell = null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // Open elsewhere: at the next look.
+        catch (Exception e) { _tell = null; _mod.Log($"Item Forge: evrybuild.json could not be written: {e.Message}"); }
+    }
+
+    /// <summary>The columns of a gem's levels that the server only keeps worked out.</summary>
+    static readonly string[] Costs = ["CostMultiplier", "CostTypes", "CostAmounts"];
+
+    /// <summary>What the server's catalogs don't say, for the mod evryBuild Sync, which passes it on to the build planner: what
+    /// characters get, and what gems cost. No file when nothing of it is changed.</summary>
+    void TellEvryBuild(IReadOnlyList<BaseStats.Grant> grants, IReadOnlyList<Attributes.Changed> attributes, Dictionary<int, Dictionary<string, object>> levels)
+    {
+        string path = Path.Combine(_folder, "evrybuild.json");
+        var costs = levels.Select(l => (l.Key, Cells: l.Value.Where(c => Costs.Contains(c.Key)).ToDictionary(c => c.Key, c => c.Value))).Where(l => l.Cells.Count > 0).OrderBy(l => l.Key)
+            .ToDictionary(l => l.Key, l => l.Cells);
+        if (grants.Count + attributes.Count + costs.Count == 0) { if (File.Exists(path)) File.Delete(path); return; }
+        static object[] StatsOf((uint Key, int Value)[] stats) => [.. stats.Select(s => new object[] { Program.Stats.Name(s.Key), s.Value })];
+        var classes = ClientTables.Table("Characters");
+        WriteIfChanged(path, JsonSerializer.Serialize(new
+        {
+            player = grants.Select(g => new { @class = g.Class is { } row ? classes[row].Text("Name") : null, ascendancies = g.Ascendancies?.Order(StringComparer.Ordinal), stats = StatsOf(g.Stats) }),
+            attributes = attributes.ToDictionary(a => a.Key, a => a.Rates.ToDictionary(r => r.Key, r => new[] { r.Value.Gain, r.Value.Per })),
+            attributeStats = attributes.SelectMany(a => a.More.Select(m => new { attribute = a.Key, per = m.Per, stats = StatsOf(m.Stats) })),
+            skillLevels = costs,
+        }, Json));
     }
 
     /// <summary>The changed cells of every gem or passive, by table and row.</summary>

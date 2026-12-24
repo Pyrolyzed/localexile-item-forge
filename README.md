@@ -184,6 +184,11 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 - Holding Alt shows your range from the second start after a change on. For a unique's modifier that other uniques have too, it
   shows the game's range, or the one of `[modifiers]`. Items and Divine Orbs always use yours.
 
+## evryBuild
+
+With the mod [evryBuild Sync](https://github.com/Pyrolyzed/localexile-evrybuild-sync), evryBuild (Path of Building for LocalExile) uses all your changes in its
+version "3.29 Modded", together with those of your other mods.
+
 ## Build
 
 `.\build.ps1` needs the .NET 10 SDK and LECE's `LocalExile.Client.Sdk.dll`. It writes `out\itemforge` for
