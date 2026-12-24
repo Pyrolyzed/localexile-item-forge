@@ -13,6 +13,8 @@ public sealed class ServerItems(string owner) : IDisposable
     static readonly string Mods = DatTable.Mods.Name;
     const string Items = "BaseItemTypes", Fragments = "MapFragmentMods";
     static readonly string[] BaseTables = [Items, .. DatTable.Bases.Select(t => t.Name).Where(t => t != Fragments)];
+    /// <summary>All that a catalog of base items is made from.</summary>
+    static readonly string[] MadeFrom = [.. BaseTables, DatTable.Buffs.Name];
 
     readonly Swap<MapDevice> _device = new(() => Game.MapDevices, d => Game.MapDevices = d);
     readonly Swap<BenchCrafting> _bench = new(() => Program.Bench, b => Program.Bench = b);
@@ -24,6 +26,10 @@ public sealed class ServerItems(string owner) : IDisposable
     (string Of, ItemCatalog? Usual, ItemCatalog? Ruthless) _made = ("", null, null);
     string _deviceOf = "";
     IDisposable? _drops;
+    readonly FlaskStats _flaskStats = new(owner);
+    Slots? _slots;
+    Dictionary<int, Slots.Use> _replaced = [];
+    string _granting = "";
     volatile IReadOnlyDictionary<string, double> _weights = new Dictionary<string, double>();
 
     /// <summary>Takes away every change of modifiers and base items: before reading what the game has.</summary>
@@ -36,19 +42,27 @@ public sealed class ServerItems(string owner) : IDisposable
     }
 
     /// <param name="changes">By table and row, the new value of each changed column.</param>
-    public void Apply(Rows changes)
+    public void Apply(Rows changes, Slots? slots = null)
     {
         Clear();
-        bool any = _changes.Count + changes.Count > 0;
-        _changes = changes;
+        var replaced = slots?.Replacing() ?? [];
+        bool any = _changes.Count + changes.Count + _replaced.Count + replaced.Count > 0 || slots?.Any == true || (slots?.Granting ?? "") != _granting;
+        changes = Keeping(changes, replaced, slots);
+        (_changes, _slots, _replaced) = (changes, slots, replaced);
+        slots?.Register();
         // All are made before the first is registered: after each one the catalog is put together again when it is next asked.
-        if (changes.TryGetValue(Mods, out var mods))
-            foreach (var mod in mods.Select(m => Program.Items.Mods.Row(m.Key) is { } stock ? Changed(stock, m.Value, "") : null).OfType<ModCatalog.Mod>().ToList())
-                _registered.Add(ModCatalog.RegisterOverlay(owner, mod));
+        changes.TryGetValue(Mods, out var mods);
+        var overlays = (mods?.Where(m => !replaced.ContainsKey(m.Key)) ?? []).Select(m => Program.Items.Mods.Row(m.Key) is { } stock ? Changed(stock, m.Value, "") : null).OfType<ModCatalog.Mod>().ToList();
+        // One with other stats has another id and hash, which new items get: what picks by row, as all that rolls, finds it. The game's one keeps
+        // those that the items there are name it by, and takes the other's row.
+        foreach (var (row, use) in replaced)
+            if (Program.Items.Mods.Row(row) is { } stock)
+                overlays.AddRange([slots!.With(mods?.GetValueOrDefault(row) is { } cells ? Changed(stock, cells, "") : stock, use), slots.Old(stock, use)]);
+        foreach (var mod in overlays) _registered.Add(ModCatalog.RegisterOverlay(owner, mod));
         Bases(Program.Items, false, _registered);
         Look();
         // The bench holds its modifiers as they were when it was made.
-        string crafted = mods is null ? "" : System.Text.Json.JsonSerializer.Serialize(mods);
+        string crafted = mods is null && replaced.Count == 0 ? "" : System.Text.Json.JsonSerializer.Serialize(mods) + System.Text.Json.JsonSerializer.Serialize(replaced);
         if (crafted != _benchOf)
         {
             _benchOf = crafted;
@@ -71,8 +85,29 @@ public sealed class ServerItems(string owner) : IDisposable
             foreach (var (id, factor) in _weights) drop.Weights.Items[id] = drop.Weights.Item(id) * factor;
         });
         else { _drops?.Dispose(); _drops = null; }
+        _flaskStats.Apply(!changes.TryGetValue(DatTable.Buffs.Name, out var buffs) ? [] : ClientTables.Table("Flasks")
+            .Where(f => f.IntOrNull("BuffDefinitionsKey") is { } buff && buffs.ContainsKey(buff) && f.IntOrNull("BaseItemTypesKey") is not null)
+            .Select(f => Made(false).Row(f.Int("BaseItemTypesKey")) is { } flask ? Made(false).UtilityFlaskOf(flask) : null).OfType<UtilityFlasks.Utility>());
+        // What worn items grant is worked out from the modifiers once.
+        if ((slots?.Granting ?? "") is var granting && granting != _granting)
+        {
+            _granting = granting;
+            if (Game.Supports is not null) Game.LoadWornGrantedSkillsData();
+        }
         // What characters wear counts at once.
         if (any) ServerGems.WorkOutAgain(owner);
+    }
+
+    /// <summary>The changes with the implicits that [bases] gives in words still saying that, when [modifiers] gives such a modifier other stats.</summary>
+    Rows Keeping(Rows changes, Dictionary<int, Slots.Use> replaced, Slots? slots)
+    {
+        const string Implicits = "Implicit_ModsKeys";
+        if (replaced.Count == 0 || !changes.TryGetValue(Items, out var bases)) return changes;
+        return new Dictionary<string, Dictionary<int, Dictionary<string, object>>>(changes, StringComparer.Ordinal)
+        {
+            [Items] = bases.ToDictionary(b => b.Key, b => !b.Value.TryGetValue(Implicits, out var rows) ? b.Value
+                : new Dictionary<string, object>(b.Value, StringComparer.Ordinal) { [Implicits] = ((long[])rows).Select(r => replaced.TryGetValue((int)r, out var use) ? slots!.RowOf(use) : r).ToArray() }),
+        };
     }
 
     /// <summary>Gives the Ruthless catalog the changes too once the game has loaded it.</summary>
@@ -86,7 +121,7 @@ public sealed class ServerItems(string owner) : IDisposable
         {
             // For modifiers with numbers of their own there: the shared ones hide those.
             var table = ClientTables.Table(Mods);
-            foreach (var changed in mods.Where(m => table[m.Key].BoolOrNull("HasHardmodeStatValues") == true)
+            foreach (var changed in mods.Where(m => !_replaced.ContainsKey(m.Key) && table[m.Key].BoolOrNull("HasHardmodeStatValues") == true)
                 .Select(m => items.Mods.Row(m.Key) is { } mod ? Changed(mod with
                 {
                     Stats = [.. mod.Stats.Select((s, i) => s with { Min = table[m.Key].Int($"Stat{i + 1}MinHardmode"), Max = table[m.Key].Int($"Stat{i + 1}MaxHardmode") })],
@@ -124,7 +159,7 @@ public sealed class ServerItems(string owner) : IDisposable
 
     ClientTable[] Tables(IEnumerable<string> changed)
     {
-        var edited = changed.Where(_changes.ContainsKey).Select(n => DatTable.Bases.Concat(DatTable.Gems).First(t => t.Name == n))
+        var edited = changed.Where(_changes.ContainsKey).Select(n => DatTable.Bases.Concat(DatTable.Gems).Append(DatTable.Buffs).First(t => t.Name == n))
             .Select(t => (t.Name, Rows: t.ForServer(_changes[t.Name]))).Where(t => t.Rows.Count > 0)
             .ToDictionary(t => t.Name, t => ServerGems.Changed(ClientTables.Table(t.Name), t.Rows));
         return [.. ClientTables.Names.Select(n => edited.GetValueOrDefault(n) ?? ClientTables.Table(n))];
@@ -178,10 +213,10 @@ public sealed class ServerItems(string owner) : IDisposable
 
     ItemCatalog Made(bool ruthless)
     {
-        string of = System.Text.Json.JsonSerializer.Serialize(BaseTables.Where(_changes.ContainsKey).ToDictionary(t => t, t => _changes[t]));
+        string of = System.Text.Json.JsonSerializer.Serialize(MadeFrom.Where(_changes.ContainsKey).ToDictionary(t => t, t => _changes[t]));
         if (_made.Of != of) _made = (of, null, null);
         if ((ruthless ? _made.Ruthless : _made.Usual) is { } there) return there;
-        using var _ = ClientTables.Use(Tables(BaseTables));
+        using var _ = ClientTables.Use(Tables(MadeFrom));
         var made = new ItemCatalog("data", hardMode: ruthless);
         _made = ruthless ? _made with { Ruthless = made } : _made with { Usual = made };
         return made;
@@ -191,5 +226,6 @@ public sealed class ServerItems(string owner) : IDisposable
     {
         Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
         Clear();
+        _flaskStats.Dispose();
     }
 }

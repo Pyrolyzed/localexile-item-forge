@@ -31,6 +31,14 @@ public sealed class ModTexts(ModText items, Func<string, string?> read)
         text = ModText.OfClient(file, Read, ClientTables.Table("stat_descriptions").SelectMany(r => (r.Text("block") ?? "").Split('\n')), alsoGame: true);
         return _texts[file] = there ? text : items;
     }
+
+    /// <summary>Where to look for a line that the words of a kind don't have: what maps say, then what items do. None for what items say.</summary>
+    public IEnumerable<ModText> Besides(ModText words)
+    {
+        if (words == items) yield break;
+        foreach (var other in new[] { Of(5), items, Of(11) }.Distinct())
+            if (other != words) yield return other;
+    }
 }
 
 /// <summary>
@@ -75,6 +83,7 @@ public sealed class Modifiers
     readonly ModTexts _texts;
     readonly ILookup<string, string> _on;
     readonly HashSet<string> _onBases;
+    readonly Slots _slots;
 
     public static bool IsItemDomain(int domain) => ItemDomains.ContainsKey(domain);
 
@@ -86,9 +95,9 @@ public sealed class Modifiers
 
     /// <param name="on">What has each modifier without having rolled it: uniques.</param>
     /// <param name="onBases">What has it as its implicit: base items.</param>
-    public Modifiers(ModTexts texts, IEnumerable<(string Mod, string On)> on, IEnumerable<(string Mod, string On)> onBases)
+    public Modifiers(ModTexts texts, Slots slots, IEnumerable<(string Mod, string On)> on, IEnumerable<(string Mod, string On)> onBases)
     {
-        _texts = texts;
+        (_texts, _slots) = (texts, slots);
         var implicits = onBases.ToList();
         _onBases = implicits.Select(i => i.Mod).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _on = on.Concat(implicits).Distinct().ToLookup(o => o.Mod, o => o.On, StringComparer.OrdinalIgnoreCase);
@@ -99,8 +108,8 @@ public sealed class Modifiers
         {
             string id = row.Text("Id") ?? "";
             int domain = row.Int("Domain");
-            // Those of the battle royale never roll.
-            if (id.Length == 0 || id.Contains("Royale", StringComparison.Ordinal)) continue;
+            // Those of the battle royale never roll, and Item Forge's own are not the game's.
+            if (id.Length == 0 || Slots.IsSlot(id) || id.Contains("Royale", StringComparison.Ordinal)) continue;
             var entry = new Entry(id, row.Index, domain, row.Int("GenerationType"), row.Text("Name") ?? "");
             if (ItemDomains.ContainsKey(domain)) _items.TryAdd(id, entry);
             else if (MapDomains.ContainsKey(domain)) _maps.TryAdd(id, entry);
@@ -129,6 +138,9 @@ public sealed class Modifiers
     }
 
     public ModText TextOf(Entry entry) => _texts.Of(entry.Domain);
+
+    /// <summary>Where to look for a line that the words for this one don't have.</summary>
+    public IEnumerable<ModText> Besides(Entry entry) => _texts.Besides(TextOf(entry));
 
     // ---- Writing ----
 
@@ -238,12 +250,21 @@ public sealed class Modifiers
         });
         Field("max_level", v => { if (Uniques.Whole(v, "max_level", 1, 1_000_000) is var most && most != (row.IntOrNull("MaxLevel") is > 0 and var m ? m : 100)) cells["MaxLevel"] = (long)most; });
         var stock = StatsOf(entry.Row);
-        var now = ReadStats(stock, TextOf(entry), rolls: true, Field, errors);
+        var warnings = new List<string>();
+        // The words for what it can be on: its tags that let it roll there.
+        var kinds = WeightsOf(row, "SpawnWeight").Where(w => w.Weight > 0).Select(w => (IReadOnlySet<string>)new HashSet<string>(StringComparer.Ordinal) { w.Tag, "default" }).ToList();
+        var now = ReadStats(stock, TextOf(entry), rolls: true, Field, errors, new(_slots, stock.Select(s => s.Stat), Effects.Usual(entry.Domain, kinds),
+            stock.Any(s => _slots.IsLocal(s.Stat)), entry.Id, warnings), besides: () => Besides(entry));
         Weights("weights", "SpawnWeight");
         Weights("generation_weights", "GenerationWeight");
         if (errors.Count > before) return null;
-        foreach (var (name, value) in RangeCells(row, stock, now)) cells[name] = value;
-        return new(entry.Id, cells.Count == 0 ? [] : new() { [(Table, entry.Row)] = cells });
+        bool other = !SameStats(stock, now);
+        if (!other) foreach (var (name, value) in RangeCells(row, stock, now)) cells[name] = value;
+        else try { _slots.Take($"{kind}.{entry.Id}", now, entry.Domain, entry.Id, replaces: true, Beyond(entry, stock, now), line); }
+        catch (ForgeError e) { errors.Add(e); return null; }
+        var result = new ForgedRows(entry.Id, cells.Count == 0 ? [] : new() { [(Table, entry.Row)] = cells }) { Replaced = other ? entry.Row : null };
+        result.Warnings.AddRange(warnings);
+        return result;
 
         void Weights(string name, string column) => Field(name, v =>
         {
@@ -264,6 +285,15 @@ public sealed class Modifiers
             if (added.Count > 0 || list.Count > row.Ints(column + "_Values").Length) cells[column + "_TagsKeys"] = list.Select(w => (long)_tagRows[w.Tag]).ToArray();
             cells[column + "_Values"] = list.Select(w => (long)w.Weight).ToArray();
         });
+    }
+
+    public static bool SameStats(IReadOnlyList<StatRange> a, IReadOnlyList<StatRange> b) => a.Select(s => s.Stat).SequenceEqual(b.Select(s => s.Stat), StringComparer.Ordinal);
+
+    /// <summary>Whether what a modifier does besides its stats still belongs to it: while something it says is left.</summary>
+    bool Beyond(Entry entry, List<StatRange> stock, List<StatRange> now)
+    {
+        var says = stock.Where(s => TextOf(entry).Says(stock, s.Stat)).Select(s => s.Stat).ToList();
+        return says.Count == 0 || now.Any(s => s is not { Min: 0, Max: 0 } && says.Contains(s.Stat));
     }
 
     string Missing(string key, bool maps)
@@ -290,9 +320,13 @@ public sealed class Modifiers
         return cells;
     }
 
-    /// <summary>What effects and stats make of a modifier's ranges; the stock ones where they say nothing.</summary>
+    /// <summary>What effects and stats make of a modifier's stats; the stock ones where they say nothing. The same stats in the same
+    /// order come back while only numbers differ. Else what the lines say comes first, then what no line of the game's said.</summary>
     /// <param name="rolls">Whether a number can be a range.</param>
-    public static List<StatRange> ReadStats(List<StatRange> stock, ModText words, bool rolls, Action<string, Action<TomlValue>> field, List<ForgeError> errors)
+    /// <param name="most">How many stats it can have.</param>
+    /// <param name="besides">Where to look for a line these words don't have.</param>
+    public static List<StatRange> ReadStats(List<StatRange> stock, ModText words, bool rolls, Action<string, Action<TomlValue>> field, List<ForgeError> errors, Effects effects,
+        int most = Slots.Most, Func<IEnumerable<ModText>>? besides = null)
     {
         var now = stock.ToList();
         bool twice = stock.Select(s => s.Stat).Distinct(StringComparer.Ordinal).Count() < stock.Count;
@@ -302,10 +336,19 @@ public sealed class Modifiers
             var lines = list.Select(l => l.Value is string s && s.Trim().Length > 0 ? s.Trim() : throw new ForgeError("each of the effects is a text in quotes", l.Line)).ToList();
             var line = ModText.Read(string.Join(' ', lines));
             if (ModText.Same(words.Worded(stock), line)) return;
-            if (twice) throw new ForgeError("the game has one of its numbers twice, so they can't be changed", v.Line);
             if (!rolls && line.Numbers.Any(n => n.Min != n.Max)) throw new ForgeError("these can't roll: each needs one number, not a range", v.Line);
-            now = words.Fit(stock, string.Join('\n', lines), drop: true) ?? words.Fit(stock, string.Join('\n', InOrder(words.Word(stock), lines)), drop: true)
-                ?? throw new ForgeError(Unread(words, stock, lines), v.Line);
+            string all = string.Join('\n', lines);
+            if (!twice && (words.Fit(stock, all, drop: true) ?? words.Fit(stock, string.Join('\n', InOrder(words.Word(stock), lines)), drop: true)) is { } same)
+            {
+                now = same;
+                return;
+            }
+            var said = words.Compose(all, stat => stock.FirstOrDefault(s => s.Stat == stat) is { Stat: not null } s ? s : null, effects.Pick, out string? unread, besides,
+                line => effects.Warnings.Add($"{effects.Of}: the game has \"{line}\" only for other things than this, so it may work without being shown"))
+                ?? throw new ForgeError(unread is null ? $"no modifier can read \"{string.Join(" / ", lines)}\": the game shows some of these lines only together" : Unread(words, unread), v.Line);
+            var rest = stock.Where(s => s is not { Min: 0, Max: 0 } && said.All(n => n.Stat != s.Stat) && !words.Says(stock, s.Stat)).DistinctBy(s => s.Stat).ToList();
+            if (rest.Count > 0) effects.Warnings.Add($"{effects.Of} keeps what no line of it says: {string.Join(", ", rest.Select(s => s.Stat))}. stats = {{ {TomlReader.Quote(rest[0].Stat)} = 0 }} takes it away");
+            now = [.. said, .. rest];
         });
         field("stats", v =>
         {
@@ -314,17 +357,23 @@ public sealed class Modifiers
                 try
                 {
                     int at = now.FindIndex(s => s.Stat.Equals(stat, StringComparison.OrdinalIgnoreCase));
-                    if (at < 0) throw new ForgeError($"this has no stat \"{stat}\", and can't get one: it has {string.Join(", ", stock.Select(s => s.Stat))}", value.Line);
-                    if (twice) throw new ForgeError("the game has one of its numbers twice, so they can't be changed", value.Line);
+                    if (at < 0 && !effects.Slots.StatRows.ContainsKey(stat)) throw new ForgeError($"there is no stat \"{stat}\"{Uniques.Near(stat, effects.Slots.StatRows.Keys)}", value.Line);
                     int[] range = value.Value switch
                     {
                         List<TomlValue> { Count: 2 } two when rolls => [.. two.Select(n => Uniques.Whole(n, stat, -1_000_000_000, 1_000_000_000))],
                         List<TomlValue> => throw new ForgeError(rolls ? $"{stat} needs the lowest and the highest number: [5, 10]" : $"{stat} needs one number: this can't roll", value.Line),
                         _ => [.. Enumerable.Repeat(Uniques.Whole(value, stat, -1_000_000_000, 1_000_000_000), 2)],
                     };
-                    now[at] = new(now[at].Stat, range.Min(), range.Max());
+                    if (at >= 0)
+                    {
+                        now[at] = new(now[at].Stat, range.Min(), range.Max());
+                        // One the game has twice is there once then.
+                        for (int i = now.Count - 1; i > at; i--) if (now[i].Stat == now[at].Stat) now.RemoveAt(i);
+                    }
+                    else if (range is not [0, 0]) now.Add(new(effects.Slots.StatRows.Keys.First(s => s.Equals(stat, StringComparison.OrdinalIgnoreCase)), range.Min(), range.Max()));
                 }
                 catch (ForgeError e) { errors.Add(e); }
+            if (!SameStats(stock, now) && now.Count(s => s is not { Min: 0, Max: 0 }) is var count && count > most) errors.Add(new($"these are {count} stats, and it can have {most}", v.Line));
         });
         return now;
     }
@@ -347,13 +396,7 @@ public sealed class Modifiers
         foreach (string rest in left) yield return rest;
     }
 
-    static string Unread(ModText words, List<StatRange> stock, List<string> lines)
-    {
-        var own = words.Word(stock);
-        string has = own.Count == 0 ? "it has no effect a text shows" : $"it reads \"{string.Join(" / ", own)}\"";
-        // The words are right but not the numbers: one the game rounds away, or a wording that comes with other numbers.
-        return ModText.Read(string.Join(' ', lines)).Key == ModText.Read(string.Join(' ', own)).Key
-            ? $"\"{string.Join(" / ", lines)}\" has a number this modifier can't have; {has}"
-            : $"only the numbers of a modifier can change, not what it does: \"{string.Join(" / ", lines)}\" is something else; {has}";
-    }
+    public static string Unread(ModText words, string line) => words.Knows(line)
+        ? $"\"{line}\" has a number the game can't show, or says what another line here says"
+        : $"no effect in the game reads \"{line}\"" + (words.NearLine(line) is { } near ? $" (did you mean \"{near}\"?)" : "");
 }

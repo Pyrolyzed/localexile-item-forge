@@ -16,7 +16,7 @@ namespace ItemForge;
 public sealed class ClientTexts(string clientFolder, string keptFolder, Action<string> log)
 {
     static readonly string[] Tables = [TextTable.Words.Name, TextTable.Flavour.Name, .. DatTable.Gems.Select(t => t.Name), DatTable.Masteries.Name,
-        DatTable.Mods.Name, .. DatTable.Bases.Select(t => t.Name), DatTable.ClientStrings.Name];
+        DatTable.Mods.Name, .. DatTable.Bases.Select(t => t.Name), DatTable.Buffs.Name, DatTable.ClientStrings.Name];
 
     string Merged(string table) => Path.Combine(clientFolder, "Mods", ".merged-cache", "Data", table + ".datc64");
     string Own(string table) => Path.Combine(clientFolder, "Mods", "itemforge", "files", "Data", table + ".datc64");
@@ -59,6 +59,9 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
             }
     }
 
+    /// <summary>Whether a merged table still has the changes of the last run, which then didn't stop by itself: the server has read those as the game's.</summary>
+    public bool Left() => Tables.Any(t => File.Exists(Merged(t)) && File.Exists(Kept(t)) && File.Exists(Ours(t)) && File.ReadAllLines(Ours(t)).Contains(Hash(File.ReadAllBytes(Merged(t)))));
+
     /// <summary>Changed names or flavour texts for <see cref="Write(IReadOnlyDictionary{string, Func{byte[], byte[]}})"/>.</summary>
     public Func<byte[], byte[]> Texts(TextTable table, IReadOnlyDictionary<uint, string> texts) => original =>
     {
@@ -78,7 +81,7 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
             byte[] original = ours && File.Exists(Kept(table)) ? File.ReadAllBytes(Kept(table)) : now;
             if (change is null)
             {
-                if (ours) Put(Merged(table), original);
+                if (ours) { Put(Merged(table), original); Record(table, original); }
                 Remove(Ours(table));
                 Remove(Kept(table));
                 return;
@@ -113,7 +116,24 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
             Directory.CreateDirectory(keptFolder);
             if (!File.Exists(Ours(table)) || !File.ReadAllLines(Ours(table)).Contains(Hash(bytes))) File.AppendAllLines(Ours(table), [Hash(bytes)]);
             Put(Merged(table), bytes);
+            Record(table, bytes);
         }
+    }
+
+    /// <summary>The installer writes down what each merged table is, and a server refuses to start with one that is another: after a
+    /// stop without warning this table would still be there.</summary>
+    void Record(string table, byte[] bytes)
+    {
+        string path = Path.Combine(clientFolder, "Mods", ".merged-cache", "content-row-map.json");
+        if (!File.Exists(path)) return;
+        try
+        {
+            string text = File.ReadAllText(path), now = Hash(bytes).ToLowerInvariant();
+            using var map = System.Text.Json.JsonDocument.Parse(text);
+            if (map.RootElement.TryGetProperty("tables", out var tables) && tables.TryGetProperty(table, out var entry) && entry.TryGetProperty("tableSha256", out var hash)
+                && hash.GetString() is { Length: 64 } old && !old.Equals(now, StringComparison.OrdinalIgnoreCase)) Put(path, System.Text.Encoding.UTF8.GetBytes(text.Replace(old, now)));
+        }
+        catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException) { log($"content-row-map.json could not be read: {e.Message}"); }
     }
 
     static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));

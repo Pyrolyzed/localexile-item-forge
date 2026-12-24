@@ -41,6 +41,9 @@ public sealed partial class ModText
 
     public bool Described(string stat) => _byStat.ContainsKey(stat);
 
+    /// <summary>Whether the game has these words, with any numbers.</summary>
+    public bool Knows(string line) => _byKey.ContainsKey(Read(line).Key);
+
     /// <summary>Whether a line says something about the stat when an item has these.</summary>
     public bool Says(IReadOnlyList<StatRange> stats, string stat) => _byStat.TryGetValue(stat, out var description)
         && Word([.. stats.Where(s => description.Stats.Contains(s.Stat))]).Count > 0;
@@ -138,7 +141,14 @@ public sealed partial class ModText
     static decimal Parse(string number) => decimal.Parse(number, NumberStyles.Number, CultureInfo.InvariantCulture);
 
     static string Squeeze(string text) => string.Join(' ', text.Replace("\\n", " ").ToLowerInvariant()
-        .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)).TrimEnd('.');
+        .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)).TrimEnd('.') is var line && OtherWords.TryGetValue(line, out string? same) ? same : line;
+
+    /// <summary>What players call a few effects, with the game's own words for them.</summary>
+    static readonly Dictionary<string, string> OtherWords = new(StringComparer.Ordinal)
+    {
+        ["always deal critical strikes"] = "all hits are critical strikes", ["hits are always critical strikes"] = "all hits are critical strikes",
+        ["your hits are always critical strikes"] = "all hits are critical strikes",
+    };
 
     public static bool Same(Line a, Line b) => a.Key == b.Key && a.Numbers.SequenceEqual(b.Numbers);
 
@@ -242,6 +252,47 @@ public sealed partial class ModText
                         if (!rest.Any(r => first.Any(f => f.Stat == r.Stat))) yield return [.. first, .. rest];
                     }
         }
+    }
+
+    /// <summary>The stats that read as these lines, whatever has them now. A stat at 0 is left out.</summary>
+    /// <param name="pick">Chooses between the readings of one line, or of the few that one description takes.</param>
+    /// <param name="unread">The line nothing in the game reads as, when there is one.</param>
+    public List<StatRange>? Compose(string words, Func<string, StatRange?>? stock, Func<List<List<StatRange>>, List<StatRange>> pick, out string? unread,
+        Func<IEnumerable<ModText>>? besides = null, Action<string>? elsewhere = null)
+    {
+        string[] lines = [.. words.Replace("\r", "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0)];
+        var result = new List<StatRange>();
+        // What these words have, which has to read as written.
+        var own = new List<StatRange>();
+        var ownLines = new List<string>();
+        for (int at = 0, take = 0; at < lines.Length; at += take)
+        {
+            var readings = In(this);
+            var from = this;
+            if (readings.Count == 0 && besides is not null)
+                foreach (var other in besides())
+                    if ((readings = In(other)).Count > 0) { from = other; break; }
+            if (readings.Count == 0) { unread = lines[at]; return null; }
+            var picked = pick(readings);
+            result.AddRange(picked);
+            if (from == this) { own.AddRange(picked); ownLines.AddRange(lines[at..(at + take)]); }
+            else elsewhere?.Invoke(string.Join(" / ", lines[at..(at + take)]));
+
+            List<List<StatRange>> In(ModText text)
+            {
+                for (take = Math.Min(LongestDescription, lines.Length - at); take > 0; take--)
+                {
+                    List<List<StatRange>> found = [.. text.Parse(Read(string.Join(' ', lines, at, take)), stock).Select(r => r.Where(s => s is not { Min: 0, Max: 0 }).ToList())
+                        .Where(r => r.Count > 0 && !r.Any(s => result.Any(had => had.Stat == s.Stat)))];
+                    if (found.Count > 0) return found;
+                }
+                return [];
+            }
+        }
+        // Two lines of one description can only be shown together its own way.
+        unread = null;
+        string All(IEnumerable<string> shown) => Read(string.Join(' ', shown)) is var all ? string.Join(' ', all.Key.Split(' ').Order(StringComparer.Ordinal)) + string.Join(' ', all.Numbers.Order()) : "";
+        return All(Word(own)) == All(ownLines) ? result : null;
     }
 
     /// <summary>How many lines of an item one description can take.</summary>

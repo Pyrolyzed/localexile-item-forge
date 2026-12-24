@@ -20,8 +20,8 @@ effects = [
 effects = ["+(200-250) to maximum Life"]
 weights = { body_armour = 500, ring = 100 }
 
-[bases.ruby_flask]
-effects = ["+50% to Fire Resistance", "+7% to maximum Fire Resistance"]
+[bases.diamond_flask]
+effects = ["All hits are Critical Strikes", "30% increased Movement Speed"]
 
 [item_types.abyss_jewel]
 max_prefixes = 4
@@ -39,9 +39,9 @@ life = "1 per 1"
 | | What you can change |
 |---|---|
 | Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
-| Base items | Defences, damage, critical chance, attack speed, block, implicits, requirements, and all of flasks and tinctures |
+| Base items | Implicits, defences, damage, critical chance, attack speed, block, requirements, and all of flasks and tinctures |
 | Item types | The most prefixes and suffixes (0-10) a rare item can have, for each type: wands, rings, abyss jewels, maps... |
-| Item modifiers | Rolls, weights, level and affix name of every prefix, suffix, implicit, enchantment and unique modifier, for all kinds of items |
+| Item modifiers | Effects, rolls, weights, level and affix name of every prefix, suffix, implicit, enchantment and unique modifier, for all kinds of items |
 | Map modifiers | The same for maps, Heist contracts, logbooks and other things that change an area |
 | Scarabs | Effects, how many a map takes, the map level they need, how often monsters drop them |
 | Attributes | What a point of Strength, Dexterity or Intelligence gives, and bonuses of your own for every so many points |
@@ -57,7 +57,7 @@ You need LocalExile 0.9.0-beta or newer and [Waypoint](https://github.com/LocalE
 
 1. Close Path of Exile and stop LocalExile.
 2. In Waypoint, open **Settings** and find **LECE (LocalExile Client Extender)**. If it isn't installed yet, click
-   **Install & enable LECE**. Item Forge needs it to show your changes in the game.
+   **Install & enable LECE**. With Item Forge installed, the server only lets you into the game with it.
 3. Open **Mods**, then the **Browse** tab.
 4. Click the **⋮** button and choose **Add repository…**
 5. Paste this address and confirm. Waypoint warns you that the repository isn't an official one.
@@ -105,10 +105,13 @@ The patch fits LocalExile 0.9.0-beta and 0.9.1-beta. Run it again after every Lo
 2. Find the one to change and copy its `[header]` and the lines you want to edit.
 3. Paste them into a new file in `data\mods\itemforge\edits`, such as `my-changes.toml`. The name must end in `.toml`.
 4. Edit the lines and save. The server uses them within a few seconds.
-5. Restart the game to see new names, flavour texts, tooltips and roll ranges (Alt).
+5. Restart the game to see new effects, names, flavour texts, tooltips and roll ranges (Alt).
 
 Lines you leave out keep the game's values. A list such as `mods` or `effects` replaces the whole list, so keep the lines
 you still want. `edits\example.toml.txt` explains every setting with examples.
+
+Write effects as the game words them. Any effect of the game works on any modifier, implicit, flask, unique, gem or passive.
+Words that aren't quite the game's are refused, with the nearest that is.
 
 If you make a mistake, that entry keeps the game's values and the main menu shows the file and line to fix. The pop-up needs
 DirectX 12 or Vulkan; the server log always has it.
@@ -121,7 +124,7 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 
 ## Good to know
 
-- Items you already have keep their modifiers and rolls.
+- Items you already have keep their modifiers and rolls, also when you give a modifier other effects: only new ones get those.
 - Items you already have take the new defences, damage, block and flask numbers of their base; their implicits keep what they rolled.
 - A modifier's change counts for everything that has it. To change it on one unique only, write it in `[uniques]`. An
   implicit given other numbers in `[bases]` changes on every base that shares it, and the server log says which.
@@ -142,11 +145,24 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 - What a league adds to an area by itself keeps the game's numbers and weights, even where the game then shows yours: Delirium,
   Ritual, Betrayal, Expedition relics and logbook implicits, Heist wings, strongboxes, Labyrinth and an area's own modifiers.
   Those of eldritch altars can't be changed.
-- A modifier or base can't get a kind of effect or defence it doesn't have. A unique can: give it another modifier.
+- A base can't get a kind of defence or damage it doesn't have. An implicit can give it some.
+- The game knows every effect, but the server doesn't use all of them everywhere: a map effect does nothing on a ring. Try it.
+- Where several of the game's stats have the same words, Item Forge takes what fits best. If two fit equally, the server log
+  says which it took, and `stats` can name the other.
+- Items with an effect of your own need Item Forge. **Before you remove or disable it, get rid of those items**: LocalExile doesn't
+  load a character or stash with a modifier it doesn't know. Installing Item Forge again brings them back.
+- Such effects also need the game in English: in other languages the client doesn't know them.
+- There is room for 1,024 effects of your own. When it is full, the one unused for longest makes way and the server log says so.
+- The crafting bench and essence tooltips can still show a modifier's old effects.
+- What the game makes from a modifier by its name goes without the new effects: an Orb of Conflict does nothing to an Eldritch
+  implicit that has some. An Orb of Dominance does nothing to items you already have with a modifier you gave other effects.
+- An implicit you list in `[bases]` stays as the game has it, even if `[modifiers]` gives that modifier other effects.
+- The first time you give a flask another effect, its buff shows it from the second start of the game on.
+- If the server stops with "Rebuild the merged cache", disable and enable Item Forge in Waypoint: it then makes those files again.
 - `drop_weight` of scarabs only counts for monsters, not for chests, shops or rewards.
 - Mercenaries and golems have attribute bonuses of their own. Of `[attributes]`, mercenaries only take the melee damage.
 - Where another mod gives a base item its own defences, damage or flask effects, those win over yours.
-- New modifiers, gems and passives can't be made, and a gem or passive only does what the game already has rules for.
+- New affixes, base items, gems and passives can't be added, and a gem or passive only does what the game already has rules for.
 - A gem's `tags` decide which gem level bonuses count for it, `skill_types` which supports fit. They don't change the
   skill's own numbers or give it new behaviour. Restart the game after changing them.
 - `skill_types` can't add or remove Projectile or Pact, nor a few others on some bow and wand skills. Types such as Channel or
@@ -172,7 +188,7 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 
 `.\build.ps1` needs the .NET 10 SDK and LECE's `LocalExile.Client.Sdk.dll`. It writes `out\itemforge` for
 **Install from folder…** and the release zip. `tools/legacy/build-legacy.ps1` makes most of
-`reference/legacy` from a clone of Path of Building.
+`reference/legacy` from a clone of Path of Building, and `tools/gen_effect_rows.py` the empty modifiers that new effects go into.
 
 ## License
 

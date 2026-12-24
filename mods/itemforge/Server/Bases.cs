@@ -51,16 +51,20 @@ public sealed class Bases
     readonly Dictionary<string, List<string>> _sameName = new(StringComparer.OrdinalIgnoreCase);
     readonly Modifiers _modifiers;
     readonly ModText _text;
-    readonly Dictionary<int, string[]> _buffStats = [];
+    /// <summary>What each utility flask's buff gives: stats with the flask's own values, and flags, which are there or not.</summary>
+    readonly Dictionary<int, (int Buff, string[] Stats, string[] Flags)> _buffs = [];
+    readonly HashSet<string> _flags = new(StringComparer.Ordinal);
+    readonly Dictionary<string, int> _buffUses = new(StringComparer.Ordinal);
+    readonly Slots _slots;
     readonly Dictionary<int, List<Base>> _having = [];
     Dictionary<(int Domain, string Words), List<Modifiers.Entry>>? _implicitsByWords;
 
     public IReadOnlyCollection<string> Keys => _bases.Keys;
 
     /// <param name="types">The server's base items, for the tags that modifiers' weights go by.</param>
-    public Bases(ItemCatalog types, Modifiers modifiers, ModText text)
+    public Bases(ItemCatalog types, Modifiers modifiers, ModText text, Slots slots)
     {
-        (_modifiers, _text) = (modifiers, text);
+        (_modifiers, _text, _slots) = (modifiers, text, slots);
         string[] classes = [.. ClientTables.Table("ItemClasses").Select(r => r.Text("Id") ?? "")];
         var rows = new Dictionary<int, Dictionary<string, int>>();
         var ids = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -75,7 +79,13 @@ public sealed class Bases
         var stats = ClientTables.Table("Stats");
         var buffs = ClientTables.Table("BuffDefinitions");
         foreach (var row in ClientTables.Table("Flasks"))
-            if (row.IntOrNull("BuffDefinitionsKey") is { } buff) _buffStats[row.Index] = [.. buffs[buff].Ints("StatsKeys").Select(s => stats[s].Text("Id") ?? "")];
+            if (row.IntOrNull("BuffDefinitionsKey") is { } buff)
+            {
+                string[] Named(string column) => [.. buffs[buff].Ints(column).Select(s => stats[s].Text("Id") ?? "")];
+                var gives = _buffs[row.Index] = (buff, Named("StatsKeys"), Named("GrantedFlags"));
+                _flags.UnionWith(gives.Flags);
+                foreach (string stat in gives.Stats.Concat(gives.Flags)) _buffUses[stat] = _buffUses.GetValueOrDefault(stat) + 1;
+            }
 
         var found = new List<Base>();
         foreach (var row in _table)
@@ -183,8 +193,8 @@ public sealed class Bases
     /// <summary>What a utility flask gives while it lasts.</summary>
     List<StatRange> EffectsOf(Base made)
     {
-        if (!made.Rows.TryGetValue("Flasks", out int at) || !_buffStats.TryGetValue(at, out string[]? stats)) return [];
-        return [.. stats.Zip(ClientTables.Table("Flasks")[at].Ints(Buffs), (stat, value) => new StatRange(stat, value, value))];
+        if (!made.Rows.TryGetValue("Flasks", out int at) || !_buffs.TryGetValue(at, out var buff)) return [];
+        return [.. buff.Stats.Zip(ClientTables.Table("Flasks")[at].Ints(Buffs), (stat, value) => new StatRange(stat, value, value)), .. buff.Flags.Select(f => new StatRange(f, 1, 1))];
     }
 
     // ---- Reading ----
@@ -219,7 +229,7 @@ public sealed class Bases
         foreach (var field in NumberFields)
             Field(field.Name, v =>
             {
-                if (Shown(made, field) is not { } stock) throw new ForgeError($"{made.Name} has no {field.Name}, and can't get one", v.Line);
+                if (Shown(made, field) is not { } stock) throw new ForgeError($"{made.Name} has no {field.Name} of its own{(field.Table == "ArmourTypes" ? ": an implicit can give it some" : "")}", v.Line);
                 var wanted = Two(v, field);
                 if (wanted == stock) return;
                 long min = ToTable(wanted.Min), max = ToTable(wanted.Max);
@@ -245,14 +255,29 @@ public sealed class Bases
                 Field(name, v => throw new ForgeError($"{name} are what a utility flask gives while it lasts; what {made.Name} does is in implicits", v.Line));
         else
         {
-            var now = Modifiers.ReadStats(effects, _text, rolls: false, Field, errors);
-            if (!now.SequenceEqual(effects))
-                foreach (string column in new[] { Buffs, Buffs + "2" })
+            int bad = errors.Count;
+            var now = Modifiers.ReadStats(effects, _text, rolls: false, Field, errors, new(_slots, effects.Select(s => s.Stat), _buffUses, local: false, made.Key, warnings));
+            int flask = made.Rows["Flasks"];
+            var buff = _buffs[flask];
+            if (errors.Count == bad && !now.SequenceEqual(effects))
+            {
+                bool numbers = Modifiers.SameStats(effects, now) && now.Skip(buff.Stats.Length).All(s => s.Min != 0);
+                if (!numbers)
+                {
+                    var stats = now.Where(s => !_flags.Contains(s.Stat) && s.Min != 0).ToList();
+                    long[] rows = [.. stats.Select(s => (long)_slots.StatRows[s.Stat])];
+                    Set(DatTable.Buffs.Name, buff.Buff, "StatsKeys", rows);
+                    Set(DatTable.Buffs.Name, buff.Buff, "GrantedStats", rows);
+                    Set(DatTable.Buffs.Name, buff.Buff, "GrantedFlags", now.Where(s => _flags.Contains(s.Stat) && s.Min != 0).Select(s => (long)_slots.StatRows[s.Stat]).ToArray());
+                    foreach (string column in new[] { Buffs, Buffs + "2" }) Set("Flasks", flask, column, stats.Select(s => (long)s.Min).ToArray());
+                }
+                else foreach (string column in new[] { Buffs, Buffs + "2" })
                 {
                     long[] values = [.. RowOf(made, "Flasks").Ints(column).Select(n => (long)n)];
-                    for (int i = 0; i < Math.Min(values.Length, now.Count); i++) if (now[i] != effects[i]) values[i] = now[i].Min;
-                    if (values.Length > 0) Set("Flasks", made.Rows["Flasks"], column, values);
+                    for (int i = 0; i < Math.Min(values.Length, buff.Stats.Length); i++) if (now[i] != effects[i]) values[i] = now[i].Min;
+                    if (values.Length > 0) Set("Flasks", flask, column, values);
                 }
+            }
         }
         Field("implicits", v => ReadImplicits(made, v, Set, warnings, errors));
         if (errors.Count > before) return null;
@@ -315,7 +340,7 @@ public sealed class Bases
                             : _modifiers.TextOf(o).Fit(_modifiers.StatsOf(o.Row), want.Words!) is not null)) is { } mine) chosen[i] = Take(mine, want);
                         continue;
                     }
-                    chosen[i] = Existing(domain, line, want).Row;
+                    chosen[i] = Existing(domain, line)?.Row ?? New(want);
                 }
                 catch (ForgeError e) { errors.Add(e); chosen[i] = -1; }
             }
@@ -331,23 +356,28 @@ public sealed class Bases
         {
             var ranges = _modifiers.StatsOf(entry.Row);
             if (want.Words is null || ModText.Same(Words(entry), ModText.Read(want.Words))) return entry.Row;
-            var fitted = _modifiers.TextOf(entry).Fit(ranges, want.Words) ?? throw new ForgeError($"{entry.Id} can't read \"{Uniques.OneLine(want.Words)}\"", want.Line);
+            var fitted = _modifiers.TextOf(entry).Fit(ranges, want.Words) ?? throw new ForgeError($"{entry.Id} can't read \"{Uniques.OneLine(want.Words)}\": leave its id out to give the base an effect of its own, or change it with [modifiers.{entry.Id}]", want.Line);
             foreach (var (column, number) in Modifiers.RangeCells(ClientTables.Table(DatTable.Mods.Name)[entry.Row], ranges, fitted)) set(DatTable.Mods.Name, entry.Row, column, number);
             var others = _modifiers.On(entry.Id).Where(o => o != made.Name).ToList();
             if (others.Count > 0) warnings.Add($"{made.Key}: its implicit {entry.Id} is changed for {string.Join(", ", others.Take(5))}{(others.Count > 5 ? $" and {others.Count - 5} more" : "")} too");
             return entry.Row;
         }
 
-        Modifiers.Entry Existing(int of, ModText.Line line, Uniques.Wanted want)
+        Modifiers.Entry? Existing(int of, ModText.Line line)
         {
             _implicitsByWords ??= _modifiers.Items.Where(e => e.Generation == 3).GroupBy(e => (e.Domain, Words(e).Key)).ToDictionary(g => g.Key,
                 g => g.OrderByDescending(e => _having.ContainsKey(e.Row)).ThenBy(e => e.Row).ToList());
-            var same = _implicitsByWords.GetValueOrDefault((of, line.Key)) ?? [];
-            return same.FirstOrDefault(e => ModText.Same(Words(e), line)) ?? throw new ForgeError(same.Count > 0
-                ? $"no modifier in the game reads \"{Uniques.OneLine(want.Words!)}\" with these numbers. There is {string.Join(", ", same.Take(4).Select(Reads))}: take one with other numbers as {{ id = \"{same[0].Id}\", mod = \"...\" }}"
-                : $"no implicit modifier in the game reads \"{Uniques.OneLine(want.Words!)}\"" + Uniques.Near(line.Key, _implicitsByWords.Keys.Where(k => k.Domain == of && k.Item2.Length > 0).Select(k => k.Item2)), want.Line);
+            return _implicitsByWords.GetValueOrDefault((of, line.Key))?.FirstOrDefault(e => ModText.Same(Words(e), line));
         }
 
-        string Reads(Modifiers.Entry entry) => $"{entry.Id} (\"{Uniques.OneLine(string.Join("\n", _modifiers.TextOf(entry).Word(_modifiers.StatsOf(entry.Row))))}\")";
+        // An effect the game has no implicit for gets a row of this base's own.
+        int New(Uniques.Wanted want)
+        {
+            var tags = new HashSet<string>(made.Tags.Split(", "), StringComparer.Ordinal);
+            var effects = new Effects(_slots, [], Effects.Usual(domain, [tags]), made.Rows.ContainsKey("WeaponTypes") || made.Rows.ContainsKey("ArmourTypes"), made.Key, warnings);
+            var stats = _text.Compose(want.Words!, null, effects.Pick, out string? unread)
+                ?? throw new ForgeError(Modifiers.Unread(_text, unread ?? Uniques.OneLine(want.Words!)), want.Line);
+            return _slots.RowOf(_slots.Take($"bases.{made.Key}", stats, domain, null, replaces: false, beyond: false, want.Line));
+        }
     }
 }

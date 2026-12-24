@@ -9,6 +9,8 @@ public sealed record ForgedRows(string Key, SortedDictionary<(string Table, int 
 {
     /// <summary>What may not work as hoped, for the log; the change counts all the same.</summary>
     public List<string> Warnings { get; } = [];
+    /// <summary>The row of the game's modifier that this gives other stats, which takes a row of Item Forge's own.</summary>
+    public int? Replaced { get; init; }
 }
 
 /// <summary>

@@ -33,6 +33,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
     ServerBaseStats? _serverBaseStats;
     string _passiveTexts = "", _passivesApplied = "";
     ServerItems _serverItems = null!;
+    Slots? _slots;
     ServerAttributes? _serverAttributes;
     ServerItemTypes? _serverItemTypes;
     ItemTypes? _itemTypes;
@@ -71,22 +72,45 @@ public sealed class ItemForgeMod : IMod, IDisposable
         _flavourBefore = Item.FlavourTextHashOf;
         _flavourOurs = FlavourOf;
         Item.FlavourTextHashOf = _flavourOurs;
+        if (_client.Left()) ReadAgain();
         _serverBaseStats = new(mod.Manifest.Id);
         _serverAttributes = new(mod.Manifest.Id);
         _serverItems = new(mod.Manifest.Id);
         _serverItemTypes = new(mod.Manifest.Id);
         Check();
         _timer = new(_ => Check(), null, 2000, 2000);
+        AppDomain.CurrentDomain.ProcessExit += PutTablesBack;
+    }
+
+    /// <summary>The last run was cut off, so the server started with its changes in the tables that mods share. They are put back and read again,
+    /// or what an edit did would count as the game's own.</summary>
+    void ReadAgain()
+    {
+        _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
+        try
+        {
+            MergedContentLoader.Load(areas: GameServer.Core.Accounts.ModAreas.On)?.Apply();
+            _mod.Log("Item Forge: LocalExile was cut off last time. If you took back a change of another mod's modifier since, restart it once more");
+        }
+        catch (Exception e) when (e is InvalidDataException or IOException or UnauthorizedAccessException) { _mod.Log($"Item Forge: the shared tables could not be read again: {e.Message}"); }
+    }
+
+    /// <summary>The server stops without taking its mods down, and the tables of the client's that mods share are not this one's to keep.</summary>
+    void PutTablesBack(object? sender, EventArgs e)
+    {
+        lock (_gate) if (!_stopped) _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
     }
 
     public void Dispose()
     {
+        AppDomain.CurrentDomain.ProcessExit -= PutTablesBack;
         _stopped = true;
         _timer?.Dispose();
         lock (_gate)
         {
             Clear();
             _serverItems.Dispose();
+            _slots?.Dispose();
             _serverAttributes?.Dispose();
             _serverItemTypes?.Dispose();
             _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
@@ -187,10 +211,16 @@ public sealed class ItemForgeMod : IMod, IDisposable
     {
         Clear();
         _serverItems.Clear();
+        _slots?.Begin();
         var items = Program.Items;
         var catalog = new UniqueCatalog(items);
         _text ??= new(StatDescriptions.Load());
-        var uniques = new Uniques(items, catalog, [.. catalog.All], _text);
+        if (_slots is null)
+        {
+            _slots = new(Path.Combine(_folder, "slots.json"), _mod.Manifest.Id, _text, line => _mod.Log($"Item Forge: {line}"));
+            _slots.Begin();
+        }
+        var uniques = new Uniques(items, catalog, [.. catalog.All], _text, _slots);
         if (!_legacy) _toWrite["legacy"] = CopyLegacy;
         _legacy = true;
         if (gameChanged) uniques.Remember();
@@ -230,27 +260,38 @@ public sealed class ItemForgeMod : IMod, IDisposable
         if (_client.TextStamp(ModTexts.TextFiles) is var modifierTexts && modifierTexts != _modifierTexts)
         {
             _modifierTexts = modifierTexts;
-            var modifiers = _modifiers = new(new ModTexts(_text, _client.Text), uniques.ModifiersOn(), Bases.AllImplicits());
-            var bases = _bases = new(items, modifiers, _text);
-            var scarabs = _scarabs = new(modifiers);
+            var modifiers = _modifiers = new(new ModTexts(_text, _client.Text), _slots, uniques.ModifiersOn(), Bases.AllImplicits());
+            var bases = _bases = new(items, modifiers, _text, _slots);
+            var scarabs = _scarabs = new(modifiers, _slots);
             _toWrite["bases"] = () => WriteReference("bases", bases.Write(), bases.Keys.Count, "base items");
             _toWrite["modifiers"] = () => WriteReference(Modifiers.ForItems, modifiers.Write(maps: false), modifiers.Count);
             _toWrite["modifiers of maps"] = () => WriteReference(Modifiers.ForMaps, modifiers.Write(maps: true), modifiers.MapCount, "map modifiers");
             _toWrite["scarabs"] = () => WriteReference("scarabs", scarabs.Write(), scarabs.Keys.Count, "scarabs and fragments");
         }
 
-        var (ready, edited, grants, attributes, itemTypes, mistakes) = ReadEdits(new(uniques, _gems, _passives, _masteries, _baseStats, _attributes, _modifiers, _bases, _scarabs, _itemTypes), Edits, EditFiles());
+        var (ready, edited, grants, attributes, itemTypes, mistakes) = ReadEdits(new(uniques, _gems, _passives, _masteries, _baseStats, _attributes, _modifiers, _bases, _scarabs, _itemTypes, _slots), Edits, EditFiles());
         List<ForgedRows> Of(params string[] kinds) => [.. edited.Where(e => kinds.Contains(e.Kind)).Select(e => e.Rows)];
         List<ForgedRows> itemSkills = Of(Gems.ItemSkills), gems = [.. Of("gems"), .. itemSkills], passives = Of("passives", "masteries"), things = Of("modifiers", "map_modifiers", "bases", "scarabs");
         // Some uniques have ranges of their own for a modifier.
         var thingTables = Tables(things);
-        if (thingTables.TryGetValue(DatTable.Mods.Name, out var rolled))
+        var replaced = _slots.Replacing();
+        _slots.Save();
+        if (thingTables.TryGetValue(DatTable.Mods.Name, out var rolled) || replaced.Count > 0)
         {
+            rolled ??= [];
             for (int i = 0; i < ready.Count; i++)
-                if (uniques.Stock.TryGetValue(ready[i].Key, out var stock) && uniques.WithoutRanges(ready[i].Definition, stock, rolled) is { } without) ready[i] = ready[i] with { Definition = without };
+            {
+                if (uniques.Stock.TryGetValue(ready[i].Key, out var stock) && uniques.WithoutRanges(ready[i].Definition, stock, rolled, replaced, ready[i].ByWords) is { } without) ready[i] = ready[i] with { Definition = without };
+                ready[i] = uniques.Following(ready[i].Foulborn is null ? ready[i] with { Foulborn = uniques.FoulbornWith(ready[i].Definition, replaced) } : ready[i], uniques.Stock.GetValueOrDefault(ready[i].Key), replaced);
+            }
             var edits = ready.Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
             foreach (var (key, stock) in uniques.Stock)
-                if (!edits.Contains(key) && uniques.WithoutRanges(stock, stock, rolled) is { } without) _registered.Add(UniqueCatalog.RegisterOverlay(_mod.Manifest.Id, without));
+                if (!edits.Contains(key) && uniques.Following(key, stock, rolled, replaced) is { } following)
+                {
+                    _registered.Add(UniqueCatalog.RegisterOverlay(_mod.Manifest.Id, following.Definition));
+                    // Uniques of one name share these.
+                    if (!ready.Any(r => r.Foulborn is not null && r.Definition.Name == stock.Name) && ServerHooks.RegisterFoulborn(_mod.Manifest.Id, following) is { } swaps) _registered.Add(swaps);
+                }
         }
         var levels = new Dictionary<(uint, uint), int>();
         var flavour = new SortedDictionary<uint, string>();
@@ -279,9 +320,9 @@ public sealed class ItemForgeMod : IMod, IDisposable
         if (titles.Count > 0) changes[TextTable.Words.Name] = _client.Texts(TextTable.Words, titles);
         if (flavour.Count > 0) changes[TextTable.Flavour.Name] = _client.Texts(TextTable.Flavour, flavour);
         var tables = Tables(gems);
-        var shownTables = Tables([.. gems, .. things, .. attributes.Select(TextOf), .. ShownRolls(uniques, ready, thingTables.GetValueOrDefault(DatTable.Mods.Name))]);
-        foreach (var table in DatTable.Gems.Concat(DatTable.Bases).Append(DatTable.Mods).Append(DatTable.ClientStrings))
-            if (shownTables.TryGetValue(table.Name, out var rows)) changes[table.Name] = original => table.Replace(original, rows);
+        var shownTables = Tables([.. gems, .. things, .. attributes.Select(TextOf), .. ShownRolls(uniques, ready, thingTables.GetValueOrDefault(DatTable.Mods.Name), replaced), _slots.Cells(thingTables.GetValueOrDefault(DatTable.Mods.Name))]);
+        foreach (var table in DatTable.Gems.Concat(DatTable.Bases).Append(DatTable.Mods).Append(DatTable.Buffs).Append(DatTable.ClientStrings))
+            if (shownTables.TryGetValue(table.Name, out var rows)) changes[table.Name] = original => table.Replace(table == DatTable.Mods ? _slots.Copied(original) : original, rows);
         var passiveTables = Tables(passives);
         if (passiveTables.TryGetValue(DatTable.Masteries.Name, out var choices))
         {
@@ -289,7 +330,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             changes[DatTable.Masteries.Name] = original => DatTable.Masteries.Replace(original, shown);
         }
         _client.Write(changes);
-        _serverItems.Apply(thingTables);
+        _serverItems.Apply(thingTables, _slots);
         _serverAttributes?.Apply(attributes);
         _serverItemTypes?.Apply(itemTypes);
         // Building the catalogs takes a second, so only when a gem or weapon changed.
@@ -314,7 +355,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             + $", {Of("modifiers", "map_modifiers").Count} modifier(s), {Of("bases").Count} base item(s), {Of("scarabs").Count} scarab(s), {attributes.Count} attribute(s), {itemTypes.Count} type(s) of items "
             + $"and {grants.Count} part(s) of [player] changed, {mistakes.Count} mistake(s)");
         foreach (string mistake in mistakes) _mod.Log($"Item Forge: {mistake}");
-        foreach (string warning in edited.SelectMany(e => e.Rows.Warnings)) _mod.Log($"Item Forge: warning: {warning}");
+        foreach (string warning in edited.SelectMany(e => e.Rows.Warnings).Concat(uniques.Warnings)) _mod.Log($"Item Forge: warning: {warning}");
     }
 
     /// <summary>What the client says about a changed attribute.</summary>
@@ -323,7 +364,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
 
     /// <summary>What the client shows a modifier of an edited unique to roll between, where only that unique has it. The server
     /// needs no change for these: the unique itself says what it rolls.</summary>
-    static IEnumerable<ForgedRows> ShownRolls(Uniques uniques, List<ForgedUnique> ready, Dictionary<int, Dictionary<string, object>>? changed)
+    static IEnumerable<ForgedRows> ShownRolls(Uniques uniques, List<ForgedUnique> ready, Dictionary<int, Dictionary<string, object>>? changed,
+        Dictionary<int, Slots.Use> replaced)
     {
         var have = uniques.Stock.Values.SelectMany(d => Uniques.ModifiersOf(d).Distinct(StringComparer.OrdinalIgnoreCase)).GroupBy(m => m, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
@@ -333,7 +375,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             {
                 // Affixes and implicits are on other items too.
                 if (have.GetValueOrDefault(rolls.Key) > 1 || rolls.Select(r => r.Implicit).Distinct().Count() > 1 || uniques.RowOf(rolls.Key) is not { } row || row >= mods.Count
-                    || mods[row].Int("GenerationType") != 3 || changed?.ContainsKey(row) == true) continue;
+                    || mods[row].Int("GenerationType") != 3 || changed?.ContainsKey(row) == true || replaced.ContainsKey(row)) continue;
                 if (rolls.Any(r => r.Implicit)) continue;
                 var cells = new Dictionary<string, object>(StringComparer.Ordinal);
                 foreach (var roll in rolls)
@@ -362,7 +404,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
     /// <param name="Gems">null before the client half has kept the game's description files, as <paramref name="Passives"/>,
     /// <paramref name="Masteries"/>, <paramref name="BaseStats"/> and <paramref name="Attributes"/>.</param>
     public sealed record Readers(Uniques Uniques, Gems? Gems, Passives? Passives, Masteries? Masteries, BaseStats? BaseStats, Attributes? Attributes,
-        Modifiers? Modifiers, Bases? Bases, Scarabs? Scarabs, ItemTypes ItemTypes);
+        Modifiers? Modifiers, Bases? Bases, Scarabs? Scarabs, ItemTypes ItemTypes, Slots? Slots = null);
 
     /// <summary>Everything edited without a mistake, and every mistake as "file, line n: what".</summary>
     /// <param name="Rows">What changes in the game's tables, by the section it was read from.</param>
@@ -439,6 +481,8 @@ public sealed class ItemForgeMod : IMod, IDisposable
                     foreach (var (key, entry) in table.Items)
                     {
                         string full = kind == "uniques" ? key : $"{kind}.{key}";
+                        // An entry with a mistake gives back the rows it took for its effects.
+                        int mark = readers.Slots?.Mark ?? 0;
                         if (entry.Value is not TomlTable fields) errors.Add(new($"{what} is written [{section}.{key}]", entry.Line));
                         else if (!from.TryAdd(full, name)) errors.Add(new($"{key} is also changed in {from[full]}, which is used", entry.Line));
                         else if (kind == "attributes")
@@ -451,11 +495,19 @@ public sealed class ItemForgeMod : IMod, IDisposable
                         }
                         else if (read is not null)
                         {
-                            if (read(key, fields, entry.Line, errors) is not { } changed) continue;
+                            if (read(key, fields, entry.Line, errors) is not { } changed) { readers.Slots?.Back(mark); continue; }
                             // A few things share a table's row: a Vaal gem and its other versions, two base items with one implicit. A passive has two names.
                             var mine = changed.Changes.SelectMany(c => c.Value.Select(v => (Cell: (c.Key.Table, c.Key.Row, v.Key), Value: JsonSerializer.Serialize(v.Value)))).ToList();
+                            // A modifier can't get other numbers here and other stats there.
+                            string mods = DatTable.Mods.Name;
+                            foreach (int row in changed.Changes.Where(c => c.Key.Table == mods && c.Value.Keys.Any(k => k.StartsWith("Stat", StringComparison.Ordinal))).Select(c => c.Key.Row))
+                                mine.Add(((mods, row, "effects"), "its own"));
+                            if (changed.Replaced is { } gone) mine.Add(((mods, gone, "effects"), key));
                             if (mine.FirstOrDefault(m => cells.TryGetValue(m.Cell, out var other) && other.Value != m.Value) is { Value: not null } clash)
+                            {
                                 errors.Add(new($"{key} shares its {clash.Cell.Key} with {cells[clash.Cell].Of}, which is changed differently", entry.Line));
+                                readers.Slots?.Back(mark);
+                            }
                             else
                             {
                                 foreach (var (cell, text) in mine) cells.TryAdd(cell, (key, text));
@@ -464,13 +516,16 @@ public sealed class ItemForgeMod : IMod, IDisposable
                         }
                         else if (Guard(() => readers.Uniques.Read(key.ToLowerInvariant(), fields, entry.Line, errors), entry.Line, errors) is { } made)
                         {
+                            int kept = edits.Uniques.Count;
                             // Uniques of one name share its text in the client.
                             if (made.Title is { } title && !titles.TryAdd(title.Word, title.Text) && titles[title.Word] != title.Text)
                                 errors.Add(new($"another unique of the same name already has the title \"{titles[title.Word]}\"", entry.Line));
                             else if (made.Foulborn is not null && edits.Uniques.Any(r => r.Foulborn is not null && r.Definition.Name == made.Definition.Name))
                                 errors.Add(new("another unique of the same name already changes foulborn, which they share", entry.Line));
                             else edits.Uniques.Add(made);
+                            if (edits.Uniques.Count == kept) readers.Slots?.Back(mark);
                         }
+                        else readers.Slots?.Back(mark);
                     }
                 }
             }

@@ -18,13 +18,15 @@ public sealed class Scarabs
     readonly ClientTable _table = ClientTables.Table(Table);
     readonly Dictionary<string, Scarab> _scarabs = new(StringComparer.OrdinalIgnoreCase);
     readonly Modifiers _modifiers;
+    readonly Slots _slots;
     readonly ILookup<int, Scarab> _having;
+    Dictionary<string, int>? _uses;
 
     public IReadOnlyCollection<string> Keys => _scarabs.Keys;
 
-    public Scarabs(Modifiers modifiers)
+    public Scarabs(Modifiers modifiers, Slots slots)
     {
-        _modifiers = modifiers;
+        (_modifiers, _slots) = (modifiers, slots);
         var bases = ClientTables.Table(Items);
         foreach (var row in _table)
         {
@@ -111,9 +113,24 @@ public sealed class Scarabs
         else
         {
             var stock = StatsOf(made);
-            var now = Modifiers.ReadStats(stock, _modifiers.TextOf(made.Mods[0]), rolls: false, Field, errors);
+            // What the other scarabs do says which of a few stats with the same words the server has for maps.
+            _uses ??= _scarabs.Values.SelectMany(StatsOf).GroupBy(s => s.Stat).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+            int bad = errors.Count;
+            var now = Modifiers.ReadStats(stock, _modifiers.TextOf(made.Mods[0]), rolls: false, Field, errors, new(_slots, stock.Select(s => s.Stat), _uses, local: false, made.Key, warnings), 2 * Slots.Most,
+                () => _modifiers.Besides(made.Mods[0]));
             int from = 0;
-            foreach (var mod in made.Mods)
+            if (errors.Count > bad) { }
+            else if (!Modifiers.SameStats(stock, now))
+            {
+                var parts = now.Where(s => s is not { Min: 0, Max: 0 }).Chunk(Slots.Most).DefaultIfEmpty([]).ToList();
+                try
+                {
+                    Set(Table, made.Row, "ModsKeys", parts.Select((p, i) => (long)_slots.RowOf(_slots.Take($"scarabs.{made.Key}", p, made.Mods[0].Domain, made.Mods[Math.Min(i, made.Mods.Count - 1)].Id,
+                        replaces: false, beyond: false, line))).ToArray());
+                }
+                catch (ForgeError e) { errors.Add(e); }
+            }
+            else foreach (var mod in made.Mods)
             {
                 int count = _modifiers.StatsOf(mod.Row).Count;
                 var changed = Modifiers.RangeCells(ClientTables.Table(DatTable.Mods.Name)[mod.Row], stock.GetRange(from, count), now.GetRange(from, count));

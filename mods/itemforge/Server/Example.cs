@@ -101,7 +101,8 @@ public static class ExampleFile
         ## ==== MODIFIERS =============================================================================================
 
         ## Used in mods, implicits and enchants. Any modifier of the game or of another mod works on any unique, as many as
-        ## you like. Write it as the item shows it; the numbers can be anything, but a new kind of modifier can't be made.
+        ## you like. Write it as the item shows it; the numbers can be anything. Lines that the
+        ## game has on no one modifier together, or only on something else than items, work too.
         #[uniques.mageblood]
         #mods = [
         ## A fixed number, and a range that is rolled on each item:
@@ -328,13 +329,14 @@ public static class ExampleFile
         #duration = 5
         #charges_per_use = 10
         #max_charges = 50
-        ## effects: what a utility flask gives while it lasts. Only its numbers can change.
-        #[bases.granite_flask]
-        #effects = ["+2000 to Armour"]
-        ## implicits: the list replaces the base's own. Each has to be a modifier of the game with these numbers; with other
-        ## numbers, one the base has already changes, on every base that shares it. [] removes them all.
+        ## effects: what a utility flask gives while it lasts, any effect the game has. The list replaces its own, so repeat
+        ## the ones to keep.
+        #[bases.diamond_flask]
+        #effects = ["All hits are Critical Strikes", "30% increased Movement Speed"]
+        ## implicits: the list replaces the base's own, and any effect works. One the base has already, with other numbers,
+        ## changes on every base that shares it. Several lines of one implicit: "first\nsecond". [] removes them all.
         #[bases.leather_belt]
-        #implicits = ["+(50-80) to maximum Life"]
+        #implicits = ["+(50-80) to maximum Life", "Cannot be Frozen"]
 
         ## ==== HOW MANY MODIFIERS A TYPE OF ITEMS CAN HAVE ===========================================================
 
@@ -362,21 +364,23 @@ public static class ExampleFile
         ## The item level it needs (0-100). A character needs 4/5 of it to wear the item, also for items you have: to stop
         ## a modifier from coming, use weights. max_level: the highest item level it still comes at.
         #level = 80
-        ## Only the numbers can change, not what it does.
-        #effects = ["+(200-250) to maximum Life"]
+        ## effects: other numbers, or other effects altogether: any the game has, up to 8 stats. The list replaces its own, so
+        ## repeat the ones to keep. With other effects, items you have keep the modifier as it was.
+        #effects = ["+(200-250) to maximum Life", "(5-10)% increased Movement Speed"]
         ## How often it comes, by the tag of the item: the first tag the item has counts, default is for the rest. Tags left
         ## out stay, a tag it didn't have goes first, 0 is never. The tags of an item are above its entry in ../reference/bases.
         #weights = { body_armour = 500, ring = 100, default = 0 }
         ## generation_weights: % of its own weight, by tag too (0-1000): 100 is all of it, 0 is never. They also
         ## see the tags that other modifiers give the item, for which often only 0 counts.
-        ## stats: numbers the game has no words for, by their id: { "some_stat" = 5 } or [5, 10].
+        ## stats: any stat of the game by its id, also what it has no words for: { "some_stat" = 5 } or [5, 10]. The ones left
+        ## out stay, 0 takes one away.
         #[map_modifiers.MapMonsterLife3MapWorlds]
         #weights = { top_tier_map = 0 }
 
         ## ==== SCARABS AND FRAGMENTS =================================================================================
 
         ## By name, as in ../reference/scarabs. limit: how many of it a map takes. area_level: the least level of the map.
-        ## drop_weight: how many times as often monsters drop it; 0 is never.
+        ## drop_weight: how many times as often monsters drop it; 0 is never. effects: any the game has for maps.
         #[scarabs.abyss_scarab]
         #effects = ["Area contains 3 additional Abysses"]
         #limit = 2
@@ -401,7 +405,7 @@ public static class ExampleFile
         ## - Where a passive is on the tree and what it connects to, new passives, which choices a mastery offers and the Genesis Tree. A skill or
         ##   buff that a passive gives besides its effects stays.
         ## - str_requirement, dex_requirement and int_requirement of one unique (see REQUIREMENTS).
-        ## - New modifiers and base items, monsters' modifiers, and the movement speed of armour.
+        ## - New affixes beside the game's (change one of those instead), new base items, monsters' modifiers, and the movement speed of armour.
         ## - Chosen socket colours, other than all white.
         ## - radius: a jewel's radius is one of its modifiers.
         ## - item_model: it comes with item_art.

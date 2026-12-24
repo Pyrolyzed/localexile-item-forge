@@ -11,6 +11,9 @@ public sealed record ForgedUnique(string Key, UniqueCatalog.Definition Definitio
 {
     /// <summary>The modifiers its Foulborn version can swap (original, Foulborn), or null when they stay as they are.</summary>
     public IReadOnlyList<(string Original, string Foulborn)>? Foulborn { get; init; }
+
+    /// <summary>The modifiers the entry gives by their words: these stay what they say, whatever else changes the modifier.</summary>
+    public IReadOnlySet<string> ByWords { get; init; } = new HashSet<string>();
 }
 
 /// <summary>Writes uniques as TOML and turns edited TOML back into definitions the server creates items from.</summary>
@@ -27,6 +30,10 @@ public sealed class Uniques
     readonly Dictionary<string, ModCatalog.Mod> _mods = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, string[]> _implicits = new(StringComparer.OrdinalIgnoreCase);
     readonly ModText _text;
+    readonly Slots _slots;
+    /// <summary>The entry being read, and what to say about it.</summary>
+    string _reading = "";
+    readonly List<string> _warnings = [];
     readonly UniqueCatalog _catalog;
     readonly Dictionary<string, List<ModCatalog.Mod>> _byStat = new(StringComparer.Ordinal);
     readonly Dictionary<string, (string Id, ushort Hash)> _artById = new(StringComparer.OrdinalIgnoreCase);
@@ -44,13 +51,13 @@ public sealed class Uniques
     public IReadOnlyDictionary<string, UniqueCatalog.Definition> Stock { get; }
 
     /// <param name="stock">Every unique without this mod's own changes.</param>
-    public Uniques(ItemCatalog items, UniqueCatalog catalog, IReadOnlyList<UniqueCatalog.Definition> stock, ModText text)
+    public Uniques(ItemCatalog items, UniqueCatalog catalog, IReadOnlyList<UniqueCatalog.Definition> stock, ModText text, Slots slots)
     {
-        (_items, _catalog, _text) = (items, catalog, text);
-        foreach (var mod in items.Mods.All) _mods.TryAdd(mod.Id, mod);
+        (_items, _catalog, _text, _slots) = (items, catalog, text, slots);
+        foreach (var mod in items.Mods.All.Where(m => !Slots.IsSlot(m.Id))) _mods.TryAdd(mod.Id, mod);
         foreach (var definition in stock)
             if (items.Find(definition.BaseTypeId)?.Implicits is { } own) _implicits[definition.BaseTypeId] = [.. own.Select(m => m.Id)];
-        foreach (var mod in items.Mods.All)
+        foreach (var mod in _mods.Values)
             foreach (string stat in mod.Stats.Select(s => s.Name).Distinct(StringComparer.Ordinal))
             {
                 if (!_byStat.TryGetValue(stat, out var list)) _byStat[stat] = list = [];
@@ -94,6 +101,9 @@ public sealed class Uniques
     /// <summary>Every modifier of a unique with the unique's name.</summary>
     public IEnumerable<(string Mod, string On)> ModifiersOn() =>
         Stock.Values.SelectMany(d => ModifiersOf(d).Concat(d.Implicits ?? []).Select(m => (m, d.Name)));
+
+    /// <summary>What may not work as hoped, for the log.</summary>
+    public IReadOnlyList<string> Warnings => _warnings;
 
     /// <summary>A modifier's row in the game's table.</summary>
     public int? RowOf(string mod) => _mods.GetValueOrDefault(mod)?.Row;
@@ -140,12 +150,66 @@ public sealed class Uniques
     /// <summary>The unique without the ranges of its own that <paramref name="changed"/> gives its modifiers other ones for, or
     /// null when it has none: those would hide the changed ones.</summary>
     /// <param name="stock">The game's one: ranges that differ from its were asked for and stay.</param>
-    public UniqueCatalog.Definition? WithoutRanges(UniqueCatalog.Definition definition, UniqueCatalog.Definition stock, IReadOnlyDictionary<int, Dictionary<string, object>> changed)
+    public UniqueCatalog.Definition? WithoutRanges(UniqueCatalog.Definition definition, UniqueCatalog.Definition stock, IReadOnlyDictionary<int, Dictionary<string, object>> changed,
+        IReadOnlyDictionary<int, Slots.Use> replaced, IReadOnlySet<string>? byWords = null)
     {
         if (definition.Ranges is not { Length: > 0 } ranges) return null;
-        var left = ranges.Where(r => !(stock.Ranges?.Contains(r) == true && RowOf(r.Mod) is { } row && changed.TryGetValue(row, out var cells) && cells.ContainsKey($"Stat{r.Stat + 1}Min"))).ToArray();
+        var left = ranges.Where(r => !(stock.Ranges?.Contains(r) == true && RowOf(r.Mod) is { } row
+            && (replaced.ContainsKey(row) ? byWords?.Contains(r.Mod) != true : (changed.TryGetValue(row, out var cells) && cells.ContainsKey($"Stat{r.Stat + 1}Min"))))).ToArray();
         return left.Length == ranges.Length ? null : definition with { Ranges = left };
     }
+
+    /// <summary>The unique with the changed modifiers where [modifiers] gives some other stats: those have ids of their own. What its entry
+    /// says in words still is what it says. Items there are have the game's ones, so what the unique says of those stays too.</summary>
+    /// <param name="stock">The game's one.</param>
+    public ForgedUnique Following(ForgedUnique made, UniqueCatalog.Definition? stock, IReadOnlyDictionary<int, Slots.Use> replaced)
+    {
+        string Now(string mod) => !made.ByWords.Contains(mod) && RowOf(mod) is { } row && replaced.TryGetValue(row, out var use) ? use.Id : mod;
+        var d = made.Definition;
+        RollRanges(out var ranges);
+        if (ranges is null && !ModifiersOf(d).Concat(d.Implicits ?? []).Concat(made.Foulborn?.SelectMany(p => new[] { p.Original, p.Foulborn }) ?? []).Any(m => Now(m) != m)) return made;
+        return made with
+        {
+            Definition = d with
+            {
+                Mods = [.. d.Mods.Select(Now)], Implicits = d.Implicits is { } implicits ? [.. implicits.Select(Now)] : null,
+                Variants = d.Variants is { } variants ? [.. variants.Select(v => v with { Mods = [.. v.Mods.Select(Now)] })] : null,
+                RollGroups = d.RollGroups is { } groups ? [.. groups.Select(g => g with { Options = [.. g.Options.Select(Now)] })] : null,
+                Ranges = ranges ?? d.Ranges,
+            },
+            Foulborn = made.Foulborn is { } pairs ? [.. pairs.SelectMany(p => new[] { (p.Original, Now(p.Foulborn)), (Now(OnUnique(d, p.Original)), Now(p.Foulborn)) }
+                .Take(Now(OnUnique(d, p.Original)) == OnUnique(d, p.Original) ? 1 : 2))] : null,
+        };
+
+        void RollRanges(out UniqueCatalog.RollRange[]? now)
+        {
+            now = null;
+            var own = (d.Ranges ?? []).Select(r => r with { Mod = Now(r.Mod) }).ToList();
+            var old = (stock?.Ranges ?? []).Where(r => RowOf(r.Mod) is { } row && replaced.ContainsKey(row) && !own.Any(o => o.Mod == r.Mod && o.Stat == r.Stat && o.Implicit == r.Implicit)).ToList();
+            if (old.Count > 0 || !own.SequenceEqual(d.Ranges ?? [])) now = [.. own, .. old];
+        }
+    }
+
+    /// <summary>The modifier of the unique that a Foulborn pair's original stands for: as the server does, one that isn't on it is the one with
+    /// the same stats.</summary>
+    string OnUnique(UniqueCatalog.Definition definition, string original)
+    {
+        var ids = ModifiersOf(definition).ToList();
+        return ids.Contains(original, StringComparer.OrdinalIgnoreCase) || !_mods.TryGetValue(original, out var mod) ? original
+            : ids.FirstOrDefault(id => _mods.TryGetValue(id, out var other) && SameStats(other, mod)) ?? original;
+    }
+
+    /// <summary>One of the game's uniques with the changed modifiers, or null when it has none.</summary>
+    public ForgedUnique? Following(string key, UniqueCatalog.Definition stock, IReadOnlyDictionary<int, Dictionary<string, object>> changed, IReadOnlyDictionary<int, Slots.Use> replaced)
+    {
+        var made = new ForgedUnique(key, WithoutRanges(stock, stock, changed, replaced) ?? stock, null, null, null, null) { Foulborn = FoulbornWith(stock, replaced) };
+        var now = Following(made, stock, replaced);
+        return ReferenceEquals(now, made) && ReferenceEquals(made.Definition, stock) ? null : now;
+    }
+
+    /// <summary>The game's Foulborn pairs of a unique when one of their modifiers has other stats, or null.</summary>
+    public IReadOnlyList<(string Original, string Foulborn)>? FoulbornWith(UniqueCatalog.Definition definition, IReadOnlyDictionary<int, Slots.Use> replaced) =>
+        StockFoulborn(definition) is var pairs && pairs.Any(p => new[] { OnUnique(definition, p.Original), p.Foulborn }.Any(m => RowOf(m) is { } row && replaced.ContainsKey(row))) ? pairs : null;
 
     /// <summary>The reference files: name (by item class) and text.</summary>
     public Dictionary<string, string> Write()
@@ -230,7 +294,12 @@ public sealed class Uniques
         }
     }
 
-    Item? Make(UniqueCatalog.Definition definition) => _catalog.Create(definition, new Random(1));
+    Item? Make(UniqueCatalog.Definition definition)
+    {
+        // The catalog looks its modifiers up, so those of Item Forge's own have to be there.
+        _slots.Register();
+        return _catalog.Create(definition, new Random(1));
+    }
 
     string BaseName(ItemCatalog.BaseType type) =>
         _items.All.FirstOrDefault(t => t.Supported && t.Name.Equals(type.Name, StringComparison.OrdinalIgnoreCase))?.Id == type.Id ? type.Name : type.Id;
@@ -298,6 +367,7 @@ public sealed class Uniques
             return null;
         }
         int before = errors.Count;
+        _reading = key;
         foreach (var (name, value) in entry.Items)
             if (!Fields.Contains(name, StringComparer.OrdinalIgnoreCase)) errors.Add(new($"\"{name}\" {Unknown(name)}", value.Line));
         if (_items.Find(stock.BaseTypeId) is not { } stockType || Make(stock) is not { } stockItem)
@@ -548,6 +618,7 @@ public sealed class Uniques
         var shown = mods.Where(m => !m.From.Hidden).OrderByDescending(m => m.From.Fractured).ToList();
         var shownImplicits = implicits.Where(m => !m.From.Hidden).ToList();
         var ranges = (stock.Ranges ?? []).Where(r => r.Implicit ? !hasImplicits && movedTo is null : !hasMods).ToList();
+        var byWords = rolled.Select(r => r.Mod).Concat(mods).Concat(implicits).Where(m => m.From.Words is not null).Select(m => m.Mod.Id).ToHashSet(StringComparer.Ordinal);
         rolled.InsertRange(0, [.. shown.Select(m => (m, false)), .. shownImplicits.Select(m => (m, true))]);
         foreach (bool isImplicit in new[] { false, true })
             foreach (var twice in rolled.Where(r => r.Implicit == isImplicit).Select(r => r.Mod).GroupBy(m => m.Mod.Id))
@@ -603,7 +674,7 @@ public sealed class Uniques
         // A modifier taken for its values brings the level of its tier: the unique keeps what it needed.
         else if (stock.RollGroups is null && stock.Variants is null && !varies
             && ItemModStats.LevelRequirement(stockItem, type.DropLevel, _items.Mods) is var needed && needs > needed) level = needed;
-        return new(key, definition, level, movedTo, flavour, newTitle) { Foulborn = foulborn };
+        return new(key, definition, level, movedTo, flavour, newTitle) { Foulborn = foulborn, ByWords = byWords };
     }
 
     static readonly string[] PoolFields = ["count", "modifiers", "high_level", "high_level_count", "section"];
@@ -727,6 +798,13 @@ public sealed class Uniques
             }
         }
         if (best is { } found) return new(found.Mod, found.Ranges, wanted);
+        // No modifier has just these: a row of Item Forge's own gets them.
+        var effects = new Effects(_slots, own.SelectMany(m => m.Stats).Select(s => s.Name), Effects.Usual(type.ModDomain, [type.Tags as IReadOnlySet<string> ?? type.Tags.ToHashSet(StringComparer.Ordinal)]), local, _reading, _warnings);
+        if (_text.Compose(wanted.Words!, null, effects.Pick, out _) is { } stats)
+        {
+            var mod = _slots.Mod(_slots.Take($"uniques.{_reading}", stats, type.ModDomain, null, replaces: false, beyond: false, wanted.Line));
+            return new(mod, Ranges(mod, null, false), wanted);
+        }
         throw new ForgeError($"no modifier in the game reads \"{OneLine(wanted.Words!)}\"{Suggest(read)}", wanted.Line);
     }
 
