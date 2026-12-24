@@ -124,6 +124,7 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
     /// stop without warning this table would still be there.</summary>
     void Record(string table, byte[] bytes)
     {
+        RecordForClient(table);
         string path = Path.Combine(clientFolder, "Mods", ".merged-cache", "content-row-map.json");
         if (!File.Exists(path)) return;
         try
@@ -134,6 +135,27 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
                 && hash.GetString() is { Length: 64 } old && !old.Equals(now, StringComparison.OrdinalIgnoreCase)) Put(path, System.Text.Encoding.UTF8.GetBytes(text.Replace(old, now)));
         }
         catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException) { log($"content-row-map.json could not be read: {e.Message}"); }
+    }
+
+    /// <summary>LECE keeps the size and time of each merged table too. Where one differs, it and the launcher make all of them again as a
+    /// client starts, without the changes: with the server already running, it would write them again too late for that client.</summary>
+    void RecordForClient(string table)
+    {
+        string path = Path.Combine(clientFolder, "Mods", ".merged-cache", ".merge-fingerprint.json");
+        if (!File.Exists(path)) return;
+        try
+        {
+            var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path));
+            if (root?["outputs"] is not System.Text.Json.Nodes.JsonObject outputs) return;
+            string name = $"Data/{table}.datc64";
+            if (outputs.FirstOrDefault(o => o.Key.Equals(name, StringComparison.OrdinalIgnoreCase)).Key is not { } key) return;
+            var file = new FileInfo(Merged(table));
+            var now = new System.Text.Json.Nodes.JsonArray(file.Length, file.LastWriteTimeUtc.Ticks);
+            if (System.Text.Json.Nodes.JsonNode.DeepEquals(outputs[key], now)) return;
+            outputs[key] = now;
+            Put(path, System.Text.Encoding.UTF8.GetBytes(root.ToJsonString()));
+        }
+        catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or ArgumentException) { log($".merge-fingerprint.json could not be read: {e.Message}"); }
     }
 
     static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
