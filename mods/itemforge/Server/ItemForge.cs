@@ -159,7 +159,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             string files = edits + _client.Stamp() + _client.TextStamp(TextFiles) + PassiveTree.MasteryStatsHookRevision;
             long uniques = UniquesRevision, mods = ModCatalog.OverlayRevision;
             bool game = uniques != _uniquesSeen || mods != _modsSeen;
-            if (!game && files == _filesSeen)
+            if (!game && files == _filesSeen && !_client.Again)
             {
                 Tell();
                 _serverGems.Look();

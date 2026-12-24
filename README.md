@@ -186,8 +186,8 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 
 ## evryBuild
 
-With the mod [evryBuild Sync](https://github.com/Pyrolyzed/localexile-evrybuild-sync), evryBuild (Path of Building for LocalExile) uses all your changes in its
-version "3.29 Modded", together with those of your other mods.
+Item Forge also leaves your changes for evryBuild Sync, a mod that isn't out yet: with it, evryBuild (Path of Building for LocalExile)
+will calculate with most of them. The Atlas tree and maps aren't covered.
 
 ## Build
 
