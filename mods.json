@@ -1,6 +1,6 @@
 {
   "version": 1,
   "mods": [
-    { "id": "itemforge", "name": "Item Forge", "description": "Edit the game's items, gems, passives and characters in TOML files: uniques, base items, every modifier's effects, rolls and weights, how many modifiers each type of items can have, map modifiers and scarabs, gem numbers at every level, the skills only items give, the skill tree, masteries, ascendancies, the Atlas tree, base stats and what attributes give. With past versions of uniques, gems, passives and masteries to copy from.", "author": "Pyrolyzed", "version": "1.9.0", "compatibleClientVersions": ["0.9.0-beta", "0.9.1-beta"], "kind": "feature", "type": "script", "path": "mods/itemforge", "depends": ["Game"], "leagues": "all", "settings": false }
+    { "id": "itemforge", "name": "Item Forge", "description": "Edit the game's items, gems, passives and characters in TOML files: uniques, how many of a jewel your passive tree takes and how far it reaches, base items, every modifier's effects, rolls and weights, how many modifiers each type of items can have, map modifiers and scarabs, gem numbers at every level, the skills only items give, the skill tree, masteries, ascendancies, the Atlas tree, base stats and what attributes give. With past versions of uniques, gems, passives and masteries to copy from.", "author": "Pyrolyzed", "version": "1.10.0", "compatibleClientVersions": ["0.9.0-beta", "0.9.1-beta"], "kind": "feature", "type": "script", "path": "mods/itemforge", "depends": ["Game"], "leagues": "all", "settings": false }
   ]
 }

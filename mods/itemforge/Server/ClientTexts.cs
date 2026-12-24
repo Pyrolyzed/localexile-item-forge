@@ -17,7 +17,7 @@ namespace ItemForge;
 public sealed class ClientTexts(string clientFolder, string keptFolder, Action<string> log)
 {
     static readonly string[] Tables = [TextTable.Words.Name, TextTable.Flavour.Name, .. DatTable.Gems.Select(t => t.Name), DatTable.Masteries.Name,
-        DatTable.Mods.Name, .. DatTable.Bases.Select(t => t.Name), DatTable.Buffs.Name, DatTable.ClientStrings.Name];
+        DatTable.Mods.Name, .. DatTable.Bases.Select(t => t.Name), DatTable.Buffs.Name, DatTable.ClientStrings.Name, JewelLimits.Table];
 
     string Merged(string table) => Path.Combine(clientFolder, "Mods", ".merged-cache", "Data", table + ".datc64");
     string Own(string table) => Path.Combine(clientFolder, "Mods", "itemforge", "files", "Data", table + ".datc64");

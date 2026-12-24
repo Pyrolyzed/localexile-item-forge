@@ -10,6 +10,10 @@ mods = [
     "10% increased Movement Speed",
 ]
 
+[uniques.the_light_of_meaning]
+limit = 2
+radius = "very large"
+
 [passives.resolute_technique]
 effects = [
     "Your hits can't be Evaded",
@@ -38,7 +42,7 @@ life = "1 per 1"
 
 | | What you can change |
 |---|---|
-| Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art |
+| Uniques | Modifiers and their rolls, random modifiers (Watcher's Eye), Foulborn versions, name, base, level, sockets, influence, art, and a jewel's limit and radius |
 | Base items | Implicits, defences, damage, critical chance, attack speed, block, requirements, and all of flasks and tinctures |
 | Item types | The most prefixes and suffixes (0-10) a rare item can have, for each type: wands, rings, abyss jewels, maps... |
 | Item modifiers | Effects, rolls, weights, level and affix name of every prefix, suffix, implicit, enchantment and unique modifier, for all kinds of items |
@@ -125,6 +129,10 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
 ## Good to know
 
 - Items you already have keep their modifiers and rolls, also when you give a modifier other effects: only new ones get those.
+- A jewel's `limit` counts for the jewels you have, in the game after a restart (the second one right after
+  installing or updating Item Forge). Timeless and Survival jewels can't have one.
+  Its `radius` is small (800), medium (1200), large (1500), very large (2000) or massive (2400, the most); a jewel you
+  have gets it from a Divine Orb. Thread of Hope, Timeless Jewels and Impossible Escape keep theirs.
 - Items you already have take the new defences, damage, block and flask numbers of their base; their implicits keep what they rolled.
 - A modifier's change counts for everything that has it. To change it on one unique only, write it in `[uniques]`. An
   implicit given other numbers in `[bases]` changes on every base that shares it, and the server log says which.

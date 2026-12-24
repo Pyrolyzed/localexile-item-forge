@@ -36,6 +36,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
     Slots? _slots;
     ServerAttributes? _serverAttributes;
     ServerItemTypes? _serverItemTypes;
+    readonly JewelLimits _jewelLimits = new();
     ItemTypes? _itemTypes;
     Modifiers? _modifiers;
     Bases? _bases;
@@ -114,6 +115,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _slots?.Dispose();
             _serverAttributes?.Dispose();
             _serverItemTypes?.Dispose();
+            _jewelLimits.Dispose();
             _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
             if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
             _serverBaseStats?.Dispose();
@@ -165,6 +167,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
                 _serverGems.Look();
                 _serverPassives.Look();
                 _serverItems.Look();
+                _jewelLimits.Look();
                 // Its modifier counts as a change of the game's: not one to read everything again for.
                 if (_serverItemTypes?.Look() == true) _modsSeen = ModCatalog.OverlayRevision;
                 if (_toWrite.Count > 0)
@@ -317,10 +320,19 @@ public sealed class ItemForgeMod : IMod, IDisposable
         }
         _levels = levels;
         Tell(mistakes);
+        // Jewels of one name count together, whatever their base.
+        var limits = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var of in ready.Where(r => r.Limit is not null).GroupBy(r => r.Definition.Name))
+        {
+            limits[of.Key] = of.Max(r => r.Limit!.Value);
+            if (of.Select(r => r.Limit).Distinct().Count() > 1) _mod.Log($"Item Forge: warning: every {of.Key} counts for one limit, so all have the highest given, {limits[of.Key]}");
+        }
+        _jewelLimits.Apply(limits);
 
         var changes = new Dictionary<string, Func<byte[], byte[]>>();
         if (titles.Count > 0) changes[TextTable.Words.Name] = _client.Texts(TextTable.Words, titles);
         if (flavour.Count > 0) changes[TextTable.Flavour.Name] = _client.Texts(TextTable.Flavour, flavour);
+        if (limits.Count > 0) changes[JewelLimits.Table] = JewelLimits.Shown(limits);
         var tables = Tables(gems);
         var shownTables = Tables([.. gems, .. things, .. attributes.Select(TextOf), .. ShownRolls(uniques, ready, thingTables.GetValueOrDefault(DatTable.Mods.Name), replaced), _slots.Cells(thingTables.GetValueOrDefault(DatTable.Mods.Name))]);
         foreach (var table in DatTable.Gems.Concat(DatTable.Bases).Append(DatTable.Mods).Append(DatTable.Buffs).Append(DatTable.ClientStrings))

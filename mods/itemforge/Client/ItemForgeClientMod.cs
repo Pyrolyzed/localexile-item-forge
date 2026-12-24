@@ -47,7 +47,7 @@ public sealed class ItemForgeClientMod : IClientMod
         "Words", "FlavourText", "GrantedEffectsPerLevel", "GrantedEffectStatSetsPerLevel", "GrantedEffectStatSets", "GrantedEffects",
         "GrantedEffectQualityStats", "ActiveSkills", "GemEffects", "BaseItemTypes", "PassiveSkillMasteryEffects",
         "Mods", "WeaponTypes", "ArmourTypes", "ShieldTypes", "ComponentAttributeRequirements", "ComponentCharges", "Flasks", "Tinctures", "MapFragmentMods",
-        "BuffDefinitions", "ClientStrings",
+        "BuffDefinitions", "ClientStrings", "UniqueJewelLimits",
     ];
 
     static readonly string[] Descriptions =

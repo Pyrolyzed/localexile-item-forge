@@ -12,6 +12,9 @@ public sealed record ForgedUnique(string Key, UniqueCatalog.Definition Definitio
     /// <summary>The modifiers its Foulborn version can swap (original, Foulborn), or null when they stay as they are.</summary>
     public IReadOnlyList<(string Original, string Foulborn)>? Foulborn { get; init; }
 
+    /// <summary>How many of this jewel can be on the passive tree, or null when that stays as it is.</summary>
+    public int? Limit { get; init; }
+
     /// <summary>The modifiers the entry gives by their words: these stay what they say, whatever else changes the modifier.</summary>
     public IReadOnlySet<string> ByWords { get; init; } = new HashSet<string>();
 }
@@ -20,7 +23,19 @@ public sealed record ForgedUnique(string Key, UniqueCatalog.Definition Definitio
 public sealed class Uniques
 {
     static readonly string[] Fields = ["title", "base", "item_level", "level_requirement", "influence", "tags", "enchants", "implicits",
-        "sockets", "linked", "white_sockets", "mods", "random", "foulborn", "flavor_text", "item_art"];
+        "sockets", "linked", "white_sockets", "mods", "random", "foulborn", "flavor_text", "item_art", "limit", "radius"];
+
+    /// <summary>The named radii of jewels, as the client has them (PassiveJewelRadii).</summary>
+    static readonly (string Name, int Size)[] Radii = [("small", 800), ("medium", 1200), ("large", 1500), ("very large", 2000), ("massive", 2400)];
+
+    static string RadiusNote => "#\n# Every radius a jewel can have, as distance on the passive tree (Massive is the farthest the game goes):\n"
+        + string.Concat(Radii.Select(r => $"#   {$"\"{r.Name}\"",-12} = {r.Size}\n"))
+        + "# Jewels with a radius line can have any of these. Thread of Hope's rings, Timeless Jewels and Impossible Escape can't\n"
+        + "# change. Jewel Radius in Pyro's Tweaks gives small, medium and large other sizes for every jewel.\n";
+
+    const string RadiusStat = "local_jewel_effect_base_radius", RingStat = "local_jewel_variable_ring_radius_value", SurvivalStat = "local_is_survival_jewel";
+    /// <summary>The game's modifier with a radius and nothing else, for the jewels that get theirs from the server's code.</summary>
+    const string RadiusMod = "JewelEffectBaseRadiusUnique__1";
 
     /// <summary>Uniques whose modifiers the server makes in code, so a list here would not be used.</summary>
     static readonly HashSet<string> MadeInCode = new(StringComparer.Ordinal) { "Impossible Escape", "That Which Was Taken" };
@@ -130,6 +145,25 @@ public sealed class Uniques
     bool ModsMadeInCode(UniqueCatalog.Definition definition) =>
         MadeInCode.Contains(definition.Name) || definition.BaseTypeId == TimelessJewelCatalog.BaseId;
 
+    static int RadiusAt(ModCatalog.Mod mod) => mod.Stats.ToList().FindIndex(s => s.Name == RadiusStat);
+
+    bool HasStat(Item item, string stat) => item.Mods.Any(m => _items.Mods.ByHash(m.Hash)?.Stats.Any(s => s.Name == stat) == true);
+
+    /// <summary>A jewel's radius, or null when it has none: a ring as Thread of Hope's is something else.</summary>
+    int? RadiusOf(Item item)
+    {
+        if (HasStat(item, RingStat)) return null;
+        foreach (var mod in item.Mods)
+            if (_items.Mods.ByHash(mod.Hash) is { } row && RadiusAt(row) is >= 0 and var at && at < mod.Values.Count && mod.Values[at] > 0) return mod.Values[at];
+        return null;
+    }
+
+    /// <summary>Why a unique can't have a limit of its own, or null.</summary>
+    string? NoLimit(UniqueCatalog.Definition definition, ItemCatalog.BaseType type, Item made) =>
+        type.Class != "Jewel" ? "is only for jewels that go into the passive tree's own sockets"
+        : definition.BaseTypeId == TimelessJewelCatalog.BaseId ? "can't be set for a Timeless Jewel: they count together, by LocalExile's system setting timeless_jewel_limit"
+        : HasStat(made, SurvivalStat) ? "can't be set for a Survival jewel: they count together" : null;
+
     // ---- Writing ----
 
     readonly Dictionary<UniqueCatalog.Definition, (ItemCatalog.BaseType? Type, Item? Made, int Level)> _asInGame = [];
@@ -220,7 +254,9 @@ public sealed class Uniques
         {
             var text = new StringBuilder("# Written by Item Forge: changes here are lost. To change a unique, copy its [header] and the\n"
                 + "# lines to change into a .toml file in the edits folder. Lines left out stay as the game has them.\n");
-            foreach (var (key, definition) in group.OrderBy(s => s.Key, StringComparer.Ordinal)) text.Append('\n').Append(Write(key, definition));
+            var entries = group.OrderBy(s => s.Key, StringComparer.Ordinal).Select(s => Write(s.Key, s.Value)).ToList();
+            if (entries.Any(e => e.Contains("\nradius = ", StringComparison.Ordinal))) text.Append(RadiusNote);
+            foreach (string entry in entries) text.Append('\n').Append(entry);
             files[(group.Key.Length == 0 ? "other" : group.Key) + ".toml"] = text.ToString();
         }
         return files;
@@ -242,6 +278,9 @@ public sealed class Uniques
         if (definition.Corrupted) tags.Add("\"corrupted\"");
         if (definition.Mirrored) tags.Add("\"mirrored\"");
         if (tags.Count > 0) text.Append($"tags = [{string.Join(", ", tags)}]\n");
+
+        if (type is not null && made is not null && definition.JewelLimit > 0 && NoLimit(definition, type, made) is null) text.Append($"limit = {definition.JewelLimit}\n");
+        if (made is not null && RadiusOf(made) is { } radius && Radii.FirstOrDefault(r => r.Size == radius).Name is { } size) text.Append($"radius = \"{size}\"\n");
 
         string[] implicits = definition.Implicits ?? [.. type?.Implicits?.Select(m => m.Id) ?? []];
         if (implicits.Length > 0) List("implicits", implicits, true);
@@ -439,6 +478,28 @@ public sealed class Uniques
             definition = definition with { Corrupted = corrupted, Mirrored = mirrored };
         });
 
+        int? limit = null, radius = null;
+        int radiusLine = line;
+        bool sameRadius = false;
+        Field("limit", v =>
+        {
+            if (NoLimit(stock, stockType, stockItem) is { } why) throw new ForgeError($"limit {why}", v.Line);
+            int wanted = Whole(v, "limit", 1, 100);
+            if (wanted == stock.JewelLimit) return;
+            limit = wanted;
+            definition = definition with { JewelLimit = wanted };
+        });
+        Field("radius", v =>
+        {
+            string name = Text(v, "radius").Trim();
+            int size = Radii.FirstOrDefault(r => r.Name.Equals(name.Replace('_', ' '), StringComparison.OrdinalIgnoreCase)).Size;
+            if (size == 0) throw new ForgeError($"there is no radius \"{name}\" ({string.Join(", ", Radii.Select(r => r.Name))})", v.Line);
+            if (HasStat(stockItem, RingStat)) throw new ForgeError("this jewel has a ring, not a radius, so it can't change", v.Line);
+            if (RadiusOf(stockItem) is not { } own) throw new ForgeError("this unique has no radius to change", v.Line);
+            // With modifiers of the entry's own, the one it came from may be gone.
+            (radius, radiusLine, sameRadius) = (size, v.Line, own == size);
+        });
+
         List<Chosen> mods = [], implicits = [];
         bool hasMods = false, hasImplicits = false;
         Field("mods", v =>
@@ -633,6 +694,22 @@ public sealed class Uniques
             }
         if (hasMods) definition = definition with { Mods = [.. shown.Select(m => m.Mod.Id)], Fractured = (byte)shown.Count(m => m.From.Fractured) };
         if (hasImplicits) definition = definition with { Implicits = [.. shownImplicits.Select(m => m.Mod.Id)] };
+        if (sameRadius && Make(definition with { Ranges = ranges.Count > 0 ? [.. ranges] : null }) is { } plain && RadiusOf(plain) == radius) radius = null;
+        if (radius is { } reach)
+        {
+            // On the modifier that has it, on one more where none does, and on those a Foulborn version gets instead.
+            if (!definition.Mods.Any(HasRadius)) definition = definition with { Mods = [.. definition.Mods, RadiusMod] };
+            var swapped = (foulborn ?? StockFoulborn(stock)).Where(p => HasRadius(p.Foulborn)).ToList();
+            if (swapped.Count > 0 && ServerHooks.Patched) foulborn ??= [.. StockFoulborn(stock)];
+            foreach (string id in ModifiersOf(definition).Concat(swapped.Select(p => p.Foulborn)).Where(HasRadius).Distinct(StringComparer.Ordinal))
+            {
+                var mod = _mods[id];
+                int at = RadiusAt(mod);
+                ranges.RemoveAll(r => r.Mod == mod.Id && r.Stat == at && !r.Implicit);
+                if (mod.RangeAt(at) != (reach, reach)) ranges.Add(new(mod.Id, at, reach, reach, false));
+            }
+        }
+        bool HasRadius(string id) => _mods.TryGetValue(id, out var mod) && RadiusAt(mod) >= 0;
         definition = definition with { Ranges = ranges.Count > 0 ? [.. ranges] : null };
         // A pool can't add a modifier the item has already: the server would then not make the item at all.
         var present = definition.Mods.Concat(definition.Implicits ?? type.Implicits?.Select(m => m.Id) ?? []).ToHashSet(StringComparer.Ordinal);
@@ -661,6 +738,11 @@ public sealed class Uniques
             errors.Add(new("the server can't make this item", line));
             return null;
         }
+        if (radius is { } expected && RadiusOf(result) != expected)
+        {
+            errors.Add(new("the server's code gives this jewel its radius, so it can't change", radiusLine));
+            return null;
+        }
         // The sockets come from modifiers, which the base can limit (a helmet has at most 4).
         if (wantedSockets is { } sockets && result.Sockets.Count != sockets)
         {
@@ -674,7 +756,7 @@ public sealed class Uniques
         // A modifier taken for its values brings the level of its tier: the unique keeps what it needed.
         else if (stock.RollGroups is null && stock.Variants is null && !varies
             && ItemModStats.LevelRequirement(stockItem, type.DropLevel, _items.Mods) is var needed && needs > needed) level = needed;
-        return new(key, definition, level, movedTo, flavour, newTitle) { Foulborn = foulborn, ByWords = byWords };
+        return new(key, definition, level, movedTo, flavour, newTitle) { Foulborn = foulborn, ByWords = byWords, Limit = limit };
     }
 
     static readonly string[] PoolFields = ["count", "modifiers", "high_level", "high_level_count", "section"];
@@ -683,7 +765,7 @@ public sealed class Uniques
     {
         "links" => "is not supported: linked = true links every socket the base can have",
         "str_requirement" or "dex_requirement" or "int_requirement" => "belongs to its base: change it for every item of that base with [bases.its_base]",
-        "radius" => "is not supported: a jewel's radius is one of its modifiers",
+        "limited_to" or "jewel_limit" => "is called limit here",
         "item_model" => "is not supported: the 3D model comes with item_art",
         "flavour_text" => "is spelled flavor_text here",
         _ => "is not something a unique has" + Near(name, Fields),

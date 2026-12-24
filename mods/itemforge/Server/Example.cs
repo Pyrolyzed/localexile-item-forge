@@ -98,6 +98,17 @@ public static class ExampleFile
         #[uniques.belly_of_the_beast]
         #linked = true
 
+        ## limit: how many of this jewel can be on your passive tree, 1 to 100, for a jewel the game has no limit for too. It
+        ## counts for the jewels you have. The game itself lets you after a restart. Timeless and Survival jewels count together
+        ## and can't have one.
+        #[uniques.the_light_of_meaning]
+        #limit = 2
+
+        ## radius: "small" (800), "medium" (1200), "large" (1500), "very large" (2000) or "massive" (2400, the most).
+        ## Thread of Hope's rings can't change. A jewel you have gets it from a Divine Orb.
+        #[uniques.unnatural_instinct]
+        #radius = "very large"
+
         ## ==== MODIFIERS =============================================================================================
 
         ## Used in mods, implicits and enchants. Any modifier of the game or of another mod works on any unique, as many as
