@@ -87,60 +87,48 @@ public sealed class ItemForgeClientMod : IClientMod
             }
     }
 
-    // The client reads Data/<language>/... for a language other than English.
-    static readonly string[] Languages = ["", "French/", "German/", "Japanese/", "Korean/", "Portuguese/", "Russian/", "Spanish/", "Thai/",
-        "Traditional Chinese/", "Simplified Chinese/"];
-
-    /// <summary>Mods that load after this one and make their passive table from the one they find: what they left in their
-    /// folder at the last start may hold earlier edits, so it is not what this one starts from.</summary>
-    static readonly string[] MadeFromOurs = ["pyrostweaks"];
-
     /// <summary>The edited passives, which the server half leaves in client/passives.json, put into the table the client
-    /// reads: it does so after its mods load. One that another mod already changed (Raider Ascendancy's) keeps its changes, and a
-    /// mod that loads later (Pyro's Tweaks, which multiplies passives) finds the edited ones.</summary>
+    /// reads. One that another mod already changed (Raider Ascendancy's) keeps its changes, and a mod that loads later
+    /// (Pyro's Tweaks, which multiplies passives) finds the edited ones. They are served now, for a client that reads them
+    /// after its mods load, and from files/ (<see cref="PassiveFiles"/>) from the next start's first read on.</summary>
     void ShowPassives()
     {
         try
         {
-            string path = Path.Combine(Path.GetDirectoryName(_path)!, "client", "passives.json");
-            if (!File.Exists(path)) return;
-            using var json = JsonDocument.Parse(File.ReadAllText(path));
-            var changes = json.RootElement.EnumerateObject().ToDictionary(p => p.Name,
-                p => p.Value.EnumerateObject().ToDictionary(c => c.Name, c => Value(c.Value)));
-            var files = _context.Game.Files;
-            foreach (string language in Languages)
-            {
-                string file = $"Data/{language}{DatTable.Passives.Name}.datc64";
-                if (language.Length > 0 && !files.Exists(file)) continue;
-                byte[]? table = files.ReadAllBytes(file);
-                if (table is not null && MadeFromOurs.Any(m => IsLeftBy(m, file, table))) table = files.ReadStockGameFile(file);
-                if (table is null) { _context.Logger.Warn($"Item Forge: could not read {file}; its passives show the game's values."); continue; }
-                var rows = DatTable.Passives.RowsBy("Id", table);
-                var known = changes.Where(c => rows.ContainsKey(c.Key)).ToDictionary(c => rows[c.Key], c => c.Value);
-                // Over a table Raider Ascendancy serves (50), under Pyro's Tweaks' (100).
-                _context.TrackDisposable(files.RegisterVirtualFile(file, DatTable.Passives.Replace(table, known), priority: 60));
-                files.Invalidate(file);
-                if (language.Length == 0) _context.Logger.Info($"Item Forge: {known.Count} of {changes.Count} changed passives show in the client.");
-            }
+            string kept = Path.Combine(Path.GetDirectoryName(_path)!, "client"), mods = Path.GetFullPath(Path.Combine(_context.ModDirectory, ".."));
+            var changes = PassiveFiles.Read(Path.Combine(kept, "passives.json"));
+            foreach (string language in PassiveFiles.Languages)
+                try { ShowPassives(language, changes, mods, kept); }
+                catch (Exception ex) { _context.Logger.Error($"Item Forge: {PassiveFiles.Name(language)} may show the game's values.", ex); }
             _context.Game.DatTables.InvalidateCache(DatTable.Passives.Name);
+            foreach (string failed in PassiveFiles.Write(mods, kept)) _context.Logger.Warn($"Item Forge: could not write {failed}");
         }
         catch (Exception ex)
         {
-            _context.Logger.Error("Item Forge: passives show the game's values (the server still uses the changed ones).", ex);
+            _context.Logger.Error("Item Forge: passives may show the game's values (the server still uses the changed ones).", ex);
         }
-
-        static object Value(JsonElement value) => value.ValueKind switch
-        {
-            JsonValueKind.String => value.GetString()!,
-            JsonValueKind.Array => value.EnumerateArray().Select(v => v.GetInt64()).ToArray(),
-            _ => value.GetInt64(),
-        };
     }
 
-    bool IsLeftBy(string mod, string file, byte[] table)
+    void ShowPassives(string language, Dictionary<string, Dictionary<string, object>> changes, string mods, string kept)
     {
-        string path = Path.Combine(_context.ModDirectory, "..", mod, "files", file.ToLowerInvariant());
-        return File.Exists(path) && File.ReadAllBytes(path).AsSpan().SequenceEqual(table);
+        var files = _context.Game.Files;
+        string file = PassiveFiles.Name(language);
+        if (language.Length > 0 && !files.Exists(file)) return;
+        if (PassiveFiles.Original(mods, language, files.ReadAllBytes(file), () => files.ReadStockGameFile(file)) is not { } table)
+        {
+            _context.Logger.Warn($"Item Forge: could not read {file}; its passives show the game's values.");
+            return;
+        }
+        if (changes.Count > 0)
+        {
+            var (changed, count) = PassiveFiles.Change(table, changes);
+            // Over a table Raider Ascendancy serves (50), under Pyro's Tweaks' (100).
+            _context.TrackDisposable(files.RegisterVirtualFile(file, changed, priority: 60));
+            files.Invalidate(file);
+            if (language.Length == 0) _context.Logger.Info($"Item Forge: {count} of {changes.Count} changed passives are in the client's table.");
+        }
+        // Kept without changes too: the server half can then show the first one at the next start.
+        PassiveFiles.Keep(mods, kept, language, table);
     }
 
     /// <summary>Reads the report again when it is new.</summary>

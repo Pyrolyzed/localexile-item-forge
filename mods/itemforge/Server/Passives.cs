@@ -220,6 +220,7 @@ public sealed class Passives
         int before = errors.Count;
         var row = _table[passive.Row];
         var cells = new Dictionary<string, object>(StringComparer.Ordinal);
+        var keystones = new List<Keystones.Change>();
         Read(entry, Fields, Side.Game);
         Field(entry, "flavor_text", v =>
         {
@@ -239,7 +240,7 @@ public sealed class Passives
             if (!row.Bool("HasHardmodeAlternate")) throw new ForgeError("this passive is the same in Ruthless as in the game, so it has no part of its own for it", v.Line);
             Read(ruthless, RuthlessFields, Side.Ruthless);
         });
-        return errors.Count > before ? null : new(passive.Key, cells.Count == 0 ? [] : new() { [(DatTable.Passives.Name, passive.Row)] = cells });
+        return errors.Count > before ? null : new(passive.Key, cells.Count == 0 ? [] : new() { [(DatTable.Passives.Name, passive.Row)] = cells }) { Keystones = keystones };
 
         void Field(TomlTable from, string name, Action<TomlValue> read)
         {
@@ -264,9 +265,57 @@ public sealed class Passives
             });
 
             var stock = StatsOf(row, side);
-            int wrong = errors.Count;
-            var wanted = StatReader.Read(Wording(passive), stock, 1, 1, 1, _statRows, "effects", "stats", (name, read) => Field(from, name, read), errors);
-            if (errors.Count > wrong) return;
+            var mistakes = new List<ForgeError>();
+            var wanted = Stats(from);
+            // Words that are only this passive's own have numbers that no stat holds.
+            if (side == Side.Game)
+            {
+                bool readable = mistakes.Count == 0;
+                var own = Own();
+                // Some also read as a stat of their own (Mind Over Matter's): the number is the keystone's where it is another one than the game's.
+                if (own is not null && (!readable || keystones.Any(k => k.Values.Any(v => v.Rule.Number >= 0 && k.Lines[v.Rule.Line] is not null)))) { mistakes.Clear(); wanted = Stats(own); }
+                else
+                {
+                    keystones.Clear();
+                    if (readable) mistakes.Clear();
+                }
+            }
+            errors.AddRange(mistakes);
+            if (mistakes.Count > 0) return;
+
+            Dictionary<string, decimal[]> Stats(TomlTable of) => StatReader.Read(Wording(passive), stock, 1, 1, 1, _statRows, "effects", "stats", (name, read) =>
+            {
+                if (!of.Items.TryGetValue(name, out var value)) return;
+                try { read(value); } catch (ForgeError e) { mistakes.Add(e); }
+            }, mistakes);
+
+            // The entry with the game's own words in place of the changed ones, or null when it has none of them.
+            TomlTable? Own()
+            {
+                if (from.Items.GetValueOrDefault("effects") is not { Value: List<TomlValue> { Count: > 0 } effects } list) return null;
+                var kept = new List<TomlValue>();
+                var lines = new HashSet<int>();
+                foreach (var (stat, values) in stock)
+                    try
+                    {
+                        if (values[0] == 0 || Wording(passive).FixedText(stat) is not { } text || !Keystones.Read(stat, text, effects, lines, out var others, out var change)) continue;
+                        kept.Add(new(text, list.Line));
+                        effects = others;
+                        if (change is not null) keystones.Add(change);
+                    }
+                    catch (ForgeError e)
+                    {
+                        // Says more of those lines than that nothing reads so.
+                        mistakes.RemoveAll(m => lines.Contains(m.Line));
+                        mistakes.Add(e);
+                        return null;
+                    }
+                if (kept.Count == 0) return null;
+                var all = new TomlTable();
+                foreach (var (name, value) in from.Items) all.Items[name] = value;
+                all.Items["effects"] = new(kept.Concat(effects).ToList(), list.Line);
+                return all;
+            }
             // A stat the game has with 0 keeps its place; what became 0 goes.
             var now = stock.Where(s => wanted[s.Stat][0] != 0 || s.Values[0] == 0).Select(s => (s.Stat, Value: wanted[s.Stat][0]))
                 .Concat(wanted.Where(w => w.Value[0] != 0 && stock.All(s => s.Stat != w.Key)).Select(w => (Stat: w.Key, Value: w.Value[0]))).ToList();

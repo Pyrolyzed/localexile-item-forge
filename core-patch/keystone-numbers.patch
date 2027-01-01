@@ -1,0 +1,711 @@
+diff --git a/Modules/Core/Game/Combat/AilmentPanelStats.cs b/Modules/Core/Game/Combat/AilmentPanelStats.cs
+index df2435d182..045184ef55 100644
+--- a/Modules/Core/Game/Combat/AilmentPanelStats.cs
++++ b/Modules/Core/Game/Combat/AilmentPanelStats.cs
+@@ -365,7 +365,7 @@ public static class AilmentPanelStats
+                 * Math.Max(0, 1 + get(Stat.VampiricIconBleedingDamagePlusPctFinal) / 100.0)
+                 * (context.BleedMorePct != 0 ? Math.Max(0, 1 + context.BleedMorePct / 100.0) : 1) : 1)
+             // Crimson Dance: "50% less Damage with Bleeding" (ReminderTextKeystoneCrimsonDance).
+-            * (ailment == "bleeding" && get(Stat.KeystoneCrimsonDance) != 0 ? .5 : 1)
++            * (ailment == "bleeding" && get(Stat.KeystoneCrimsonDance) != 0 ? KeystoneNumbers.CrimsonDanceLessBleeding.Less : 1)
+             // Aspect of Carnage (Berserker 40% / Ascendant 15%): "X% more Damage".
+             * DamageStats.HeraldOfTheHiveMore(get)
+             * (get(Stat.BerserkerDamagePlusPctFinal) is var berserkerMore and not 0
+diff --git a/Modules/Core/Game/Combat/Curses.cs b/Modules/Core/Game/Combat/Curses.cs
+index a8ab8fbe91..5cf1537e0d 100644
+--- a/Modules/Core/Game/Combat/Curses.cs
++++ b/Modules/Core/Game/Combat/Curses.cs
+@@ -214,7 +214,7 @@ public static partial class Game
+         // Doedre's Skin supplies this modifier globally or through its legacy socketed Hex support.
+         double casterMore = CurseSupportEffect(curseStats)
+             * Math.Max(0, 1 + Get(Stat.CursePillarCurseEffectPlusPctFinal) / 100d)
+-            * effectMultiplier * (hexMaster ? .8 : 1);
++            * effectMultiplier * (hexMaster ? KeystoneNumbers.HexMasterLessEffect.Less : 1);
+         double more = hexproofBlocked ? 0 : casterMore * CurseRecipientFactor(recipientEffects);
+         bool hexUnaffected = !definition.Mark && Get(Stat.TargetsAreUnaffectedByYourHexes) != 0;
+         Dictionary<uint, int> RecipientStats(int extra) => hexUnaffected ? [] : curseStats.Where(p => CurseRecipientStats.Contains(p.Key))
+@@ -1078,7 +1078,7 @@ public static partial class Game
+             string effect = definition.Family ?? aura.EffectId;
+             int increased = CasterCurseEffect(effect, false, stats, curse) + aura.PerAuraEffectPct;
+             double more = CurseSupportEffect(curse)
+-                * (stats.GetValueOrDefault(Stat.KeystoneHexMaster) + curse.GetValueOrDefault(Stat.KeystoneHexMaster) != 0 ? .8 : 1);
++                * (stats.GetValueOrDefault(Stat.KeystoneHexMaster) + curse.GetValueOrDefault(Stat.KeystoneHexMaster) != 0 ? KeystoneNumbers.HexMasterLessEffect.Less : 1);
+             double factor = PlayerHexMultiplier(effect, curse, stats, increased, more);
+             int oldIndex = -1;
+             SelfCurseAura? held = null;
+diff --git a/Modules/Core/Game/Combat/IncomingHitEvents.cs b/Modules/Core/Game/Combat/IncomingHitEvents.cs
+index c9768bf1cb..06f17acd03 100644
+--- a/Modules/Core/Game/Combat/IncomingHitEvents.cs
++++ b/Modules/Core/Game/Combat/IncomingHitEvents.cs
+@@ -114,7 +114,7 @@ public static partial class Game
+ 
+     static double WindDancerHitFactor(Player player, bool attack, double now, IReadOnlyDictionary<uint, int> stats)
+         => !attack || stats.GetValueOrDefault(Stat.KeystoneWindDancer) == 0 ? 1
+-            : player.RecentEvents.Happened(EnemyAttackHit, now) ? 1.2 : .8;
++            : player.RecentEvents.Happened(EnemyAttackHit, now) ? KeystoneNumbers.WindDancerMoreDamage.More : KeystoneNumbers.WindDancerLessDamage.Less;
+ 
+     sealed record ChannelHitSupport(int Generation, PlayerInventories Items, long ItemChanges, CharacterStats.Pools Pools,
+         object? PublishedSkills, long ExtraModsRevision, long RequirementsRevision, double Factor)
+diff --git a/Modules/Core/Game/Combat/PlayerAilments.cs b/Modules/Core/Game/Combat/PlayerAilments.cs
+index 69e538e93c..a88e352975 100644
+--- a/Modules/Core/Game/Combat/PlayerAilments.cs
++++ b/Modules/Core/Game/Combat/PlayerAilments.cs
+@@ -8,7 +8,7 @@ public static partial class Game
+     /// <summary>Lethe Shade: "100% more Duration of Ailments on you" (a multiplicative doubling). Reflected ailments are
+     /// excluded by the callers, which skip the factor for a reflection (poewiki /wiki/Lethe_Shade).</summary>
+     public static double LetheShadeAilmentDuration(Func<uint, int> get) =>
+-        get(Stat.KeystoneLetheShade) != 0 ? 2 : 1;
++        get(Stat.KeystoneLetheShade) != 0 ? KeystoneNumbers.LetheShadeMoreDuration.More : 1;
+ 
+     static int IncomingChance(Func<uint, int> get, uint always, uint basis, uint chance) =>
+         get(Stat.AlwaysCauseElementalStatusAilment) != 0 || get(always) != 0 ? 100
+@@ -312,7 +312,7 @@ public static partial class Game
+         dotStart = Math.Max(dotStart, PlayerEssenceAuraStarted(player));
+         auraDamage = (int)Math.Min(int.MaxValue, (long)auraDamage + AdvanceRemnantAuraLocked(player, from, until, stats, immunities.Contains(DamageType.Physical), dotStart));
+         dotStart = Math.Max(dotStart, PlayerRemnantAuraStarted(player));
+-        double letheFactor = Get(Stat.KeystoneLetheShade) != 0 && until - dotStart < 1 ? .5 : 1;
++        double letheFactor = Get(Stat.KeystoneLetheShade) != 0 && until - dotStart < 1 ? KeystoneNumbers.LetheShadeLessDamage.Less : 1;
+         int damage = 0, lifeDamage = auraDamage;
+         bool cannotBeDamaged = player.Immune || Get(Stat.BaseCannotBeDamaged) > 0;
+         int fromBlinded = Get(FromBlindedDamageTakenStat);
+diff --git a/Modules/Core/Game/Combat/PlayerHitMitigation.cs b/Modules/Core/Game/Combat/PlayerHitMitigation.cs
+index a4e0a7f618..da8d2e6a14 100644
+--- a/Modules/Core/Game/Combat/PlayerHitMitigation.cs
++++ b/Modules/Core/Game/Combat/PlayerHitMitigation.cs
+@@ -66,8 +66,8 @@ public static class PlayerHitMitigation
+         int rating, int share, bool imbalancedGuard, int overwhelm)
+     {
+         int armour = rating;
+-        int cap = imbalancedGuard ? 50 : DamageModel.DamageReductionCap;
+-        if (imbalancedGuard) armour = ActorScale.Saturate(2L * armour);
++        int cap = imbalancedGuard ? KeystoneNumbers.ImbalancedGuardMaximumReduction.Whole : DamageModel.DamageReductionCap;
++        if (imbalancedGuard) armour = ActorScale.Saturate((long)armour * KeystoneNumbers.ImbalancedGuardArmourPct.Whole / 100);
+         if (Quantities.HasOverrides)
+             armour = (int)Math.Clamp(Quantities.Of("player_hit_armour_imbalanced_doubled", armour, DoubledArmourInputs,
+                 [rating, imbalancedGuard ? 1 : 0]), int.MinValue, int.MaxValue);
+diff --git a/Modules/Core/Game/Combat/Resources/BloodMagic.cs b/Modules/Core/Game/Combat/Resources/BloodMagic.cs
+index d75046423d..b92efa061b 100644
+--- a/Modules/Core/Game/Combat/Resources/BloodMagic.cs
++++ b/Modules/Core/Game/Combat/Resources/BloodMagic.cs
+@@ -3,5 +3,5 @@
+ /// Life instead of Mana. Skills Reserve Life instead of Mana".</summary>
+ public static class BloodMagic
+ {
+-    public const int LifeMorePct = 10;
++    public static int LifeMorePct => KeystoneNumbers.BloodMagicMoreLife.Whole;
+ }
+diff --git a/Modules/Core/Game/Combat/Resources/CommanderOfDarkness.cs b/Modules/Core/Game/Combat/Resources/CommanderOfDarkness.cs
+index d5d13684e5..d4e16c88e7 100644
+--- a/Modules/Core/Game/Combat/Resources/CommanderOfDarkness.cs
++++ b/Modules/Core/Game/Combat/Resources/CommanderOfDarkness.cs
+@@ -48,6 +48,13 @@ static partial class Game
+             && (SkillsFor(player).IsAura(aura.Effect) || CurseCatalog.Hex(aura.EffectId))
+             ? ChaosDamageAuraEffectPct(sources) : 0;
+ 
++    // "1% more Aura Effect per 2% of maximum Mana they Reserve", up to all of it.
++    internal static int SupremeEgoAuraEffect(long reserved, long maximum)
++    {
++        double per = KeystoneNumbers.SupremeEgoAuraEffect.Value, step = Math.Max(1, KeystoneNumbers.SupremeEgoReservedManaStep.Value);
++        return (int)Math.Min(100 * per / step, Math.Floor(reserved * 100 * per / (step * maximum)));
++    }
++
+     internal static AuraCatalog.Aura WithCasterAuraStamps(Player player, AuraCatalog.Aura aura, IReadOnlyDictionary<uint, int> sources)
+     {
+         var commander = CommanderOfDarkness(sources);
+@@ -55,7 +62,7 @@ static partial class Game
+             ? sources.GetValueOrDefault(Stat.AurasGrantDamagePlusPctToYouAndYourAllies) : 0;
+         bool supreme = sources.GetValueOrDefault(Stat.KeystoneSupremeEgo) != 0 && SkillsFor(player).IsAura(aura.Effect);
+         int more = supreme && player.Pools.Mana > 0
+-            ? (int)Math.Min(50, (long)AuraCatalog.RequiredMana(player.Pools, [aura]) * 50 / player.Pools.Mana)
++            ? SupremeEgoAuraEffect((long)AuraCatalog.RequiredMana(player.Pools, [aura]), player.Pools.Mana)
+             : aura.IsHerald && sources.GetValueOrDefault(Stat.KeystoneHeraldOfDoom) != 0 ? 50 : 0;
+         int secondaryMore = HeraldBuffMoreEffectPct(player, aura, sources);
+         int perAura = AuraCatalog.PerAuraEffectPctFor(aura, sources) + ChaosDamageAuraEffectPct(player, aura, sources)
+diff --git a/Modules/Core/Game/Combat/Resources/Impale.cs b/Modules/Core/Game/Combat/Resources/Impale.cs
+index 00a9d2bfdd..1e955d20ed 100644
+--- a/Modules/Core/Game/Combat/Resources/Impale.cs
++++ b/Modules/Core/Game/Combat/Resources/Impale.cs
+@@ -78,7 +78,9 @@ public static partial class Game
+         int directDamage, double physical, double at, double mitigationAt, ImpaleRules rules, Random random)
+     {
+         if (rules.Base.Chance > 0 && player.Pools.ImpalesNearbyEnemies)
+-            rules = rules with { Base = rules.Base with { Applications = 6, ReapplicationDelay = 5 } };
++            rules = rules with { Base = rules.Base with { Applications = 1 + KeystoneNumbers.ImpalerAdditionalImpales.Whole,
++                // A delay is also what marks The Impaler below, so it never is 0.
++                ReapplicationDelay = Math.Max(.001, KeystoneNumbers.ImpalerSeconds.Value) } };
+         int beforeStacks = target.Impale.Stacks;
+         var result = ApplyImpaleContact(target, directDamage, physical, at, mitigationAt, rules, random);
+         if (result.Applied || target.Impale.Stacks != beforeStacks)
+diff --git a/Modules/Core/Game/Combat/Resources/IncomingDamage.cs b/Modules/Core/Game/Combat/Resources/IncomingDamage.cs
+index 6a094425f2..311af8d0fb 100644
+--- a/Modules/Core/Game/Combat/Resources/IncomingDamage.cs
++++ b/Modules/Core/Game/Combat/Resources/IncomingDamage.cs
+@@ -661,7 +661,7 @@ public static partial class Game
+     // Ghost Dance (BuffDefinitions[1277] ghost_dance_stacks): every 2 s gain 1 Ghost Shroud up to 3; when Hit, lose
+     // 1 Ghost Shroud to recover Energy Shield equal to 3% of Evasion Rating (capped at Evasion Rating).
+     public const ushort GhostShroudBuffRow = 1277;
+-    public const double GhostShroudIntervalSeconds = 2.0;
++    public static double GhostShroudIntervalSeconds => KeystoneNumbers.GhostDanceSeconds.Value;
+     public const int GhostShroudBaseMaxStacks = 3;
+     public const int GhostShroudBaseRestoreEvasionPct = 3;
+ 
+diff --git a/Modules/Core/Game/Combat/Resources/KeystoneRecovery.cs b/Modules/Core/Game/Combat/Resources/KeystoneRecovery.cs
+index 0b16e14f4f..ac8d89bf45 100644
+--- a/Modules/Core/Game/Combat/Resources/KeystoneRecovery.cs
++++ b/Modules/Core/Game/Combat/Resources/KeystoneRecovery.cs
+@@ -113,7 +113,7 @@ public static partial class Game
+     }
+ 
+     internal static double LifeRegenerationKeystoneFactor(Func<uint, int> get) =>
+-        PanelStats.ZealotsOath(get) ? 1 : (get(Stat.KeystoneEternalYouth) != 0 ? .5 : 1)
++        PanelStats.ZealotsOath(get) ? 1 : (get(Stat.KeystoneEternalYouth) != 0 ? KeystoneNumbers.EternalYouthLessRegeneration.Less : 1)
+             * (HasSacrificeOfBlood(get) ? .5 : 1);
+ 
+     static void InitializePlayerEnergyShield(Player player)
+diff --git a/Modules/Core/Game/Combat/Resources/LeechLimits.cs b/Modules/Core/Game/Combat/Resources/LeechLimits.cs
+index 5aaa9e798a..f26475e326 100644
+--- a/Modules/Core/Game/Combat/Resources/LeechLimits.cs
++++ b/Modules/Core/Game/Combat/Resources/LeechLimits.cs
+@@ -128,7 +128,7 @@ public static class LeechLimits
+                     [baseRatePct, rateIncrease]);
+             if (pool == "energy_shield" && Flag(Stat.MaximumEnergyShieldLeechAmountPerLeechIsDoubled)) instance *= 2;
+             if (pool == "life" && Flag(Stat.MaximumLifeLeechRatePctPerMinuteIsDoubled)) rate *= 2;
+-            if (pool == "life" && Flag(Stat.KeystoneEternalYouth)) rate *= .5m;
++            if (pool == "life" && Flag(Stat.KeystoneEternalYouth)) rate *= (decimal)KeystoneNumbers.EternalYouthLessLeech.Less;
+             if (pool == "life" && Flag(Stat.IsRemoraLinkTarget))
+                 rate = Input(Stat.OverrideMaximumLifeLeechRatePermyriadPerMinuteFromRemoraLink);
+             if (pool == "energy_shield" && Flag(Stat.KeystoneGhostReaver)) rate *= 2;
+diff --git a/Modules/Core/Game/Combat/SyntheticEnemyHits.cs b/Modules/Core/Game/Combat/SyntheticEnemyHits.cs
+index 667c7744a6..63c6daff9c 100644
+--- a/Modules/Core/Game/Combat/SyntheticEnemyHits.cs
++++ b/Modules/Core/Game/Combat/SyntheticEnemyHits.cs
+@@ -163,7 +163,7 @@ public static partial class Game
+     {
+         var (physical, elemental) = PlayerDamageReduction(player, stats);
+         int share = PlayerHitMitigation.ArmourPercent(player.Pools, type, stats.GetValueOrDefault);
+-        if (stats.GetValueOrDefault(Stat.KeystoneSacredBastion) != 0) effectiveArmour = ActorScale.Saturate(2L * effectiveArmour);
++        if (stats.GetValueOrDefault(Stat.KeystoneSacredBastion) != 0) effectiveArmour = ActorScale.Saturate((long)effectiveArmour * KeystoneNumbers.ImbalancedGuardArmourPct.Whole / 100);
+         if (type == DamageType.Physical)
+             return $"{DamageModel.ArmourReduction(share > 0 ? effectiveArmour : 0, amount)}% armour"
+                 + (physical > 0 ? $" + {physical}% physical damage reduction" : "");
+diff --git a/Modules/Core/Game/Flask/WardBreakEffects.cs b/Modules/Core/Game/Flask/WardBreakEffects.cs
+index c551826443..1c3e688d7f 100644
+--- a/Modules/Core/Game/Flask/WardBreakEffects.cs
++++ b/Modules/Core/Game/Flask/WardBreakEffects.cs
+@@ -44,10 +44,11 @@ public static class WardBreakEffects
+ 
+     // PoB CalcOffence: the Point Blank keystone's 30% more, ramped {{10,1},{35,0},{120,-1}} over the same travel; it
+     // multiplies with Far Shot when both apply.
+-    public static double PointBlank(double distance)
++    public static double PointBlank(double distance, double morePct = 30)
+     {
+-        double code = distance <= 10 ? 1.3 : distance < 35
+-            ? 1.3 - (distance - 10) * .3 / 25 : distance < 120 ? 1 - (distance - 35) * .3 / 85 : .7;
++        double part = morePct / 100;
++        double code = Math.Max(0, distance <= 10 ? 1 + part : distance < 35
++            ? 1 + part - (distance - 10) * part / 25 : distance < 120 ? 1 - (distance - 35) * part / 85 : 1 - part);
+         return !Quantities.HasOverrides ? code
+             : Quantities.OfDouble("projectile_point_blank_multiplier", code, s_projectilePointBlankMultiplierInputs, [distance]);
+     }
+diff --git a/Modules/Core/Game/Monster/Mods/EssenceAuras.cs b/Modules/Core/Game/Monster/Mods/EssenceAuras.cs
+index aec07d4496..129b345e17 100644
+--- a/Modules/Core/Game/Monster/Mods/EssenceAuras.cs
++++ b/Modules/Core/Game/Monster/Mods/EssenceAuras.cs
+@@ -134,7 +134,7 @@ public static partial class Game
+         }
+         if (until <= from) return 0;
+         if (!state.Taking) { state.Started = from; state.Taking = true; }
+-        double lethe = Get(Stat.KeystoneLetheShade) != 0 && until - Math.Max(otherDotStart, state.Started) < 1 ? .5 : 1;
++        double lethe = Get(Stat.KeystoneLetheShade) != 0 && until - Math.Max(otherDotStart, state.Started) < 1 ? KeystoneNumbers.LetheShadeLessDamage.Less : 1;
+         double raw = player.PlayerMaxLife * source.Aura.ChaosLifePerMinute / 6000d
+             * source.Monster.Ailments.ChillDamageDealtFactor(until);
+         return ApplyPlayerHazard(player, split.Scale(raw * lethe), playerStats, immune, until, until - from,
+diff --git a/Modules/Core/Game/Monster/Mods/EssenceRemnantAura.cs b/Modules/Core/Game/Monster/Mods/EssenceRemnantAura.cs
+index 7c78c8a12d..35369ce8ef 100644
+--- a/Modules/Core/Game/Monster/Mods/EssenceRemnantAura.cs
++++ b/Modules/Core/Game/Monster/Mods/EssenceRemnantAura.cs
+@@ -153,7 +153,7 @@ public static partial class Game
+         }
+         if (until <= from) return 0;
+         if (!state.Taking) { state.Started = from; state.Taking = true; }
+-        double lethe = Get(Stat.KeystoneLetheShade) != 0 && until - Math.Max(otherDotStart, state.Started) < 1 ? .5 : 1;
++        double lethe = Get(Stat.KeystoneLetheShade) != 0 && until - Math.Max(otherDotStart, state.Started) < 1 ? KeystoneNumbers.LetheShadeLessDamage.Less : 1;
+         double raw = conn.PlayerMaxLife * source.Aura.PhysLifePerMinute / 6000d
+             + conn.EnergyShield.Maximum * source.Aura.PhysEsPerMinute / 6000d;
+         return ApplyPlayerHazard(conn, split.Scale(raw * lethe), player, immune, until, until - from,
+diff --git a/Modules/Core/Game/Monster/MonsterIgnites.cs b/Modules/Core/Game/Monster/MonsterIgnites.cs
+index cf4f9df456..06895cf30d 100644
+--- a/Modules/Core/Game/Monster/MonsterIgnites.cs
++++ b/Modules/Core/Game/Monster/MonsterIgnites.cs
+@@ -259,9 +259,9 @@ public static partial class Game
+     static MonsterIgnites.Settings VoraciousFlame(MonsterIgnites.Settings settings, Func<uint, int> get)
+     {
+         if (get(Stat.KeystoneFirePurist) == 0) return settings;
+-        return settings.ScaleDamage(.75) with
++        return settings.ScaleDamage(KeystoneNumbers.VoraciousFlameLessDamage.Less) with
+         {
+-            Seconds = settings.Seconds / 4,
++            Seconds = settings.Seconds * KeystoneNumbers.VoraciousFlameSeconds.Value / 4,
+             Stacks = (int)Math.Min(int.MaxValue, (long)settings.Stacks + 1),
+         };
+     }
+diff --git a/Modules/Core/Game/Monster/Monsters.cs b/Modules/Core/Game/Monster/Monsters.cs
+index e91fbecfb2..5227ec705c 100644
+--- a/Modules/Core/Game/Monster/Monsters.cs
++++ b/Modules/Core/Game/Monster/Monsters.cs
+@@ -5149,7 +5149,7 @@ public static partial class Game
+             hitChance = (int)Math.Clamp(100 - evade, 5, 100);
+         }
+         if (attackHit && !cannotEvade && stats.GetValueOrDefault(Stat.KeystoneWindDancer) != 0 && player.RecentEvents.Happened(EnemyAttackHit, now))
+-            hitChance = Math.Max(5, 100 - (100 - hitChance) * 110 / 100);
++            hitChance = Math.Max(5, 100 - (int)((100 - hitChance) * KeystoneNumbers.WindDancerMoreEvade.More + 1e-9));
+         return hitChance;
+     }
+ 
+diff --git a/Modules/Core/Game/Passive/KeystoneMechanics.cs b/Modules/Core/Game/Passive/KeystoneMechanics.cs
+index d0469e8e4a..693b2e9787 100644
+--- a/Modules/Core/Game/Passive/KeystoneMechanics.cs
++++ b/Modules/Core/Game/Passive/KeystoneMechanics.cs
+@@ -4,28 +4,16 @@ using GameServer.Core.World;
+ public static partial class Game
+ {
+     public const int HollowPalmAttackSpeedMorePct = 40;
+-    public const int HollowPalmMinPhysPer10Dex = 14;
+-    public const int HollowPalmMaxPhysPer10Dex = 20;
+ 
+     public const double DiscipleOfKitavaIntervalSeconds = 1.0;
+     public const int DiscipleOfKitavaCorpseRadius = 60;
+-    public const int DiscipleOfKitavaRecoveryPct = 5;
+-    public const int DiscipleOfKitavaPenaltyMoreDamageTakenPct = 10;
+ 
+     public const ushort GraspingVinesBuffRow = 2033;
+     public const int NaturesPatienceMaxVines = 10;
+     /// <summary>Client ReminderText 177: up to 10 Vines can grasp you, shared by Nature's Patience and monster hits.</summary>
+     public const int GraspingVinesMaxOnPlayer = 10;
+-    public const int NaturesPatienceVinesPerSecond = 2;
+-    public const int NaturesPatienceDoubleDamagePctPerVine = 2;
+-    public const int NaturesPatienceLessDamageTakenPctPerVine = 1;
+     public const int NaturesPatienceLessMovementSpeedPctPerVine = 8;
+ 
+-    public const int VeteransAwarenessEleResPct = 10;
+-    public const int VeteransAwarenessMaxEleResPct = 10;
+-    public const int VeteransAwarenessPhysDrPct = 20;
+-    public const int VeteransAwarenessPenaltyMoreDamageTakenPct = 20;
+-
+     public const int GuardianWarcryAllyRadius = 60;
+ 
+     public static readonly uint DiscipleOfKitavaDamageTakenFinalStat = Stat.Of("server_disciple_of_kitava_damage_taken_+%_final");
+@@ -79,8 +67,9 @@ public static partial class Game
+ 
+     static (int Min, int Max) HollowPalmDamageForDexterity(int dexterity)
+     {
+-        long groups = Math.Max(0, dexterity) / 10;
+-        return (ActorScale.Saturate(groups * HollowPalmMinPhysPer10Dex), ActorScale.Saturate(groups * HollowPalmMaxPhysPer10Dex));
++        long groups = Math.Max(0, dexterity) / Math.Max(1, KeystoneNumbers.HollowPalmDexterityStep.Whole);
++        int min = KeystoneNumbers.HollowPalmMinimumDamage.Whole, max = Math.Max(min, KeystoneNumbers.HollowPalmMaximumDamage.Whole);
++        return (ActorScale.Saturate(groups * min), ActorScale.Saturate(groups * max));
+     }
+ 
+     sealed class KeystoneState
+@@ -428,7 +417,7 @@ public static partial class Game
+             state.LastWalkArrivesAt = arrivesAt;
+         }
+         double elapsed = Math.Max(0, now - state.StationaryBeganAt);
+-        int stacks = Math.Clamp((int)Math.Floor(elapsed) * NaturesPatienceVinesPerSecond, 0, NaturesPatienceMaxVines);
++        int stacks = Math.Clamp((int)Math.Floor(elapsed) * KeystoneNumbers.NaturesPatienceVinesPerSecond.Whole, 0, NaturesPatienceMaxVines);
+         state.GraspingVineStacks = stacks;
+         return stacks;
+     }
+@@ -494,7 +483,7 @@ public static partial class Game
+             merged[Stat.HollowPalmTechniqueMeleeSkillAttackSpeedPlusPctFinalFromKeystone] = HollowPalmAttackSpeedMorePct;
+         }
+         if (kitavaPenalty)
+-            merged[DiscipleOfKitavaDamageTakenFinalStat] = DiscipleOfKitavaPenaltyMoreDamageTakenPct;
++            merged[DiscipleOfKitavaDamageTakenFinalStat] = KeystoneNumbers.DiscipleOfKitavaMoreDamageTaken.Whole;
+         if (vineStacks > 0)
+         {
+             merged[Stat.GraspingVineCount] = vineStacks;
+@@ -502,8 +491,8 @@ public static partial class Game
+             {
+                 merged[Stat.ChanceToDealDoubleDamagePct] = ActorScale.Saturate(
+                     (long)merged.GetValueOrDefault(Stat.ChanceToDealDoubleDamagePct)
+-                    + (long)natureStacks * NaturesPatienceDoubleDamagePctPerVine);
+-                merged[NaturesPatienceDamageTakenFinalStat] = -natureStacks * NaturesPatienceLessDamageTakenPctPerVine;
++                    + (long)natureStacks * KeystoneNumbers.NaturesPatienceDoubleDamage.Whole);
++                merged[NaturesPatienceDamageTakenFinalStat] = -natureStacks * KeystoneNumbers.NaturesPatienceLessDamageTaken.Whole;
+             }
+             merged[Stat.GraspingVinesMovementSpeedPlusPctFinal] = -vineStacks * NaturesPatienceLessMovementSpeedPctPerVine;
+             merged[Stat.YourTravelSkillsAreDisabled] = 1;
+@@ -511,14 +500,14 @@ public static partial class Game
+         if (guardActive)
+         {
+             merged[Stat.BaseResistAllElementsPct] = ActorScale.Saturate(
+-                (long)merged.GetValueOrDefault(Stat.BaseResistAllElementsPct) + VeteransAwarenessEleResPct);
++                (long)merged.GetValueOrDefault(Stat.BaseResistAllElementsPct) + KeystoneNumbers.VeteransAwarenessResistances.Whole);
+             merged[Stat.AdditionalMaximumAllElementalResistancesPct] = ActorScale.Saturate(
+-                (long)merged.GetValueOrDefault(Stat.AdditionalMaximumAllElementalResistancesPct) + VeteransAwarenessMaxEleResPct);
++                (long)merged.GetValueOrDefault(Stat.AdditionalMaximumAllElementalResistancesPct) + KeystoneNumbers.VeteransAwarenessResistances.Whole);
+             merged[Stat.BaseAdditionalPhysicalDamageReductionPct] = ActorScale.Saturate(
+-                (long)merged.GetValueOrDefault(Stat.BaseAdditionalPhysicalDamageReductionPct) + VeteransAwarenessPhysDrPct);
++                (long)merged.GetValueOrDefault(Stat.BaseAdditionalPhysicalDamageReductionPct) + KeystoneNumbers.VeteransAwarenessPhysicalReduction.Whole);
+         }
+         if (guardPenalty)
+-            merged[VeteransAwarenessDamageTakenFinalStat] = VeteransAwarenessPenaltyMoreDamageTakenPct;
++            merged[VeteransAwarenessDamageTakenFinalStat] = KeystoneNumbers.VeteransAwarenessMoreDamageTaken.Whole;
+         if (warcrySpeed > 0)
+         {
+             merged[Stat.AttackSpeedPlusPct] = ActorScale.Saturate(
+@@ -538,7 +527,7 @@ public static partial class Game
+         if (stats.GetValueOrDefault(Stat.KeystoneHollowPalmTechnique) == 0 || !IsUnencumberedSlots(player))
+             return;
+         var damage = HollowPalmDamageForDexterity(stats.GetValueOrDefault(Stat.Dexterity));
+-        if (damage.Min == 0) return;
++        if (damage.Max == 0) return;
+         stats[Stat.HollowPalmTechniqueMeleeSkillAttackMinimumAddedPhysicalDamage] = damage.Min;
+         stats[Stat.HollowPalmTechniqueMeleeSkillAttackMaximumAddedPhysicalDamage] = damage.Max;
+     }
+@@ -627,7 +616,7 @@ public static partial class Game
+             {
+                 long intervals = (long)Math.Floor((now - state.NextKitavaAt) / DiscipleOfKitavaIntervalSeconds) + 1;
+                 state.NextKitavaAt += intervals * DiscipleOfKitavaIntervalSeconds;
+-                if (TryConsumeDiscipleCorpseLocked(player, state, now))
++                if (KeystoneNumbers.DiscipleOfKitavaRecoveryPct.Value > 0 && TryConsumeDiscipleCorpseLocked(player, state, now))
+                     statsDirty = true;
+             }
+         }
+@@ -756,7 +745,7 @@ public static partial class Game
+             uint lifeBefore = player.PlayerLife;
+             uint maxLife = player.Pools.Life > 0 ? player.Pools.Life : player.PlayerMaxLife;
+             player.PlayerLife = PetrifiedBlood.RecoverLife(player, lifeBefore,
+-                maxLife * (DiscipleOfKitavaRecoveryPct / 100.0), ref state.KitavaLifeCarry, minimum: 1);
++                maxLife * (KeystoneNumbers.DiscipleOfKitavaRecoveryPct.Value / 100.0), ref state.KitavaLifeCarry, minimum: 1);
+             if (player.PlayerLife != lifeBefore)
+             {
+                 leech.InstantLifeChanged = true;
+@@ -769,7 +758,7 @@ public static partial class Game
+             uint manaBefore = player.PlayerMana;
+             uint manaCap = player.Pools.Mana > 0 ? (uint)Math.Max(0, UnreservedMana(player)) : maxMana;
+             player.PlayerMana = RecoveryPool.Advance(manaBefore, manaCap,
+-                maxMana * (DiscipleOfKitavaRecoveryPct / 100.0), ref state.KitavaManaCarry);
++                maxMana * (KeystoneNumbers.DiscipleOfKitavaRecoveryPct.Value / 100.0), ref state.KitavaManaCarry);
+             if (player.PlayerMana != manaBefore)
+             {
+                 LeechOf(player).InstantManaChanged = true;
+diff --git a/Modules/Core/Game/Passive/Progression.cs b/Modules/Core/Game/Passive/Progression.cs
+index f88d0ee71c..164338d145 100644
+--- a/Modules/Core/Game/Passive/Progression.cs
++++ b/Modules/Core/Game/Passive/Progression.cs
+@@ -2964,7 +2964,7 @@ public static partial class Game
+                 if (overcap > 0)
+                     pools = pools with
+                     {
+-                        SpellBlockChance = Math.Min(pools.SpellBlockChance + 2 * overcap, pools.SpellBlockChanceMax)
++                        SpellBlockChance = Math.Min(pools.SpellBlockChance + KeystoneNumbers.VersatileCombatantSpellBlock.Whole * overcap, pools.SpellBlockChanceMax)
+                     };
+             }
+             // The source's condition has already been evaluated from the captured blocked history. The Replica's
+diff --git a/Modules/Core/Game/Player/EvasionKeystones.cs b/Modules/Core/Game/Player/EvasionKeystones.cs
+index 5f5195b3a4..7459a973c2 100644
+--- a/Modules/Core/Game/Player/EvasionKeystones.cs
++++ b/Modules/Core/Game/Player/EvasionKeystones.cs
+@@ -11,13 +11,13 @@ public static class EvasionKeystones
+         : stats.GetValueOrDefault(Stat.KeystoneProjectileEvasion) == 0
+             || stats.GetValueOrDefault(Stat.KeystoneVoranasAdaption) != 0 ? evasion
+         : projectile ? evasion * 2
+-        : melee ? (int)(evasion * 0.75)
++        : melee ? (int)(evasion * KeystoneNumbers.ArrowDancingLessEvasion.Less)
+         : evasion;
+ 
+     public static int Rating(int evasion, bool projectile, bool melee, Func<uint, int> get) =>
+         get(Stat.KeystoneUnwaveringStance) != 0 ? 0
+         : get(Stat.KeystoneProjectileEvasion) == 0 || get(Stat.KeystoneVoranasAdaption) != 0 ? evasion
+         : projectile ? evasion * 2
+-        : melee ? (int)(evasion * 0.75)
++        : melee ? (int)(evasion * KeystoneNumbers.ArrowDancingLessEvasion.Less)
+         : evasion;
+ }
+diff --git a/Modules/Core/Game/Player/Player.cs b/Modules/Core/Game/Player/Player.cs
+index 888038f77a..bb17117e27 100644
+--- a/Modules/Core/Game/Player/Player.cs
++++ b/Modules/Core/Game/Player/Player.cs
+@@ -2066,7 +2066,7 @@ public static partial class Game
+                     // Fire that takes nothing is not burning damage taken: its end starts no new four seconds.
+                     player.TakingFireLastTick = takingFireNow && now >= player.NoBurningDamageUntil;
+                     var lethe = takingDotNow && now < dotOnset + 1 + seconds && RecoveryStat(Stat.KeystoneLetheShade) != 0
+-                        ? new DamageTakenWindow(dotOnset, dotOnset + 1, .5) : default;
++                        ? new DamageTakenWindow(dotOnset, dotOnset + 1, KeystoneNumbers.LetheShadeLessDamage.Less) : default;
+                     double unhingedFinal = Math.Max(0, 1 + RecoveryStat(IncomingResourceDefences.UnhingedSaneDamageFinal) / 100.0);
+                     double trapTakenFactor = takenFactor * unhingedFinal;
+                     var burnWindow = burnPerSecond > 0 ? GuardDamageOverTime(player, DamageType.Fire) : default;
+@@ -2489,7 +2489,7 @@ public static partial class Game
+         if (CountsAsFullLife(currentLife, maxLife, stats)) return (0, 0);
+         double availableMana = Math.Max(0, currentMana + availableExtraMana);
+         if (availableMana <= 0) return (0, 0);
+-        double sacrifice = Math.Min(availableMana, maxMana * 0.20 * seconds);
++        double sacrifice = Math.Min(availableMana, maxMana * (KeystoneNumbers.AgnosticManaPct.Value / 100) * seconds);
+         if (LifeRecovery.NonLeechBlocked(Get)) return (sacrifice, 0);
+         double scale = Math.Max(0, 1 + Get(Stat.LifeRecoveryRatePlusPct) / 100.0) * PanelStats.MapRecoveryMultiplier(Get);
+         if (scale <= 0) return (sacrifice, 0);
+diff --git a/Modules/Core/Game/Projectile/Projectiles.cs b/Modules/Core/Game/Projectile/Projectiles.cs
+index 14325dfddc..e558bcbd98 100644
+--- a/Modules/Core/Game/Projectile/Projectiles.cs
++++ b/Modules/Core/Game/Projectile/Projectiles.cs
+@@ -1447,7 +1447,7 @@ public static partial class Game
+             if (ReferenceEquals(shot.BrandedTarget, target))
+                 more *= Math.Max(0, 1 + GolemStat(shot.SkillStats, Stat.TriggerBrandSupportHitDamagePlusPctFinalVsBrandedEnemy) / 100.0);
+             if (!shot.Spell && shot.FarShot) more *= WardBreakEffects.FarShot(contact.Projectile.Distance);
+-            if (!shot.Spell && shot.PointBlank) more *= WardBreakEffects.PointBlank(contact.Projectile.Distance);
++            if (!shot.Spell && shot.PointBlank) more *= WardBreakEffects.PointBlank(contact.Projectile.Distance, KeystoneNumbers.PointBlankMoreDamage.Value);
+             if (shot.FarArrowHitMorePct != 0 && projectileContact && shot.DirectAttackContact && shot.ProjectileAttack != false)
+             {
+                 var use = contact.Projectile.Use;
+diff --git a/Modules/Core/Game/Skill/BloodSpellDamage.cs b/Modules/Core/Game/Skill/BloodSpellDamage.cs
+index 2b7ce747c1..3c0b101308 100644
+--- a/Modules/Core/Game/Skill/BloodSpellDamage.cs
++++ b/Modules/Core/Game/Skill/BloodSpellDamage.cs
+@@ -162,7 +162,7 @@ public static partial class Game
+             more *= Factor(Get(Stat.SpellDamageAuraSpellDamagePlusPctFinal))
+                 * Factor(Get(Stat.RighteousFireSpellDamagePlusPctFinal))
+                 * Factor(Get(Stat.SpellDamagePlusPctFinalFromArcaneSurge));
+-            if (Get(Stat.KeystonePainAttunement) != 0 && Get(Stat.OnLowLife) != 0) more *= 1.3;
++            if (Get(Stat.KeystonePainAttunement) != 0 && Get(Stat.OnLowLife) != 0) more *= KeystoneNumbers.PainAttunementMoreSpellDamage.More;
+         }
+         if (!reap) increased += Get(Stat.ExsanguinateDamagePlusPct);
+         if (reap)
+diff --git a/Modules/Core/Game/Skill/Gem/GemSupports.Rules.cs b/Modules/Core/Game/Skill/Gem/GemSupports.Rules.cs
+index 73ca04c1ae..ce536ef4be 100644
+--- a/Modules/Core/Game/Skill/Gem/GemSupports.Rules.cs
++++ b/Modules/Core/Game/Skill/Gem/GemSupports.Rules.cs
+@@ -2084,7 +2084,7 @@ public static partial class Game
+ 
+     static DamagePacket ApplyRoilingTempest(DamagePacket hit, Func<uint, int> get)
+         => get(Stat.KeystoneLightningPurist) == 0 ? hit : hit.Select((type, range) =>
+-            type == DamageType.Lightning ? new DamageRange(range.Min * .5, range.Max * 1.25) : range);
++            type == DamageType.Lightning ? new DamageRange(range.Min * KeystoneNumbers.RoilingTempestLessMinimum.Less, range.Max * KeystoneNumbers.RoilingTempestMoreMaximum.More) : range);
+ 
+     static double SupportedHitIntensityMore(SupportedHitInputs inputs)
+     {
+@@ -2346,7 +2346,8 @@ public static partial class Game
+             return new(0, 4500, (int)Math.Floor(lifeFlat * factor), (int)Math.Floor(lifePercent * factor))
+                 { FixedMana = true };
+         decimal manaFactor = Get(Stat.KeystoneSupremeEgo) != 0
+-            && skills.IsAura(gem.Effect, gem.Supports.Select(s => s.Effect.Row)) ? factor * 1.4m : factor;
++            && skills.IsAura(gem.Effect, gem.Supports.Select(s => s.Effect.Row))
++            ? factor * (100 + (decimal)KeystoneNumbers.SupremeEgoMoreReservation.Value) / 100 : factor;
+         if (!lifeInstead) manaFactor *= BannerManaFactor(effectId, Get);
+         return new((int)Math.Min(int.MaxValue, Math.Floor(manaFlat * manaFactor)),
+             (int)Math.Min(int.MaxValue, Math.Floor(manaPercent * manaFactor)),
+diff --git a/Modules/Core/Game/Skill/SkillDurationModifiers.cs b/Modules/Core/Game/Skill/SkillDurationModifiers.cs
+index bc77a4c60a..c456846e60 100644
+--- a/Modules/Core/Game/Skill/SkillDurationModifiers.cs
++++ b/Modules/Core/Game/Skill/SkillDurationModifiers.cs
+@@ -38,7 +38,7 @@ public static class SkillDurationModifiers
+ 
+     /// <summary>Call to Arms (<c>keystone_call_to_arms</c>): "100% more Warcry Duration", a final multiplier on a warcry's
+     /// duration.</summary>
+-    public static double CallToArmsMore(Func<uint, int> player) => player(Stat.KeystoneCallToArms) != 0 ? 2 : 1;
++    public static double CallToArmsMore(Func<uint, int> player) => player(Stat.KeystoneCallToArms) != 0 ? KeystoneNumbers.CallToArmsMoreDuration.More : 1;
+ 
+     // minion: a CreatesMinion skill, whose duration also takes the player's increased minion duration.
+     public static double Seconds(int baseMilliseconds, Func<uint, int> player, Func<uint, int> own, bool minion = false) =>
+diff --git a/Modules/Core/Game/Skill/Skills.cs b/Modules/Core/Game/Skill/Skills.cs
+index f9a51c0675..3c98c374e5 100644
+--- a/Modules/Core/Game/Skill/Skills.cs
++++ b/Modules/Core/Game/Skill/Skills.cs
+@@ -364,9 +364,9 @@ public static partial class Game
+         if (SkillsFor(player).ActionHash(SupportedSkill(player, skillId).Effect) is not ushort action) return null;
+         ushort buff = player.ElementalOverloadBuff;
+         if (buff == 0) buff = player.ElementalOverloadBuff = player.NextBuff++;
+-        player.ElementalOverloadBuffUntil = AreaTime(player) + RecentEvents.EightSecondWindow;
++        player.ElementalOverloadBuffUntil = AreaTime(player) + KeystoneNumbers.ElementalOverloadSeconds.Value;
+         return InstanceEntities.AddBuff(player.Id, buff, ElementalOverloadBuffRow, player.Id, skillId,
+-            u68: BitConverter.SingleToUInt32Bits((float)RecentEvents.EightSecondWindow), activeSkill: (skillId, action));
++            u68: BitConverter.SingleToUInt32Bits((float)KeystoneNumbers.ElementalOverloadSeconds.Value), activeSkill: (skillId, action));
+     }
+ 
+     /// <summary>Elemental Overload's per-skill window on a damage snapshot: while the keystone is allocated and this
+@@ -388,7 +388,7 @@ public static partial class Game
+     {
+         if (!HasElementalOverload(stats) || effect is not { Length: > 0 }
+             || !player.RecentEvents.SkillCritRecently(effect, AreaTime(player))) return false;
+-        stats[Stat.KeystoneElementalOverloadDamagePlusPctFinal] = 40;
++        stats[Stat.KeystoneElementalOverloadDamagePlusPctFinal] = KeystoneNumbers.ElementalOverloadMoreDamage.Whole;
+         return true;
+     }
+ 
+diff --git a/src/GameServer.Gateway/Combat/KeystoneNumbers.cs b/src/GameServer.Gateway/Combat/KeystoneNumbers.cs
+new file mode 100644
+index 0000000000..c0e28fc889
+--- /dev/null
++++ b/src/GameServer.Gateway/Combat/KeystoneNumbers.cs
+@@ -0,0 +1,115 @@
++/// <summary>The numbers in the text of the passive tree's keystones that are part of the game's rules rather than stats: a keystone is one
++/// on/off stat. Each is a constant of <see cref="Quantities"/>, so a table row or a mod's scoped override can change it, in the units of
++/// the keystone's own text (30 for "30% more").</summary>
++public static class KeystoneNumbers
++{
++    static readonly Dictionary<string, double> s_stock = new(StringComparer.Ordinal);
++
++    /// <summary>The id of each number, with the game's value.</summary>
++    public static IReadOnlyDictionary<string, double> All => s_stock;
++
++    /// <summary>One number: reads as the game's value until something overrides it.</summary>
++    public sealed class Number
++    {
++        readonly string _id;
++        readonly double _stock;
++
++        internal Number(string id, double stock) => s_stock.Add(_id = id, _stock = stock);
++
++        public double Value => Quantities.HasOverrides ? Quantities.Constant(_id, _stock) : _stock;
++        public int Whole => (int)Math.Clamp(Value, int.MinValue, int.MaxValue);
++        /// <summary>The factor of "#% more".</summary>
++        public double More => (100 + Value) / 100;
++        /// <summary>The factor of "#% less".</summary>
++        public double Less => Math.Max(0, 100 - Value) / 100;
++    }
++
++    /// <summary>Acrobatics: how much of Spell Suppression becomes chance to Dodge Spell Hits.</summary>
++    public static readonly Number AcrobaticsSuppressionAsDodgePct = new("keystone_acrobatics_suppression_as_dodge_pct", 50);
++    /// <summary>Acrobatics: the maximum chance to Dodge Spell Hits.</summary>
++    public static readonly Number AcrobaticsMaximumSpellDodge = new("keystone_acrobatics_maximum_spell_dodge", 75);
++    /// <summary>Blood Magic: more maximum Life.</summary>
++    public static readonly Number BloodMagicMoreLife = new("keystone_blood_magic_more_life", 10);
++    /// <summary>Pain Attunement: more Spell Damage when on Low Life.</summary>
++    public static readonly Number PainAttunementMoreSpellDamage = new("keystone_pain_attunement_more_spell_damage", 30);
++    /// <summary>Point Blank: more Damage at the start of the movement, and less at its end.</summary>
++    public static readonly Number PointBlankMoreDamage = new("keystone_point_blank_more_damage", 30);
++    /// <summary>Arrow Dancing: less Evasion Rating against Melee Attacks.</summary>
++    public static readonly Number ArrowDancingLessEvasion = new("keystone_arrow_dancing_less_evasion", 25);
++    /// <summary>Elemental Overload: how long a Critical Strike counts.</summary>
++    public static readonly Number ElementalOverloadSeconds = new("keystone_elemental_overload_seconds", 8);
++    /// <summary>Elemental Overload: more Elemental Damage.</summary>
++    public static readonly Number ElementalOverloadMoreDamage = new("keystone_elemental_overload_more_damage", 40);
++    /// <summary>Crimson Dance: less Damage with Bleeding.</summary>
++    public static readonly Number CrimsonDanceLessBleeding = new("keystone_crimson_dance_less_bleeding", 50);
++    /// <summary>Call to Arms: more Warcry Duration.</summary>
++    public static readonly Number CallToArmsMoreDuration = new("keystone_call_to_arms_more_duration", 100);
++    /// <summary>Eternal Youth: less Life Regeneration Rate.</summary>
++    public static readonly Number EternalYouthLessRegeneration = new("keystone_eternal_youth_less_regeneration", 50);
++    /// <summary>Eternal Youth: less maximum Life Recovery from Leech.</summary>
++    public static readonly Number EternalYouthLessLeech = new("keystone_eternal_youth_less_leech", 50);
++    /// <summary>Wind Dancer: less Attack Damage taken if not Hit Recently.</summary>
++    public static readonly Number WindDancerLessDamage = new("keystone_wind_dancer_less_damage", 20);
++    /// <summary>Wind Dancer: more chance to Evade Attacks if Hit Recently.</summary>
++    public static readonly Number WindDancerMoreEvade = new("keystone_wind_dancer_more_evade", 10);
++    /// <summary>Wind Dancer: more Attack Damage taken if Hit Recently.</summary>
++    public static readonly Number WindDancerMoreDamage = new("keystone_wind_dancer_more_damage", 20);
++    /// <summary>The Agnostic: the Mana sacrificed per second, in percent.</summary>
++    public static readonly Number AgnosticManaPct = new("keystone_the_agnostic_mana_pct", 20);
++    /// <summary>Supreme Ego: more Aura Effect for each step of reserved Mana.</summary>
++    public static readonly Number SupremeEgoAuraEffect = new("keystone_supreme_ego_aura_effect", 1);
++    /// <summary>Supreme Ego: that step, in percent of maximum Mana.</summary>
++    public static readonly Number SupremeEgoReservedManaStep = new("keystone_supreme_ego_reserved_mana_step", 2);
++    /// <summary>Supreme Ego: more Mana Reservation of Aura Skills.</summary>
++    public static readonly Number SupremeEgoMoreReservation = new("keystone_supreme_ego_more_reservation", 40);
++    /// <summary>Imbalanced Guard: the part of Armour that defends, in percent.</summary>
++    public static readonly Number ImbalancedGuardArmourPct = new("keystone_imbalanced_guard_armour_pct", 200);
++    /// <summary>Imbalanced Guard: the maximum Damage Reduction.</summary>
++    public static readonly Number ImbalancedGuardMaximumReduction = new("keystone_imbalanced_guard_maximum_reduction", 50);
++    /// <summary>The Impaler: additional Impales inflicted.</summary>
++    public static readonly Number ImpalerAdditionalImpales = new("keystone_the_impaler_additional_impales", 5);
++    /// <summary>The Impaler: how long an Enemy can't be Impaled again.</summary>
++    public static readonly Number ImpalerSeconds = new("keystone_the_impaler_seconds", 5);
++    /// <summary>Hex Master: less Effect of Curses.</summary>
++    public static readonly Number HexMasterLessEffect = new("keystone_hex_master_less_effect", 20);
++    /// <summary>Lethe Shade: less Damage over Time taken in its first second.</summary>
++    public static readonly Number LetheShadeLessDamage = new("keystone_lethe_shade_less_damage", 50);
++    /// <summary>Lethe Shade: more Duration of Ailments on you.</summary>
++    public static readonly Number LetheShadeMoreDuration = new("keystone_lethe_shade_more_duration", 100);
++    /// <summary>Precise Technique: more Attack Damage.</summary>
++    public static readonly Number PreciseTechniqueMoreDamage = new("keystone_precise_technique_more_damage", 40);
++    /// <summary>Voracious Flame: the base Ignite Duration.</summary>
++    public static readonly Number VoraciousFlameSeconds = new("keystone_voracious_flame_seconds", 1);
++    /// <summary>Voracious Flame: less Damage with Ignite.</summary>
++    public static readonly Number VoraciousFlameLessDamage = new("keystone_voracious_flame_less_damage", 25);
++    /// <summary>Roiling Tempest: more Maximum Lightning Damage.</summary>
++    public static readonly Number RoilingTempestMoreMaximum = new("keystone_roiling_tempest_more_maximum", 25);
++    /// <summary>Roiling Tempest: less Minimum Lightning Damage.</summary>
++    public static readonly Number RoilingTempestLessMinimum = new("keystone_roiling_tempest_less_minimum", 50);
++    /// <summary>Disciple of Kitava: the Life and Mana recovered from a Corpse.</summary>
++    public static readonly Number DiscipleOfKitavaRecoveryPct = new("keystone_disciple_of_kitava_recovery_pct", 5);
++    /// <summary>Disciple of Kitava: more Damage taken without a Corpse.</summary>
++    public static readonly Number DiscipleOfKitavaMoreDamageTaken = new("keystone_disciple_of_kitava_more_damage_taken", 10);
++    /// <summary>Nature's Patience: Grasping Vines gained each second.</summary>
++    public static readonly Number NaturesPatienceVinesPerSecond = new("keystone_natures_patience_vines_per_second", 2);
++    /// <summary>Nature's Patience: chance to deal Double Damage per Vine.</summary>
++    public static readonly Number NaturesPatienceDoubleDamage = new("keystone_natures_patience_double_damage", 2);
++    /// <summary>Nature's Patience: less Damage taken per Vine.</summary>
++    public static readonly Number NaturesPatienceLessDamageTaken = new("keystone_natures_patience_less_damage_taken", 1);
++    /// <summary>Veteran's Awareness: Elemental Resistances and their maximum.</summary>
++    public static readonly Number VeteransAwarenessResistances = new("keystone_veterans_awareness_resistances", 10);
++    /// <summary>Veteran's Awareness: additional Physical Damage Reduction.</summary>
++    public static readonly Number VeteransAwarenessPhysicalReduction = new("keystone_veterans_awareness_physical_reduction", 20);
++    /// <summary>Veteran's Awareness: more Damage taken after a Guard Buff.</summary>
++    public static readonly Number VeteransAwarenessMoreDamageTaken = new("keystone_veterans_awareness_more_damage_taken", 20);
++    /// <summary>Hollow Palm Technique: minimum added Physical Damage per step of Dexterity.</summary>
++    public static readonly Number HollowPalmMinimumDamage = new("keystone_hollow_palm_minimum_damage", 14);
++    /// <summary>Hollow Palm Technique: maximum added Physical Damage per step of Dexterity.</summary>
++    public static readonly Number HollowPalmMaximumDamage = new("keystone_hollow_palm_maximum_damage", 20);
++    /// <summary>Hollow Palm Technique: that step of Dexterity.</summary>
++    public static readonly Number HollowPalmDexterityStep = new("keystone_hollow_palm_dexterity_step", 10);
++    /// <summary>Versatile Combatant: Spell Block for each 1% of overcapped Attack Block.</summary>
++    public static readonly Number VersatileCombatantSpellBlock = new("keystone_versatile_combatant_spell_block", 2);
++    /// <summary>Ghost Dance: the time between Ghost Shrouds.</summary>
++    public static readonly Number GhostDanceSeconds = new("keystone_ghost_dance_seconds", 2);
++}
+diff --git a/src/GameServer.Gateway/Combat/PlayerHitDamage.cs b/src/GameServer.Gateway/Combat/PlayerHitDamage.cs
+index 5b69effcc6..c12168ca1b 100644
+--- a/src/GameServer.Gateway/Combat/PlayerHitDamage.cs
++++ b/src/GameServer.Gateway/Combat/PlayerHitDamage.cs
+@@ -10,7 +10,7 @@ public static class PlayerHitDamage
+     public const uint VsBlindedDamageStat = Stat.HitAndAilmentDamagePlusPctVsBlindedEnemies;
+ 
+     public static double PreciseTechniqueMore(int enabled, int accuracy, long maximumLife) =>
+-        enabled != 0 && accuracy > maximumLife ? 1.4 : 1;
++        enabled != 0 && accuracy > maximumLife ? KeystoneNumbers.PreciseTechniqueMoreDamage.More : 1;
+ 
+     // Each damage type's increased stat ({type}_damage_+%), by DamageType.
+     static readonly uint[] TypedIncreased = [.. Enum.GetValues<DamageType>().Select(t => Stat.Of($"{t.ToString().ToLowerInvariant()}_damage_+%"))];
+@@ -322,7 +322,7 @@ public static class PlayerHitDamage
+             // Arcane Surge's own more Spell Damage (Arcane Blessing), a stat of the buff on the player.
+             * Math.Max(0, 1 + surgeMore / 100.0)
+             // Pain Attunement: "30% more Spell Damage when on Low Life".
+-            * (painAttune != 0 && lowLife != 0 ? 1.3 : 1)
++            * (painAttune != 0 && lowLife != 0 ? KeystoneNumbers.PainAttunementMoreSpellDamage.More : 1)
+             * (isLightning ? Math.Max(0, 1 + wrathMore / 100.0) : 1);
+         return !hasOverrides ? code
+             : Quantities.OfDouble("spell_hit_more_factor", code, s_spellHitMoreFactorInputs,
+diff --git a/src/GameServer.Gateway/Combat/RecentEvents.cs b/src/GameServer.Gateway/Combat/RecentEvents.cs
+index 4c77818138..98e7130221 100644
+--- a/src/GameServer.Gateway/Combat/RecentEvents.cs
++++ b/src/GameServer.Gateway/Combat/RecentEvents.cs
+@@ -323,10 +323,12 @@ public sealed class RecentEvents
+         lock (gate) skillCrit[effect] = now;
+     }
+ 
++    static double SkillCritWindow => KeystoneNumbers.ElementalOverloadSeconds.Value;
++
+     public bool SkillCritRecently(string effect, double now)
+     {
+         if (effect.Length == 0) return false;
+-        lock (gate) return skillCrit.TryGetValue(effect, out double at) && Recent(at, now, EightSecondWindow);
++        lock (gate) return skillCrit.TryGetValue(effect, out double at) && Recent(at, now, SkillCritWindow);
+     }
+ 
+     double Window(string key) => windows.GetValueOrDefault(key, WindowSeconds);
+diff --git a/src/GameServer.Gateway/Player/CharacterStats.cs b/src/GameServer.Gateway/Player/CharacterStats.cs
+index 141856f611..47376d73f3 100644
+--- a/src/GameServer.Gateway/Player/CharacterStats.cs
++++ b/src/GameServer.Gateway/Player/CharacterStats.cs
+@@ -315,8 +315,8 @@ public static class CharacterStats
+         bool hasOverrides = Quantities.HasOverrides;
+         long uncapped = p.ConvertSuppressionToSpellDodge || hasOverrides
+             ? UncappedSuppressionChance(p, fullLife, moving, hitRecently, fullEnergyShield) : 0;
+-        long chance = p.BaseSpellDodgeChance + (p.ConvertSuppressionToSpellDodge ? (long)Math.Floor(uncapped / 2d) : 0);
+-        int code = (int)Math.Clamp(chance, 0L, DamageModel.SpellDodgeChanceCap);
++        long chance = p.BaseSpellDodgeChance + (p.ConvertSuppressionToSpellDodge ? (long)Math.Floor(uncapped * KeystoneNumbers.AcrobaticsSuppressionAsDodgePct.Value / 100) : 0);
++        int code = (int)Math.Clamp(chance, 0L, p.ConvertSuppressionToSpellDodge ? KeystoneNumbers.AcrobaticsMaximumSpellDodge.Whole : DamageModel.SpellDodgeChanceCap);
+         return !hasOverrides ? code
+             : (int)Math.Clamp(Quantities.Of("character_spell_dodge_chance", code, s_characterSpellDodgeChanceInputs,
+                 [p.BaseSpellDodgeChance, uncapped, p.ConvertSuppressionToSpellDodge ? 1m : 0m]), 0m, int.MaxValue);

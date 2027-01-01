@@ -54,9 +54,16 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
 
     /// <summary>Gives the client these changes and no others; it shows them from its next start.</summary>
     /// <param name="changes">What to do with a table's bytes, by its name.</param>
-    public void Write(IReadOnlyDictionary<string, Func<byte[], byte[]>> changes)
+    /// <param name="keystones">What changes in the text of passives.</param>
+    public void Write(IReadOnlyDictionary<string, Func<byte[], byte[]>> changes, IReadOnlyList<Keystones.Change>? keystones = null)
     {
         bool failed = false;
+        try { WriteText(Passives.TextFiles[0], keystones ?? []); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            failed = e is not InvalidDataException;
+            log($"the client keeps the {Passives.TextFiles[0]} it had: {e.Message}");
+        }
         foreach (string table in Tables)
             try { Write(table, changes.GetValueOrDefault(table)); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or OverflowException)
@@ -65,6 +72,16 @@ public sealed class ClientTexts(string clientFolder, string keptFolder, Action<s
                 log($"the client keeps the {table} it had: {e.Message}");
             }
         _failures = failed ? _failures + 1 : 0;
+    }
+
+    /// <summary>No mod installer merges the description files, so a changed one goes to this mod's files, made from the game's own.</summary>
+    void WriteText(string name, IReadOnlyList<Keystones.Change> changes)
+    {
+        string mod = Path.Combine(clientFolder, "Mods", "itemforge"), own = Path.Combine(mod, "files", "Metadata", "StatDescriptions", name + ".txt");
+        if (changes.Count == 0) { Remove(own); return; }
+        // The launcher has set the files of a disabled mod aside, and puts them back only where there are none.
+        if (Text(name) is not { } text || !Directory.Exists(mod) || Directory.Exists(Path.Combine(mod, "files.off")) && !Directory.Exists(Path.Combine(mod, "files"))) return;
+        Put(own, [.. System.Text.Encoding.Unicode.GetPreamble(), .. System.Text.Encoding.Unicode.GetBytes(Keystones.Shown(text, changes))]);
     }
 
     /// <summary>Whether a merged table still has the changes of the last run, which then didn't stop by itself: the server has read those as the game's.</summary>

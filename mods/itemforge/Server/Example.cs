@@ -258,6 +258,12 @@ public static class ExampleFile
         #    "Your hits can't be Evaded",
         #    "10% increased Attack Speed",
         #]
+        ## A keystone's own numbers: its lines as the game has them, with yours. Some are fixed; a mistake message says which.
+        #[passives.avatar_of_fire]
+        #effects = [
+        #    "100% of Physical, Cold and Lightning Damage Converted to Fire Damage",
+        #    "Deal no Non-Fire Damage",
+        #]
         ## The text under the effects, which keystones have.
         #flavor_text = "Strike true, and fast."
         ## The icon of any passive, as its entry has it.

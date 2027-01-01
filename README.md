@@ -20,6 +20,12 @@ effects = [
     "10% increased Attack Speed",
 ]
 
+[passives.avatar_of_fire]
+effects = [
+    "100% of Physical, Cold and Lightning Damage Converted to Fire Damage",
+    "Deal no Non-Fire Damage",
+]
+
 [modifiers.IncreasedLife12]
 effects = ["+(200-250) to maximum Life"]
 weights = { body_armour = 500, ring = 100 }
@@ -86,8 +92,8 @@ To update, click **Update** next to Item Forge in **My Mods**. Your edits are ke
 
 ### Optional: core patch
 
-Two things need a small change to LocalExile itself: editing Foulborn versions, and changing the numbers of random, hidden
-and enchant modifiers. Skip this if you don't need them. You need [Git](https://git-scm.com/downloads) and the
+Three things need a small change to LocalExile itself: editing Foulborn versions, changing the numbers of random, hidden and
+enchant modifiers, and changing the numbers of some keystones, such as Pain Attunement's 30%. Skip this if you don't need them. You need [Git](https://git-scm.com/downloads) and the
 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 1. Close Path of Exile and stop LocalExile.
@@ -99,8 +105,9 @@ and enchant modifiers. Skip this if you don't need them. You need [Git](https://
    powershell -ExecutionPolicy Bypass -File .\install-core-patches.ps1 -LocalExile "C:\Path\To\LocalExile"
    ```
 
-The patch fits LocalExile 0.9.0-beta and 0.9.1-beta. Run it again after every LocalExile update. Add `-Restore` to remove the patch. If you run LocalExile from source, use
-`git apply` on `foulborn-overlay-hook.patch` and build instead.
+The patches fit LocalExile 0.9.0-beta and 0.9.1-beta. Run it again after every LocalExile update. Add `-Restore` to remove them.
+If you run LocalExile from source, use `git apply` on `foulborn-overlay-hook.patch` and `keystone-numbers.patch` and build instead.
+For source newer than 0.9.1-beta, take `main/keystone-numbers.patch`.
 
 ## Make your first change
 
@@ -184,11 +191,25 @@ shown with other numbers than they came out with, such as Kinetic Rain. What the
   Unseen Strike, Summon Void Spawn and Feast of Flesh also keep their own timers, so a cooldown does nothing for them.
 - The chance to trigger an item's skill is in some cases the item modifier's, not the skill's: change it in `[uniques]` or `[modifiers]`.
 - Drops, shops, vendor recipes, divination cards and crafting still go by the game's own gem tags.
+- A keystone's own numbers can change too, as whole numbers: write its lines as the game has them, with yours. This works for
+  Ancestral Bond, Avatar of Fire, Crimson Dance, Divine Shield, Eldritch Battery, Elemental Equilibrium, Ghost Dance, Glancing
+  Blows, Hollow Palm Technique, Magebane, Mind Over Matter, Minion Instability, Runebinder, Solipsism, Versatile Combatant, Wicked
+  Ward and, in LocalExile newer than 0.9.1-beta, Lone Messenger. Some numbers only go up, such as Divine Shield's 3%; a mistake
+  message says how far.
+- With the core patch this also works for Acrobatics, Arrow Dancing, Blood Magic, Call to Arms, Disciple of Kitava, Elemental
+  Overload, Eternal Youth, Hex Master, Imbalanced Guard, Lethe Shade, Nature's Patience, Pain Attunement, Point Blank, Precise
+  Technique, Roiling Tempest, Supreme Ego, The Agnostic, The Impaler, Veteran's Awareness, Voracious Flame and Wind Dancer, and for
+  the other numbers of Crimson Dance, Ghost Dance, Hollow Palm Technique and Versatile Combatant. Chaos Inoculation's can't change.
+- A keystone's changed numbers count wherever you have it from, also from an item, whose own tooltip keeps the game's text.
+  Mercenaries and minions that have the keystone themselves mostly use the game's numbers, but not for the Energy Shield recharge
+  of Eldritch Battery and Wicked Ward, nor for some of the numbers that need the core patch. With Versatile Combatant, no more than 80% maximum Chance to Block is possible.
 - Which choices a mastery offers, the Genesis Tree, timeless jewels, Impossible Escape and That Which Was Taken can't be changed.
-- Changed names and flavour texts of uniques and gems, gem tags and skill types, and changed mastery tooltips, only show in English.
+- Changed names and flavour texts of uniques and gems, gem tags and skill types, and changed mastery tooltips and keystone numbers, only show in English.
   So may the names, texts and roll ranges of modifiers, base items, scarabs and attributes: the server uses them in any language.
 - `[player]` stats count like the class's own life and attributes, not as a buff. The character sheet shows the totals.
 - A mod that multiplies masteries (Pyro's Tweaks) multiplies edited choices too, in game and in their tooltips.
+- While Pyro's Tweaks changes passives (its multipliers, Genesis Tree or Restored Nerfs), a changed passive's tooltip shows
+  from the second start of the game on. The same goes for the first start after adding or removing Raider Ascendancy.
 - Holding Alt shows your range from the second start after a change on. For a unique's modifier that other uniques have too, it
   shows the game's range, or the one of `[modifiers]`. Items and Divine Orbs always use yours.
 

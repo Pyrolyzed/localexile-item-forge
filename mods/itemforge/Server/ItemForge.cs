@@ -31,7 +31,9 @@ public sealed class ItemForgeMod : IMod, IDisposable
     Masteries? _masteries;
     BaseStats? _baseStats;
     ServerBaseStats? _serverBaseStats;
+    ServerKeystones? _serverKeystones;
     string _passiveTexts = "", _passivesApplied = "";
+    string? _passivesToTell, _passivesFailed;
     ServerItems _serverItems = null!;
     Slots? _slots;
     ServerAttributes? _serverAttributes;
@@ -77,6 +79,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         if (_client.Left()) ReadAgain();
         _serverBaseStats = new(mod.Manifest.Id);
         _serverAttributes = new(mod.Manifest.Id);
+        _serverKeystones = new(mod.Manifest.Id);
         _serverItems = new(mod.Manifest.Id);
         _serverItemTypes = new(mod.Manifest.Id);
         Check();
@@ -111,7 +114,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
         lock (_gate)
         {
             Clear();
-            _serverItems.Dispose();
+            _serverItems?.Dispose();
             _slots?.Dispose();
             _serverAttributes?.Dispose();
             _serverItemTypes?.Dispose();
@@ -119,6 +122,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _client.Write(new Dictionary<string, Func<byte[], byte[]>>());
             if (_passivesApplied.Length > 0) _serverPassives.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>());
             _serverBaseStats?.Dispose();
+            _serverKeystones?.Dispose();
             TellClient([]);
             if (_gemsApplied.Length > 0) _serverGems.Apply(new Dictionary<string, Dictionary<int, Dictionary<string, object>>>(), _mod.Manifest.Id);
         }
@@ -164,6 +168,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             if (!game && files == _filesSeen && !_client.Again)
             {
                 Tell();
+                TellPassives();
                 _serverGems.Look();
                 _serverPassives.Look();
                 _serverItems.Look();
@@ -343,7 +348,9 @@ public sealed class ItemForgeMod : IMod, IDisposable
             var shown = _masteries!.Shown(choices);
             changes[DatTable.Masteries.Name] = original => DatTable.Masteries.Replace(original, shown);
         }
-        _client.Write(changes);
+        // Two passives can have one keystone, changed alike.
+        List<Keystones.Change> keystones = [.. passives.SelectMany(p => p.Keystones).DistinctBy(k => k.Keystone)];
+        _client.Write(changes, keystones);
         _serverItems.Apply(thingTables, _slots);
         _serverAttributes?.Apply(attributes);
         _serverItemTypes?.Apply(itemTypes);
@@ -364,6 +371,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
             _passivesApplied = now;
         }
         _serverBaseStats?.Apply(grants);
+        _serverKeystones?.Apply(keystones);
         var gemLevels = tables.GetValueOrDefault("GrantedEffectsPerLevel") ?? [];
         _tell = () => TellEvryBuild(grants, attributes, gemLevels);
         Tell();
@@ -402,14 +410,32 @@ public sealed class ItemForgeMod : IMod, IDisposable
             }
     }
 
-    /// <summary>Leaves the changed passives for the client half: by the passive's id, the new value of each changed column.</summary>
+    /// <summary>Leaves the changed passives for the client half, by the passive's id the new value of each changed column, and puts them in
+    /// the client's files (<see cref="PassiveFiles"/>).</summary>
     void TellClient(Dictionary<int, Dictionary<string, object>> nodes)
     {
-        string path = Path.Combine(_folder, "client", "passives.json");
-        if (nodes.Count == 0) { if (File.Exists(path)) File.Delete(path); return; }
-        var table = ClientTables.Table(DatTable.Passives.Name);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        WriteIfChanged(path, JsonSerializer.Serialize(nodes.OrderBy(n => n.Key).ToDictionary(n => table[n.Key].Text("Id")!, n => n.Value), Json));
+        var table = nodes.Count == 0 ? null : ClientTables.Table(DatTable.Passives.Name);
+        _passivesToTell = table is null ? "" : JsonSerializer.Serialize(nodes.OrderBy(n => n.Key).ToDictionary(n => table[n.Key].Text("Id")!, n => n.Value), Json);
+        _passivesFailed = null;
+        TellPassives();
+    }
+
+    /// <summary>Tries what <see cref="TellClient"/> left, and again at each look until it worked: the client may have a file open.</summary>
+    void TellPassives()
+    {
+        if (_passivesToTell is not { } text) return;
+        string folder = Path.Combine(_folder, "client"), path = Path.Combine(folder, "passives.json"), failed;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            if (text.Length == 0) File.Delete(path);
+            else WriteIfChanged(path, text);
+            failed = string.Join("; ", PassiveFiles.Write(Path.GetFullPath(Path.Combine("Client", "Mods")), folder));
+        }
+        catch (Exception e) { failed = e.Message; }
+        if (failed.Length == 0) _passivesToTell = null;
+        else if (failed != _passivesFailed) _mod.Log($"Item Forge: the client's passive tables could not be written yet: {failed}");
+        _passivesFailed = failed;
     }
 
     /// <summary>Writes evryBuild's file, and again until it worked. Everything is applied by then, so what goes wrong is no
@@ -551,6 +577,7 @@ public sealed class ItemForgeMod : IMod, IDisposable
                             string mods = DatTable.Mods.Name;
                             foreach (int row in changed.Changes.Where(c => c.Key.Table == mods && c.Value.Keys.Any(k => k.StartsWith("Stat", StringComparison.Ordinal))).Select(c => c.Key.Row))
                                 mine.Add(((mods, row, "effects"), "its own"));
+                            mine.AddRange(changed.Keystones.Select(k => ((DatTable.Passives.Name, -1, k.Keystone), string.Join('\n', k.Values.Select(v => $"{v.Rule.Line} {v.Rule.Number} {v.Value}")))));
                             if (changed.Replaced is { } gone) mine.Add(((mods, gone, "effects"), key));
                             if (mine.FirstOrDefault(m => cells.TryGetValue(m.Cell, out var other) && other.Value != m.Value) is { Value: not null } clash)
                             {

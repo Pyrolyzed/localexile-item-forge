@@ -48,6 +48,10 @@ public sealed partial class ModText
         return (lines, rest);
     }
 
+    /// <summary>All of a stat's text when it is the same whatever the stat's value, so that its numbers are only words; else null.</summary>
+    public string? FixedText(string stat) => _byStat.TryGetValue(stat, out var description) && description is { Stats.Count: 1, Variants: [var only] }
+        && !only.Text.Contains('{') ? only.Text.Replace("\\n", "\n") : null;
+
     static int Whole(decimal value) => (int)Math.Clamp(value > 0 ? Math.Ceiling(value) : Math.Floor(value), int.MinValue, int.MaxValue);
 
     /// <param name="signs">Puts a number below 0 in the text too, which not every text reads back.</param>
